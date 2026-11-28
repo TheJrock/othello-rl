@@ -98,7 +98,7 @@ Two gates decide whether it runs at all (§4.8). Code costs almost nothing extra
 
 *Revised Nov 27: the N pair joins 8×8 as E8 (§4.8).* The reasoning above picked the A pair for the pool question, which came out null on 6×6 (§4.8 E2, E3). Two results since then are about the target instead, and 8×8 had no N run to test them:
 - **The target effect is the most consistent one so far.** N is ahead on optimal-move accuracy on 4×4 and endgame accuracy on 6×6, about 1 point ahead head-to-head on both boards, and well ahead from the starting position on 6×6 (0.647, permutation p = 0.015).
-- **Every A run on 8×8 loses ground against the greedy player.** P8 fell from 0.92 to ~0.68, and so do all four E6 runs, pool or not: 0.88–0.93 at 40k–100k games, 0.60–0.71 over their last 100k so far. Meanwhile their score vs positional rises to ~0.90. The pool doesn't prevent it.
+- **Every A run on 8×8 loses ground against the greedy player.** P8 fell from 0.92 to ~0.68, and so do all four E6 runs, pool or not: 0.88–0.93 at 40k–100k games, 0.64–0.71 over their last 10 eval points (820k–1M; final numbers, Nov 28). Meanwhile their score vs positional rises to 0.88–0.90. The pool doesn't prevent it.
 
 The schedule is ahead and the GPU is free after E6, so the cost condition above still holds. The questions, the analyses and the role of each arm are fixed in E8's row before launch.
 
@@ -436,7 +436,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - No MAP-Elites search is needed at this scale. Keep MADRID's *grid* only for visualization: bin positions by (empties × disc differential).
 - **4×4 bonus (something MADRID can't do):** you have the true π\*, so compute **true regret** `V^θ(π*, T) − V^θ(T, T)` and check how much of it the checkpoint references recover. This answers the question "are checkpoints a good proxy for the optimal policy?"
 - **Summary numbers per final agent:** fraction of positions with any positive-regret reference · mean max-regret · regret by reference index.
-- *`regret.py` implemented Nov 27* (the module; the E5 runner script and F7/F8 are next).
+- *`regret.py` implemented Nov 27* (the module; the E5 runner followed Nov 28, below; F7/F8 are next).
   - **Values and regret:** `position_values` plays one batched game per position, with X on the side to move. `regret_matrix` gives int8 regrets in −2..2 and can reuse a passed-in V^θ(T, T), so the reference sets share it. `true_regret_4x4` uses `solver.PerfectPlayer`.
   - **References, decided Nov 27:**
     - The untrained net is never a reference. It's an arbitrary fixed policy, not a point in training, and `crossplay.py` leaves it out too.
@@ -457,6 +457,25 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - π\* as X never does worse than V\*, and as T never lets X do better, with strict cases, so the sides can't be swapped unnoticed.
     - White-to-move copies give the same values.
     - Fourteen planted bugs were all caught.
+- *E5 runner implemented Nov 28* (`scripts/regret.py`, `make regret EXPS="e1-4x4 e2-6x6"`; built like `crossplay.py`).
+  - **One target per run:** its final checkpoint, over the board's positions (4×4: the 7,912 of the accuracy eval set; 6×6: the 2,000 of `data/regret_positions_6x6.json`; 8×8: none, so it is skipped). `--positions` gives another set for any board.
+  - **Output:** `runs/<exp>/<cond>/seed<k>/regret.npz` holds:
+    - V^θ(T, T);
+    - both reference sets' names and int8 regret matrices (one row per reference);
+    - on 4×4, the true regret;
+    - each position's empties and disc differential, for the grid;
+    - a JSON `meta` with the target, every reference and the positions (each with a hash), plus a summary.
+
+    `regret.load_regret_file` reads it, with no pickle.
+  - **Recomputing**, as in `crossplay.py`:
+    - A file is recomputed only when its target, references or positions change, its format is old, or with `--force`.
+    - Checkpoints are matched by a hash of their contents and positions by a hash of the boards, so the same set under another path counts as unchanged.
+    - So E2+'s new runs, which join every E2 target's held-out set, trigger the recompute automatically.
+    - The held-out set depends on every run, so an experiment with an unfinished run is skipped whole. `--overwrite` on a run deletes its `regret.npz`.
+  - **Randomness:** the random reference and π\*'s tie-breaking are the only draws. Each part (V(T, T), self-history, held-out, true) has its own generator, `default_rng([0, i])`, so no part depends on which ran first.
+  - **Printed summary per target:** each set's share of positions with any positive regret and its mean max. On 4×4 also the share with true regret > 0, and how many of those some reference also finds.
+  - **Tests** (`tests/test_regret_script.py`): every array equals `othello_rl.regret` run directly on the same checkpoints with the same generators, plus skipping, recomputing, worker processes and the summary. 12 of 13 planted bugs were caught. The miss gives π\* the V(T, T) generator instead of its own: a different but equally valid tie-break sample, which on the tests' 40 positions changed no result.
+  - **Shared code:** `is_finished` moved from `crossplay.py` to `rundir`. `regret.self_history_checkpoints` and `heldout_checkpoints` now pick the references without loading them, so the runner can hash them first.
 
 ### 4.8 Experiments
 
@@ -467,28 +486,41 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | P | 6×6 pilots, 400k games (their curves set E2's budget) | 4 × 1 seed | Launch Nov 25 on the laptop GPU (~6–7 h sharing it with P8). No endgame accuracy during training: backfilled from their checkpoints on Nov 25 (`make backfill EXPS=pilot-6x6`, ~2 s per run on the CPU) |
 | E2 | 6×6 2×2 | 4 × 3 seeds = 12 | 400k games (decided Nov 25). Chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. **Done Nov 26:** launched 01:42, finished 20:37 (18 h 55 min; 6.0–6.4 h per run, 4 at a time; the estimate was ~16½ h). Every `meta.json`: commit 6b040df, clean. Results below |
 | E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8 |
-| E3 | Cross-play round robins *(revised Nov 27)*: within each run (15 checkpoints) and across runs (every final checkpoint of an experiment), §4.7 | — | CPU only, minutes per experiment (`make crossplay EXPS=...`). **4×4 and 6×6 done Nov 27** (results below); 8×8 once E6 finishes, and E2's across matrix again after E2+ (the 3-seed one stays here) |
+| E3 | Cross-play round robins *(revised Nov 27)*: within each run (15 checkpoints) and across runs (every final checkpoint of an experiment), §4.7 | — | CPU only, minutes per experiment (`make crossplay EXPS=...`). **4×4 and 6×6 done Nov 27** (results below); 8×8 within runs done Nov 28 for E6 (the N runs once E8 finishes), across once E8 finishes; E2's across matrix again after E2+ (the 3-seed one stays here) |
 | E5 | Checkpoint regret (self-history + held-out; + true regret on 4×4) | — | Dec 2 (4×4) / Dec 4 (6×6) |
 | E4 | *(Could)* ~~A-naive replay-buffer ablation (¼ size)~~ Replay-buffer size, or pool mix 80/20. *4×4 part done Nov 24 (`make replay-4x4`): a buffer that keeps every transition removes E1's post-peak decline (results below). A 6×6 version, if any, waits for the pilots* | 3 seeds | Only with spare compute |
 | P8 | *(Could)* 8×8 pilot: A-naive, 1M games (`make pilot-8x8`) | 1 | Launched Nov 24 alongside P (gate 1 passed Nov 24). **Done Nov 25 in 22h09m:** ~0.90 vs positional from 200k games on (final 0.88), while the score vs greedy fell from 0.92 to ~0.68 |
-| E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all |
-| E8 | *(Planned Nov 27; launch after E6)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27, before launch; confirm):** see the E8 plan below |
+| E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all. **Done Nov 28 08:48:** 28.8–36.2 h per run, all four at 1M games |
+| E8 | *(Planned Nov 27; launched Nov 28 after E6, ahead of E2+ by the user's choice)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Launched Nov 28 09:37** (`caffeinate -i make sweep-8x8-negamax`): all four `meta.json` at 6b040df, clean. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27; questions confirmed by the user and test details fixed Nov 28, before launch):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
 
-*E8 plan (Nov 27; pre-registered before launch, pending the user's confirmation).* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
-- **Q1, the target effect on the full board (primary).** All N finals against all A finals, from the opening bank and from the starting position. This is the analysis already run on 6×6 (E3, `crossplay.py`).
-  - **Test:** an exact permutation test over the 70 ways to split the 8 runs 4/4. The smallest attainable one-sided p is 1/70 ≈ 0.014.
-- **Q2, the greedy drop (mechanism).** Each run's score vs greedy over its last 10 eval points, minus its mean over 40k–100k games.
-  - **The A runs:** all four drop (P8: 0.92 → ~0.68).
+*E8 plan (Nov 27; pre-registered before launch. The user confirmed the questions on Nov 28, and the test details below were fixed the same day, before launch).* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
+- **The test, for both questions.** An exact permutation test over the 70 ways to split the 8 runs 4/4.
+  - **One-sided, α = 0.05.** The direction is predicted before any data: Q1's by 4×4 and 6×6, Q2's by D1.
+  - **p** is the share of the 70 splits whose statistic is at least as extreme in the predicted direction, the observed split included. It moves in steps of 1/70.
+  - **The bar:** p ≤ 3/70 ≈ 0.043, so the true split has to be among the 3 most extreme. Two-sided, only the single most extreme would pass (2/70 ≈ 0.029; 4/70 ≈ 0.057).
+  - **One test per question,** so no correction across them.
+- **Q1, the target effect on the full board (primary).** This is the analysis already run on 6×6 (E3, `crossplay.py`).
+  - **Statistic:** the mean score of the N runs against the A runs over the 16 N-vs-A cells of the across-run matrix from the starting position (each cell is the mean of the 5 round robins over the last 5 trained checkpoints, §4.7).
+  - **Why the start matrix is the primary one.** On 6×6 the start result (0.647) was an exploratory find, so this is its test on independent runs. It is also the game actually played on 8×8. The bank effect was ~1 point on 4×4 and 6×6, which 4 runs against 4 can't detect.
+  - **Secondary:** the same test on the opening-bank matrix of finals. It is reported as supporting evidence, not used for Q1's conclusion.
+- **Q2, the greedy drop (mechanism).**
+  - **Statistic:** each run's drop is its mean score vs greedy at 40k–100k games (4 eval points) minus its mean over its last 10 eval points (820k–1M), so it is positive when the score falls. The statistic is the A runs' mean drop minus the N runs' mean drop.
+  - **The A runs:** all four drop, by 0.211–0.289 (mean 0.237), from 0.88–0.93 to 0.64–0.71.
   - **Prediction from D1:** N drops less. N's target is the minimax value, whatever the opponent, while A learns a best response to its own recent selves, which is exactly what could leave it open to a simple heuristic.
+  - **Also reported, per run:** the early and late levels themselves. A smaller drop from a lower start isn't robustness: "N is harder for greedy to exploit" needs N's late level to be higher too.
   - **Either outcome is a finding.** If N drops as much, the drop belongs to self-play DQN on 8×8, not to the A target.
-  - **Test:** 4 N runs against 4 A runs, the same permutation test.
+  - **What the drop is** *(Nov 28, from E6's within-run round robins, §4.8 E3 results; this changes the reading, not the test)*: not forgetting. The A finals beat their own 100k checkpoints 0.93–0.98, so Q2 is about how exploitable by a simple heuristic each target leaves a much stronger player.
+- **Rules,** as for E2+:
+  - All four runs train to 1M games whatever the logs show. The logs are watched only for crashes and non-finite losses.
+  - Each test runs once, after all 8 runs have finished.
+  - No extension: no more seeds or games.
 - **Why both N arms, not N-naive alone.** It isn't because N-pool looked strongest on 6×6: that ranking was within noise (permutation p = 0.45). Sampling showed no effect on 6×6 in bank play or as an interaction, so Q1 and Q2 pool over the sampler. With N-naive alone, the comparison would be 2 N runs against 4 A runs. Its smallest attainable p would be 1/15 ≈ 0.07, so no outcome could be significant. With both arms it is 4 against 4.
 - **Descriptive only:** N-pool vs N-naive (2 against 2) and the 8×8 H4 interaction, reported with that caveat.
 - **Also:** more candidates for the demo's 8×8 agent (§5.3). The strongest final in the across-run round robin is the natural pick.
 - **Mechanics:**
   - E6's across-run round robin waits until all 8 runs finish, since `crossplay.py` skips it while any run is unfinished. The within-run ones don't wait.
-  - E8 queues behind E6. Ordering against E2+ is the user's call: E8 first gives F9 a better chance of making the Dec 7 deck, E2+ first finishes the 6×6 analysis first.
+  - E8 runs before E2+ (the user's call, Nov 28), so F9 has a better chance of making the Dec 7 deck. E2+ (~13 h) follows on the GPU when E8 finishes.
 
 *E1 results (Nov 24, `runs/e1-4x4/`).* Means ± sd over 5 seeds of the last 10 eval points (games 21k–30k), except the last row. Scores are from 240-game matches through the opening bank, greedy.
 
@@ -546,6 +578,10 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **4×4:** from ~7k games on, every checkpoint is within ~3 points of every other. Against its final checkpoint, the best earlier one scores 0.49–0.53: at most 127 of 240 points, 7 above even. The 4×4 bank is every 4-ply opening, so these are exact, not sampled. The 9k and 11k checkpoints, around E1's accuracy peak, score 0.49–0.50 against the final one in the naive runs (mean over seeds). **So E1's 1.3–2.3-point accuracy decline costs no games:** the late nets play fewer exactly-optimal moves without playing worse. For H2 it's a decline in a metric, not in strength. For H3, the flat self-play score was right about strength there.
   - **6×6:** the best earlier checkpoint scores 0.51–0.58 against the final one (mean 0.534). That's what the best of 14 gives when the plateau checkpoints are as strong as the final one: simulated with the plateau pairs' spread (SD 0.029), the 90% range is 0.525–0.578 (mean 0.550). There's no forgetting or non-transitivity in whole games.
   - **6×6 keeps improving in play after the reference scores flatten.** The final checkpoint scores 0.55–0.56 against its own 120k checkpoint under A and 0.53–0.56 under N (mean over seeds). Against checkpoints from ~230k (A) or ~150k (N) on, it scores 0.47–0.52. Each checkpoint's mean score against the run's other 14 rises until ~320k, while score vs positional is nearly flat from ~100k. Once the references saturate, the head-to-head round robin is the more sensitive strength measure.
+  - **8×8 (E6, Nov 28, `make crossplay EXPS=e6-8x8`: ~6 min for the four A runs, 4 processes, beside E8).** The across-run matrix waits for E8.
+    - **Same picture as 6×6 at the top:** the best earlier checkpoint scores 0.495–0.532 against the final one (mean 0.517).
+    - **The drop vs greedy isn't a loss of strength.** Each final beats its own 100k checkpoint 0.93–0.98 from the bank, although that checkpoint scored ~0.9 vs greedy and the final scores 0.57–0.68. Each checkpoint's mean score against the run's other 14 rises from 0.09–0.12 at 100k to 0.65–0.68 at the end, still climbing until ~800k, while the score vs positional is flat at ~0.9 from 200k. So the late nets are much stronger players that greedy exploits more often: a non-transitivity against one heuristic, not forgetting. Q2 in the E8 plan asks whether that depends on the target.
+    - **From the start,** the final scores 0.589–0.732 against its run's earlier checkpoints (2 games a pair, so noisy).
 - **Across runs, every effect is small. The target effect has the same sign on both boards; the sampling effect doesn't:**
 
 | Head-to-head (row's score) | 4×4 (E1, 5 seeds) | 6×6 (E2, 3 seeds) |
@@ -825,10 +861,10 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] If gate 2 passed: launch **E6** (8×8 A pair) ~~on hardware E2 doesn't use~~ on the laptop GPU once E2 has finished (`make sweep-8x8`), on Dec 2 at the latest. *(Nov 25: runs straight after E2 in the same chain. Three new runs: A-naive seed 1, A-pool seeds 0 and 1. A CPU smoke run of 8×8 A-pool, the one 8×8 path P8 didn't exercise, passed. Started Nov 26 20:37, straight after E2.)*
 - [ ] *(If time)* **E2+**: `make sweep-6x6-extra` once E6 has finished (8 runs, ~13 h on the GPU). Follow §4.8's rules: run both seeds, analyse once at 5 seeds, then regenerate E2's figures and T1.
 - [x] Analysis scripts: seed-band curves, §4.7 summary numbers, Spearman ρ, H4 gap. *(Done Nov 24, §4.9: F1, F2, F3, F5, T1. E1's F1, F3 and T1 are in `figures/e1-4x4/` and `tables/e1-4x4/`.)*
-- [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 once E6 finishes.)*
+- [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 within runs done Nov 28 for E6; the across matrix waits for E8.)*
 
 **Wed Dec 2** (~4–5 h)
-- [ ] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). The E5 runner script and F7/F8 are next.)*
+- [ ] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is running on E1 and E2. F7/F8 are next.)*
 - [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1.
 
 **Thu Dec 3** (~4–5 h)

@@ -33,6 +33,7 @@ LOG_FILE = "log.jsonl"
 BACKFILL_FILE = "backfill.jsonl"
 CROSSPLAY_FILE = "crossplay.json"  # in a run directory
 CROSSPLAY_FINALS_FILE = "crossplay_finals.json"  # in an experiment directory
+REGRET_FILE = "regret.npz"  # in a run directory (scripts/regret.py, E5)
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -63,8 +64,8 @@ def prepare_run_dir(cfg: Config, overwrite: bool = False) -> Path:
     """Create the run directory and write config.yaml + meta.json.
 
     Refuses to touch a run that already has a log unless `overwrite`, in which case the old log,
-    backfill, cross-play results and checkpoints are deleted so results from two different runs
-    can never mix.
+    backfill, cross-play and regret results and checkpoints are deleted so results from two
+    different runs can never mix.
     """
     run_dir = cfg.run_dir
     log = run_dir / LOG_FILE
@@ -74,6 +75,7 @@ def prepare_run_dir(cfg: Config, overwrite: bool = False) -> Path:
         log.unlink()
         (run_dir / BACKFILL_FILE).unlink(missing_ok=True)
         (run_dir / CROSSPLAY_FILE).unlink(missing_ok=True)
+        (run_dir / REGRET_FILE).unlink(missing_ok=True)
         shutil.rmtree(run_dir / CKPT_DIR, ignore_errors=True)
     (run_dir / CKPT_DIR).mkdir(parents=True, exist_ok=True)
     cfg.save(run_dir / "config.yaml")
@@ -100,6 +102,12 @@ def checkpoint_path(run_dir: str | Path, games: int) -> Path:
 def list_checkpoints(run_dir: str | Path) -> list[tuple[int, Path]]:
     """(games, path) for every checkpoint in the run, oldest first."""
     return sorted((int(p.stem[1:]), p) for p in (Path(run_dir) / CKPT_DIR).glob("g*.pt"))
+
+
+def is_finished(run_dir: str | Path) -> bool:
+    """True once the run has saved its final checkpoint (at cfg.games)."""
+    ckpts = list_checkpoints(run_dir)
+    return bool(ckpts) and ckpts[-1][0] == load_run_config(run_dir).games
 
 
 def _jsonable(obj: Any) -> Any:

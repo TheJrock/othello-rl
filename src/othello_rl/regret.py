@@ -22,6 +22,7 @@ The untrained net is never a reference: it is an arbitrary fixed policy, not a p
 
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -82,29 +83,44 @@ def _net_player(run_dir: Path, path: Path, name: str) -> NetPlayer:
     return NetPlayer(net, epsilon=0.0, device="cpu", name=name)
 
 
-def self_history_references(run_dir: str | Path, every: int = 1) -> dict[str, Player]:
-    """Greedy NetPlayers for every `every`-th trained checkpoint of this run before its final one
-    (counted back from the final, so the latest are always in), named "self@g<games>"."""
+def self_history_checkpoints(run_dir: str | Path, every: int = 1) -> list[tuple[str, Path, Path]]:
+    """(name, run, checkpoint path) for every `every`-th trained checkpoint of this run before its
+    final one (counted back from the final, so the latest are always in), named "self@g<games>"."""
     run_dir = Path(run_dir)
     earlier = _trained_checkpoints(run_dir)[:-1]
-    picked = _every_from_end(earlier, every)
-    return {f"self@g{games}": _net_player(run_dir, path, f"self@g{games}") for games, path in picked}
+    return [(f"self@g{games}", run_dir, path) for games, path in _every_from_end(earlier, every)]
+
+
+def heldout_checkpoints(
+    target_run: str | Path, all_runs: Sequence[Path], every: int = 5
+) -> list[tuple[str, Path, Path]]:
+    """(name, run, checkpoint path) for every `every`-th trained checkpoint of every run in
+    `all_runs` except `target_run`, counted back from each run's final one (so every final is in),
+    named "<target>-<sampling>/seed<k>@g<games>"."""
+    target_run = Path(target_run).resolve()
+    picked = []
+    for run in map(Path, all_runs):
+        if run.resolve() == target_run:
+            continue
+        for games, path in _every_from_end(_trained_checkpoints(run), every):
+            picked.append((f"{run.parent.name}/{run.name}@g{games}", run, path))
+    return picked
+
+
+def self_history_references(run_dir: str | Path, every: int = 1) -> dict[str, Player]:
+    """Greedy NetPlayers for self_history_checkpoints, by name."""
+    return {
+        name: _net_player(run, path, name) for name, run, path in self_history_checkpoints(run_dir, every)
+    }
 
 
 def heldout_references(
     target_run: str | Path, all_runs: Sequence[Path], n: int, every: int = 5
 ) -> dict[str, Player]:
-    """The 3 heuristic players + every `every`-th trained checkpoint of every run in `all_runs`
-    except `target_run`, counted back from each run's final one (so every final is in), named
-    "<target>-<sampling>/seed<k>@g<games>"."""
+    """The 3 heuristic players, then greedy NetPlayers for heldout_checkpoints, by name."""
     refs: dict[str, Player] = dict(reference_players(n))
-    target_run = Path(target_run).resolve()
-    for run in all_runs:
-        if Path(run).resolve() == target_run:
-            continue
-        for games, path in _every_from_end(_trained_checkpoints(Path(run)), every):
-            name = f"{Path(run).parent.name}/{Path(run).name}@g{games}"
-            refs[name] = _net_player(Path(run), path, name)
+    for name, run, path in heldout_checkpoints(target_run, all_runs, every):
+        refs[name] = _net_player(run, path, name)
     return refs
 
 
@@ -180,6 +196,28 @@ def sample_positions(
         idx = np.sort(rng.choice(len(candidates[e]), quota[e], replace=False))
         picked += [candidates[e][i] for i in idx]
     return picked
+
+
+# --- files (scripts/regret.py writes them, analyze.py reads them) -----------------------------------
+
+
+def save_regret_file(path: str | Path, arrays: dict[str, Any], meta: dict[str, Any]) -> None:
+    """One compressed .npz: the arrays, name lists as fixed-width strings (so loading needs no
+    pickle), and `meta` as a JSON string. Written to a temporary file and renamed, so a reader
+    never sees half a file."""
+    path = Path(path)
+    out = {k: np.array(v, dtype=str) if k.endswith("_names") else np.asarray(v) for k, v in arrays.items()}
+    tmp = path.with_name(path.name + ".tmp")
+    with tmp.open("wb") as f:  # a file object, so numpy doesn't append ".npz" to the name
+        np.savez_compressed(f, meta=np.array(json.dumps(meta)), **out)
+    tmp.replace(path)
+
+
+def load_regret_file(path: str | Path) -> tuple[dict[str, Any], dict[str, Any]]:
+    """(arrays, meta) as save_regret_file wrote them, with the name arrays back as lists."""
+    with np.load(path, allow_pickle=False) as f:
+        arrays = {k: f[k].tolist() if k.endswith("_names") else f[k] for k in f.files if k != "meta"}
+        return arrays, json.loads(str(f["meta"]))
 
 
 # --- summaries ------------------------------------------------------------------------------------

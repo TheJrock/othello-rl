@@ -133,3 +133,17 @@ def test_regret_grid():
     )
     assert grid.shape == (2, 3)
     np.testing.assert_array_equal(grid, [[np.nan, 0.5, np.nan], [2.0, np.nan, 0.0]])  # rows: 12, 13 empties
+
+
+def test_regret_file_round_trip(tmp_path):
+    path = tmp_path / "regret.npz"
+    R = np.array([[1, -2], [0, 2]], dtype=np.int8)
+    meta = {"format": 1, "target": {"games": 6, "sha1": None}, "summary": {"x": 0.5}}
+    regret.save_regret_file(
+        path, {"self_names": [], "heldout_names": ["random", "a/seed0@g5"], "heldout_R": R}, meta
+    )
+    arrays, back = regret.load_regret_file(path)  # no pickle needed for any of it
+    assert back == meta and arrays["self_names"] == [] and arrays["heldout_names"] == ["random", "a/seed0@g5"]
+    np.testing.assert_array_equal(arrays["heldout_R"], R)
+    assert arrays["heldout_R"].dtype == np.int8
+    assert [p.name for p in tmp_path.iterdir()] == ["regret.npz"]  # no temporary file left behind

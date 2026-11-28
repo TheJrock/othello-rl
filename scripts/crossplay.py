@@ -76,12 +76,6 @@ def evenly_spaced(checkpoints: Sequence[tuple[int, Path]], k: int) -> list[tuple
     return [trained[(2 * i * (n - 1) + k - 1) // (2 * (k - 1))] for i in range(k)]
 
 
-def is_finished(run: Path) -> bool:
-    """True once the run has saved its final checkpoint (at cfg.games)."""
-    ckpts = rundir.list_checkpoints(run)
-    return bool(ckpts) and ckpts[-1][0] == rundir.load_run_config(run).games
-
-
 def _player(run: Path, games: int, path: Path) -> dict[str, Any]:
     """How a checkpoint is recorded in the results, and recognised on the next pass."""
     sha1 = hashlib.sha1(path.read_bytes()).hexdigest()[:16]
@@ -139,7 +133,7 @@ def plan(
 ) -> tuple[list[Job], list[str]]:
     """The round robins to compute for one experiment, plus a line for each one skipped."""
     runs = rundir.find_runs(runs_root, exp)
-    finished = [r for r in runs if is_finished(r)]
+    finished = [r for r in runs if rundir.is_finished(r)]
     unfinished = [r for r in runs if r not in finished]
     jobs: list[Job] = []
     notes = [f"skip {r}: unfinished" for r in unfinished] if "within" in kinds else []
