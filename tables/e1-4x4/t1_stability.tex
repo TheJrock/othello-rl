@@ -1,0 +1,22 @@
+\begin{threeparttable}
+\begin{tabular}{lccc}
+\toprule
+ & Peak & Max drawdown & Forgetting events \\
+\midrule
+\envT{}-\naiveS{} & $0.779 \pm 0.008$ & $0.034 \pm 0.002$ & $0.0 \pm 0.0$ \\
+\envT{}-\poolS{} & $0.775 \pm 0.007$ & $0.026 \pm 0.012$ & $0.0 \pm 0.0$ \\
+\negT{}-\naiveS{} & $0.813 \pm 0.003$ & $0.038 \pm 0.002$ & $0.0 \pm 0.0$ \\
+\negT{}-\poolS{} & $0.814 \pm 0.009$ & $0.037 \pm 0.008$ & $0.0 \pm 0.0$ \\
+\midrule
+\poolS{}$-$\naiveS{}, \envT{} & $-0.004 \pm 0.005$ & $-0.007 \pm 0.005$ & $+0.0 \pm 0.0$ \\
+\poolS{}$-$\naiveS{}, \negT{} & $+0.001 \pm 0.004$ & $-0.001 \pm 0.004$ & $+0.0 \pm 0.0$ \\
+\negT{}$-$\envT{}, \naiveS{} & $+0.034 \pm 0.004$ & $+0.004 \pm 0.001$ & $+0.0 \pm 0.0$ \\
+\negT{}$-$\envT{}, \poolS{} & $+0.039 \pm 0.005$ & $+0.010 \pm 0.006$ & $+0.0 \pm 0.0$ \\
+H4: \envT{} gap $-$ \negT{} gap & $-0.005 \pm 0.006$ & $-0.006 \pm 0.007$ & $+0.0 \pm 0.0$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item[] Metric: \texttt{accuracy\_4x4}; 5 seed(s) per condition. Peak: the highest eval point. Max drawdown: the peak minus the lowest point at or after it. Forgetting events: falls of more than 10 points below the running maximum. Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error.
+\end{tablenotes}
+\end{threeparttable}

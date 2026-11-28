@@ -620,6 +620,8 @@ T1_COLUMNS = [  # (summarize_run key, header, decimals)
     ("spearman", r"Spearman $\rho$", 2),
 ]
 START_COLUMN = ("start", "From start", 3)  # added by table_summary when the cross-play file has it
+T1_MAIN = ("final", "spearman", "start")  # the report's main-text table: t1_summary.tex
+T1_STABILITY = ("peak", "max_drawdown", "forgetting_events")  # its appendix table: t1_stability.tex
 
 
 def common_horizon(logs: Logs) -> int:
@@ -660,7 +662,9 @@ def t1_rows(
     columns: Sequence[tuple[str, str, int]] = T1_COLUMNS,
 ) -> list[tuple[str, str, list[tuple[float, float]]]]:
     """[(kind, label, [(value, spread) per column])]. kind is "cond" (mean ± sd over seeds) or "gap"
-    (difference of means ± SE)."""
+    (difference of means ± SE). Gap rows: pool − naive under each target, negamax − env under each
+    sampler (the target effect), then H4. H4 is the 2×2 interaction, the same number (up to sign)
+    whichever factor's gaps it is written with, so it appears once."""
     rows = []
     for target in TARGETS:
         for sampling in SAMPLINGS:
@@ -673,6 +677,10 @@ def t1_rows(
             pool, naive = stats[(target, "pool")], stats[(target, "naive")]
             gaps[target] = {c: (pool[c], naive[c]) for c, _, _ in columns}
             rows.append(("gap", f"pool - naive ({target})", [_gap(*gaps[target][c]) for c, _, _ in columns]))
+    for sampling in SAMPLINGS:
+        if ("negamax", sampling) in stats and ("env", sampling) in stats:
+            neg, env = stats[("negamax", sampling)], stats[("env", sampling)]
+            rows.append(("gap", f"negamax - env ({sampling})", [_gap(neg[c], env[c]) for c, _, _ in columns]))
     if len(gaps) == 2:  # H4: is the pool's effect bigger under env than under negamax?
         h4 = []
         for c, _, _ in columns:
@@ -696,10 +704,48 @@ def _tex_label(label: str) -> str:
     if label.startswith("pool - naive"):
         target = label[label.index("(") + 1 : -1]
         return rf"\poolS{{}}$-$\naiveS{{}}, {LATEX_NAMES[target]}"
+    if label.startswith("negamax - env"):
+        sampling = label[label.index("(") + 1 : -1]
+        return rf"\negT{{}}$-$\envT{{}}, {LATEX_NAMES[sampling]}"
     if label.startswith("H4"):
         return r"H4: \envT{} gap $-$ \negT{} gap"
     target, sampling = label.split("-")
     return f"{LATEX_NAMES[target]}-{LATEX_NAMES[sampling]}"
+
+
+def _t1_tex(
+    rows: list[tuple[str, str, list[tuple[float, float]]]],
+    columns: Sequence[tuple[str, str, int]],
+    keys: Sequence[str],
+    notes: str,
+) -> str:
+    """One LaTeX table of T1's rows, with the columns whose key is in `keys` (in `columns` order):
+    a booktabs tabular in a threeparttable, the notes below it wrapping at its width."""
+    picked = [i for i, (c, _, _) in enumerate(columns) if c in keys]
+    tex = [
+        r"\begin{threeparttable}",
+        r"\begin{tabular}{l" + "c" * len(picked) + "}",
+        r"\toprule",
+        " & ".join(["", *(columns[i][1] for i in picked)]) + r" \\",
+        r"\midrule",
+    ]
+    previous = "cond"
+    for kind, label, cells in rows:
+        if kind != previous:
+            tex.append(r"\midrule")
+            previous = kind
+        values = [_fmt(*cells[i], columns[i][2], kind == "gap", tex=True) for i in picked]
+        tex.append(" & ".join([_tex_label(label), *values]) + r" \\")
+    tex += [
+        r"\bottomrule",
+        r"\end{tabular}",
+        r"\begin{tablenotes}[flushleft]",
+        r"\footnotesize",
+        rf"\item[] {notes}",
+        r"\end{tablenotes}",
+        r"\end{threeparttable}",
+    ]
+    return "\n".join(tex) + "\n"
 
 
 def table_summary(
@@ -709,15 +755,22 @@ def table_summary(
     start: tuple[dict[Condition, np.ndarray], int] | None = None,
 ) -> None:
     """T1: evaluate.summarize_run numbers, mean ± std across seeds, plus the (pool − naive) gap per
-    target type (H4). Writes t1_summary.tex: a bare booktabs `tabular` (no `table` wrapper; the report
-    supplies the caption). `out` is a directory that may not exist yet.
+    target type (H4). `out` is a directory that may not exist yet. All six columns don't fit the
+    report's 5.5 in text width, even in footnotesize, so the LaTeX comes in two tables (no `table`
+    wrapper; the report supplies the captions):
+
+    t1_summary.tex    main text: Final, Spearman rho, From start (T1_MAIN)
+    t1_stability.tex  appendix: Peak, Max drawdown, Forgetting events (T1_STABILITY)
+
+    Each is a booktabs tabular inside a threeparttable, so its notes wrap at the table's own width
+    (the report loads threeparttable).
 
     With `start` (crossplay_start_scores), a last column "From start": each run's start-position
     cross-play score against the other conditions, as in F4's bottom-right panel. It is left out,
     with a note, unless it covers as many seeds of each condition as the logs do (crossplay.py
     skips the across matrix while any run is unfinished, so a stale file has fewer).
 
-    Also writes t1_summary.txt (the same numbers as plain text) and prints it."""
+    Also writes t1_summary.txt (every column, as plain text) and prints it."""
     stats = summaries(logs, key)
     columns = list(T1_COLUMNS)
     start_note = start_note_tex = ""
@@ -744,35 +797,18 @@ def table_summary(
     out.mkdir(parents=True, exist_ok=True)
 
     key_tex = key.replace("_", r"\_")
-    tex = [
-        r"\begin{tabular}{l" + "c" * len(columns) + "}",
-        r"\toprule",
-        " & ".join(["", *(h for _, h, _ in columns)]) + r" \\",
-        r"\midrule",
-    ]
-    previous = "cond"
-    for kind, label, cells in rows:
-        if kind != previous:
-            tex.append(r"\midrule")
-            previous = kind
-        tex.append(
-            " & ".join(
-                [_tex_label(label)]
-                + [_fmt(v, s, d, kind == "gap", tex=True) for (v, s), (_, _, d) in zip(cells, columns)]
-            )
-            + r" \\"
-        )
-    tex += [
-        r"\bottomrule",
-        (
-            rf"\multicolumn{{{len(columns) + 1}}}{{l}}{{\footnotesize Metric: \texttt{{{key_tex}}}; "
-            rf"{'/'.join(map(str, seeds))} seed(s) per condition. {cut_note}Final: mean of the last "
-            rf"{FINAL_POINTS} eval points. {start_note_tex}Condition rows: mean $\pm$ std over seeds. "
-            r"Gap rows: difference of means $\pm$ standard error.}"
-        ),
-        r"\end{tabular}",
-    ]
-    (out / "t1_summary.tex").write_text("\n".join(tex) + "\n")
+    head = rf"Metric: \texttt{{{key_tex}}}; {'/'.join(map(str, seeds))} seed(s) per condition. {cut_note}"
+    tail = r"Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error."
+    main_notes = (
+        f"{head}Final: mean of the last {FINAL_POINTS} eval points. Spearman $\\rho$: self-play score vs the "
+        f"metric over each run's eval points. {start_note_tex}{tail}"
+    )
+    stability_notes = (
+        f"{head}Peak: the highest eval point. Max drawdown: the peak minus the lowest point at or after it. "
+        f"Forgetting events: falls of more than 10 points below the running maximum. {tail}"
+    )
+    (out / "t1_summary.tex").write_text(_t1_tex(rows, columns, T1_MAIN, main_notes))
+    (out / "t1_stability.tex").write_text(_t1_tex(rows, columns, T1_STABILITY, stability_notes))
 
     width = max(len(label) for _, label, _ in rows) + 2
     lines = [

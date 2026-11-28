@@ -29,6 +29,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{url}
 \usepackage{booktabs}
+\usepackage{threeparttable}  % the generated tables' notes wrap at the table's width
 \usepackage{amsmath}
 \usepackage{amsfonts}
 \usepackage{nicefrac}
@@ -224,8 +225,8 @@ where $V^\theta(X, T)$ is the outcome for the side to move when $X$ plays it fro
 \end{figure}
 
 \subsection{\texorpdfstring{$6\times6$}{6x6}: strength against reference players}
-\draft{(175 words) Figure~\ref{fig:scores6} and Table~\ref{tab:summary}; H1 and H2; the
-\poolS{}$-$\naiveS{} gap under each target type (H4).}
+\draft{(175 words) Figure~\ref{fig:scores6} and Table~\ref{tab:summary}; H1 and H2 (stability
+columns in Table~\ref{tab:stability}); the \poolS{}$-$\naiveS{} gap under each target type (H4).}
 \filler{175}
 
 \begin{figure}[t]
@@ -237,9 +238,10 @@ where $V^\theta(X, T)$ is the outcome for the side to move when $X$ plays it fro
 \end{figure}
 
 \begin{table}[t]
-  \caption[T1]{Per-run summary on $6\times6$, mean $\pm$ std over seeds: final score, peak, maximum
-  drawdown, forgetting events, Spearman $\rho$ between self-play and external score, and the
-  \poolS{}$-$\naiveS{} gap per target type.}
+  \caption[T1]{Per-run summary on $6\times6$, mean $\pm$ std over seeds: final score against the
+  positional player, Spearman $\rho$ between the self-play and external scores, and the cross-play
+  score from the starting position against the other conditions, with the \poolS{}$-$\naiveS{} gap
+  per target type. Peak, drawdown and forgetting events are in Table~\ref{tab:stability}.}
   \label{tab:summary}
   \centering
   \tabfile{e2-6x6/t1_summary.tex}{1.0in}
@@ -358,10 +360,23 @@ analyze.py function yet; add one or drop it.}
 \end{figure}
 
 \begin{table}[h]
-  \caption[T1 4x4]{Per-run summary on $4\times4$, same columns as Table~\ref{tab:summary}.}
+  \caption[T1 4x4]{Per-run summary on $4\times4$, same columns as Table~\ref{tab:summary}, with
+  optimal-move accuracy as the external metric.}
   \label{tab:summary4}
   \centering
   \tabfile{e1-4x4/t1_summary.tex}{1.2in}
+\end{table}
+
+\begin{table}[h]
+  \caption[T1 stability]{Stability of each run's external metric: its peak, the largest drop after
+  the peak, and forgetting events, mean $\pm$ std over seeds. Top: $6\times6$, score against the
+  positional player. Bottom: $4\times4$, optimal-move accuracy.}
+  \label{tab:stability}
+  \centering
+  \tabfile{e2-6x6/t1_stability.tex}{1.0in}
+
+  \medskip
+  \tabfile{e1-4x4/t1_stability.tex}{1.0in}
 \end{table}
 
 \section{Demo}

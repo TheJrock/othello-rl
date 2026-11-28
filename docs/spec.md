@@ -48,7 +48,7 @@ A null result on H1/H2 is still a valid finding ("at this scale, naive self-play
 | **Must** (Dec 10) | Engine + tests · random/greedy/positional opponents · 4×4 exact solver · DQN with both target types · 2×2 on 4×4 (5 seeds) and 6×6 (3 seeds; fallback in §4.8) · external-metric and self-play curves · demo play view · deck |
 | **Should** | MADRID-style checkpoint regret analysis (§4.7) · 6×6 endgame-accuracy metric · cross-play matrices · "Watch it learn" view (can slip into Dec 11–16) |
 | **Could** | **8×8 A pair (A-naive vs A-pool, ~~1 seed~~ 2 seeds each since Nov 25), only if both gates pass (D9, §4.8)** · snapshot-vs-snapshot autoplay in the demo · let demo visitors pick an A or N agent · 4×4 "perfect play" coach mode · replay-buffer-size ablation for A-naive (§3 D1) · pool-mix ablation (80/20) |
-| **Won't** | Anything on 8×8 beyond the gated A pair: the N row, more seeds, cross-play, regret, endgame accuracy (future work) · MAP-Elites/CMA-ME search. Small Othello position sets can be enumerated or sampled directly (§4.7). |
+| **Won't** | Anything on 8×8 beyond the gated A pair: ~~the N row,~~ more seeds, regret, endgame accuracy (future work) · MAP-Elites/CMA-ME search. *(Nov 27: E3's cross-play now covers 8×8, and the N pair is planned as E8 because the schedule is ahead, §4.8.)* Small Othello position sets can be enumerated or sampled directly (§4.7). |
 
 ---
 
@@ -95,6 +95,12 @@ The proposal's MDP row ("opponent's policy is part of the environment") describe
 - It never takes time from Dec 7–9.
 
 Two gates decide whether it runs at all (§4.8). Code costs almost nothing extra because the engine, players, network, and web engine are all size-generic. Compute is the limit.
+
+*Revised Nov 27: the N pair joins 8×8 as E8 (§4.8).* The reasoning above picked the A pair for the pool question, which came out null on 6×6 (§4.8 E2, E3). Two results since then are about the target instead, and 8×8 had no N run to test them:
+- **The target effect is the most consistent one so far.** N is ahead on optimal-move accuracy on 4×4 and endgame accuracy on 6×6, about 1 point ahead head-to-head on both boards, and well ahead from the starting position on 6×6 (0.647, permutation p = 0.015).
+- **Every A run on 8×8 loses ground against the greedy player.** P8 fell from 0.92 to ~0.68, and so do all four E6 runs, pool or not: 0.88–0.93 at 40k–100k games, 0.60–0.71 over their last 100k so far. Meanwhile their score vs positional rises to ~0.90. The pool doesn't prevent it.
+
+The schedule is ahead and the GPU is free after E6, so the cost condition above still holds. The questions, the analyses and the role of each arm are fixed in E8's row before launch.
 
 ---
 
@@ -430,6 +436,27 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - No MAP-Elites search is needed at this scale. Keep MADRID's *grid* only for visualization: bin positions by (empties × disc differential).
 - **4×4 bonus (something MADRID can't do):** you have the true π\*, so compute **true regret** `V^θ(π*, T) − V^θ(T, T)` and check how much of it the checkpoint references recover. This answers the question "are checkpoints a good proxy for the optimal policy?"
 - **Summary numbers per final agent:** fraction of positions with any positive-regret reference · mean max-regret · regret by reference index.
+- *`regret.py` implemented Nov 27* (the module; the E5 runner script and F7/F8 are next).
+  - **Values and regret:** `position_values` plays one batched game per position, with X on the side to move. `regret_matrix` gives int8 regrets in −2..2 and can reuse a passed-in V^θ(T, T), so the reference sets share it. `true_regret_4x4` uses `solver.PerfectPlayer`.
+  - **References, decided Nov 27:**
+    - The untrained net is never a reference. It's an arbitrary fixed policy, not a point in training, and `crossplay.py` leaves it out too.
+    - Self-history is every trained checkpoint before the final one. The final one is T itself, whose regret is 0 by definition.
+    - "Every 5th" in the held-out set counts back from each run's final checkpoint, so every final is in. That's 30k, 25k, …, 5k on 4×4 and 400k, 350k, …, 50k on 6×6.
+    - Per target: E1 has 29 self-history and 3 + 19 × 6 = 117 held-out references; E2 has 39 and 3 + 11 × 8 = 91.
+    - The random player is the one stochastic reference, and its V is a single draw.
+  - **6×6 positions** (`data/regret_positions_6x6.json`, built Nov 27 with `build_data.py regret-positions`): 2,000 distinct non-terminal positions, 95–96 at each empty count from 8 to 28. Disc differential runs from −20 to +16.
+    - **Source:** games between pairs of random, greedy and positional players, with each move uniformly random with probability 0.25. Games continue until every level has its quota (at least 500 games), then each level's quota is drawn uniformly.
+    - **No checkpoints, unlike the earlier plan,** so the set favours no run or condition.
+  - **Summaries:** `summarize` gives frac_positive, mean_max and by_reference. The first two grow with the number of references, so compare them only at equal reference counts. `regret_grid` gives mean max-regret per (empties × disc differential) cell.
+  - **Cost (CPU, 1 thread, measured Nov 27):**
+    - 6×6: ~3.6 s per reference per target over the 2,000 positions, so ~8 min per target and ~25 min for E2 at 4 processes.
+    - 4×4: ~2 s per reference per target over the 7,912 positions, so ~5 min per target with true regret and ~25 min for E1.
+    - E2+ changes E2's held-out set, so E2's regret is recomputed then.
+  - **Tests** (`tests/test_regret.py`, checked against the exact 4×4 solve):
+    - π\* on both sides ends in V\*(θ).
+    - π\* as X never does worse than V\*, and as T never lets X do better, with strict cases, so the sides can't be swapped unnoticed.
+    - White-to-move copies give the same values.
+    - Fourteen planted bugs were all caught.
 
 ### 4.8 Experiments
 
@@ -445,7 +472,23 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E4 | *(Could)* ~~A-naive replay-buffer ablation (¼ size)~~ Replay-buffer size, or pool mix 80/20. *4×4 part done Nov 24 (`make replay-4x4`): a buffer that keeps every transition removes E1's post-peak decline (results below). A 6×6 version, if any, waits for the pilots* | 3 seeds | Only with spare compute |
 | P8 | *(Could)* 8×8 pilot: A-naive, 1M games (`make pilot-8x8`) | 1 | Launched Nov 24 alongside P (gate 1 passed Nov 24). **Done Nov 25 in 22h09m:** ~0.90 vs positional from 200k games on (final 0.88), while the score vs greedy fell from 0.92 to ~0.68 |
 | E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all |
+| E8 | *(Planned Nov 27; launch after E6)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27, before launch; confirm):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
+
+*E8 plan (Nov 27; pre-registered before launch, pending the user's confirmation).* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
+- **Q1, the target effect on the full board (primary).** All N finals against all A finals, from the opening bank and from the starting position. This is the analysis already run on 6×6 (E3, `crossplay.py`).
+  - **Test:** an exact permutation test over the 70 ways to split the 8 runs 4/4. The smallest attainable one-sided p is 1/70 ≈ 0.014.
+- **Q2, the greedy drop (mechanism).** Each run's score vs greedy over its last 10 eval points, minus its mean over 40k–100k games.
+  - **The A runs:** all four drop (P8: 0.92 → ~0.68).
+  - **Prediction from D1:** N drops less. N's target is the minimax value, whatever the opponent, while A learns a best response to its own recent selves, which is exactly what could leave it open to a simple heuristic.
+  - **Either outcome is a finding.** If N drops as much, the drop belongs to self-play DQN on 8×8, not to the A target.
+  - **Test:** 4 N runs against 4 A runs, the same permutation test.
+- **Why both N arms, not N-naive alone.** It isn't because N-pool looked strongest on 6×6: that ranking was within noise (permutation p = 0.45). Sampling showed no effect on 6×6 in bank play or as an interaction, so Q1 and Q2 pool over the sampler. With N-naive alone, the comparison would be 2 N runs against 4 A runs. Its smallest attainable p would be 1/15 ≈ 0.07, so no outcome could be significant. With both arms it is 4 against 4.
+- **Descriptive only:** N-pool vs N-naive (2 against 2) and the 8×8 H4 interaction, reported with that caveat.
+- **Also:** more candidates for the demo's 8×8 agent (§5.3). The strongest final in the across-run round robin is the natural pick.
+- **Mechanics:**
+  - E6's across-run round robin waits until all 8 runs finish, since `crossplay.py` skips it while any run is unfinished. The within-run ones don't wait.
+  - E8 queues behind E6. Ordering against E2+ is the user's call: E8 first gives F9 a better chance of making the Dec 7 deck, E2+ first finishes the 6×6 analysis first.
 
 *E1 results (Nov 24, `runs/e1-4x4/`).* Means ± sd over 5 seeds of the last 10 eval points (games 21k–30k), except the last row. Scores are from 240-game matches through the opening bank, greedy.
 
@@ -612,13 +655,28 @@ Conventions:
 - **F3:** solid = external metric (accuracy on 4×4), dashed = score vs the previous checkpoint.
 - **Style:** the dataviz skill's reference palette, slots 1–2. It passes the colour-blind and contrast checks on white: CVD ΔE 24.7, normal-vision ΔE 33.6, and both colours ≥ 3:1 against the page.
 - **Size:** 5.5 in × 1.6–1.7 in.
-- **T1 outputs:** a bare booktabs tabular with the report's condition macros, plus a plain-text copy (`t1_summary.txt`). Condition rows are mean ± sd over seeds; gap rows (pool − naive per target, and H4 = env gap − negamax gap) are difference of means ± SE.
+- **T1 outputs:** two booktabs tables using the report's condition macros (`t1_summary.tex` and `t1_stability.tex`, below), plus a plain-text copy of all columns (`t1_summary.txt`). Condition rows are mean ± sd over seeds; gap rows (pool − naive per target, and H4 = env gap − negamax gap) are difference of means ± SE.
+- **T1 target-gap rows** *(added Nov 27)*: negamax − env under each sampler, between the pool − naive rows and H4, difference of means ± SE.
+  - **No second interaction row:** H4 is the 2×2 interaction, the same number (up to sign) whichever factor's gaps it's written with.
+  - **What they show:** the target effect lives in different columns on different boards.
+    - 4×4 accuracy: +0.027 ± 0.003 under both samplers.
+    - 6×6 Final vs positional: −0.008 ± 0.011 and −0.012 ± 0.003, so A is slightly ahead.
+    - 6×6 From start: +0.139 ± 0.058 and +0.254 ± 0.064.
+  - **Tests:** three planted bugs were all caught (the gap's sign, the wrong sampler, the label macro).
 - **T1 "From start" column** *(added Nov 27)*. Each run's start-position cross-play score against every run of the other conditions: `crossplay_start_scores`, the same number as F4's bottom-right panel, from `crossplay_finals.json`.
   - **When it appears:** only if that file has a start matrix covering as many seeds of each condition as the logs. Otherwise it is left out with a note, so a stale file from before E2+ can't mix 3 seeds into a 5-seed table.
   - **Gap SEs are rough.** They treat runs as independent, but the runs played each other: a direct A-pool vs A-naive game counts for one run and against the other. The footnote says so. The exact permutation test (§4.8 E3 results) is the better test.
   - **T1 has no target-gap row,** so the column's main result, N above A, shows only in the condition rows. On 6×6 those are .406 / .398 / .544 / .652. The pool − naive gaps are −0.007 ± 0.051 under A and +0.107 ± 0.069 under N; H4 is −0.115 ± 0.086. On 4×4 the column is 0.498–0.503 everywhere.
   - **Tests:** eight planted bugs were all caught: bank scores used instead of start, seeds out of order, the checkpoint count wrong, a stale file not left out, one seed repeated, gap rows missing the column, and the footnote or tabular spec using the old column count.
-- **T1 doesn't fit the report's 5.5 in text width** *(found Nov 27, before the column was added)*. Compiled at 5.5 in, E2's table body was 127 pt too wide without the column (≈ 7.2 in) and is 204 pt too wide with it (≈ 8.3 in). The footnote is one `\multicolumn{…}{l}` line, which never wraps, and was 287 pt too wide on its own. Decision pending: fewer columns, a smaller font, splitting the table, or wrapping the notes.
+- **T1 is two LaTeX tables** *(decided Nov 27)*.
+  - **Why:** the one-table version didn't fit the report's 5.5 in text width. E2's table body was 127 pt too wide (≈ 7.2 in), and 204 pt (≈ 8.3 in) with From start. The footnote was an unwrapped `\multicolumn{…}{l}` line, 287 pt too wide on its own. Even in footnotesize with 3 pt column gaps, all six columns stay 126 pt too wide, so there's no single table in small type.
+  - **The split:**
+    - `t1_summary.tex` is the main text's Table 1: Final, Spearman ρ, From start.
+    - `t1_stability.tex` is the appendix's `tab:stability`, with E2's table above E1's: Peak, Max drawdown, Forgetting events. On 6×6 those columns measure eval noise (§4.8 E2), which is why they go to the appendix.
+    - Between them every T1 number appears once. `t1_summary.txt` keeps every column.
+  - **Notes:** each table is a booktabs tabular inside a `threeparttable`, with notes below that wrap at the table's own width. Each table's notes define its columns. `report/main.tex` loads `threeparttable`, captions both tables, and points the 6×6 draft paragraph at `tab:stability`.
+  - **Checked:** the whole report compiles with tectonic with no overfull boxes. A rendered page shows both tables inside the text width.
+  - **Tests:** eight planted bugs were all caught: a column in both tables or in neither, columns reversed, values not under their headers, the wrong decimals, the notes swapped, no `threeparttable`, and the appendix table not written.
 - **Commit `figures/` and `tables/` only for finished experiments.** The report includes them by path, and `runs/` isn't committed, so they're how the results reach the repo. A pilot's or a running experiment's figures are snapshots that would go stale.
 - **Figures are reproducible byte for byte:** PDFs are saved without a creation date, so redrawing unchanged data leaves committed files unchanged in git. *(Added Nov 25; the redraw changed E1's committed PDFs once.)* That holds only for a fixed environment. On Nov 27 a `uv run` re-synced `.venv` and upgraded four small packages: fonttools, pyyaml, filelock and packaging. torch, numpy and matplotlib were untouched. The fonttools upgrade changes the embedded font bytes of every PDF but not one pixel: all 12 E1/E2 figures rendered identically at 200 dpi. Use the Makefile's `.venv/bin/python`, not `uv run`.
 - **Tests:** `tests/test_analyze.py` and `tests/test_evaluate.py`. Nine planted bugs (drawdown window, event counting, threshold strictness, final, curve alignment, gap and H4 signs, the T1 cutoff, std from one seed) were all caught. For F4, seven more were caught too (Nov 27): the earlier checkpoint's score plotted instead of the final's, mismatched seeds averaged, the colour scale rounded to nearest (which can clip), no minimum scale, conditions keyed backwards, transposed block means, and the PDF timestamp back. For the start-position row, eight more were caught:
@@ -770,7 +828,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 once E6 finishes.)*
 
 **Wed Dec 2** (~4–5 h)
-- [ ] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4.
+- [ ] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). The E5 runner script and F7/F8 are next.)*
 - [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1.
 
 **Thu Dec 3** (~4–5 h)
@@ -780,7 +838,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3.
 
 **Fri Dec 4** (~4–5 h)
-- [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 and F7 wait for the cross-play and regret code.)*
+- [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 waits for `regret.py`.)*
 - [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins.
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`.
 

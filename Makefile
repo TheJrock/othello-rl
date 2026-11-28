@@ -10,7 +10,7 @@ SERVER ?=
 SERVER_DIR ?= othello-rl
 RUN ?=
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sync watch backfill crossplay figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay figures report demo web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -91,6 +91,14 @@ sweep-8x8:  ## E6: 8x8 env-naive + env-pool, seeds 0-1, 1M games (gate 2 passed 
 		mkdir -p runs/e6-8x8/env-naive && cp -Rp runs/pilot-8x8/env-naive/seed0 runs/e6-8x8/env-naive/seed0 && \
 		echo "copied P8 -> runs/e6-8x8/env-naive/seed0"; fi
 	$(PY) scripts/sweep.py --config configs/8x8.yaml --exp e6-8x8 --targets env --seeds 0 1 --jobs $(JOBS) -- --device $(DEVICE)
+
+# The 8x8 N pair (spec §4.8 E8, planned Nov 27): negamax-naive + negamax-pool, seeds 0-1, on the code
+# E6's three new runs trained with (commit 6b040df, E2+'s worktree), into runs/e6-8x8 so the round
+# robins and figures cover all eight runs. Launch only after E6 has finished: four runs share the GPU.
+sweep-8x8-negamax:  ## E8: 8x8 negamax-naive + negamax-pool, seeds 0-1, 1M games, on E6's code (6b040df). After E6
+	@test -d $(E2_TREE) || git worktree add --detach $(E2_TREE) $(E2_COMMIT)
+	@test -e $(E2_TREE)/runs || ln -s $(CURDIR)/runs $(E2_TREE)/runs
+	cd $(E2_TREE) && PYTHONPATH=$(E2_TREE)/src $(abspath $(PY)) scripts/sweep.py --config configs/8x8.yaml --exp e6-8x8 --targets negamax --seeds 0 1 --jobs $(JOBS) -- --device $(DEVICE)
 
 sync:  ## copy runs/ back from the server: make sync SERVER=user@host
 	@test -n "$(SERVER)" || (echo "usage: make sync SERVER=user@host [SERVER_DIR=othello-rl]"; exit 1)

@@ -98,15 +98,43 @@ def test_t1_gaps_and_h4(logs, tmp_path):
     assert env_gap == pytest.approx(0.10 * rise, abs=0.015) and se > 0
     assert neg_gap == pytest.approx(0.02 * rise, abs=0.015)
     assert rows["H4: env gap - negamax gap"][final][0] == pytest.approx(env_gap - neg_gap)
+    # The target effect: negamax − env under each sampler (levels 0.7 − 0.6 naive, 0.72 − 0.7 pool).
+    naive_gap, naive_se = rows["negamax - env (naive)"][final]
+    pool_gap, _ = rows["negamax - env (pool)"][final]
+    assert naive_gap == pytest.approx(0.10 * rise, abs=0.015) and naive_se > 0
+    assert pool_gap == pytest.approx(0.02 * rise, abs=0.015)
+    # The same interaction from either factor's gaps (H4 is written with the sampler's).
+    assert pool_gap - naive_gap == pytest.approx(neg_gap - env_gap)
+    labels = list(rows)
+    assert (
+        labels.index("pool - naive (negamax)")
+        < labels.index("negamax - env (naive)")
+        < labels.index("H4: env gap - negamax gap")
+    )
+
+
+def _header(tex):
+    """A generated table's column headers."""
+    line = next(line for line in tex.splitlines() if line.startswith(" & "))
+    return [h.strip() for h in line.removesuffix(r"\\").split("&")[1:]]
 
 
 def test_t1_files(logs, tmp_path):
     analyze.table_summary(logs, tmp_path / "t1", "score_positional")
-    tex = (tmp_path / "t1" / "t1_summary.tex").read_text()
-    assert tex.startswith(r"\begin{tabular}") and tex.rstrip().endswith(r"\end{tabular}")
-    assert r"\envT{}-\poolS{}" in tex and r"H4: \envT{} gap" in tex
-    assert tex.count(r"\\") == 1 + 4 + 3  # header, 4 conditions, 2 gaps + H4
-    assert "cut at 4,000 games" in tex  # says so when a running seed shortens every run
+    main = (tmp_path / "t1" / "t1_summary.tex").read_text()
+    stability = (tmp_path / "t1" / "t1_stability.tex").read_text()
+    for tex in (main, stability):
+        assert tex.startswith(r"\begin{threeparttable}") and tex.rstrip().endswith(r"\end{threeparttable}")
+        assert r"\end{tabular}" in tex and r"\begin{tablenotes}" in tex  # notes below, wrapping
+        assert r"\envT{}-\poolS{}" in tex and r"H4: \envT{} gap" in tex
+        assert tex.count(r"\\") == 1 + 4 + 5  # header, 4 conditions, 2 sampler gaps, 2 target gaps, H4
+        assert r"\negT{}$-$\envT{}, \naiveS{}" in tex
+        assert "cut at 4,000 games" in tex  # says so when a running seed shortens every run
+    # The report's main table and its appendix table: between them, every T1 column once.
+    assert _header(main) == ["Final", r"Spearman $\rho$"] and r"\begin{tabular}{lcc}" in main
+    assert _header(stability) == ["Peak", "Max drawdown", "Forgetting events"]
+    assert "Max drawdown: the peak minus" in stability and "Final: mean of the last 10" in main
+    assert sorted(_header(main) + _header(stability)) == sorted(h for _, h, _ in analyze.T1_COLUMNS)
     assert (tmp_path / "t1" / "t1_summary.txt").exists()
 
 
@@ -131,7 +159,12 @@ def test_t1_from_start_column(logs, tmp_path, capsys):
     analyze.table_summary(logs, tmp_path, "score_positional", _start(START_VALUES))
     txt, tex = tmp_path / "t1_summary.txt", (tmp_path / "t1_summary.tex").read_text()
     assert txt.read_text().splitlines()[1].rstrip().endswith("From start")
-    assert r"\begin{tabular}{lcccccc}" in tex and r"& From start \\" in tex and r"\multicolumn{7}" in tex
+    assert _header(tex) == ["Final", r"Spearman $\rho$", "From start"] and r"\begin{tabular}{lccc}" in tex
+    assert "From start" not in (tmp_path / "t1_stability.tex").read_text()  # main-text table only
+    row = next(line for line in tex.splitlines() if line.startswith(r"\envT{}-\naiveS{} &"))
+    mean, sd = np.mean(START_VALUES[("env", "naive")]), np.std(START_VALUES[("env", "naive")], ddof=1)
+    assert row.endswith(rf"& ${mean:.3f} \pm {sd:.3f}$ \\")  # the start value, under its header
+    assert txt.read_text().splitlines()[1].split()[-2:] == ["From", "start"]  # the txt keeps every column
     assert "each run's last 5 checkpoints" in txt.read_text() and r"\emph{From start}" in tex
     # Its own numbers in the last column: mean ± sd over seeds, pool − naive ± SE, H4.
     env_naive, env_pool = np.array(START_VALUES[("env", "naive")]), np.array(START_VALUES[("env", "pool")])

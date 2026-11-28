@@ -5,13 +5,19 @@
 θ is a position with a side to move (MADRID's "level"), T is the target agent (a final checkpoint),
 and R is a reference policy. V^θ(X, T) is the final outcome (+1 / 0 / −1) for the side to move at θ
 when X plays that side and T plays the other. With greedy agents each V is one deterministic game,
-so no repeats are needed (MADRID used 4 because football is stochastic).
+so no repeats are needed (MADRID used 4 because football is stochastic). The random player is the
+one stochastic reference: its V is a single draw.
 
 Reference sets (spec D8):
-    self-history  every checkpoint of T's own run. Measures forgetting, but is biased toward pool
+    self-history  every trained checkpoint of T's own run before the final one (T itself, whose
+                  regret is 0 by definition). Measures forgetting, but is biased toward pool
                   agents, which trained against exactly these checkpoints.
-    held-out      the heuristic players + every 5th checkpoint of every *other* run. The same set
-                  for every T; this is the fair cross-condition comparison.
+    held-out      the heuristic players + every 5th trained checkpoint of every *other* run,
+                  counted back from its final one (so the finals are in). The same set for every T
+                  up to which run is left out; this is the fair cross-condition comparison.
+
+The untrained net is never a reference: it is an arbitrary fixed policy, not a point in training
+(scripts/crossplay.py leaves it out for the same reason).
 """
 
 from __future__ import annotations
@@ -22,62 +28,191 @@ from typing import Any
 
 import numpy as np
 
-from . import solver
-from .engine import State
-from .players import Player
+from . import nets, rundir, solver
+from .engine import State, initial, is_terminal, legal_mask, legal_moves, pass_action, step
+from .evaluate import reference_players
+from .players import NetPlayer, Player
+from .selfplay import play_games
 
 
 def position_values(x: Player, t: Player, positions: Sequence[State], rng: np.random.Generator) -> np.ndarray:
     """V^θ(X, T) for every θ: X plays the side to move at θ, T the other side. Batched through
-    selfplay.play_games."""
-    raise NotImplementedError("regret.position_values")
+    selfplay.play_games. int8 array, one entry per position."""
+    positions = list(positions)
+    if not positions:
+        return np.zeros(0, dtype=np.int8)
+    black = [x if s.black_to_move else t for s in positions]
+    white = [t if s.black_to_move else x for s in positions]
+    trajectories = play_games(black, white, positions, rng)
+    return np.array(
+        [traj.outcome_for(s.black_to_move) for traj, s in zip(trajectories, positions, strict=True)],
+        dtype=np.int8,
+    )
 
 
 def regret_matrix(
-    target: Player, references: dict[str, Player], positions: Sequence[State], rng: np.random.Generator
+    target: Player,
+    references: dict[str, Player],
+    positions: Sequence[State],
+    rng: np.random.Generator,
+    v_tt: np.ndarray | None = None,
 ) -> tuple[list[str], np.ndarray]:
-    """(names, R) with R[i, j] = reg_{names[i]}(θ_j). Compute V^θ(T, T) once and reuse it."""
-    raise NotImplementedError("regret.regret_matrix")
+    """(names, R) with R[i, j] = reg_{names[i]}(θ_j), int8 in −2..2. V^θ(T, T) is computed once
+    (or passed in as `v_tt`, so several reference sets can share it)."""
+    if v_tt is None:
+        v_tt = position_values(target, target, positions, rng)
+    names = list(references)
+    rows = [
+        position_values(references[name], target, positions, rng).astype(np.int16) - v_tt for name in names
+    ]
+    return names, np.array(rows, dtype=np.int8).reshape(len(names), len(v_tt))
+
+
+def _trained_checkpoints(run_dir: Path) -> list[tuple[int, Path]]:
+    return [c for c in rundir.list_checkpoints(run_dir) if c[0] > 0]
+
+
+def _every_from_end(items: list, every: int) -> list:
+    """Every `every`-th item counted back from the last one (which is always in), in order."""
+    return items[::-1][::every][::-1]
+
+
+def _net_player(run_dir: Path, path: Path, name: str) -> NetPlayer:
+    net = nets.load_net(path, rundir.load_run_config(run_dir))
+    return NetPlayer(net, epsilon=0.0, device="cpu", name=name)
 
 
 def self_history_references(run_dir: str | Path, every: int = 1) -> dict[str, Player]:
-    """Greedy NetPlayers for every `every`-th checkpoint of this run, named "self@g<games>"."""
-    raise NotImplementedError("regret.self_history_references")
+    """Greedy NetPlayers for every `every`-th trained checkpoint of this run before its final one
+    (counted back from the final, so the latest are always in), named "self@g<games>"."""
+    run_dir = Path(run_dir)
+    earlier = _trained_checkpoints(run_dir)[:-1]
+    picked = _every_from_end(earlier, every)
+    return {f"self@g{games}": _net_player(run_dir, path, f"self@g{games}") for games, path in picked}
 
 
 def heldout_references(
     target_run: str | Path, all_runs: Sequence[Path], n: int, every: int = 5
 ) -> dict[str, Player]:
-    """The 3 heuristic players + every `every`-th checkpoint of every run in `all_runs` except
-    `target_run`, named "<target>-<sampling>/seed<k>@g<games>"."""
-    raise NotImplementedError("regret.heldout_references")
+    """The 3 heuristic players + every `every`-th trained checkpoint of every run in `all_runs`
+    except `target_run`, counted back from each run's final one (so every final is in), named
+    "<target>-<sampling>/seed<k>@g<games>"."""
+    refs: dict[str, Player] = dict(reference_players(n))
+    target_run = Path(target_run).resolve()
+    for run in all_runs:
+        if Path(run).resolve() == target_run:
+            continue
+        for games, path in _every_from_end(_trained_checkpoints(Path(run)), every):
+            name = f"{Path(run).parent.name}/{Path(run).name}@g{games}"
+            refs[name] = _net_player(Path(run), path, name)
+    return refs
 
 
 def true_regret_4x4(
-    target: Player, positions: Sequence[State], table: solver.Table, rng: np.random.Generator
+    target: Player,
+    positions: Sequence[State],
+    table: solver.Table,
+    rng: np.random.Generator,
+    v_tt: np.ndarray | None = None,
 ) -> np.ndarray:
     """V^θ(π*, T) − V^θ(T, T) with π* = solver.PerfectPlayer(table). Something MADRID can't compute
     in football: compare it with the max over checkpoint references to see how much true regret the
-    checkpoints recover (F8)."""
-    raise NotImplementedError("regret.true_regret_4x4")
+    checkpoints recover (F8). π* guarantees at least the game value V*(θ) against any T, so this is
+    ≥ V*(θ) − V^θ(T, T): positive wherever T throws away a result it should have kept."""
+    if v_tt is None:
+        v_tt = position_values(target, target, positions, rng)
+    perfect = position_values(solver.PerfectPlayer(table), target, positions, rng)
+    return (perfect.astype(np.int16) - v_tt).astype(np.int8)
 
 
-def sample_positions(n: int, count: int, min_empties: int, max_empties: int, seed: int) -> list[State]:
-    """Distinct non-terminal positions spread evenly over min..max empties, taken from games among
-    the reference players with random moves mixed in for variety. Used once to build
-    data/regret_positions_6x6.json."""
-    raise NotImplementedError("regret.sample_positions")
+# --- positions ------------------------------------------------------------------------------------
+
+
+def empties(s: State) -> int:
+    return s.n * s.n - (s.me | s.opp).bit_count()
+
+
+def disc_differential(s: State) -> int:
+    """Discs of the side to move minus the other side's."""
+    return s.me.bit_count() - s.opp.bit_count()
+
+
+def sample_positions(
+    n: int, count: int, min_empties: int, max_empties: int, seed: int, p_random: float = 0.25
+) -> list[State]:
+    """Distinct non-terminal positions spread evenly over min..max empties (count // levels each,
+    the first count % levels levels one more), taken from games among the reference players with
+    random moves mixed in for variety: each game pairs two of random / greedy / positional, and each
+    move is uniformly random with probability p_random. Checkpoints play no part, so the set
+    favours no run or condition. Used once to build data/regret_positions_6x6.json.
+
+    Games are played until every level has its quota of candidates (at least 500 games, so the
+    sample isn't just the first lines found), then each level's quota is drawn uniformly from its
+    candidates. Raises ValueError if a level stays short after 50 × count games."""
+    rng = np.random.default_rng(seed)
+    players = list(reference_players(n).values())
+    levels = list(range(min_empties, max_empties + 1))
+    quota = {e: count // len(levels) + (i < count % len(levels)) for i, e in enumerate(levels)}
+    candidates: dict[int, list[State]] = {e: [] for e in levels}
+    seen: set[State] = set()
+    games = 0
+    while games < 500 or any(len(candidates[e]) < quota[e] for e in levels):
+        if games >= 50 * count:
+            short = {e: len(candidates[e]) for e in levels if len(candidates[e]) < quota[e]}
+            raise ValueError(f"after {games} games, too few positions at these empties: {short}")
+        black, white = (players[i] for i in rng.integers(len(players), size=2))
+        s = initial(n)
+        while not is_terminal(s):
+            if (e := empties(s)) in candidates and s not in seen:
+                seen.add(s)
+                candidates[e].append(s)
+            if legal_moves(s) == 0:
+                s = step(s, pass_action(n))[0]
+                continue
+            if rng.random() < p_random:
+                action = int(rng.choice(np.flatnonzero(legal_mask(s))))
+            else:
+                action = (black if s.black_to_move else white).act([s], rng)[0]
+            s = step(s, action)[0]
+        games += 1
+    picked: list[State] = []
+    for e in levels:
+        idx = np.sort(rng.choice(len(candidates[e]), quota[e], replace=False))
+        picked += [candidates[e][i] for i in idx]
+    return picked
+
+
+# --- summaries ------------------------------------------------------------------------------------
 
 
 def summarize(R: np.ndarray, names: Sequence[str]) -> dict[str, Any]:
     """frac_positive: share of positions where any reference has regret > 0.
     mean_max: mean over positions of max_i R[i, θ].
-    by_reference: {name: mean regret} (MADRID Fig. 4b analog)."""
-    raise NotImplementedError("regret.summarize")
+    by_reference: {name: mean regret} (MADRID Fig. 4b analog).
+    Both of the first two grow with the number of references (a max over more of them), so compare
+    them only across targets measured against equally many references."""
+    if len(names) != R.shape[0] or R.shape[0] == 0:
+        raise ValueError(
+            f"need one row of R per reference name, got {R.shape[0]} rows for {len(names)} names"
+        )
+    best = R.max(axis=0)
+    return {
+        "frac_positive": float(np.mean(best > 0)),
+        "mean_max": float(best.mean()),
+        "by_reference": {name: float(row.mean()) for name, row in zip(names, R, strict=True)},
+    }
 
 
 def regret_grid(
     positions: Sequence[State], max_regret: np.ndarray, empties_bins: np.ndarray, diff_bins: np.ndarray
 ) -> np.ndarray:
-    """Mean max-regret per (empties × disc-differential) cell (MADRID Fig. 6 analog); NaN for empty cells."""
-    raise NotImplementedError("regret.regret_grid")
+    """Mean max-regret per (empties × disc-differential) cell (MADRID Fig. 6 analog); NaN for empty
+    cells. The bins are edges, as in np.histogram2d (the last bin includes its right edge);
+    positions outside them are left out. Shape (len(empties_bins) − 1, len(diff_bins) − 1)."""
+    e = np.array([empties(s) for s in positions], dtype=float)
+    d = np.array([disc_differential(s) for s in positions], dtype=float)
+    bins = [np.asarray(empties_bins, dtype=float), np.asarray(diff_bins, dtype=float)]
+    totals, _, _ = np.histogram2d(e, d, bins=bins, weights=np.asarray(max_regret, dtype=float))
+    counts, _, _ = np.histogram2d(e, d, bins=bins)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(counts > 0, totals / counts, np.nan)

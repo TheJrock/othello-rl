@@ -1,0 +1,8002 @@
+[
+ {
+  "board": "...O.X\n..O.O.\nXOOOXO\nOXOXOO\nOXOOXO\nXXOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\nX.OX..\nXXOOOX\nXOOOXX\nX.OXXX\nX.XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXOOO\nOXOOO.\nOOXOOX\nOOOXOX\n.O..O.\n.O..OX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXXX\n.OOO..\n.OOO.X\nXXOOOX\n.O.X.X\nOXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX..\nO.OO..\nOOOOOX\nXOOOOO\n..OOOO\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOXO\n.XOXXX\nXOOXXO\nO.OXXO\n..XX..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXXX\nXXXXX.\nXXXXX.\nOXXXOO\n.OOOO.\n...OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOOO\nOOOO..\nXXXOOX\nXXOOOO\n...OO.\n..XOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XOX.OX\nXOXXO.\nXOOXX.\n.OXXXX\nXXX.X.\nXXX..X",
+  "black_to_move": true
+ },
+ {
+  "board": "XOXXX.\nXOOXXX\nXOOO..\nXXOO.X\nXX.OX.\n.X.XOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX.OOO.\nXXOOOX\nXOOOOX\n.OXXOX\nOXXO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "....XO\n..OXO.\nXXXOXX\nXXOOXO\nXOOOXO\nO.OOXO",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XOOO\n.O.X.O\nOXOXXO\nOOOOOO\n..XOOO\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n..XOXO\nOOOXXO\n..OOXO\n.OOOOX\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.XX.\nOXOXX.\nOXOXOX\n.XXOOX\nOXXXOX\n..OX.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\nXOXXXO\nXOOXXO\nXOOOXO\n..OO..\n.OOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OO.X\n.XOOO.\nO.OOOO\n.OXOOO\nO.X.XO\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nXOOOX.\nXXOOX.\nXXXOXX\nXXXXOX\n.OO..O",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XOX\nXXXOO.\n.XOXOO\nXOXOOO\nXXOOOX\nX..X..",
+  "black_to_move": true
+ },
+ {
+  "board": "OXOOOO\nOX.OOX\nOXOOOX\n.OOO.X\n.X.OXX\nX..O.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO.X\n..OOXX\nXOOXOX\nXOXOOX\nX.OOX.\nX.OO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\nO.XX..\nOXOXOX\nOOXOOO\nOOO...\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXOO.\nXXXOOX\n.OOOOO\nOOOOOO\n.XXXOO\n.X...O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..XO.X\nO.OXXX\nOOXXXO\nOOOOX.\nOOOOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\nOOOOXO\nOXOOXO\nO.XOX.\nO..XO.\nO...XO",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOOO\n.OOX..\nXOXOOO\nXXOOO.\nXOOO..\nXXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O..O\nOOOOOO\nXXXOOO\n.XXXXO\nO.XXOO\n.XXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.O\n.OXXO.\nOXXOOO\nXXXXOX\nXXXOO.\nXXX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.XXX\nOXXXX.\nOOOOOO\n.XXXXX\n...OOX\n.OOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOO.\nX.O...\nXXOOXX\nXOXXXX\nOOXOXX\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXXX.\nOOOXXO\n.OXOX.\nOOXXO.\n.OXXOO\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXO.XO\nXXXXO.\nX.XOXX\nX.OXXX\n..O.XX\n.XXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.OOX\nOOOOXX\nXOOXXX\n.OOXO.\nO.XOO.\n..X.OX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\nOOXXXO\nOOXXOO\nOOOOXO\n....OX\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXOOO.\n.OXO.O\nOOOOOX\nXOXOXX\n..OOXX\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOX.\n.XXOX.\nXXXOXX\nXXXO..\nXXOXXX\n.OOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\nXOOOO.\nXOXO..\nOXOXX.\nOOXXXX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "O..OOO\n.OX.O.\nOOOOOO\nXOXOX.\n.XOXO.\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "O.X.O.\nOOOOOO\nOXOOO.\n.OOO..\nXOOOO.\nOOOOXO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXO.\nXXXOXX\nXXOXX.\nXOXX..\nXXOOXX\nX.X.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOX\nO.OOO.\nOOOXOX\nOOOXXX\n..OOOX\n..OOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OX.O..\n.OXOO.\nOXXOOO\n.XOOO.\n.OXOOX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\nOOOO.X\nXOOXXX\nOOOXOX\nOOXXXX\n.O.XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "OO..X.\nXOOXXO\n.OOOO.\n.OXOOO\nXXXXOO\nXXX..O",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOO.\nO.XO.O\nOXOXOO\nOXOXXO\nOXXX..\nO.XO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XXX\nOO.XXX\nOOXXXX\nO.XXXX\n.O.XXX\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.XXO\nX.O.O.\nOOOOOO\nO.XXXX\n..OOXX\nXXXOXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOOO.\n..XOOX\nOOOOXX\nOOOOXX\nO.O.OX\n.O.XXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n.OX.XO\nOOOOXO\nXOOOOO\nXXXOOO\nXXO.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOOO\nXOOOOO\nXOOOX.\n.OOXO.\n.XXOXO\n.X..X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOOO\n..OOXO\nOOOOOO\nXOOOOO\nXXOO..\n.XOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOOX\nXXXOXX\n.XXO.X\nOOOXOO\nOO.OOO\nO...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOX..\n.OOX..\nOOXOOO\nOXOXOX\nO.XOO.\nO.XXOX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n.OOOO.\n.OXOXX\n.OOOXX\nXOOOXO\n..OOXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O..X.O\n.O.XO.\nOXOOO.\nOXOX.O\nOOOXOX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX..O\nXOOXO.\nXXXXXX\nXXOXX.\nXOXXO.\nO..XO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXXX\n..XO.O\nOXOXOO\nOOXOXO\nO.OX.O\n..XXXO",
+  "black_to_move": true
+ },
+ {
+  "board": "XOO..X\nOOO.XO\nOOXOOX\nOOOOX.\n..OOXX\n.XXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n.XOOOO\nXXOOOO\nXXOOXO\nX.O..O\n..O..O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXXX\n..OO..\nOOOO.X\nOOOOOO\nO.OOO.\nOOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OXXX\nXOOOO.\n.XOXO.\nXOXOOX\n.OXXO.\n.XXX.O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXXX\nOOOOOX\nXOXXXX\n.OOXX.\n..OO..\nXXX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO.X\nOOOOX.\nOOOOX.\n.OXXO.\nO.OOXO\n.X.OXX",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOOO\nXXOOX.\nOOOXOO\n..OOOO\n.XOOO.\nX...XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n..OX.O\nXXXXXO\nXOOOOO\nXOOOOO\n..OO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX.X\n.OOXOX\n.OOOOX\nXXOOOX\nXOO.OX\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\nX.XOX.\nXXXOXX\nXXXOXO\n..O.OO\n.OOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOXO\n..OXO.\nXXXOOO\nXXOOOO\nXOOO..\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "XX.OOO\n.XXOOO\nOXXOXO\nOXXOXO\n.O.O.O\nO..O.O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXO.X\n.XXXX.\nOOOOOO\nXXXOOO\n.X.X.O\nX.XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOO.\nOOOOOX\nOOOXOX\nOOOOOX\nOO..O.\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nXXO..X\nXOOOXX\nXOOO.X\nX.OOO.\nXX.OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OO.OX.\n.OOX..\nOXOO.X\n.XXOXX\nXXOX.X\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOO.X\n.OOOOX\nXOOXOX\n.OOOOX\n.OXOOX\nOXO...",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\n.X.XOO\nXXXXOO\n.XXOOO\n.XXXOO\n.O.XOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXXX\n.XXXXX\nOOOOXX\n.OOXOX\nOOOOX.\n..X.X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOXOO\n..OXO.\nXXXOXX\nXXXXXX\nX.XO.X\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX.X\nO.XOXX\nOXOOXX\nOOOOXX\n..OOXX\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.X..\nX.O..O\nXOOOOO\nXOOOOO\nX.OOOO\nXXXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXOX\n.OXOXX\nXXOXXX\nOOOXXO\n..OX..\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OOXO\n.X.OXX\n.OXOOO\nXXOXOO\nXXXOX.\nXO...X",
+  "black_to_move": true
+ },
+ {
+  "board": "XOO..X\nXXO.XO\nXXXOOO\nX.XOOO\n..X.OO\nOOO.XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n...OO.\nXOOOOO\nOOOXOX\nOOXOXX\n.XXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX..\n..XX..\nOOOXXO\nOOOXXX\nO.XXXX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "O...XO\nO..OOO\nOXOOOO\n.XXOOO\n.OXXOO\nOOOO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "OXXX..\nXOXXX.\nXXOXOX\nXOXOOX\n.XO.OX\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOO.\n.OOOX.\nOOXOOO\nXOXOOO\n.OOOX.\n.OO.OX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOX\n.OOOO.\nXXOXOX\nXXOOOX\nX..O.X\nXOOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOO.\n..OOXX\n.XOXXX\n.OOXOX\nO.OOOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.X\nO.X.X.\n.OOXXX\nOXOOOO\n.XOOOO\nOXXXXO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OX..\nXXOO..\nXOXOOX\nXOOXO.\nXOOOOO\nX.X.OX",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O.X\nXXXX.X\nXOOXXX\nOOOXXX\n.O.O.X\nO.XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOO.\nXXXXX.\nXXOXXX\nOXXX..\n..XX..\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXX.\nXOXX..\nXOOXXX\nXOXOXX\n..OOOX\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "O..O.O\nXOOOO.\nOXOOO.\nOOOOO.\nOX.OO.\nOXXOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O.X.\nOOOO..\nOOOXO.\nOXOOXO\nOXOXXX\nOOO..X",
+  "black_to_move": true
+ },
+ {
+  "board": "OXOO.O\nOXXXOO\nOXXX.O\n..OOOO\n.OOO.X\nO.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\nO.XXO.\nXXXOOX\nXOOOOO\n.OOXO.\nXOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXX.X\nOOXXXX\n.OOXXX\n.XOOXX\n..XOXO\n..X.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX.X\n.OXOX.\nOOOOOX\nO.XXOO\nOOOOX.\nXXX..X",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO..O\n.OOO.O\nOXXOOO\nOXXOOO\nXXXX..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXXO\n..XXXO\nO.XXXO\n.OXXOO\n.OO.OO\nOX.OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..OO..\n..OOOO\nXOXXOO\nXOXXOO\nXXOO.O\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nXXXO..\nOOOX.O\nOOXXOX\n...XX.\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOX..\nOOOOO.\nXXOOO.\nXXXXO.\nX.OOOX\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n.OXXXX\nOOXXXX\nOOXXX.\nOXXX..\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOO.\nOOOOOO\nOXXX..\nOOXX.O\nOO.XO.\n.O.OXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\n.X.O.X\nXOXOOX\n.OOXXX\n..OXXX\n..XXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXXX\n.XOX..\nXOOOX.\nOOOOO.\nO.OX..\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\nOXOOOX\nOXXOOX\nOXOXOX\n..XO..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.X..\n.X.X.O\nOXOOO.\nOOOOOO\nOOOXOO\nOOXO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O.O\nOOOOO.\n.OXOXX\nOXOXXX\nOOXXXO\nO..O..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\nX.XXXX\nXXOXOX\nXOXO..\nOOOO..\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O.X.\nXXOO.O\nXXXOOO\nXOXX.O\nXOOOOO\n.X...X",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.OX...\nXOXOXX\nXOXXOO\nXOXOXO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n.XOOO.\nXOOXXX\nOOOOXO\nOOOXX.\nOOO.X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXXX\n..XXO.\nOOXX.O\nOOOXXX\nOOXX..\nOXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n..O..X\nOOOOXX\nOOOXXX\nOOOOXX\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\nO.X...\nOOXXOO\nOOOOOO\n.XOXOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\nO.XXO.\nXXXOXO\nXXOXOX\nXOXXX.\nOOOOX.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX.OX\n.OOXO.\nXOOOO.\nXOXOOX\nXXXXO.\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOOO\n..OO.O\nXOOOXO\nOXOXOO\n..XO.O\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nOO.OX.\nOOOXOO\nOOOOOO\nOOOOOX\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nXXOOOX\nXXOOXX\nXXXXOX\n....OO\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOXXX.\n.OOX.X\n.OOOXO\nOOOXOO\n..XXOO\n..XO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXX..\nO.OX.X\nOOOXXX\nOOOOOX\nO.XX..\nOOO.X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\n..OOOX\nXXXOO.\nOXOXOO\nO.XOOX\nO...OX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXXX\n.OOOOO\n..OXOO\n.XXOOX\n.XXXXX\n.O.XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.O..\nOXO.O.\nOOXXXO\nO.XXXO\n...XXO\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X..XXX\n.XO.X.\n.OOOOX\nOOOXO.\n.OXOX.\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "OXX...\nXXXXX.\n.XOXX.\nXOXO.X\nOOOOOO\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOX.\nOOOOOO\nOOOOO.\nO.OO..\nOOXXOO\nO.O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\nXOOXXX\n.OXOOX\nOOOOO.\nOX.O..\nOX.OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XO....\n.XOOX.\nXOOOXX\n.OXOX.\n.XOOXO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".XX...\n.XXOX.\nXXOXOO\nOOOOXO\n.XOXXO\nX..OXO",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXO..\nO.XX..\nOOOXXX\nOXOOXX\n..XOOX\nOOOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\nXXX.XO\nXXXOX.\nXXOOO.\nXOOOOO\nO.OOX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XOOO..\nX.OO.X\nXOXOXX\nXOXOOX\nXOOO..\nX.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O.OO\n.XOOOX\n.XOXXX\n.OOOOX\n..OXXX\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O..\n.X.OO.\nXOXOX.\nXOOO.X\nXOXOXO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\n.XXX..\nXXXOOO\nOXOOOO\n..OO.O\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n..OXO.\nOOOXO.\nOOOXOX\nO.OOO.\n.O.XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nXOO.X.\nXOOXOO\nO.OOO.\n.OOOXX\nX.O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n.OOOOO\nXOOXOO\nOOXOXX\n.XOOO.\n..XO.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.XOO\nOOXOOX\n..OXX.\nOOOXXX\nOOXXX.\nO.X.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\nXXOXX.\nXXXO.X\nXXOXO.\n.OOOOO\n.X...X",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO.O\n..OO.O\nXOOXOO\nOOOXOO\n..XO..\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOX.O\n.OXX.O\nOOOXXO\n..XXXO\n..XXOO\n..XXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXXO.\n.XXO.X\nXXOXX.\n.OXXXX\nOXX.X.\nXXX..X",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX.O\nXXXXO.\nXXXXO.\n.XOOX.\nX.OXOX\n.O..OO",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.OO\n..XXOO\nXXOOXO\n.OOXO.\nOOXXOO\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOO.O\nXOXXXO\nXXOXXO\nO.XX..\n.XXOO.\n..OO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOOX\nO.O.X.\nOOXXXX\nO.OOOO\nOOOOX.\nOOO.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXXOO\nOXXXXX\nOXXOXX\n.OOO.O\n.OOO..\nO..O..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n..OOOX\n..OOOX\nXOOOOX\nXO..X.\nXOXX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nXXOO.O\nXOXXOO\nXXXOOO\nX.OXXO\n....XX",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOO.\nOOOOXX\nOOOXXX\nOOOXXX\nOO....\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nXXOXO.\nOXOOOO\nOOOOO.\n.OOXXX\nO.OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.OX\n...XO.\nXXOOOX\n.OXOOX\nOXOOOX\nXX.OOX",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO..O\nOOOXOX\nOOOOX.\nXXOO..\nXXOXX.\n..OO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO..X\nOOO..X\nOOOXXX\nO.XOXO\n.OXOOO\n..OO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\n.XOXX.\nOOXOXO\nXXOXXX\n.OXXX.\nO..X..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOO.\n.OOOO.\nOOOOOX\n.OOOXX\nO..XOX\n..XO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "XOOX..\nXOOO..\nXOOO..\nXOOXOX\nX.OO.X\nXOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XOOO\n.OOOOO\n.XOOOO\nXXXOOO\n..OX.O\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "XOX...\nXOOO..\nXOXXOO\nXXXXXO\nX.X.O.\nOOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXXX\nOOOOOO\n..OX..\nOOOXXX\n.OXOXX\n..OX.X",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXX.\nOOXOO.\n.OXX..\nXOXOOO\n.O.OO.\nXOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O.X\nXOOOXO\nXOOX..\nXOXOO.\nOXOOX.\nO.XO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXX..\nOXOX..\nOXOXOX\nOXXO.X\n.XOO.X\nX.OOX.",
+  "black_to_move": false
+ },
+ {
+  "board": "O...XO\n.O.XXO\n.XOOXO\nOOXOXO\nOXOOXO\nO..OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nXXOX..\nXOOXXX\nOOOOXX\n.XXO.X\n...XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X..X\nXOOOOO\nXOXXO.\nXOXO.O\nXOOX..\nXOXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OO.O\n.XOOOO\nOOOOOO\nXXXOOX\n..XO..\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOOOO\n..OOOO\n.XOXXX\n.OOOXX\n.O.X.X\nOOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\nX.OOOO\nXXXXXO\nXXXXOO\n..XX.O\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n...XX.\nO.XXXX\nXOXOXO\nXXOXOO\n.OOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..OO..\nXXXOOX\nXXXOOO\nX.OOOO\n.OOOXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nO.OX..\nOOXXXO\nOXOXOO\n..XOOO\n.XXXOX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OXXXX\nOOOO..\nOOXOXO\nOOOXOO\n..XO.O\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOOO\n..O.O.\nXOXXXX\nX.XXX.\nXXXXXX\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\n.XXO.O\nO.OOXX\nOOXOOX\nO.X.OX\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOX.O\nOOOXO.\nXXOXX.\nXOOXXX\n.XOOO.\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nXXOO..\nOOOOOX\nXOXOOO\nXOOOO.\nXOX...",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.OXO\nOOOXO.\nOOXO..\n.OXOXX\nXXOO.O\nOOOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX.O\n.XXXO.\nOOXOOO\nOOXXXO\nO..X.O\nOXXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "X..OX.\nXXXO..\nX.XO.O\nXOXXXO\n..OXXO\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\nOOOOXX\nXXXOOX\nXXXXXO\nXX.OX.\nXX....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\nXX.O.O\nXOXOOO\nXXXXOO\nXOOO..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\nOOOOO.\nOOXOOO\nXOOO..\n..OO..\n.OXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOO.\nOXOO..\nOXOOOO\nOXOOOO\n..XO.O\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OO.O\nOOOOO.\nOOOOOO\nOOXOOO\n...X.O\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OO..\nX.OO..\nOOOOOO\nOXXXXX\n.XXOX.\nOXXX.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO.O\nXOOOOO\n.XOOOO\n.OXXOO\n..OXOX\n..O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXO.\nXXXOO.\nXXOOXX\n.OOOOX\nOOX.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\n.XOO..\nOOOO.X\nOOOXXX\n.XOOXX\nOOOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXOOO\nOXOO..\nOOXOO.\nOOOXOX\n.O..O.\n.O..OX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.X..X\n.XOX.X\nXOOOXX\nXOOXXX\nOOOO..\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.XXXOX\n.XXXXO\n.OOXXO\n.XXXX.\nXXX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XX..\n..XXO.\nOXOOXX\nOXOOXX\nOOXX.X\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXX.\n.X.X..\nOXXOXO\n.XXXOX\n.O.OO.\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n..OOOO\nXOOOOO\nXXOOO.\nXOOO..\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "X.X.OX\nXXXOO.\nXOOXO.\n.OXXO.\nXXX.X.\nXXX..X",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOOXXO.\nOOXXOX\nXOXOOX\nXOOXXX\n.O..O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n...OX.\nOOXXOX\nOOOOOO\n..XOO.\n.OOOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXO.\nXXOO..\nXXOO..\nX.OXXX\n.O.X.X\nO.XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O...X.\n.OOOOX\nXXXOO.\nO.OXOO\n..XOOO\n.XOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX..\n..OO.O\nOXOOOO\nOOXOOX\nOOOO..\nOXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OO.X\n.XO.O.\nO.XXOO\n.OXOOO\nO.X.XO\n.OXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OOOO\nOO.OOX\nOXXOOX\n..XO.X\n.X.OXX\nX..O.O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX.O\nXOXXO.\nXOXOX.\nXXOXX.\n..XXX.\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO.X\n..OOXX\nXOOXOX\nOOXOOX\nO.OOX.\n..OO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXXX\nOOXX..\nXXXOX.\nXXXXOX\n..O.XO\n....OX",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOOO\n..OOX.\nXXOO.X\nXXXOOO\nOXOO..\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n..OOOO\n.OOOOX\nOOOOOX\nOOOOXX\n.XO.XX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\n..XO..\nX.XO..\nOXOOOO\nOOXO.O\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX.OX..\nXXOXXX\nX.OXO.\n.OOOOO\nOXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O.X..X\n.OX.X.\nXOOOOX\nXXXXXX\nX.X.O.\nX.OOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OO..\nXX.O..\nXXXOOX\nXXXOOO\n.OOXO.\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n..OOOX\n..OOXX\n.OOXXO\n.OOOOO\n.X.OXO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\nX.X.XO\nXXOXOO\nX.XXO.\n..XXXX\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XOO...\nOOOOO.\n.OXOO.\nOXOX.O\nXXXXO.\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\nXO.OO.\nXOOOO.\nXOXOOO\nXXOXXO\nXX..XX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXO..\n.OXXO.\n.OOOOO\nXOOOO.\n.O.O..\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\nOXXOOO\n.XOXXO\n.OXXX.\nOO.X..\nXO.XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.OO.X\nXXXOXX\nXXOOXX\nXXXOX.\nX.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OX..X.\nOO.XXX\nXOXXXO\n.OOXX.\nXOXXXX\nO...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n..OOX.\n..OOXO\nXXOOOO\nXXXXOO\nX.XX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n..XXX.\nOOXOOX\nOOOOOO\n.OXO..\nO.XOO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XXO\n..O.O.\nOOOOOO\n..XXXX\n..OOXX\nXXXOXX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO.OX\n.OOOOX\n..OXOX\n..XXXX\nOXOOOX\nX...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO.X\n.OOO.X\n.OOXOX\nOOOXX.\nOOOO..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.XOX\nOOOOXX\n.OOX.X\n.OOOX.\n.X.X.O\nXXX.O.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOOO\n..OOXO\nOOOOOO\nXXOXOO\nXXO...\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nXOOOOX\nXOOXOX\nXOXOXX\nO.XXXX\n..X.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OO..\nXOOOOX\nXXOOXO\n..OXO.\n.XXXX.\n..OXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.O.OX.\nOXOOO.\nOXXO.O\nOXOXOX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXXX\n.OX.X.\nOOOXOX\n..XOO.\n.XOOO.\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.XXOO.\nOXXOOX\nXXOXOO\n.OXXX.\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..OO.X\nO.OOXX\n.OOOOX\n.OXOXX\nOXOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O.X\nXXOOXO\n..OOO.\nXOXOOO\nXXOOO.\nX.O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n.XOOOO\nXXXOOO\nXXOOXO\nX....O\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n.XOX..\nXOOOX.\nOOOXOO\n..XOOO\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXOX\n..XO.X\nOOOOXX\nXOXX.X\n..OO..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOX.\n.OOO.O\nOOOOO.\n..OOOO\nXOO.O.\nOOO..O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O..O\nXO.OOX\nXXXOOO\nX.OXOO\n.OOOO.\n.X.OOX",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOOO\nXXOOX.\nOOXXOO\n..XOOO\n.X..O.\nX...XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.O.\nX..OOO\nOXOXOO\n..XOOO\n.OOXOX\nOOOOX.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..OOOO\nO.OOOX\nXOXOXO\nXXOXOO\nXXXO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXX.\n..OX.X\n.OOOOX\nOOOOOX\nXOOOOX\n..OO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n..XX.O\nOOXOOO\nOXOOXO\nO.OOX.\nO.XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OO.O\nXXO.OO\nXOOOOX\nXXOOXX\n..OX.X\n..X..X",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\nX.XO..\nXXXOOX\nXXXOXO\n..O.OO\n.OOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\nXXXOOO\nXXOOOO\nXOXOOO\nXX....\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "..OO.O\nXXXXOX\n.OXOX.\nO.OXX.\n.OXXX.\nOO.OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.XO\n...OX.\nOOXXOO\n.XOXOO\nXOXXOO\nOO.X.O",
+  "black_to_move": true
+ },
+ {
+  "board": "X...O.\nXOOOXX\nXOXXXX\nXOXXXX\n.O.O.X\n.O.O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXX.\nOOOXX.\n..OOOO\nOOXXXX\nXXO.XX\nX.O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O.XO\nXXXOOO\nX.XOOO\nXOOOOO\n.XOXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\n.XOO..\nOXXO.X\n.XXOXX\nXXOX.X\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nXXO...\nXXOXOO\nXOOOX.\nXXOXOX\nX.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\n..XX..\nOOXO.X\nXXOXXO\n..XOX.\nOOOOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.OO.OX\n.OOOOX\nOOOOXX\nOOOXO.\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n.X.O..\nXXXXO.\nOOOOOO\n..OOO.\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.O..\n..X..X\nOOXXXX\nOXXXXX\nO.XXXX\nOOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXOX.\nOOOOOO\nOOXO.O\nOOXOO.\n.OXO..\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n.OXXXX\n.OXXXX\nOOOXXX\n..XO.X\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXX..\n..XX.O\nOOOOX.\nOXOXXX\nO.OOXX\nOO.X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n..XOOO\n.XOXXX\n.OOXXX\nO.O.XX\n..OXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.XX\n.OOX.X\nXOOXXX\nOOOO.O\nOOO.O.\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "OXOOOO\nOXXO..\nOXOXXX\nOOOO.O\nO.XO..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n...O..\nOOOOXX\nXOXXXO\n.OOXOO\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XX.X\n.OXXXX\nXXXXXX\nOOOXXO\n..OX..\n..XOO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXXXX\n..XXXX\n.OOOOO\n..OXOO\n.X.O.O\nXXXX.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..OOO.\nOOOXXX\n..XXXX\n.XXXXX\nXXXX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X..OXO\n.X.XO.\n.OXOOO\nXXOOOO\nXXXOX.\nXO...X",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OOOO\nOOXOXX\nO.XXO.\nOOOX.O\nOOX.X.\nO....X",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\n..OOO.\n..OOXX\nXOOXXX\nOOOXXX\n...X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOO..\nX.OOO.\nXOOO.O\nXOOXXX\nXO.OO.\nX.X.O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX..\nX.XO..\nXXOOOX\nXOOOXX\n..OOOX\n.OOO.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO.X\n.OOXX.\nXOXXOO\nOOOOO.\nXOOOO.\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\nX..XX.\nXXXXOX\nXXOOO.\nXOOOOO\nOOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOOOO\n.X.O.O\nOXOXOX\n.XXXX.\nOX.XX.\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n..OX..\nXXXOOX\nXXOOXO\nX.OOOO\n..XXXO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OOOX\n.XXOO.\nO.XOXX\nXOXOOX\n..OOX.\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OX..\nXOOO..\nXOOOOX\nXOOOX.\nXOOOO.\nX.X.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O.X\nXXXX.X\nXOOXXX\nOOOXXX\n.X.O.X\n..XOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\nX.OOO.\n.XOOXX\n..XOOX\n.OXXOO\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n.XXO..\n.OOXOO\nOOOOXO\nOOXXXX\nOOX..X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\nO.XX..\n.OOOOX\nXOOOOO\n.OOXO.\nXOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "XX..X.\n.XOOX.\nXOXOOX\n.OOOOO\n.OOOXO\n....XO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX.X\n.OXOX.\n.XXXOX\nX.XOOO\nOOOOO.\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "O.O...\n.O.OX.\nOXOXXO\nOOOOXO\n.O.XXO\n..OXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\nO..XXX\nOOXXXX\n.OXXX.\nOOOOOO\n.OXXO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X..\n.O.X..\nOOOX.O\nOOOOOO\n.X.OXO\nOOOXOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\nOOXOX.\nXXOXX.\nXXXOXO\nXXXXX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\n.O.X..\nOOXXXO\nOOXXXX\n.O.XO.\n.OOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOO..\nOOXO..\nOOXX..\nO.XOOO\n.X.O.O\nX.OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX.O.\n..OO..\nXOOX..\nOOOXXX\n.OXXXX\n..XXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "....OX\n...OOO\n.OXXO.\nOXOOOX\nX.OXOX\n.OOXOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\nO.OO.X\nOOOOXX\nOXOXOX\n..XO..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.X..\n.X.X.O\nOXOOO.\nOXOO..\nOOOOOO\nOOXO..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO.X\nXX.XXO\nXOOXXO\n..OX.O\n.O.XOO\nO..X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOO.\nXXXOOX\nXOXOOO\nXXXOO.\nOX.O..\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nOOXXOX\nOOOXXX\nO.OXX.\nO..O..\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOOO\n.OOOOO\nXXOOOO\nXXXXOO\nX.....\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nX.XOOO\nXOXOX.\n.XOOX.\nOOOOX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOOO\nXXOO..\nOOOXO.\nOOOOOO\n..X.O.\n....XO",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nXXXXXO\nOOOXO.\n.OXX.O\nX.OXXX\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..X..O\n..X.O.\nOOOO..\nXOXOOX\nXXXXOX\nXXXO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\nO..X..\nXOXOO.\n.XOOXX\nXOOXXX\n.O.XXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\nX..XOO\n.XXOXO\n..OXXO\n.OOOOO\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXX.\n..X...\n.OOXOO\nOOOOOO\n.XOXOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nO.XO..\nOOXOOO\nO.XOX.\n.XOOO.\nXOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XX..\nOO.X..\nOOOXXO\nOOOXXX\n.XXOX.\n..XXO.",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nOO.OX.\nOOOXO.\nOOOOOO\nOOOOO.\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XXO.\nOOOOOO\nOOOX..\nOOOOOO\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X..OOO\n.XXXOO\nOOOOX.\nXXXOXO\n.O.XXO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "XX.OX.\nX.OOOX\nXOXOOX\n.XXXOX\n..OOO.\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "XO....\n.XO...\nXOXOOX\n.OOOO.\n.OOOXO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\n.O.OO.\nXOOOXX\nXOXXXX\nOOXXXX\n...OO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nXXO.XO\nXXXOX.\nXXXOO.\nXXOOOO\n..OOX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n....XO\nXOOOOO\nXXXXXO\nX.X.XO\n.X.OOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOOO.\nXOXOOX\nOOOXO.\n..XOX.\n.OOXOX\n.O..O.",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\nO.OOXO\nOOXOXO\nOXOXOO\nX.OOOO\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O...\n.XOX..\nOOXOOO\nOOOOO.\nXXOOOX\nX..O.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\nXXOXXX\nXXXO..\nXXXXO.\n..XXX.\n..XX.X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.XO.\nXOOXX.\nXOOO.X\nXOXOOO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXX.\n.XXX..\n.OXOOO\nOOOXOO\n..XO.O\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOOO\nO.OO..\nOOOXXO\nOOOXOX\n..XX..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n..OOO.\nOOOOO.\nOOXOOX\nO.OOO.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "XOOOO.\nXOO.O.\nXOOXOO\n..OOO.\n.XOOXX\nX.O...",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\n.XXO..\nXXXOOO\nOXXXOX\n.OXO..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOOO\n..O.O.\nXXOOXO\n..OXX.\n.OXXX.\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n..XX.O\nX.XXOO\n.XXO.O\n.XOXOO\nXOXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\nXXOXX.\nXXXO.X\nXXXXO.\n..OOOO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOXO\n..OX.O\n.OXXOO\nOOOO.O\n..OX..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\nOOX...\nOXOX.X\nOXXOXO\n.XOXX.\nXXXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\n..OXO.\n..OOXX\n.OOOOX\n..OXOX\n.OOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\nO.OOXX\n.XOXOX\nX.OOOX\n...OOX\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nXXXXXO\nXOXOOX\n.OOOO.\n.O....\nXO....",
+  "black_to_move": false
+ },
+ {
+  "board": "X..X.X\n.XOOOO\nXXOXOX\nXOOOO.\n.XOOX.\n..X..X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nX.X...\nXXOXOO\nXOOOXO\nX.OX.O\nXXXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOOO\n.XOO..\nO.XXO.\nOXOOOO\nO.O.O.\nOOOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XOO.\nXXOXOO\n.OOOO.\nOOXXOO\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XXXX\n..XXXO\nOOOXOX\nOOXOXX\nOOOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOX.X\nOOOOX.\nOOXX..\nOOOXOO\n...OOO\n....OO",
+  "black_to_move": false
+ },
+ {
+  "board": ".....X\n.XOOOO\nXXOXOO\n.OOOOO\n.XOOX.\nX.X.OX",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\nO..XX.\nOOXXX.\nOXOOXO\nOOXXXX\nO..OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\nXO..XO\nXOOOXO\nXOXXX.\n.OOOXX\n.O.XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n.OOO..\nOOOOX.\nOOOOOX\nO.OOOO\nO.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nX.OO..\nXXXOOX\nXXXXXO\n..XXO.\n..OXOO",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n..OOOX\n..OOOX\nXOOOOX\nXX..O.\nX.X...",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX.O.\nOXOO..\nX.XO..\nXXOOO.\nXXXXX.\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX.X\nOOOOOO\n.XOOO.\nX.OOO.\n.OOOO.\n.X.XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..O.OX\n.XOOO.\nXXXXOX\nO.OOOX\n...OOX\n..XOOX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOO.\n.OXOX.\nOOOX..\nOOXXOO\nOOO.X.\n.OO..X",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.X..\n.OXXO.\n.OOXOO\n.OOOOX\n.OOOOX\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOO..\nOXOOXX\nOOOX..\nO.OOO.\nOOOOO.\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n.XX.XO\n.XXXXO\nXXXOOO\nXXOOX.\nX.X...",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOX.\n.OOXX.\nOOOOXO\nXXXXXX\n.XXXX.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nX.O.OX\nXOXOOO\nXXXXOO\n..OXOO\n...O.O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOO.\n.OOOO.\nOOOOOX\n.OOOXO\nO..XO.\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nOOOX.O\nOOXXO.\nOOXOO.\n.O.XOX\n.O.OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OX..\nXXOO..\nXXOO..\nXOOXOX\nO.OO.X\n.OOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\nOOOXOX\nOOXO.O\nOOOO..\nOOOOX.\nOO.O..",
+  "black_to_move": false
+ },
+ {
+  "board": "O..OOO\n.O.O..\n.XOOO.\n.XXO.O\nOXXXOO\nOX.OXX",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXXXX\nXXOOOO\n.XOOOX\n.XXOO.\nOXO...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n.X.XOO\n.XXOOO\nOOXOOO\nOXOOOO\nO..OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XX..X.\nXXXOX.\nXXOOOO\nXOOOO.\n..OXOO\n..O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOO.\nOXXXXX\n.OXOX.\nXXOXO.\n.OOOO.\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.OXXX.\nOXXOXO\nXOXOX.\n.OOOXX\n.OOO.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.O..\nXO.O..\nOXXOXO\nOXXOOO\nOO.OOO\nOX.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nXXOO..\nOOOOO.\nXOXOOO\nXOOO..\nXOX...",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nXXOO.X\nXXOOXO\nXOOX..\nOX.O..\n.XOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\n..XXX.\nOOOOOO\nOOXXXO\nO..X.O\nOXXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XO.O\nOXOX.O\nXOOXXO\n..OXXX\n..OXX.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\nO.OX..\nOOOXOO\nOOXOOO\n.XOO..\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOOX\n..O.O.\nXOXXO.\nXOXXOX\nXOO..X\nXOO..X",
+  "black_to_move": false
+ },
+ {
+  "board": "XX.XXX\n.XXX..\n..XXOO\nOOXOOO\nO.O.OO\nO..OO.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nOOXO..\nOOXOOO\nXOOO..\n..OO..\n.OXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X..X.X\nOXXXX.\nXOXXX.\nXXOXX.\n.O.XX.\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X..X\nOOOO.X\nOOOOXX\nOOOOXX\n..XO.X\n..X.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXOO.\nXXOO.X\nXXXXX.\nOXOXX.\n.XXOX.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nXXXOO.\nXXXOOX\n.OOOO.\nOOX.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.X..\n.OOX..\n.OOO.X\nXXOOOX\n.X.X.X\n.XXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\nX..OOO\nXXOOOO\n.XOOO.\nXXOOO.\n.XOOX.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\n.OOOOO\nO.OXOO\nOOXOX.\nO.O...\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.O...\nXOOO.X\n.XXXXX\nOOOOXO\n.OO.O.\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\nXX.O..\nXOXO.O\nXOOXOX\n.XXOOX\nX..OOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n..OOOO\nXOOOOO\nX.OOX.\nXOO...\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOX..\nXOOXO.\nOOOOO.\nOOOXOX\nOOOOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..XO..\nOXXO..\nXXXOOO\n.XOOOO\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOO..\nOOO...\n.OOX.X\nXOOXOX\n...OXX\n.OOOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OO..\nOOOXXX\nXOOXXX\n.XOO.X\nOXXO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OOOO\n.X.O..\n.OOOO.\nXXOXX.\nX.XO..\nXXXXO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXXO\n...XXO\nOOOOXO\n..XXOO\n..XXO.\n..OOXO",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XXX.X\n.XXXOO\n.XXOX.\nOOOXXX\n.OOXO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nXOOOX.\n.OXOX.\nOOXXXX\nXOXX..\n.OO...",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n.OOOO.\n.OOOOO\nXOOXOO\nXOOX.X\nX..X..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n..OOOO\nXOXXOO\nOXXOOX\n..OOX.\n..OO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.OO.\nXXOXOX\n.OOOOO\nO.XXOX\n.XXOO.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..XO..\n.XOX..\nOOOOXO\nOOOOOX\n.XOO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOX..\nOOX...\nOOXO..\nOOOOO.\n.OXXX.\nO.XX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XXO...\nXOX...\nXOOOO.\nXOXO..\nOOOXO.\nXO..XO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\n.OOOX.\nOOXO.O\nOOXXOO\nOXOO.O\nX.O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOOOOOO\nOOXOOX\nOXOXOX\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\nX..O..\nOXOX..\n.OXOOO\nOXOOOO\n.X.OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX.O...\nXXOOXX\nX.OOO.\n.OXOX.\nOXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "....OX\n...OXX\nO.OXOX\nOOXOXX\nOOOOOO\n..X.X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\n..OX.O\n..XXO.\nXXOOOX\nX.OXXO\nX...XO",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\nOOOXXX\n.OOO..\n.XOXOO\nOOXXO.\n..OXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n..OOOX\n..OOOX\n.OOOXO\n..OXXO\n...OXO",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXOO\n.OXXO.\n.XXOXX\n..OXXX\n.OOXXX\nOO....",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.O..\n.OOOX.\n.OXXX.\nXOOOX.\n.O.X..\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\nOOX..X\n.OXXXX\nOOOOOX\nOXXOOX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX.XO..\nXXXXOO\nXOXOOO\n..OX.O\n.OXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X.X\nOOXXX.\n.XOXXX\nXXXOXX\nXX.O.X\nX..O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOOO\nXOXOXO\n.XOOOO\nXOOOOO\n..O.X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...OO.\nXO.OOX\nXXOOXX\nX.OO.O\n.O.OOO\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXXX\n..XO..\nOXOXXX\nXOXOXO\n..OOO.\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n...OX.\nOOOOOX\nOOOOOO\n.OOX..\nO.XO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XX.\n..O.X.\nOOOOOO\n..XOO.\n..OOXX\nXXXOXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n.OO.XO\n.XOOXO\n..XOOO\nOXOOOO\nX.O.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.OOO\n.XOOXX\n..XO..\nXXXXX.\nO.XXX.\n..XX.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXXX.\nOXOXXO\nXXXOX.\n..OOO.\n.XOOXO\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XOO\n..XXXO\nOOOOOO\nXOOXOO\n.XO...\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "O.X...\n.OXO..\nXOOXXX\n.OXXX.\nOOXXXO\nO..X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "OO.O..\nOOOOOO\nOOOXO.\nOXOOX.\n.OO.OX\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n..XO..\nXXXXX.\nXXOXXO\nX.XXX.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXO.\n..XO..\nOXOXXX\nOOXXXX\nO.OX.X\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.XXOO.\nOXXOOX\nX.OXOO\n..OXX.\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "XOXX..\nOOX.X.\nOOXX..\nX.OXXO\n.XXO.O\n..X.OO",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n..OX.O\nXOXXOO\nOOOOOO\n..OX..\n.OXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\nX..O.O\nOXOXOO\n..XO.O\n..OXOO\nXXXX.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXO.\n..XO..\nOOOO.X\nOOOOOO\nO.OX..\nOOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXO..\n.XOO..\n.OXOXO\n..OOOX\n..OOXX\n..OOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOX.\n.OOO..\nOOOO..\n..OOOO\nXOX.O.\nOOO..O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXX.\n.XOX..\nOXOOX.\n.XOOOX\nOXXO..\n.X..O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O..O\nXO..O.\nXXXOOO\nX.OXOO\n.OOOO.\n.X.OOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO.X\nXOOOX.\n.XXOX.\n.OXXO.\nO.OOOO\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOOOO\nXXOOX.\nOOXOOO\n..OOOO\n.O..X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..OOO.\nOOOOOX\n.OXXX.\nXXOOXX\n.OOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\nX.X.X.\nOXOOOO\nO.XOO.\nOXXXO.\n.OX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".....O\n.OXXXX\nOOOOXX\n..OOXX\n.OXXO.\nO.O.XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nO.OX..\nOOOXXO\nOOOOOX\n..OOX.\n..XOXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nO.OO.X\nOOOOXX\nOXOXOX\nOXXO..\nOXO...",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXO..\n.XXXO.\n.XOO.O\nXXXOOO\n.X.O.O\nX.XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "OXXXX.\nOOOX.X\n.OOXX.\nO.OOOO\n..OOO.\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O.X.\n.OXOXX\nO.XXOO\nXOOOOO\n.XOXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\n.XOO..\nOXXO.X\n.XOOXX\nXXOO.X\nOXOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\nXXX..X\nXXXOOO\n..OXOX\n.OOOXX\n..X..X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXO....\nXXOOOO\nXOXOO.\nXXXXOX\nX.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nX.X...\nXXXXXX\nXXXXXO\n..X.OO\n..XOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.OO.OX\n.OOOOX\nOOOXO.\nOOXXO.\nO.O...",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXO.\n.XXOO.\nX.OXOX\nOOOOOO\n.OOOO.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\nXXXO.X\nXXOOX.\nXXOXO.\n.X.O.O\n.X.XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\n..XOXX\nXOXXO.\nOXXO.O\n.XOO..\nX.OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n.OXXXX\n..OXXX\nOOOOXX\n...O.X\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XO.\nXOOO..\n.OOO..\nOOOXXX\n.O.XX.\nO.XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OOOO\nXXOO..\nXXXXXX\nXXOO.O\n..XO..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nOOXOO.\nXOOOOO\n.OOO..\n..OOX.\n.OXO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XOOO\n.XOOO.\n.OOOOX\nXXOOXO\n...XX.\n...X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\nO.XXXX\nOOOOO.\nOOOOOO\n..OX..\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "OX.X.X\nOOOXX.\nOOXXOX\nO.XXXX\n....O.\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOO.X\nXXO.X.\nXXOX..\nXXOXXX\n..O.OX\n....OX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O.X\nXXOOX.\n.XXXO.\nOXOOOO\n.O.OX.\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOOXXX.\nOXXXXX\nOXXO..\nOOOOX.\nXO.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\nOOX..O\nOOOXOX\nOOXO..\nXO.X..\n.OXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OO..\n..OOO.\nXXXOO.\nXXOOOX\nX..O.X\nXOOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\nO.O..X\nOOOXXX\nOXOXXX\n.XX...\nOOOX..",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n..OX..\nXXXOOX\nXXOOXO\nX..XOO\n..XO.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\nOO.X.X\nOXOXXX\nOOOOOX\nOXXO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\nO.XXX.\n.OOXOO\n..XOOO\n.X.OOX\nX..OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXO\n..X.X.\nOXOOX.\nOXOOXO\nOOX..O\nO.X..O",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\n...XXX\nOOOOOX\n.OXOXX\n.XOXXX\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\nX.OO..\nXOOOOX\nXXOOX.\nXOOOO.\nX.X.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OX..\nXXOO..\nXOXOXX\nXOOOXX\n.O.OO.\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX..X\nOOOXX.\nXOXXXO\n..OXXO\n..XOXO\n..X.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\n..OOO.\n.OOOXX\n..OOOX\n.OXOOO\n.XXXXO",
+  "black_to_move": true
+ },
+ {
+  "board": "..XX..\nO.XX..\n.OXX..\nXOOOOO\n.OOXO.\nXOOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OXXX\n.OOOX.\n.OOXOX\nO.XOX.\n...XX.\n..XO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.X....\nXOOO.O\nXXXOOO\n.OXOOO\nXXXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..O..O\n.X.O.O\nOXXXOO\nOOOOOO\n.XXX..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\n.XOX..\nXOOOOO\nOXOXOX\n..XO..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n.OOOOO\n.OXOO.\n.XXXXX\n.OOO..\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\nO..XXX\nOOXXXX\n.OOXX.\nOOOOX.\n.O.XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\nOXXX.O\n.OOOOO\nXXXXOX\n.XX.O.\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\n..XXOX\nOXXOXX\nO.OXO.\nOOX...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOO.\nOXXXX.\nOXOX..\nOOXO..\nOO.OO.\n.O.O..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X.X.\n.XOXOO\nXOOOOX\nOOOOOX\nX..XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXXX\n.O.X..\n.XXXX.\nOOOOO.\nO.OO..\nOOOO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".O..O.\nXOOO..\nXXXOXO\n.XXOOO\nX.XX.O\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X..\n.O.X.O\nOOOOO.\nXOXO..\nXXOOOO\n.OXO..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O.O\n..XOOX\nXXXOXX\n..XOOO\nXOXOO.\nO..O..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOO.\nXXXXO.\nXOXO.O\nXXXOO.\nOX.O..\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX.O.\n.XOOO.\nX.XO..\nXOOXX.\nX.O.XX\nX.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.XX.\nOOOOXO\n.OXXXX\n..OOXO\n.OOXX.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\n..OX..\n.OXO..\nXXXXOX\nXXOOOO\n.OX..X",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXO..\nXXO...\nXXOX..\nX.OXX.\n.XOOO.\nX.OO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OXXO.\nXXOX.X\nXXOOXX\nXOXX.X\nO.X...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n.X.OO.\nXXXXO.\nOOOOOO\nOO..X.\nOOO.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\nO..X..\nXOXO..\n.XOXXX\nXOOOXX\n.O..OX",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXXO\n.OOOOO\n.XOXXO\n..OOOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O..O\nXXXXO.\nXXXOX.\nXXXXO.\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "OOX...\nOOOO..\nO.OOOO\nO.XOXO\n..O.XO\n.O.X.O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nXO.OX.\nOOOXO.\n.OOOOO\n.OOOO.\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.X..\n.OOOOO\n.XOXOO\n.XXOX.\n..OXX.\n..O.XO",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n..OO..\n.OOOOO\n.XOOOO\n..OOOO\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\nXO.OOO\n.XOO..\n.OXOXX\nXXOOX.\n..XOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n..OOXO\n..XXXO\n.XXXOX\n..XOOX\n...XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n.O..X.\n..OXOX\nOOOOO.\n.OXOO.\nXXXXO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOX.\nOOOOOO\nOOXOO.\n..XO..\n.OXOOO\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXXO\n..XXX.\n.OOOXO\n..XOXX\n..XXX.\n..XXXO",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXXX\nOXOXOO\n.OXXXO\nOXXXX.\n..X.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nO..O.X\nOOOOXX\nOOOOOX\n.XXO..\nX.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...XX.\nO..XXO\nOOOXOO\nO.XO.X\n.X.XXX\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.XO.OX\n.OXOOX\n..OXOX\nXOXXXX\nO.X.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "XO.X..\n.XOO.X\n.OOOXO\n.OOOO.\nXXXX..\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.OXO\n.OOXOO\n.XXO.O\n.XOXX.\n.O.O.X\nOX....",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\nO.OOOO\nOOXXOO\nOXOOOO\nX.OO..\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOO.O\n.OOOOO\n.XOX.O\nXXOOO.\nXX.O.X\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "..OO.X\nO.OOOX\nOOXXXO\nOOOX..\n..XX..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\nOOOXXO\nOOOXOX\n..OOO.\n..OOO.\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\nXOOO..\nXOXXO.\nXOOOOO\nXOXX..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOX\n.XXXO.\n..XOOO\n.XXXOO\n..XXOX\n..X.OO",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n...X.O\nX.XXXO\nXXOOOO\nX.X.OO\n.OOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\nXOX.O.\nXOOOXX\n..XOO.\nXXXOO.\n..X.OX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXXO\nOXXXO.\nOOOOX.\nOXOXXX\n.O....\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..OX..\nXOOXOO\nOOOXO.\n..XO..\nXXXXO.",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOXO\n..OX.O\n.OXXOO\n.XXO.O\n..OX..\n.OOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\n.OOO..\n.XOOOX\n..XOXO\n..XXOO\n..XXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "X..OO.\nOOOOX.\n..OO.X\nXOXXX.\nO.XX.O\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.XOO\n.OXO.O\n.XOOXO\n..XOO.\n..XX..\nOOO.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXXO.\n.XXX..\nXXXX..\n..XXXX\nOOO.X.\n.OX..X",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\nO.XXO.\n.XXXOX\nX.OOOX\n...OOX\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\n.XXX.X\nX.XX.X\nXXXXOX\nXOOO..\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XXXX\n..XO..\nOOOXXX\nOOXXXX\nOOOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOO.\n..XO.O\n.XXXXX\nXXXOXX\nOOOOO.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOOO.\n.OOOO.\n.OOXXX\nOOOOO.\nO.O.X.\nO.O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XX.O\nOOXXOO\nXOXOXO\nXOOX..\nXOX...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX..\n.OX.X.\n..OOXO\n.OXOXO\n.OOXXO\n.OX.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\nOOXO.X\nOOOOOO\nOOXX..\nXXXXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX.O.\nOOOO..\nX.OO..\nXXOO..\nXXXO..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.XOXO.\n.OOOOO\nOOOOO.\n..OOXX\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..O..X\n.XOOX.\n.OOOOX\nO.OOXX\n...OXX\n..XOOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO.X\n..OXO.\nXXOOXO\nXXOXOO\n..OX.O\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.O.\n.XOOOO\nX.OOOX\nOXOOO.\n.OXOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n.OOXO.\n.OOOOO\n.OOOOX\n.OOXOX\n...XOO",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOO..\nOXOOXX\nOOOO..\nO.OOO.\nO.XOO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX..\nO.O...\nOOOOOO\nOOOOO.\n..O.OO\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nX.O..X\nOOXOXO\n.OXXOO\n..OXOO\n...O.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.OX.\nOXXX..\n.XXX..\nXXOOOO\n.O.OO.\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n.XXO.X\nOXXOOO\nXXOX.X\nXXO.X.\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nO.X.X.\nOOXX.O\nOOOXOO\nO.XOOO\n.X.OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OXXX\nXOOOX.\n.XOOOX\n.XXOO.\nOXO...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n.X.XOO\n.XXOOO\nOOOXOO\nOXX.XO\nO...X.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nXXOX..\nXXOXX.\n.XOXOX\n..OX.X\n...X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n..X...\n.OOXOO\n..OOOO\n.OOOOO\nOOOO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.O.O\n.X.XOO\n.XXOOO\nOXOO..\n.O.O..\nO..OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XO..\nXXXOOX\nOOXOXO\n..OOO.\n.OOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "XO.O.O\nXXXOO.\nXXOOXO\nX.OOOO\n....X.\n....OX",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXX..\nOXXX..\nOXOX..\nOOOOO.\nOXO...\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XOOX.\nOOOX..\nOOOXX.\nO.OX..\n..OOXX\n.O.O.O",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\n.XX..O\nO.XXO.\nXOXOOX\n..X.OX\n.OOOOX",
+  "black_to_move": false
+ },
+ {
+  "board": "X...X.\n.XXX..\n..XO.O\nXXXOXO\n..XO.O\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".OXXXX\n.O.O.X\nXXOOXO\n.OOOO.\n...OO.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X..O\nOXXX.O\nXOOXXO\n..OXO.\n..OXO.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\nXX.O.O\nXOXOOO\nXOOO.O\nXOOX..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X..O\n..X.O.\n.OOOOO\nXOOXO.\n.O.OOX\nXO.XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXXXX\n.XXXX.\n.XXX..\n.XXXO.\n..XOO.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO..O\n.OXOO.\nOOOOOX\n..XOOX\n..OXOX\n..O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.XXX\n..OOO.\n.XXOXX\n.OOOXO\n...XX.\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O..O.O\nOXXXO.\nOOOOOO\nOOXOOX\n...O..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...X.X\n..XXX.\n.XXXOO\n..XXXO\n.XOXOX\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n..XOX.\n..XOXX\nOOOOOO\nOOOOX.\nOX....",
+  "black_to_move": true
+ },
+ {
+  "board": ".....X\n....X.\nXXXX.O\nOXXXOO\n.OXOXO\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\nXXXO..\nXXOOO.\n.OOOO.\nOOX.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXOX.\nOXOO..\nOOXO..\nOOOOO.\n.O..O.\n.O..O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOO.O\n.XXOXX\nXOXXOO\nO.XXXO\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXX.\n..XXOO\nO.XXOO\nOOXOX.\nO.O...\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X..O..\n.X.O..\nXXXO..\nXXXOOO\n.O.OO.\nXXXOX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XO.X..\nXOOX..\nXOOO..\nX.OXXX\n.X.O.X\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n...O.O\nOOXXXO\n.XXOXO\n...OXO\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OOOO\n.X.O..\n.OOOO.\n.OXXX.\nO.XX..\nXXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n.OOOOX\n..OOOX\n..OOOX\nXXX.OX\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX..\n..XO.O\nOOXXOO\nXOXOXO\n..OX..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XO..X\n.XOXOO\n.XXOX.\n.XOXXX\n.OOXO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O..X\nXXXXX.\nXXOOOO\nXXO.O.\nO.O.OX",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nX..OO.\nOXXOOX\n.XOOOO\n.OXX..\nOXXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\n..XO..\nXOOOO.\n.OXOX.\n.OO...\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nXXXO.X\nXXOXOX\nXOXO.X\nO.O.O.\n.O...O",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXX.\n.XOX..\nXOOOOO\nXOOO..\n.OO...\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n.X.XX.\n.OOOXO\n..OOOO\nOOOOOO\n..O.X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXO.\nX.XOO.\nXOOOO.\nXOOOO.\n.O.O..\n.O.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOXXX.O\nOOXXOX\nOXXXX.\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OO.O\n.OOOO.\nOOOOO.\nOOOOXO\n.XO.XX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n...O..\nOOOOOO\n..OXXX\n.OXO..\n.XXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "O.X...\nOOO...\nOOOXXX\nOXXO..\n.O.XO.\n..OOXO",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..XX..\n..XX..\n.XOXXO\nX.XO.O\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".O..O.\n..OXXX\n.XXOXX\nXXXXOX\n..OOO.\n..O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n.OOO..\n.XOXXX\nXXXOXX\n..OXX.\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n...OOX\nO.OXOX\nOOXOXX\nOOOXX.\n..X.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\n.O.OOO\n..OOXO\n.XOOX.\nXXXXO.\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "OXOO..\n.XO...\nOOOXXX\nOOOX..\nO.OO..\n.XOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\nOX.XXX\n.OXX..\n.XOOOO\nOOOOO.\n..O.OX",
+  "black_to_move": true
+ },
+ {
+  "board": "O..XO.\n.OOOOX\n.OOOO.\nOOOXXX\n.X.XXX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\nOOOOOO\n.XXOXO\n.XXXX.\n.X.O..\nX...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n.X.XX.\nOOOOOO\nOOOXOO\n...XXO\n...XX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OX..X.\nOO.XXX\n.OOOXO\n..OXX.\n.OXXXX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\nO.XXO.\n.XXOXX\nXXOOXX\nXX.O.X\nX..O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOO.\n.O.O..\nXOOXXX\n.OOX..\n.OOOO.\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n...XX.\nOOOOXX\nOOOOX.\n.OOO..\nO..O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n....OX\nO.OOOX\nOOOOOX\nO.X.OX\n...XO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XOO\n..OXXO\n..OXOO\nXXOXOO\n.XO...\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OO..\nXXXOOX\nXXOOXO\n..OOX.\n...XX.\n...XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n.XXOOO\n.XXXO.\n..OOOX\n..OOXX\n...OXX",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX.O\n.XOXO.\n..OOX.\nOOOXX.\nOO....\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "O.OX..\n.OO...\nOOOOO.\nXOXXX.\n.XOX..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..XOO.\nOXOOOX\nX.OXOO\n..OXX.\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.....\nXXXX.O\nOXOXOX\nOOOOXX\nOXO..X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\nXXOOOO\n..OOO.\nXXXXOO\n.XO.O.\n..O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOO..X\nOOO.X.\nOOXOX.\nOOOXO.\n..XXXX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.OO...\nO.OO.O\nXXXXOX\n.XXXO.\nOOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O..O\nXO..O.\nOXXOOO\n..XXOO\n..XOO.\n.X.OOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO.X\nXOOOX.\n..OOX.\n.OXXX.\nO.OOX.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "OX.OOO\nOOOOO.\nOOOXOO\n.OXXX.\n.O....\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "OXXXXX\nO.XXX.\nOOXXO.\n..XX..\n.OOO..\n..X.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\nX.OOX.\nXOXXXX\nXOOO..\n.O.O..\nOOX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.O...\n.OOO.O\nO.OO.O\nOOOOXO\nO.OX..\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XXO.\n.OXO..\nX.OX..\nXOXOX.\nX.X.O.\nXXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "...XO.\n.O.OX.\nXXXXOX\n.XXO.O\n.XXO..\nXXXO..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nX..XOO\nOXOXOO\n..OXOO\n.OXX..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n..XO..\nOOOOXX\nXOOXXO\n..OOX.\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..OO.X\nXXOOXX\nOOOOOX\nOOOO..\nO.O...",
+  "black_to_move": true
+ },
+ {
+  "board": "XOX.X.\nXOOXX.\nXOOOOO\n.OXO..\n.XOO..\nX.....",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n...O.O\nOOXOOO\nOOXO.O\nXXOO..\nX..XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXO..\n..OOX.\n.OOO..\nXOXOXX\n.X.O.O\nX.XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\n.XO...\n.OOX..\n.OOOOO\nXXXXOO\nX..OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX.O\n..XOX.\nOOXOOX\nOOXOOO\n..XO..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n.XXO..\nOXXO.X\n.XOOXX\nXOOO.X\nO.OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXO....\nXXOX.O\nXOXOO.\nXOOOO.\nX.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nX.X...\nXXXXO.\nXXXXX.\n..X.XX\n..XOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.O..\nXO.OOO\n.XOXOX\nXOXO..\nO.XOO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n..OOXX\nXOXXO.\nOXXO.O\n.XOO..\nX.OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X..X\nOXXOXX\nOXXXOX\nO.XO.X\nO.XOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOO..\nXXXO..\nXXOOXO\nXXOO.O\n...O.O\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".....X\n.O.OXX\n.OOXXX\n.OXOXX\nOOO.OX\nX...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.XO.\nXOXX..\n.OOXOO\nXOXXX.\n.OXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\nOOXOO.\nXXXOOO\n..OO..\n..OOX.\n.O.O.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OXXXX\n..XXXX\n..XOXO\n..XXOO\n...O.O\n..OX.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXO.\n..OXXX\nOOOOOX\nXXXXOX\n....O.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..X.O.\n..XX..\nO.OOX.\nOOXXXX\nOXX.X.\n.XXX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.XOXX.\nOXOX.X\n.OOOX.\nOO.XX.\nO..XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\n....X.\nOOOOOO\n..XOO.\n.XOOOO\n.OOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.O.O.\nXOXO..\n.XOXX.\n..XOXX\n..XXXX\n.X..XX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OO.O\nOXOXOO\nO.XXOO\nO.OX..\n.XXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "O.O...\nXOO...\n..OOX.\nXXXOXX\n..XXXX\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XOX\nXXXOX.\nXXOX..\n.XOXO.\n.OOO..\n.OO...",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.X..\nOXOOO.\nXXOX..\n.XOXOO\n.XOOX.\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXO.\nX.XO..\nOXOO..\n.OXOO.\nX.OOOO\n.O...O",
+  "black_to_move": true
+ },
+ {
+  "board": "XX.O..\nXXO...\nXXOOO.\nXXOO..\n.XOO..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OOOX\n.XXOO.\nO.OXO.\nXOOXOX\n..O.X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.XO\n..O.X.\nOXOOX.\nOXOOXO\nOXX..O\n..X..O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nXOOO..\nXOOOXX\nXOOXXX\n.O.XO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\nXXOX..\nXXOXXX\nOXOX..\n..OO..\n..OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XO..\n.XO...\nOOOOXX\nXXXOXX\n...X.X\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\nX..O..\nXXOOO.\nXXOOX.\nXOOOO.\nO..OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\n..OOO.\n.OOOXX\n..OOO.\n.OXOOO\n.XXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOXX.\nXOXX.O\n.OXXO.\n.OXOO.\n.OOOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOOO\n...O.O\nXXXOOO\n..XOOO\n...O..\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.X\n.XOXXX\n.XOXXX\n.XOOXX\n..O.XO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.X.O..\nOOOOOO\nOOOXX.\nOO.OXO\nO....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..X...\nXOOOOO\nOXOO.X\n..XOO.\n.XXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO...\n.OOO..\n..OO.O\nOOOOOX\n.XOO..\n.XOOX.",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nXXXO..\n..OO.O\nOOOOOX\n...OX.\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\nOXX..O\n.OXOO.\nXXXXOX\n.XX.O.\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\nOO.X..\nOXXX..\nOXXXOO\n.OXX.O\nO..X.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X..\n.O.X..\nOOOX..\nOOOXXX\n.X.OO.\nOOO.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...XO.\n...X.O\nXXOOOO\n.OOXOO\n...XOO\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOOX\n...OOX\nXXXXOX\n..OXO.\n...OO.\n...XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nX.O...\nOOOOOO\nO.OXO.\n.OXO..\nOXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X..O\n.OX.O.\n..OOXX\n.XOOXX\nX.O.OX\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nO..XX.\nXOOOXO\n.OOXXX\n.OOO..\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\n.OXXO.\n.XOXO.\nXOOOOO\nOOOO..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O.X\nXO.OX.\nXOOXXX\n..OO.O\n.X.OOO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\nOOOOO.\nOXOOO.\nOOOOO.\n..O.O.\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\n...O..\n.OOOO.\n.XOXXO\n.O.OXX\nO.XOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n.OOO.O\n.OOOXO\n.OOXXO\nXXXXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n...X.O\nX.XOOO\nOOOOOX\n..O...\nXXXO..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nXXXX.O\n..XXO.\n.XXX.O\nX.OXO.\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nXOOO.X\nXXOOXO\nXOOOO.\nXOOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOOX\n..OOO.\n.XOX.O\nOOOXXX\n..OX..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..XX.X\n.OXXX.\n.OXXX.\nXOXXOX\n.OX.OO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O..O\nXXXXO.\nOXXOX.\n.OOXX.\nOOOXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O...\nXO....\nXOXOOO\nXOOX..\n.X.OX.\n..XXOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..O...\n.OOOOO\nOOOXO.\n.XOXXX\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O..\nOOOOO.\nOOXX.O\nOOXXOO\nO.X..O\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nO.O...\nOOOOOO\nO.XX..\n.XXXO.\nX.XXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.OO...\nO.OOOO\nOOOOO.\nO.O.O.\nO.XXXO",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OX..\nX.X...\nXOOOO.\nXXOOOX\n..O.O.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nO.OO.X\n.OOOXO\nOOOOO.\n.OOOOO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XXO.\nOXXXX.\nOOOX..\nOOOOX.\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\n.OXXXO\n.XXXX.\nXXXOOO\n.O.OOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n..OOOO\n..XO..\n.XXXXX\n..XOOX\n...XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..O.X.\n.XOX..\nXXOXO.\n.XOX..\nO.OXX.\n.OOX.X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\nXOX.X.\n.OOOO.\nXOXO..\n.XOX..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.O.X.\nOOXXOO\nOOOOO.\n..OO..\n.O.OOO\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\nXXOOO.\n.OOXOX\n.OOOO.\n.O.X..\nO...X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n..O...\nXXXO.X\n.OOOO.\n.OOOXO\n.OOOXX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X..O\nOOOX.O\nOOOOXO\nOO.X..\nO.XXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "XO..O.\n.X.OOO\n.OXXOX\n..XOO.\n.XOOOO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.OO.\n..X.O.\n.OOXXX\n..OXX.\n..XOOO\n.XO.OO",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n..XOXX\n.XOXXX\n.OOOOO\n.OO.O.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\nO.OOOO\nOOXXXX\nOOOOX.\n..OO..\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXO..\n.XXO..\nXXXOX.\nXXXO..\n..XOO.\n...O.O",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\nOOOO..\nOOXXO.\nOOOOOO\n..XX..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\n..X.X.\n.OXXXO\n..XXX.\n..XXX.\n.OOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\n.XOO..\n..XO..\nXOOOO.\nXXXXX.\nXOX...",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nX.O.O.\nXOOOXX\n..OXO.\nXXXOO.\n..X.OX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXX.\nOXXX..\nOOOOO.\nOXXXXX\n.O....\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nO..X.X\nXOXOXX\n..OO.X\n..XOX.\nOOOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X..O\nXOX.O.\nXXOXO.\nXXXOX.\n..OOOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XX..\nO.XXO.\nXXXOOX\n..O.O.\nOOOOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\nXXOOX.\nXOXO.X\nX.OOO.\n....X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOO.O\n..OO.O\n.OXXOO\n.XXX.O\n..XX..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\nX..OXO\n.XOXOX\n.OXXX.\n..OOX.\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\nX.OX..\nOOOXOO\nOOXO..\n..OX..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\n.OO...\n.XOXXX\n..XOXO\n..XXOO\n...OXO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO.X.\n.OOX..\nOXOOOO\n.XOOO.\n.OOO.X",
+  "black_to_move": false
+ },
+ {
+  "board": "X..OO.\n.XXOX.\n..OO.X\nXOXXX.\nO.OX.O\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\n.XOX..\nOOOOO.\nXXXXO.\nX.X.O.\nX.X...",
+  "black_to_move": false
+ },
+ {
+  "board": "XOOO..\nX.O...\nXXOOOO\nX.XOO.\n.X.O..\nO.XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XXXX\n..XO..\n.XOXXX\nXOOOO.\nOOOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOO.\n..XO.O\n.XOOO.\nXXXOXX\nOXXX..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OOO.\nXXOOOX\n..OOOO\n.XOOO.\nX.X.OX",
+  "black_to_move": false
+ },
+ {
+  "board": "OO.XXX\n.OOOOO\nXXOOOX\nXOOOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOOO\n..OOO.\n.OOX.X\nOOOXOX\nO...XX\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\nXOO...\nOOOOX.\nOOXOO.\n..OXXO\n....XX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OO...\n.XOO..\n.XXXXX\nOOOOXX\nO..XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOO.\nXXXOO.\n..OOO.\nXXOOX.\nOO..OX\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO..O\nOOXXOX\nOOOOX.\n.OOX..\n.O..X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.O.\n.OOO.O\n..OXXX\nOOXOO.\n.OXOOO",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..OOX.\nOOOO..\nOOOXOO\nO.O.X.\n..O..X",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.O..\n.X.O.X\nOOOOOO\n.OOXX.\n.O.XXO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.X.\n..XX..\nOXXXOO\nOXXXOO\nO..O.O\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\n.O....\nOOOOOO\n.XXXXX\n.XXXX.\n...O.X",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nOOOOOX\nOOXO.O\nOOXX..\n.OXXX.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O..\nXOOOOO\nXOOX..\n.OXX..\n.OXXX.\nO....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OXOOO\n.XXXOX\n.OXOXX\n.OOXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OO.O\n.XOOOO\nOOOO.O\n.OOXXX\n..OO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OX..\nO.OXO.\nOXXX..\nOOXXO.\nX..XX.\n..O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".X...O\n.XXXOO\n.XOO.O\nXOOXX.\nOX.X.X\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "OXXX.O\nOOX.O.\nOOOO..\nOOOOX.\n....OX\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nOOOO..\nOOOOOO\nOOOOX.\n...OXO\n...OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nOOX...\n..OXO.\nOOOXOO\n..OOOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\n..XX..\n..OXO.\nOOOXXO\nO..X.O\nOXXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n..OO..\n..XOXX\n.XXXXX\n...XXO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OOX.\nXOOX.X\nO.XOOO\n.XOO..\nXXXO..",
+  "black_to_move": false
+ },
+ {
+  "board": "...OO.\n...OO.\n.OOOOO\n.OOOOO\n.OXOOO\n...X.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X..O\n..X.O.\n.OXO.O\nXOOXO.\n.O.OO.\nXO.XOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nOXXX..\nOOXXOO\nOOOOOO\n...OX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.O.OO\nXXXOOX\n..OOXX\n..OX.O\n.OO...\nO.O...",
+  "black_to_move": false
+ },
+ {
+  "board": "...X.X\n..OXX.\n..OXOO\n..OXX.\n.XOXXX\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O...O.\n.O.O..\nOOOO..\n.OOOXX\n.OOOO.\nXXX..O",
+  "black_to_move": false
+ },
+ {
+  "board": "X..X.X\nOOOOXX\n..XO.X\n..OOX.\n.O.X.O\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.O..\n.XOXXX\nXXOOO.\n.XOOOO\n.XO..O",
+  "black_to_move": true
+ },
+ {
+  "board": "OX...O\n.O..OO\n.XOOXO\n.XXXXO\n..X..O\n.X...O",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\nOOXO..\n.OXOO.\n.OOOO.\n.OX.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..OO.X\n.XXOX.\n..XXOO\n.XXX..\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n.XXOX.\n..XOXO\n..XOOO\n.XXOO.\n...OX.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO.X.\n..XOOO\nO.XXOO\nXOXOX.\n..O...\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n..XOXO\nXOXXOO\nO.XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOOXXO.\nOOXOXX\n.OOXXX\nXO.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\n...XO.\nOOXO.X\nOOOOOO\n...XX.\n...X.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.O..\nOOX...\n.XXX..\nX.OOOO\n...OOX\n.OOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\nOXOO.O\nXXXXOX\n.OXO..\nO.OX..",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\nOXXO..\n.XXXOX\n.OOXOO\nO.OO..\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nO.X...\n.OXXXX\nX.XOX.\n.XOX..\nXOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XO.O.\n..XOOO\n.OXXOO\nO.X.XO\n...XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OO..\n.XOOX.\n.OXOX.\nOXXXXX\n.OOX..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OOOO\nOOOXX.\n..OOXX\nOXOXX.\nX..X..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\n..XO..\nXOOX..\n.OXOX.\n.OO...\nXOOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\n..X...\n.XOXXO\n..XOXO\n.XOOOO\n..OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nOOOO.X\n..OOX.\n.OOO..\nO.XOO.\n.XXX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\n.O.XX.\nOOOOX.\n.OOOOX\nOX..X.\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\n...O..\n.XOX..\n.OOOOO\nOXXOOO\n.X...O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\nOOOOO.\nXOOOO.\n.XXOO.\nXXXOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\nOOOOOO\n.OXO..\nOOXO..\n..XXX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOXXXXX\nX.OO..\n.OOOX.\nO.OOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O..X\n.X..X.\nOXXX..\nOOXX.O\nO.X.O.\nO.XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\nOX.X..\nXOXXX.\n.OOOO.\n.OXXX.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OO..\n.XOXXX\n.OOXXX\n..OXXX\n..OOXO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..OO..\n.XOOO.\nXXXOXX\n..OXX.\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..X.O.\n.OXOO.\n.XXOO.\n..XOOO\n.XOXXX\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.XO.\nX.XO.O\nOXOXOO\n..XO.O\n..XXO.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..X.O.\nOOOOXX\nXXOXX.\n..XO..\n.X.XXX\nX.....",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\n..X...\nOOOX.O\n.XXXX.\n.XXXOX\n..OXOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...XOX\n.OOOO.\n..OXOX\nXXXOOO\n.X....\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.OO..\n.OXXXX\nXXOOXX\nXX.O.X\nX..O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX..X.O\nXXOXOO\nX.OO.O\n.OOX..\nO.X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..XX..\nOXXXXX\nXOXXXO\n..OX..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X.O\n...XO.\nOOOOXX\nOOOOX.\n.OOO..\nO..O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO..X\n..XOOX\n..OOOX\n..OOX.\nOOOXO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\nOOOOXO\n..XOX.\n..XOX.\n.XOOXO\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n..OX..\nOOOO..\n.OOOOO\n.XOO..\nXXXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOXXX..\nOOXX.O\nOXXXO.\nOOOOOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXXO.\n..XO..\nOOOXOX\nX.XXXO\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OO..\nOOOXOX\n..OXOO\n..OXX.\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nO...X.\nOXOOOO\n..XOX.\nOOOXX.\n..O.XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n..OO..\nXOXXXX\nOOOOOO\n..XX..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOOOO\n.XO.OO\nXOXXXO\nO.XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X..XO.\nOOOO..\n..OX.X\nXOXXXO\nX..X..\nX.X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX.O.\n.OXO..\nXOOXXX\n.OXXX.\n.XXX.O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OXX.\n..XOOO\n.XXXOO\n..XOOO\n.XXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.X\n.XOO.X\n.OXXOX\n..OXX.\n..OO..\nXXX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOOOOO.\nOXXOO.\n.XO.XO\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n..OOO.\n.OOOOO\n..OXOO\n...OOO\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\nXXXOXX\nOOOOO.\n..XO..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO.O\nXXXXO.\nOOXOOO\n..OXX.\n.O..X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nX...OO\nOXOOOO\n..OOOO\n.OXX..\nOOX...",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.X.XOO\nOXXXXX\nOOOXX.\nX..OX.\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n..OO.X\n.OXOX.\nOOOXOO\nXOOO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OO.O\nXXO.O.\nXOXOXX\nXOOOO.\n.....O\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n...O..\nOOOXO.\nOOXXOX\nOOOOO.\n...XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX...\n.OXX..\n.OOOOO\nXXXXOO\nX..OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXO...\nXXX.O.\nOXOX..\nOOOOOO\nOO....\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\nX.XXXX\n.XXO..\n..XOX.\n..OXX.\n.O.OOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".....O\n...XO.\nOOXOXO\n.XOXXO\nXO..OO\n.O...O",
+  "black_to_move": true
+ },
+ {
+  "board": ".....O\n..XXO.\n.XOXXO\nX.XOOO\n...OOO\n..O.XO",
+  "black_to_move": true
+ },
+ {
+  "board": "XXX...\nXXOOOO\nXXXOO.\n.XOO..\n.X..O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O.X.\n..OX.X\n..OOOO\nXXOOX.\n.XOXXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n..OX..\nO.XO..\nXXXXOO\n..XXX.\n.XXX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.O.\nX.OXO.\nOOXXO.\n.XXXOX\n..X.O.\n...XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XX..\nO.XXO.\nXXXOXO\n.OOXXO\n.O...O\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.O..\n.O.OOO\n.OXXOX\nXXXO..\n..XOO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n.XOO..\nX.XOO.\n.OOOOO\nO.O...\nXXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n...XXX\n..XOXX\n.XXOOO\n...O.O\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOO..\nXO.O..\nXOOOXO\nXXOO.X\n...O..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "X..OOO\nOXO.O.\n.OOOXO\n.XOXX.\nX.X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\nXXXO..\n..OXO.\n.OOOXO\n...O.O\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": "O.O...\nOXOO..\nOXOOO.\nOXOX..\nXXXX..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XX.X\n.OOXXX\nXXOX.X\n.OOOOO\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..XX.X\n.OXXOX\n.OOXXX\n.OOOOO\n...O..\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X..\nXOXXXX\n.XXOOO\nXOXO..\n.O.O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOX.\n..OO..\n..OXXX\n.OOOOX\n.XO.XX\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n...XO.\n..OOO.\nOOOXO.\n..OXOO\n.XXXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOO..\nXOOO..\n.XXO..\nXOXO..\nX.X...\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\nXXXX..\nXXXXXX\nXXXXO.\n...OOX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXXXX.\nOOOOO.\n.OXO..\n.XOOX.\nXO.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..OO..\nOOOOOO\nX.OOO.\n..OOX.\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO.X\n.XOXX.\n.OOOOO\n.OOOO.\n..OO..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": ".O..XO\n.O.XO.\nOOOOO.\n.OOXOO\n.O.X..\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.OO...\n..OO.X\nOOOOOX\n..OX.X\n.OOOXX",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOXX.\n.X.X.O\nOOXXOX\n.XXO..\n...OX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX.X\n.OXXX.\nO.XXO.\nXOOXOX\n..O.X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.X...\nOOOOOX\nXOXOX.\nXOOXO.\nX.X...",
+  "black_to_move": false
+ },
+ {
+  "board": ".....X\n..X.X.\nOOXX.X\nOOOXOO\nO.OO..\n..OOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O..O\nXXO..O\nXXOXOO\nX.XXO.\n..OO..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "....XO\n..X.OO\n..OOXO\n..OXXO\n..OOXO\n.XO.X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..OXO.\n..OXX.\n.OXOXX\nOOO.O.\nXO....",
+  "black_to_move": false
+ },
+ {
+  "board": "XO...X\n.X..XO\n.OXXOO\n.OOOOO\n..O..O\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "...X.X\n.XXXXO\n.XXXO.\n.XXOXX\n..O.XO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.X.O..\n.XXXXO\nOOOXX.\nOO.OOO\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XXX.\n..OX..\nOOXOX.\n.OOX..\n.OOO..\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\nXOOO..\nXXOOO.\n.OXOOO\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X..O..\n.XOO..\nX.OO..\nOXOOXX\n..XO..\n.XXX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".O...X\n.OOXX.\nOOOOXX\nX.OOOX\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\nOOOOO.\n.OXOO.\nO.XOX.\n..XXXX\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOX.X..\nOXXX..\nOXOXOO\n.O.X.O\nO..X.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O....O\nO.XOO.\nOOXOX.\n..OXO.\nOOX...\n.XO...",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.X..\nOXXXXX\n.XXX.X\nOOOOOX\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....OX\n...OOO\n.OXXO.\n..OXO.\n..XXOX\n..OXO.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.X..\nXXO...\n.OOO..\nO.XXO.\n...XOO\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOO.\n.OXXX.\n.OOX..\n.OXO..\n.O.OO.\n.O.O..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\n..OX..\nXXOOXO\nO.XOXX\n...X..\n.OOO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\nXOOX..\n.OOOXO\n.XXOXX\nX.OO..\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOOX\n...OOX\nXXXXOX\n..OOO.\n...XO.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nX.O...\n.XOOOO\nO.OXO.\n.OOO..\nO.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOO.\nXXO...\nXOOO..\nXXOO..\nOX.O..\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\n..OX..\nOXXO..\n.XOXO.\n.OO...\nO.XXX.",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOX.\n..O.X.\n.XXOX.\nXXXOX.\n.O.OX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n..OX..\n.OXO..\n.XOOXX\nXXXOX.\n..X..X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OX.X.\nOOXX..\n.OXXXX\nO..XO.\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n.X.OO.\nXXXXO.\n.XOO.O\nXO..O.\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\nXXXXX.\nOXXXO.\n.OOOO.\nOOOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOOOO\nXXOX..\nXXXO..\nOOOOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..O...\nXOOOOO\nO.XX..\n.XXOO.\nX.XO.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\n.O....\nXOOO.O\nOOOOXX\n..XXX.\n..XX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\nO.X...\nOOOX..\nXXOOXX\n..O.O.\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOOX\n.O.XOX\n..OOXX\n..OOOX\n....O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OOOOO\n.XOOOO\n..OOOO\n..XXOX",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XOO.\nOXXO..\nOOOX..\nOOOXX.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.OXOOO\n.XXXO.\nXXXOX.\n.O.OOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n..OOX.\n..OO..\n..OOOX\n..OOOX\n...XOX",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\nX.X...\nOOOXOO\nO.XOX.\n...OOX\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "..O.X.\n.XOXX.\n.OOXX.\n..OXO.\n.OXOOO\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n.XXXO.\n.OXX..\nOOOXO.\n.O.O..\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\nXO.XO.\n.OOXOX\n.OOOO.\n.O.X..\nO...X.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.O....\n.OOO.O\nXXOXOO\nXOOOOO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n.OOO.O\nXOOOXO\nOO.X..\nO.XXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X.X\n.OOOOO\n..OX..\n.XOOO.\nX..OO.\n...O.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O.O\n.OOOOO\n.OOO.O\n.OOXX.\n.O.O.X\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\nO.OOOO\n.OOOOX\n.XXOX.\n..OO..\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XO..\n.OOO..\nXXXXX.\nXXXX..\n..XXO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nOOOO.O\nOOXOXX\n..XO..\n...OO.\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n.OXO..\nXOXXO.\nOOOOOO\n..XX..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX..XOO\n.XOOO.\nO.OO.X\nOOXX..\nO.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nO.X...\nOOXXX.\nO.OX..\nOOXX..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OXO...\n.OX.O.\nXOOO..\nO.OOXX\n.OOO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...X..\n..OXXO\n.OXO.X\n.XXXO.\nX.XX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XXX.\nOXXX..\nOXXX..\nOXXOO.\n.O....\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nO..X.X\nXOXOXX\n..OX.X\n..XO..\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XX..\nXOXXXX\nO.OXOO\n..OO..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..O...\nXOOOOO\nOOOX..\n..XO..\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "XXXXXX\nXXXO..\nXXOO..\n.OOOOO\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n.OXX..\nX.XX.O\nXXXXOX\nX.XO..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.X\nOOOOX.\nXXOXXX\n..OOO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.X.\n.XOOXO\n..XOO.\n.XXXXO\n.XXXX.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XXO.\n..XO..\n.XOXXX\nXOXX..\nOOOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n...X..\nXXXOX.\nXXOOOO\nXXXXO.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....XO\n.OOOOO\n.OOOX.\n.OOOXX\n.O.XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.OOO..\nOOOOO.\nOOXO..\nO.OX..\nO.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n..X...\nOXXXXX\nX.XXX.\n.OXX..\nO.X...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX..\n..O.X.\n..OOXO\n.OOOXO\n.OO.XO\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n.OO...\n.OXOX.\nOOOOO.\n..OXXO\n....XX",
+  "black_to_move": false
+ },
+ {
+  "board": "...X.X\nO.OOOO\n.OOX..\n..OXO.\n..OOO.\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "..XOO.\nXXXOO.\n..OOO.\nXXXOO.\nO...O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nOOXXX.\nOOOXO.\n.OXX..\n.O..X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "OX.O..\n.X.O.X\nOOOOOO\n.XXO..\n...XOO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX..O..\nXXXOXO\nXXOOOX\n..XO..\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\nO.X...\nXOOO..\nXXOXOX\n..OO.O\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".O..O.\nXXXOXX\n.XOX..\n.XXXO.\n.X.O..\n.XO...",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O..\n..XO.X\n..OOX.\n.OOOX.\nO.XXO.\n.X.O.O",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\n.X.X..\n.XXO..\n.XOX..\nOOXXXO\nO....X",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXO.X\nXXXOXX\n..OOXX\n.OOX..\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n.X.XOO\n.OXOOO\n.OOXOO\n..X.XO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.X...\nXOXO..\nXOXO..\nXOXO..\nOOOO..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXO.\n..OX..\n..OOOO\n.XOXXO\n.O..OO\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...O..\n..XOX.\nXXXOX.\n..XOXX\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OOO.\nOXOOO.\n.XOO..\nXXXXO.\n.O..X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XX..\nXOXOXO\nO.XXXX\n..X...\n.OOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOOOO.\n.OXXX.\n.OOX..\n.OXXO.\nOX.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.OOO..\n.OOOO.\nXOOOOO\nXOOO..\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOX.X..\n.OXOO.\n.XXXXO\n.XXXOX\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O.O\nOOOOO.\nOOOO..\n.XOOX.\n.X.O..\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX.O\n.OOOO.\n.XOXXX\n.XOXX.\n..OX..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.O..\n.OOXX.\nOOOO..\n.XOOXX\n...XO.\n..X..O",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\nXO.O.O\nOOXOXX\n.OXO..\nX.OX..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nOXXX..\nOOXOOO\nOXOO..\n...OX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "O....O\n.OO..O\n.OOO.O\nXXXXOO\n.O.X.O\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "X....X\n.XOXX.\nXOXO..\nXXXXO.\n...OX.\n..O..X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nO..O..\nXOXXX.\n.XOXO.\nOOXXX.\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X..X\nOOX..X\nOOXOXX\nO.OOO.\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.X.O\nOOOOOO\n..XX.O\n..OXOO\n...XXO",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\nX.OX..\n.XXX..\nOOXXO.\n.O.OO.\nO.O..O",
+  "black_to_move": true
+ },
+ {
+  "board": "...XXX\n...O.X\nOOOXXX\n..OXXX\n...O..\n...XO.",
+  "black_to_move": true
+ },
+ {
+  "board": "XX....\nOXOO..\nOOXO..\nOOOOO.\n.O..X.\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXX.\n.X.X..\nOXXOOO\n.XXO..\n.O.O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "....XO\n...XO.\n.XOOX.\n..XOX.\n..OOXO\n..XOX.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\nOOOX.X\nOOOOOO\nO..X..\n...XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\nOXOO..\nXXXXO.\n.OXO..\nO.OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...O.X\n..OOXX\n..OOXO\n.OOOO.\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\nOOOOOO\n.XXOOO\n.X.OOO\n....OO",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n.O.O.X\n.XOXX.\n.XXO..\nOXOOO.\n.X.X..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n..XO..\n.XOOOO\nXOOOOO\n..XO.X\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X.O\nOOOXO.\n..OOXX\nOXOXX.\nX..X..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nOXXXX.\n.OXXX.\nXXOXX.\n..O.X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XOO..\n..OOO.\n.OOX..\nO.OX..\n.XOXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OXXOO\n.XXOOX\n.XOOOX",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n.OO...\nXXOX..\nO.OX..\n.OOXO.\nO..X..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nOOO...\n.OOX..\nXOXO..\n.XOOO.\nXO...O",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XXX.\nO.XOX.\nOXOOO.\n.OOOO.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\nXXXXX.\nXOXO..\n.XOO..\n..XOO.\n....OO",
+  "black_to_move": true
+ },
+ {
+  "board": ".....X\n..X.X.\n..XX..\nOOOOOO\nOOXX..\nOX.X..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OO..\n.XOOX.\n..OXO.\nOOOOOO\n.XO.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n..XOOX\n..XOXX\n..XOOX\n..XOXX\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\nOOOOO.\nXOOOX.\n.XOO..\nXXXO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.....\n.OOOO.\n..XOOO\n..OXX.\nXXXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\nOOOXOO\n.OXO..\nOOOO..\n...OX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n..XXO.\n..XOOO\n..OXO.\n.OXX..\n.XXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O..X\n.X..X.\nOXXX..\nOOXX..\nO.O.X.\nO..O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n.OXO..\nOOOXO.\nOOOOX.\nO.O...\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXX..\n..OX..\nOXOO..\nX.XOOO\n...O..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XXX..\nO.XXXX\nOOXOOO\nO.O...\n.OX...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOXO\n.X.OXO\n..XXOO\n..XXXO\n....X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n..OX..\nXOOO..\nXXOO..\nXXXOO.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "OXO...\n.OX...\nO.OXXX\nOOXO..\nO.OO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..OX..\n..OOX.\nXXOOOX\nX.O.O.\nX....O",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n..XXO.\n..XX..\n..XXXO\n..XOOO\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n..XX.O\nOOOXOO\n..XO.O\n..XXO.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n....O.\n..OOXO\nXXXOO.\n.XXO..\nO.X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nOOO.O.\n.XXO..\nOXOX..\n.OXX..\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.OO.\n..OO..\nXOOXO.\nX.XXXO\nXX..X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\n..X...\n.XOX.O\n..OOX.\n.XOXOX\n..OXOO",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\n.X....\n.XXX.X\nOOOOXX\nOX.OXX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\n.O.XOX\n.XOOX.\n..OXX.\n.OXO.X\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...OO.\nX..OO.\nOXXOXX\n..OO..\n.O.O..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n....OX\nO.OOOX\nOOOOOX\nO.X..X\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": "OX.O..\n.OX...\n.XOXXX\n.XOO..\n.X.O..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nOOOOOO\n..XXO.\n..XXO.\n.XOOOO\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n..X...\n.XXOO.\nOOOOOO\n.XXOX.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOOO.\n.OOO..\n..OX.X\n.OOOXX\n...X.X\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOX.\n..OO..\nXXXO..\nXXOOOO\nX.X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOXO.O.\nOXXOOX\n..XXO.\n.XXXX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\nOXOX..\nXOXX..\n.XOX..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOOOOXX\n..OOOO\n..OXX.\n..OX.X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nX..O.O\nOXOXOO\n..XO.O\n..OX..\n.OX...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.OO...\nO.OO..\nXOOOO.\n.XXO..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "XXXXO.\nXXXO..\nXXOO..\n.OOOOO\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n.XOO.O\n.OXXOX\n..XXX.\n..OX..\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\n.XXX..\nOOOOOO\nOO.XOO\nO....O",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n..OOO.\nOOOOOO\n.XXXX.\n.O....\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X.O.\n.OXOOX\n..OXO.\n.OOOO.\n.OOOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n..OO.X\n.OXOO.\nOXOOOO\nX..O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\nXXXO.O\nOXXXOX\nOO.O..\nO.O...",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.XXXX.\n.OOOOO\nXXOXXX\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nOOO..X\n.OOOX.\n..XOXX\n..XOOX\n..X..X",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nO.O...\nXXOXXX\n..OX..\n..OOOO\n...X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.....\nOOOOOX\nOOXOXO\n..OX..\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXO...X\nXOOOX.\nXXOO..\n.OXX..\nO..OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\nOOXOOO\n.OOOOO\nX.XX.X\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".X..X.\nOOOXOO\n.OXO..\n.OOOX.\n.O.O..\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n..OX.O\n..XXO.\n.XXXO.\nX.OOO.\n.O.X..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.OX\n...OO.\n..OXO.\n..OOOX\n..O.XX\n...XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OX..\n.XX..X\nXXOOOO\nX.OX..\nXO.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.XO.\nXOXX..\n.XOXOO\n..XXO.\n..XOO.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\nO.OOX.\n.OOXOO\n..OO..\n..OOX.\n.O.O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOX\n..XOO.\n..XXOO\n..XXXO\n...X.O\n...X.O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OX..\n.OOX..\n..OOX.\n..XXXX\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXX.\nOOOXO.\n..OX..\n.OOO..\n.XO.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "XO.X..\n.O..X.\n.OXXXX\nXOXX..\n.X.O..\nX...O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n.XXXXX\nOOOOO.\n.OXOOO\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "....OX\n....X.\nOOOOX.\n..OOO.\n..OOOO\n.OX.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "XOOO..\nXOO.O.\nXXXO..\nXXXXO.\n.....O\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O...X\n.OOXX.\n.OXO..\nOOXXO.\n.O.OX.\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXXXX.\n..OOO.\n.OXO..\n.XOOX.\nXO.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XXX..\n.XXXX.\nOXXXXX\nO.OX..\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXO.O..\n.XOXX.\n.OOOO.\n.OOOOO\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OO..\nOXOOOX\nXOOO.O\n..OO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO...\n..OO.X\nOOOOOO\n..OX.O\n.OOOX.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.OOOO.\nXXXX..\n.OXXOO\n...OX.\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...O..\n.XXOOX\nOOOOOO\nX..XOO\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n..XX..\n..OOOO\n.OOOOO\n...OX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nOX.O.X\nXXOOOO\n.XOX..\nO.XO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n...OX.\n.XXO..\n..OOOO\n.O.OO.\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOO.\n..X...\nOXOX..\nXOOOO.\n..OX..\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "X.X..X\nOOOOOO\n..XOOO\n..XO.X\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O..O\nXXO..O\nXXOXOO\nX.OOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "OOOXX.\nXXXX.O\n.XXOO.\n..OOO.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\n.OXXX.\nOOOOX.\n.OOXXX\n.O...X",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\n...X.O\nXXXOOO\n..XOOO\n...O..\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..OO..\nOOOOX.\n.XOX..\n..XO..\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n.OOO..\nXOOOX.\n.OXOO.\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.X.\n..XOXO\n.XOOOO\n.O..O.\nOX...O",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\n.O..O.\n..OOOX\n..OXXX\n.OOOO.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "...OOO\n...O..\nXXXO.O\n..XXOX\n...OO.\n...O.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O..O..\n.OXO..\n..OX..\n..XOOO\n.X.X.O\n..OX.O",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\nXXXO.O\nXXXOO.\nX..O..\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\n.OXXO.\n..XOXX\n..OXXX\n.O.XXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..OX..\nXXOXX.\nOXOXO.\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..O...\n.OXOOO\nO.XXO.\n.OXX..\nO..X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O..\nXXXOO.\n..XOOO\nXOXOO.\nO..O..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..O.O.\n.XXOO.\nXXXXO.\n.O..X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\n.XXO..\nX.OOX.\nOOOOO.\n..O...\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\n.XX...\nOOXO..\nX.XO..\n.OXOX.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O..X.\nOOOX..\n.OXXXX\nO..XO.\n....XO",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n..XOO.\n.XXX..\nOOXXO.\n...X..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n..O.O.\n..OO..\nXXOOO.\nXXOO..\nXO.O..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\nXXXXX.\nOXXXO.\n.OOO..\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\n..OO..\n..OO..\n.OXOXX\nO.XX..\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\n.OOO.O\nXXOXO.\n.XOO..\nX.OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOX...\n.OX...\nX.OOO.\n..XOOX\n..O.O.\n.O...O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X..O\n.O..O.\nXOOO..\nXXOO..\nX.O.O.\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n.XOX..\nXXXOX.\nXOOOO.\nX.....\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "OX....\nXX.X..\nOXOOO.\n.OOO..\n..OOO.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OOOOO\n.XOOXO\n..OOXO\n...X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n..OO..\nOXOX..\nOOXX..\nOOOXX.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.X.O..\n.XOXO.\n.OXX..\nO.OXX.\n.O.X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOOOOO\nOO.X..\nO.XXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..XX..\n.OXX.O\nOOXXOO\nOO.O.O\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOXO...\n.XXO..\nOXOO..\n.XXOX.\n..OO..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX.O.\n.XXOO.\n.XXOO.\n.OOOO.\nO.O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O.X\n...OO.\nXXXXOO\nXXXOO.\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...OO.\n..O.O.\n.OOXXX\n..OXX.\n..OXXO\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.X..\n.OO...\n.OOOOO\n.OXX..\n.O.X..\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "...O.X\n..O.O.\nXXOXOO\n.XOX..\n..OX..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO...\n..O...\n.OOXX.\nXXXOXX\n.OO.O.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.XOOO.\nXXOO..\n.OOXX.\nOOX.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nO..X.X\nXOXOXX\n..OX.X\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XX..\nXOXOXX\nO.OOOO\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.X..\n.OOOO.\n.XOO..\nXOOOOO\n...X.X",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..XXO.\n..XO.X\nOOOOX.\n..OXO.\n.OX...",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OXXX\nXOOOO.\nXOOO..\nX.OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\n..O...\nXOXO..\nOOOO..\n..XO..\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.XX...\nX.XO..\nOXOO..\n.OOO..\nXXXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "O..O..\nXXXO..\n..XO.O\nOOOOOX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\nX..OO.\n.XXXXX\n..XXX.\n..OOO.\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.XOX\nXOXXX.\n.OOX..\n.OXO..\nO...O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n..X.O.\n.OOX.O\nOOOOX.\n.OOO.X\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\nXOOO..\nXXXOXX\nX.O.O.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.O\nOOOXO.\n..XOX.\n..XXX.\n..XXX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...OO.\nXXXOOX\n..OOO.\n.OOOX.\n..X..X",
+  "black_to_move": false
+ },
+ {
+  "board": "X.XO..\nX.O...\nXOOOOO\nX.OOO.\n.O....\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..X...\n.XOOOO\nXXOO..\n..OO..\n.OOX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.X.OO.\n.XXOOO\n.XOX..\n.OOO..\n.XO...",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n...X..\n.OXOX.\nOOOXX.\nXXXXX.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXX..\n..O.X.\n..OOOO\n..XOOO\n.XO..O\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "OOOX..\n..XXO.\n.XXX..\nOOOXO.\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOOOX\n...XOX\n..OOXX\n.OOOOX\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\n.XO...\nX.OO..\n..XO..\nOOOO..\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "O..O..\n.OOX..\nOOOX..\nOOOX..\nO.O...\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "OOO...\nOOXO..\nOXOOO.\n.XXX..\n....X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\nXOOX.O\n.OOXOO\nOOOO.O\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX.X..O\n.XOXO.\n..OOOO\n..OXXO\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\nOOXOO.\nXOOO..\n..OOO.\n..XOX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X.O\n..XXO.\n.XXOXX\n..OXX.\n.OXX..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.X.\n..XX..\nOXOXOO\nX.OOOO\n.....O\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.X.\nO.X.X.\n.OXOX.\n.OOOOO\n..O.O.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "OX....\n.X.OO.\n.XOOX.\nOOOX..\n..OXX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOX...O\nOXXXO.\nOOXX..\n.OOO..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\nOOOOO.\n..OO..\n..OOXX\n.OOOO.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X..O\n...XO.\n..XOX.\n..XXXO\n..X.OO\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.OX.\nOXOO..\n.OXOXX\n..OOO.\n..O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n.XXO..\n..XXO.\n..OOOO\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "O...O.\n.OOOX.\n..OO..\nXOOOO.\nOOX...\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO.O.\n..OO..\n..OXX.\n.XOXXX\n.O..OX\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O...\nOXOX..\n.OOX..\nOXOX..\nO.X...\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n..O...\nXOOOO.\nO.XOXX\n.XO...\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\nO..X..\nOOXO..\nO.OO..\n..OXXX\n.O...O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nOOOO..\n..XOO.\n..XOOO\n..X.OO\n....OO",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n.OOOO.\n.OOO..\nXOOOX.\n.X.XO.\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOOOO.\n..XO..\n.XOX..\n.OXXO.\nOX.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\nOOX...\n..OOO.\nOOOOO.\n..OOO.\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\nOOO...\nXOOOOO\n.OOX..\nO..X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX.O\n..OXO.\n.XOOXX\n.XOXX.\n..OX..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..OX..\nXOOXXO\nOOOX.X\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO.O\n..XXO.\n..XOX.\nOOOOXO\n....O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n...XO.\n.OOX..\n..OXXX\n...XX.\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.X.\n.OOO.O\nXOXXO.\n.O.XO.\nXO.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOOX\n.OXXX.\n..XX..\n..XO..\n..XOO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n...XO.\nXOOOX.\nOOOOOX\n.OO...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..O..O\n.OO.O.\n..OOOX\n..OOXX\n..OX.X\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.XO.\n..OX..\n.XOO..\n..XXO.\n...XX.\n..OXXX",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\nO.X...\nOOXO.O\nOOXXOX\n...O..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.OOOO.\n.XOXXO\nX.OOX.\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..OOX.\n..OOO.\n.OOXOO\n.XX.X.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\n.O..XX\n.XOOXO\n..OOOO\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX.O\nOOOXOX\n.XXOO.\n...OO.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO...\n.XXO..\nO.XXO.\nXXOO..\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOXOOO.\nXOXO.O\n..O.X.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XO..\nOXOOXX\nXOOO..\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.X..\n.OOX..\nXXXOX.\n.O.XO.\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "...XXX\n...X..\nOOOX..\n..OOOO\n...XX.\n...X.X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X...X\n..XXXO\n..OOO.\n.XXOXX\n..O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...XX.\nOOOOOO\n..OX.X\n.O.XO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "O.XO..\nXOX...\n.OXX..\nOOOO..\nXO....\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..OXX.\n.OOXX.\nXXOXX.\n..O.X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO.X.\n..XX..\nO.OX..\n.OXXX.\nX.O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXX...\nXXOOO.\nXOXX..\nO.O.X.\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n.OOX..\n.OXXX.\nXOXX..\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..XO..\n..OX..\n.OOOOO\n.XO.O.\n..O..O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nOOX...\n.OOX..\nXOXO..\n.OOOO.\n.O...O",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.X.XX.\nOOOOO.\n.OXX..\nOO..X.\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOO....\nXOOXXX\n.OOO..\n...OO.\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.....\n.OOOO.\n..XOX.\n..OXX.\n.OXXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n.XOX.O\n..XOX.\n...X.X\n..XOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOOOO\n.XXO..\nOOXO..\n...OX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\nXOOO..\nOOOXOO\n..O.X.\n..XO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\nO.O...\n.OOOOX\nX.OOX.\n...XO.\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n.OXXXX\n.XOXX.\n..XO..\n.X.XO.\nX.....",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..XO..\n.XXO..\nXXXOX.\n...OO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nX..O..\nXXOO.O\nXOXOOX\n..OO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\n.O.X.X\n.XOXX.\n..OOX.\n.O.O.X\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\nOOOO.X\nXXXOX.\n.O.X..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.OOOOO\n..XX..\n.OXOXO\n..X..X\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOOOO\nX.OOO.\n.XXOO.\n..XX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X.O\n...XO.\nOOOOX.\nOOOXX.\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".X.O..\n..X...\n.OXXXX\n.OOO..\n.X.O..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO.XO\n..XOO.\n..XXO.\n.XOOOO\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..XX..\nOOOOO.\nXXXXO.\n...O..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n...X..\nOOXO..\n.OOOOO\n.O.O..\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n..OOXX\n.OOXXX\nO.O..X\n.XOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.XOO..\n..XO..\nOOOXX.\nOO....\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.OO.O.\n.OOO..\nXXOXX.\nXO..X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.X...\n.XX...\nOOXO..\n..OXOO\n.OXX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n...O..\n..XXOX\n.XOO.O\n.OOX..\nO.O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\nOOOOOO\n..XOX.\n.XXXO.\n..O..O",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\nXXOXX.\n..OO..\n.OXOOO\n.XX...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XOXX.\n.OXX..\nOXXXXX\n...O.O",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOOOO\n..O.OO\n.OOXXO\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.OO...\nO.OX..\nXOXX..\n..OX..\nOOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX.O.\n..OO..\n..XOXX\n.OXXO.\n..X.X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\n.XXX..\nOXOO..\nOO.XOX\nO....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOXXX..\nOXXXX.\n.OO.X.\n.OOO.X",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\n.OXX..\n.OXXX.\n..OX.X\n.XXO..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\nOOOOXO\n..XOX.\n.XXXO.\n..O..O",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\n.OXXXX\nOOOX..\n..OX..\n.X.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.O\n.XOXO.\n.OXXXO\n..XXX.\n....X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.O.XX.\n.OOXXX\n.OOO..\n..OX..\n.OX...",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n....OO\nOOOOOO\n..XOOO\n.XX...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n..O.X.\nOOOXX.\nX.XXX.\n.XX.X.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n...O..\n.XOXOX\n.OXO.O\n...X..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n...O..\n.XOXO.\n.OXOO.\nOOOOO.\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": "XOX...\nXOXO..\nXOXO..\n.OOO..\n.OX...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".OOO..\n..X.O.\n..XXXX\n..OXOO\n.OX...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\nXXOO..\nXXXOX.\nX.OX..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.OXOO.\n.XXO..\nXXXO..\n...OX.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "X..X..\n.XXO..\nXXOO..\nXXOO..\nX.O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\n.OX...\n.XOX..\nOXXX..\nOX.X..\nOX....",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n.XXXO.\n..XO..\nOOOXX.\nX...X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\nOOOX..\nXOXXX.\n.OOO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XOO..\n.XOOXX\n.XOO..\n.XXOX.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..XX..\nO.XX..\n.OXO..\n.OXXXX\n.O...O\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "XO....\n.O.X..\n.OXOO.\nXXXO..\n..XOO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n.O....\nXOOX..\n.OOXOO\n..OOO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\nOOXOOO\n.OXXX.\nX.OO.X\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n..X...\nOOXO..\nOOOOOO\n..XX..\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\nO.OX..\nOOXX..\nO.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.OXXOO\n.XOX..\nXXXO..\n.O.XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n..OX.O\n.OXXO.\nOOOX..\n..O.X.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O..XO\n.XOXO.\n.XXOXO\n..O.OX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.XO.\nXOXX..\n.XOXOO\n..XO..\n..X.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...O.X\n..XOX.\n..XXOO\n..XOXO\n...O.O\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\n.OOX..\n..OOO.\n..XXX.\n..XXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOXOOO.\nO.OO..\nOOXX..\nO.X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.X..\n.OOOO.\nXOXOOO\n.X..X.\nX....X",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XX..\nOOOOO.\n..XX..\n.OXO..\n.X..O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...O..\n..OOO.\nOOOOX.\n..OOX.\n.X.OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "OX....\nOO....\nOXOXXX\n..XOX.\n....O.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nXOOO..\n.XOO..\nXOXO..\nX.O...\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n.OXXXX\n.OOXO.\n..XOOO\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\nOOOX.X\n.OXXXO\n..XX..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\nXXXX..\nOOOX..\n.OOX..\n...OXX\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\nOXOOO.\nX.OOOO\n..O...\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n.OOOO.\nXXXX..\n.XXXO.\n.X.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OO..\nXXXOXX\nX..X..\nXOOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\nXXXOX.\nOXOOO.\n.XO...\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...O..\n.XXOOX\n.XXO.O\nX..XOO\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\nOX.O.X\nXXOXX.\n.OOO..\nO..O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..OXX.\n.OOOOX\nO.XXO.\n...XO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "XO....\n.X..OO\n.OXXOX\n..XOO.\n..O...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OOO.\n..XXXX\nOOOXO.\n..O...\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.X..\nOXXXO.\n.XXX..\n.XOOO.\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OOO.\n.OXX..\n.XOX..\n.XXO..\n.X..O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XO..\n..XO.O\n.XOXOX\n.O.O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO.O\nXXXXOX\n.O.OXX\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n.OOOO.\n..OOOX\n...OOO\n...XXX",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n.OO...\n.OXOO.\n.OOXX.\n.O..X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n.O..O.\n..OOO.\n..XOOO\n..X..X\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O...O\n..OOO.\n..XXO.\n.OOOOO\n..X.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n...X.O\n..OXO.\n.OOO..\n.OOXX.\n.O.O..",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.X.\n..XXX.\n..XOOO\n..X.O.\n...OOO",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OXXO.\n.XXOX.\n..OX..\n.OOOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n.XXO..\n.OOOO.\nO.OO..\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nXXO...\n.XOO..\nOXOO..\n.XXXO.\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..O.O.\n.OXO..\nOOXXX.\n.O.X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\nXOOX..\nXXOXO.\nXOOX..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOOOX.\nOOOXO.\n..XX..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.O.\nXXOOOO\n.XOX..\n..OX..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XXXXX\n.OOO..\nXXOO..\n...OO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.OO...\nO.XO..\nOXXX..\nO.O...\nO.XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\n.O....\nXOOO.O\n.XOXXX\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O..\n..OO..\nXOXX..\nO.OOXX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OOO..\nX.OOOO\nXOOOO.\nX.X...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO...\n.OO...\nO.XXX.\n..XX..\n..XO..\n..OOO.",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..OOX.\n..OXO.\n.OOOOO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OOO..\n..XOOO\n..XOX.\n.OOO..\nOO....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX.OX..\n.XOOOO\n..OXO.\n..X...\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX.O...\n.XXXXO\nO.XXO.\n...OX.\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n..OOOO\n.OOOO.\n..OX..\n.O.OX.\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\n.OXO.O\nOXXXOO\nO..O.O\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n.OOX.O\nOOOXO.\n.X.O..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX.O.\n.XXO..\n..OOX.\n.OOOO.\nO.O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".XXXXX\nO.XOX.\n.OOX..\n..OO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n.O.O..\nOOOOX.\n..XX..\n...XX.\n...X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "...OO.\n..O.O.\n.OXXO.\n..XXO.\n..XXXO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..OO..\n..OXXX\n.OOO..\n.XOOO.\nXO....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOOO..\nXOO.O.\nXOXX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..O...\nXOXO..\nOOOO..\n..XO..\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOOOO\n..OXXX\n..XOO.\n..XO.O",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X..X\n.OOOXO\n..OXO.\n..O.O.\n..O.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\n.OOOOX\n..OXO.\n.OOOX.\n..X..X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XO..\nOXXX..\nOXXX..\nOXXX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OOOO.\n.OOO..\n.OOOOO\n...X.X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\nO.XX..\n.OOXXX\n..O.O.\n.XO..O",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..O...\nXOXO..\nOOOO..\n..XO..\n.OX...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.XX...\nX.XO..\nOOOO..\n..OO..\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "O..O..\nOXOO..\nOOOO..\n.XXXXX\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.OOXXX\nXXXO..\n..OOO.\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\n.OOO..\nXOXX..\nOO.OXO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...X..\n.OXOXO\n.XOX.X\n...O..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XX..\nOXX...\nOOOOOO\nO.OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n...X..\n.OOOX.\n.OOXX.\n.OOOX.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\nX.X...\nOOOO..\n..XO..\n..OXO.\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\nOOXX..\nOOOXO.\nO.XO..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\n.OX.X.\n.OXX..\nOOOOO.\n.X....\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OOOO.\n..OOOX\n..OXOO\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O.X\n...OO.\nXXXO.O\n..XXOX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\nXXOO..\n..XOX.\n..XOXX\n..OO..\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X....\nXXXO..\n..OOO.\nXXXOO.\n...OO.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.O...\n.X.O..\nOOOO..\n.OXXX.\n..XX..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X.O\nOOXXO.\nXOXX..\n.OOX..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...OO.\n.OOOX.\n..OOX.\n.OOX..\n.OX...",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.XOOXX\n.OOO..\nOOOO..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.OOXXX\n.OXX..\n.OXXO.\n.O.X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XO.X\n.OOOX.\n.XXO..\n..X.O.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....OX\n.OOOX.\n.OOOOX\n..X.XO\n....X.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.OX.\nOXOO..\n.OXOXX\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOXO...\n..OOOO\n..OXX.\n..O.X.\n..O.X.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOXO...\n.OXOOO\n.XOOO.\n..O.X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n.XXO..\n..XO..\n..OOO.\n..OOOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..O...\nXOXXX.\nO.XX..\nOOOO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nOOOXX.\n.OXX..\nOXOO..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X.O..\n.XOO..\nOXOXXX\n.O..O.\nO....O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n...X..\n..XOX.\nXXXOO.\n..OOO.\n.O..O.",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..XO..\n.OXO..\nOOXX..\n..O.X.\n...O.X",
+  "black_to_move": false
+ },
+ {
+  "board": "X..X..\nOOOXO.\n.OOO..\n.OOOO.\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n..O...\nXOXX..\nO.OXXX\n..O...\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OX.O.\n.OXO.O\nXOOXX.\n.O.O.X\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OOOO\n.XOOX.\n..OXXX\n..X..O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X.XO.\n.XXO..\n.XOXOX\n.OO..O\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n.OX.O.\n.OOX..\nXOOOX.\n.O.OO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XO..\n.OOOO.\n.OOOOO\nO.XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\nOOO...\nXOXXX.\n.OOO..\nO..O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n...OO.\nXXOO..\n.XOXXX\n.O....\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...X..\nXXXXXO\nOOOO.X\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\nOOOOO.\nXOXO..\n.OX...\nXXX...",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n...X..\n.OOXOO\n.OOX..\nO..OXO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n..OX..\n..OX..\n..OOXX\n...XO.\n...X.O",
+  "black_to_move": false
+ },
+ {
+  "board": "O..X..\nOXX...\nOXXO..\nOOOO..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O..XOX\n.OXXX.\n..OX..\n..OO..\n...OO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OO..X\n.OOO.X\n.OOXXX\n.O.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n..O.O.\nXXOO.O\nXXOOO.\nX..O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O..\n.OOOX.\n.OXXO.\nO.XOX.\n....OX",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..XOO.\n.XXO.O\nX.OOO.\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOXOOO.\nXOOO..\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n.XX...\n..XO..\n.OOOOO\n..XX..\n.OX...",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...OX.\n..XOO.\n.XOO..\n.OOX..\n...OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "..XXX.\n.O.X..\n.XOOOO\n..XX..\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\nOOO...\n..XO..\nXXXXO.\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.O.O.\nXXOO..\n..OXX.\nXXX...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "X..X..\n.XOX..\n..XO..\n..XOO.\n...O.O\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\nXOOOX.\n.OOO..\n.OXO..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X.XXX.\n.XOO..\n.OOO..\n.OOO..\n.O....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..OOX.\n...O..\n..XOO.\n.XXO..\n..OX..\n.OX...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n.OXX..\nO.XX..\n.XOXXX",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\n.O....\nOOXX..\n..OXOO\n...XX.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": ".XXX..\n..O...\n.OOOO.\nOOOX..\n.X..X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOOO\n..OOOO\n.XOOX.\n..O.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n..OOX.\nOOOOO.\n..XOO.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X.X.\n..XXOO\n..XOOO\n...OOX\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..X...\n..OX..\n.XOOOO\nX.X...\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X..O.\nOXXO..\nOOXX..\nO.X.X.\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n.OX...\nOXOX..\nOXOO..\nO.....\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n.OX...\n..OOO.\n..OO..\n..OX..\n..XXX.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\n..XXO.\n..XOX.\n..OOOX\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO...\n..OOXX\n..OOO.\n.XXX..\nXX....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XO...\nO.XXO.\nOOXO..\nO.OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XOOO.\n..XO..\n.OXOO.\n.X.XXX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O.X.\n.OOOOO\n..XXX.\n....XX\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n.O.X..\n.OOOX.\n.OOO..\n..OOX.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n..OO..\nXOOXX.\nX.OXX.\nX...X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX.O\n..XXO.\n.XXOXX\n..O.O.",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\n..OXXX\n.OOOOO\n.O....\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOXOO.\n.X.O..\nX.OOX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XO.X\nXXOOX.\n.O.X..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nXOX...\n.XOX..\n.OXO..\n..XXO.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..OXXX\n...O..\n..OOOO\n..OO.X\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...XX.\nOOOXX.\nOOOOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n.OXOX.\n..XO..\n.XXOX.\n...XO.\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n..X...\n..XOO.\n.OOOOO\n.XX...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX.X\nOXOOX.\n.O.X..\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...XO.\n..OOOX\n.OOXO.\n..O.X.\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOXXX..\nOOO.X.\nO.OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...OXX\n.XXXX.\n..XX.O\n.OOO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n.OXX..\nO.XX..\n.OOX..\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOXXXO.\nOO.OX.\nO.O...",
+  "black_to_move": true
+ },
+ {
+  "board": "X.OX..\nOOOO..\n.OOO..\nXOOO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..O...\nOOOX..\n.OOX..\n..OX..\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n.OO...\n.OXOO.\n..OXO.\n...XXO\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.O..\n.OXX..\n.OXXO.\n..XX..\n.XXX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\nOOOOOO\n..XXO.\n.XOO..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.....\nXOXXXX\nXXOXX.\n...O..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\nX.OO..\n.OOO..\nO.O...\nXXXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n....OO\n.XXXXO\n..XOOO\n.XO...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n.OXOO.\n..XOX.\n.OOX..\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\nOOOOO.\n..XXXX\n.XOO..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOXX\n.OOOX.\n...OXO\n...OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OX..\nXOXOX.\nX.X.O.\nX.X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OOO.\nXXXOX.\n..O...\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\nO.O...\n.OOX..\n..OX..\n..XOX.\n..X..X",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n..X.O.\n..XOO.\n..OXOO\n.OX...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n..OOO.\n..OX..\nXOXXX.\nX.....\nX.....",
+  "black_to_move": true
+ },
+ {
+  "board": "..OO.O\n...OOO\n..XXXO\n.XXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OO...\n.OOX..\nOXXX..\nOX.X..\nOX....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOOOOO.\n.XXXXX\n.X..OX\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": ".....O\n..X.O.\n.XOOOO\nX.XOO.\n...X..\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\nOOOX..\n..XO..\nOOOXO.\n...XX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nO.OX..\nXXOOOO\n..O.O.\n.XXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\nOX...X\nOOXOX.\n.XOXX.\n...O..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.O..\nXOXXO.\n.XXX.O\nXXX...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n..OX..\n.OXX..\nO.OOOO",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...XX.\n.XXXO.\n..XXO.\n.XOO..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n.OXXOO\n.OXX..\n.OXX..\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....OX\n...OOX\n..OXO.\n..XXOO\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX...\nOOOOO.\nXOXO..\n..X.O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...OO.\n..OXO.\n..OOXX\n..O.XX\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X.X\n..OXOX\n..OX.X\n..OOOO\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..X...\nOXOOO.\nX.OO..\n.OXX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...O..\n..OXO.\nOOOXX.\n..OXX.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nOO....\nOXXXXX\n..XXX.\n....X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXOXX\nXXXOO.\n....O.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n..X...\nOOOO..\n..XOOO\n..X...\nXXX...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOOOO.\n.X.XX.\n...XXX",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\nOOOOO.\n..XOOO\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXXO..\n..OX..\n.OXX..\n.XO.X.\nXO....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..OO..\nOXOO..\nX.OOX.\n...OX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n...XX.\nOOXX..\n.OOOOO\n.O....\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...OO.\n.XXXO.\nOOXXO.\n.XX..O\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".XOX..\n.O.X..\nOOXX..\n..XX..\n...XX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.OOXX.\nOXOX..\n.XO...\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "X..O..\nXOO...\nXOOX..\nX.OX..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...OXO\n.OOOO.\n..XO..\n..XX..\n...XX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX..O\n.XXX.O\n.XXOOO\n.X.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.O.O..\nOXOO..\n.XXOX.\n...OO.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\n.XOXO.\n.OOOX.\n..OXO.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\nXO...X\nOOOOOO\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.O...\nXXOX.X\nXXOXX.\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n...O..\nXXOXX.\n.OOO.X\n.O.XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...O.O\nXXXXOO\n..OOOO\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO.X\n.OOOXO\n.OXX..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OOXX\n..OOO.\n.OOOOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n...XO.\n..OXX.\n.OOX..\n..XO..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..XO..\n..OXX.\n.OXXX.\n..XXX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\nOOXXO.\n.OXX..\n.XOX..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n.OOOO.\n..OOOX\n...OX.\n....OX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n..XXOO\n..XOXX\n.XOOX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n.OXXX.\nO.OXO.\n.O.X..\nO..X..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.OX..\nOXO...\n.XOO..\n.XOX..\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OO..\n.XOOX.\nOOOOO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X.O.\n..XO..\n..XX..\n.OOOO.\nO.X...\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\nXXOO..\n..XOXX\n...OO.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n..OX..\n.OOX..\nO.OX..\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XOO.\n..XXOX\n.OXXO.\n..X.O.",
+  "black_to_move": false
+ },
+ {
+  "board": "..O.O.\n.XOXOX\n..OXXX\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\nOOXX..\nOXOO..\n.XXO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.O.\n..XO..\nOOOXX.\n.O.X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...OO.\n.OXOX.\n.XOO..\nXO..O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".....O\n..O.O.\n..OO..\n.OOXO.\nOO.X..\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n.OOO.X\n..OXO.\n...X.O\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.O...\n.OOX..\nXOXX..\nOXXX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.OO...\nO.XO..\n.OXX..\nX.O...\n..XO..",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n..OXO.\n..XOO.\nOOOX..\n..O.X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".X.O..\n..OO..\n.OOX..\n..OOXX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO.O\n.XOXXX\n..OXX.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..OO..\n.OOO..\nOOOXO.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n.XOOO.\nXXXXX.\nO..O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nOOO..O\n..XXO.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\n..XO..\n.XOX..\nX.OOOO\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...OX.\n..XO..\n..XOXX\n.OOOO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\n..OOO.\n..OX..\n..OX..\n..OOX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "...XO.\n....O.\n..XXOX\n..OXO.\n.OO...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....X.\n..XX..\nOXOOO.\nO..OO.\nO...O.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..XOOO\n.OXOO.\n..OO..\n.O.O..\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": "XO....\n.X.O.O\n.OXOO.\n..XO..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..O...\n.OXOX.\n..XXO.\n..XXXO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\nX.XXXX\nOOOXO.\n..O...\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\n.X.X..\n..XXOO\n..OXO.\n...O..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nX.....\nXOOOOO\n..OO..\n..XOO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOOOX.\nXO.OO.\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X...\n.OOOOO\n..XOO.\n..X.O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.XO..\n.OOX..\n.OXX..\nOXXX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..OX..\n..OX..\n..OOOO\n..OOO.\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXO.\n..OO..\n.XOXXX\n.OO...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\nXXOOXX\n..OOOO\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..OXXX\nO.OOO.\n.OOO..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\nX..OO.\n.XOO..\n..XXO.\n...XX.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\n..XOO.\n..XOOO\n..OXX.\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.OOXXX\n.OOX..\n..OX..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\nXOOO..\n.XOOO.\n..X.O.\n.XO..O",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.OX...\n..OX..\n..OXX.\n..OXO.\n..O..O",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n..OO..\n..OO..\n.XOO..\n..OOO.\n...OX.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\nX.OO..\nOOOXXX\n..X...\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\nO.XX..\n.OXX..\n..X...\nOOOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..OOOO\n..OXOX\n...O..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n.OX...\nXXOOOO\nO.OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OOOO.\nXXXOO.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n...O.X\nXXOXXX\n.OOX.X\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXO.\n..XX..\nOOOXO.\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nO.OOO.\n.OOO..\n..OXO.\n...O..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OO...\n..OOXX\n..OOOO\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.O.\n.OXXXX\nO.OXX.\n...O..\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..OO..\nXXXOO.\nO...O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\nXOOO..\n.XXXO.\nO.XO.O\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXX.\n..OOXX\n..OXO.\n.OX...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\nX.XO..\nOOXXO.\n..X.X.\n.OOO..",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\nO.O.X.\n.OXOX.\n..OOXO\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O...O\nXOOXO.\n.OOOO.\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOX...O\nOXXXO.\nOOOO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...OO.\n.OOOX.\n..OO..\n.OXO..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OO..\nXXXOO.\nO.OOOO\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n..OOO.\n..OOOO\n..OXOX\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O..X.\nO.OX..\n.OXOXX\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".OOO..\nX.O...\n.OXO..\nOOOO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OO..\nXXOO..\n..OO..\n..OX..\n....X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O..X.\n.OOOXO\n..OOX.\n..O.X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOX....\n.OOOOO\n..OOO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOOOOO.\n.OOO..\n.OOX..\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OX...\n.OXO.O\nXOXXO.\n.O.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nO..O..\nXOXO..\n..OO..\n..XOO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO.O\n.XOXOX\n..OO..\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "....XO\n....O.\nXXXXX.\n..OX..\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOOX..\n.OXX..\n.XOX..\n...OOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..OO..\n.XOO..\n.OX.O.\nOX....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XOX..\nOOOO..\n.OOXX.\n.O.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n.XO...\nXXXO..\n.OXO..\nO..O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...X..\n.OOOXO\n.XOO.X\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...OX.\n.OOO..\n.XOOXX\n...OO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X....\nXXXOOO\n..OOO.\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOX.OX.\n.OOX..\n.OXX..\nOX....\n.X....",
+  "black_to_move": false
+ },
+ {
+  "board": "....OX\n....O.\n..XXO.\n..XOO.\n..OX..\n.O.X..",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n..O...\nXOXO..\nOOOO..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\n.XO...\nOOOOOO\n..OX..\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "O.X...\nOX...O\nXXXXO.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n.OOX..\n..OO..\n..XXO.\n...X.O\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XOO.X\nXXOXX.\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n.OOO..\n.XXO..\n..XO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOOO\n..XXX.\n.XXXXX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nXXXXO.\n.XOO..\n..XO..\n..XO..",
+  "black_to_move": true
+ },
+ {
+  "board": "O..X..\n.OXX..\n..OX..\n.OOOOO\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOX..\n.OOX.O\n..O.X.\n...O.X",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n...OX.\n..XOO.\n.XXO..\n..OO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXX.X.\n.OOXO.\n..OX..\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nX..O..\nXXOO..\nXOOOO.\n.....O\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OOOOO\n...XOO\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n..OO..\n..OXO.\n..OOOO\n..X.X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\nOOOO.X\nXXXXX.\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X..O.\n..XXX.\n..OXO.\n..O..O\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\n..OXO.\n.OOOO.\n...XOX\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....OX\n..OOO.\n..OXO.\n..XOO.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.X....\nOOXX..\n..OOOO\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..O...\n.OOX..\nOOOX..\n.X..X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXXO..\n..OXX.\n.OXX..\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nOOOO..\nXOXX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\n.XOOO.\n.OXX..\nOX..X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\n.XXX..\n.OOO..\n...XOX\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\nXXOO..\nXXOXX.\nX.O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.XOOOO\nX.X...\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O.X..\n..OX..\n..XO..\n..XXOO\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XXX..\nO.XXO.\n.OOXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nO.X...\n.OOOO.\nX.OXX.\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OXXX\n.XOXX.\n..OX..\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n..XOX.\n..OO..\n.OOOX.\n...X..\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "OOO...\n..X...\n..OX..\nXXXO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n.XXXO.\n..XO..\n..OXO.\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\n.XOXO.\n..OOO.\n..OOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\nO.OOOO\nXXXOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n..XXX.\nOOOXO.\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X.O.\n..XOO.\n.OOOOO\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..O...\n..XOO.\n..XOOO\n.XX...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..OX..\nXXXOO.\n..XOO.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOXX..\n.OO.X.\n..OO..",
+  "black_to_move": true
+ },
+ {
+  "board": "...X.X\n.O.XXO\n.XOX..\n..OO..\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..OO..\n.XOXX.\nXO....\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...OXX\n.XXXO.\n..XO.O\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\nO.....\nOXOOO.\n..XX..\n..OXX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\n.XOX..\n..OX..\n..OX..\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\nOOOX..\n..OOOO\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.X.O..\n.XOO..\n.XXO..\n.X.O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\nOOOO..\n.XXX..\n.OXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.OOX..\nOOOO..\n..OXX.\n.O....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.XO...\n..XO..\n..OOO.\n..OOX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...OX.\nOOOXO.\n..XX..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n.OXX..\nOOOX..\nO...X.\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.OX.\n.XOOO.\n..XO..\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...O..\n.XOXXX\n.OOO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOXX\n.OOOO.\n...XOO\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOX..\nOXOO..\nOX....\nOX....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXXO.\n.XXXOX\n.X..O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..XX..\n..XX..\nOOOOX.\nX...O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".X....\nOOX...\n..OOO.\n..OXX.\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n..OX..\n.OOOX.\n.X...X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n.OXXXX\n.OXX..\n..OO..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXOOO..\nOXOO..\n..OXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.O.\n..OO..\n.OOXXX\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nO.OX..\nXXOOX.\n..O.O.\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n..X.O.\n.OOXO.\n..XXOX\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..X...\n..OOO.\n.XXOO.\nX...O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n.O....\nXOXX..\n.OOOOO\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOO..\n..OXOO\n..OX..\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOOOO\n.OOX..\n.OXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..OO..\n..XO..\n.XXO..\nX.X...\n.O.X..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O.X.\n..OX..\n..OXX.\n.OOO..\n..O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O.X.\n.XOXX.\n.XOXX.\nX.O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OXX.\n..OOX.\n..XXOX\n.X...O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.X..\n.XXXO.\n.XXO..\n..OO..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XO..\n..XO..\n..OOX.\n...OXX",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X.O.\n..XO..\nXXOXX.\n.O..XX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\nX.OX..\nOOOOX.\n..O...\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.X..\n.OXX..\nXOXOX.\n.O..O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX.O.\n..OX..\n.XOXX.\nX.O...\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XOO.\n.OOOO.\n...OX.\n..O..X",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\nOOOX..\n..OX..\n..OXX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n...XX.\nOOOX..\n..OO..\n...OO.\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.OX.\n.XOX..\n..XOOO\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.O....\n..OX..\n..OOOO\n..X.O.\n.X.O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX.X\nOOOOX.\n.O.X..\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.X.X..\nOOXOO.\n..XO..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OOO.\n.XXXXX\nX..X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXXX.\n.XXO..\n.O.OOO\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..OX..\n...O..\n.XXXOX\n.OOO.O\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOXXO..\n.XX...\nOOO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\nOOOXXX\n..XO..\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.OOO..\nX.OO..\nXOOO..\nX.X...",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..XX..\nOOOOO.\n..XO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\nXOOXX.\nX.O.X.\nX...X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\nOOOO.X\nXXXXX.\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X.X...\n.XOOO.\n..OXX.\n..OO..\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "OX..X.\n.OOX..\n.XOO..\n..OO..\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n..X...\n..XO..\n.XOO..\n.O.OX.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\nXXXXO.\n..OOOO\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.O.\n..OOO.\n..OXXX\n.OX...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OXX.O\nOOOOO.\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO.X\n..OOO.\n.OOOOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..XX..\nOOOOO.\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OOXX\n..XO..\n.XO...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO..O\n..XXO.\n..XOO.\n.X....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OXX.\n.OOXX.\n..XXX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..OOO.\n.X.X..\n.OOX..\n.OOX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..OO..\n..OOXX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OO..\nXXXOX.\nO.OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n..XXOO\n..XOO.\n.X.OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n.OOO..\n.OOX..\n.O..X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n...X..\n..OOX.\n.OOO..\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OO...\n.OOXX.\n.OOOO.\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O..O\n..OOO.\n..OOXX\n..O.X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..OOOX\n..OXO.\n...X.O\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\nXXOO..\n..XOO.\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.OO...\n.XOO..\nX.XO..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOOX..\n..OOO.\n..OO..\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X.O.\n..XO..\n.XOXX.\n.O.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\n.XOO..\n.XOOO.\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\n.OOO..\n..OX..\n...OXO\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OO..\n..XXO.\n...XOO",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n...O..\n.OOO..\n.OOO..\n.X.O..\nX.....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XOO.\n..XOXX\n.OO...\n.OX...",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n.OO...\nO.XO..\n.XOX..\nX.O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "OOX...\n.XO...\nX.OO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n..OXO.\n..XOO.\n.XOO..\n..O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".XO...\n..O...\n..OXX.\n..OX..\n...O..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n.OOX..\n.OXXX.\nO..O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "XXX...\nOOO...\n..XO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n..XO..\nOXOO..\nO...O.\nO.....",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X...\n.OOOOO\n..OO..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\n..XXXX\n..OXO.\n.OO...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...OOO\n.OOOO.\n..XO..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXXOO..\n.O.O..\nO.X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O..O.\n..OXXX\n..OOO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.O...O\n.OXXO.\n..XO..\n.X.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO.O\nOOOOO.\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "...OX.\n...O..\n..XOO.\n..XX.O\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OXX.\n..OXXX\n.OO...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n...O..\nXXXX..\n..XXO.\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nO.....\nXOXXX.\n..OO..\n..XOO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...O..\n..XOX.\n..OX..\n.OOO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OOX..\n.O.XOO\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.O.\n..OOXX\n..OXO.\n.OX...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...XO.\n.OOO..\n..OXO.\n...XX.\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OO...\n.XOXX.\n..XOO.\n...XO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\nXOXO..\n..OXO.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OO...\n.XOXX.\n..OO..\n.OOO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXO.\n..OOO.\n..OXO.\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\nX.OO..\n.XOXXX\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nX.....\n.XOO.O\nOOOOO.\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OO.O.\n.XOXXX\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..OO..\n.XOXXX\n.OO...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XOOO.\n..OO..\n.OOXO.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n..XXOO\n..OOX.\n...OXX\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".OX...\n..O...\n..XO..\n.XXOO.\n..X...\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X...\n..OOO.\n..OOXX\n..O...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\nOOOO..\nOXXX..\nO.X...\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOXX..\nXO....\nXO....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O.O.\n.OXXXX\nO.OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOXXX..\nXOXX..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....X.\n..OX..\n..OOOO\n..OX..\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X.X..\nOOOOO.\n.OOO..\n..O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XXXXX\n.OOO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O.O\n..XOO.\n..OOXX\n...O..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OXOXX\nO...O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..XOX.\n.XXOXX\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..OOX.\n..XOO.\n..X.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OOO..\n.XOO..\nX.XO..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO..\n..OO..\n..XXO.\n...XOO",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\nX.O...\n.OXO..\nOOOO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X....\n.OXOOO\n..OOO.\n..O.X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..XO..\nOOOX..\n....X.\n.....X",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OXXX\n..X...\nOOO...",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n...OO.\nXXXO..\n..OX..\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\nXXXOX.\n..OX..\n.OOO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.OX..\n.OO...\n.XOO..\n.XXX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..OO..\n.XXO..\n.OX.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..OO..\n.XXO..\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XOX..\nOOOO..\n.XOO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".O.O..\n.O.O..\n.OXO..\n..OX..\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXOOX..\n.OO...\n.OX...",
+  "black_to_move": false
+ },
+ {
+  "board": "....OX\n....O.\n..XXO.\n..XXO.\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OOX.\n..OXO.\nXXO...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OOXXX\n.O..O.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "...X..\n..OXO.\n..OX..\n..OO..\n...OO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nX.OO..\nOOOO..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n..OO..\n..OX..\n..OX..\n...OX.\n....OX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OO...\n.XOOOO\n..OX..\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "XO..O.\n.XXO..\n.OOX..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O..\n.XXXO.\n.OOX.O\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....X.\n..OXX.\n..XOOO\n.XO...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O..X.\n.XOOOO\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX.X\n.OOOX.\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX.O\n..XXO.\n.XOOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OO..\n.OOOX.\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXXO.\n.OOO..\n..XX..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "..XO..\n.O.O..\n.XOOX.\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OX..\n.OXXX.\n..O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX..X\n..OOX.\n..OXX.\n.O....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\nOOOO..\n..XXX.\n....X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n..OO..\n..OXX.\n..OXO.\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOX..\n..XOX.\n...OO.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOX.\n..OXO.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n..XO.O\n...XOO\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n.XXXX.\n..XOOO\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n..X...\nOOOX..\n..OX..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X..O.\n..XO..\n..OXO.\n..X..O\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XXO.\n..OO..\n.XOX..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XXO.\n..XXO.\n..O.O.\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n..XOOO\n..X.O.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "...OX.\n..XO..\n.XOO..\nX.XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOOO\n..OXX.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": ".XO...\n..X...\n..OX..\n.OOO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX...\n.OOOO.\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.OOX..\n.OXXX.\n...XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n..OOX.\n..OOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n..OO..\n..OX..\n..OX..\n.XXX..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n.XXOO.\n.X.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\nOOOO..\n.XOX..\nX...X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.X.O..\n.OOX..\n.OXX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO...\n..OXO.\n.XOXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OOOOO\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": ".OX...\n..X...\n..XOO.\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n.OOOX.\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOOO\n..XXO.\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.OOX..\nO.OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OXX..\nO.OOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..O...\n..OXXX\n..OX..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XOOX.\n.OOO..\n..XO..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n..OO..\n.OOXX.\n...XX.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n..OX..\n..OXO.\n...X..",
+  "black_to_move": true
+ },
+ {
+  "board": "...OOO\n..XXO.\n..XO..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n.X.O..\n..XOO.\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XOO.\n..XO..\n...X..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n...X..\nOOOO..\n..OOX.\n...O..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OOOOO\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\nOOOX..\n.XXX..\n.X..X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nOOOOO.\n..XX..\n..OXX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XOXX\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..OO..\n..XO..\n..XXX.\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n..XOX.\n...OO.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XX..\n..OOX.\n..OO.X\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..XOXX\n...OO.\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX...\nOOOX..\n..XOX.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOOOO\n.XXX..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n..OX..\n..OOX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\nOOOO..\n.XXO..\n.X....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nX.X...\n.XOOO.\n..OXX.\n.O....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O..X.\n.XOXO.\n..XO..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O.O\n.XXXO.\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OXO..\n..O...\n.OOO..",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.OOXX.\n..O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nO.XX..\n.OOX..\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOOO..\nX.O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOXOO..\nOO....\nO.....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.XXOO.\n.X..O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\nOOOO..\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOX..\nXXXO..\n....O.\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\n.X....\n.OOOO.\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n..XO..\n..XOO.\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXO....\nOOOX..\n.OXX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n..XO..\n...X..\n...OOO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n..XOOO\n...X..\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XO..\n.XXO..\nX.O...\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "..X...\n...X..\n.XOOOO\n.OOO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...XO.\n..OXO.\n..XXOX\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOOO.\n.XXXX.\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XX..\n.OOOOO\n..X...\n..X...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.X..\n.OOXO.\n..OX..\n...O..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": ".....X\n...OXO\n.XOX..\n.OOO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n..XO..\n..OOO.\n...OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\nX.OO..\nOOOO..\n..X...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "X.....\nOOOO..\n..XO..\n..XX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\nXXXOX.\n....O.\n....XO",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n.XOOX.\n..O...\n..OX..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\nOOOO..\n..XX..\n...XX.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "O.....\n.O....\n..OOO.\n..XO..\n...X..\n...OX.",
+  "black_to_move": true
+ },
+ {
+  "board": "X..O..\n.XO...\n.OXX..\n.OOO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...X..\n...X..\n.XXXO.\n.OOO.O\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOXO..\n.OX...\n..O...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OOOOO\n....X.\n.....X",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X.O..\nOOXO..\n..OO..\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..OOX.\n..OXX.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "X.O...\n.O....\nOOXX..\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.OOX..\n.OXXX.\n.OO...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..OOO.\n..XO..\n.XOX..\n..O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XXX..\n.OOX..\n..OO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOOX.\n..OX..\n..OO..\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.OOX..\n..OO..\n.XOOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O..O\n..OOO.\n..OOX.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO..\n..OXOX\n....XO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO..\n..XOO.\n..XOX.\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n.X.O..\n.OOX..\n.OOX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n.OXXX.\nO.OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n.OOOO.\n..OXO.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n..XXO.\n..OOX.\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O..X.\n..OX..\n..XOO.\n..O...\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XXX.\n..OOX.\n...OOO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO..\n.OOO..\n..OOX.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OOX.\n..OOO.\n..X.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO..\nOOOOO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\nO.XX..\n.OOX..\n..O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO..\n..XOO.\n..OXX.\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "..XO..\n...O..\n..XOX.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\nXXOO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n..OO..\n.OXX..\nO.OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..OO..\n..OX..\n..O...\n..O...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OOXX.\n.O.O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..XOO.\n..XXX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OOOO\n..OX..\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OOX.\n..OXO.\n....O.\n....O.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\n.OXO..\n..OO..\n.OOO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\nO.XO..\n.OOX..\n..O...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OO..\n..OOX.\n..OXX.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O.O\n..XOXX\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n.OOO..\n.XOO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.....O\n..XXO.\n..OOO.\n...X..\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO..\n.XOO..\nX.XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n..XO..\n..XOO.\n..XXO.\n.....O",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X..O.\n.OXOX.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X...\n..OOOO\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OOX.\n..OOO.\n....XO\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OO..\n.OXO..\n..X...",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X...O\n.OXXO.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.XXXO.\n...O.O\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OXX..\nO..OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n.O.X..\n..OOX.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OXX.\n..OX..\n...O..\n...XO.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OXX..\n.OOOO.\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OXX.\n..OO..\n.OOO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\nXXOO..\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\n..XO..\n.OOX..\nOO....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOOX.\n..OO..\n..XOO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\n.OXO..\n..XO..\n..OO..\n.O....",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nOOOOO.\n....X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OXXX.\nO...O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\n.XOO..\n.XXO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..OX..\n..OOO.\n...XO.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OO..\n..XXO.\n..XO.O\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO...\nXXOO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XOOO.\n.OOO..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n....O.\n.OOOX.\n..OX..\n..XO..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..X...\n..X...\n.OOO..\n.OXX..\nO.....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OOOO.\n.OXX..\nO.....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".O....\n.OO...\nXXOO..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...O..\n..XOX.\n..OOX.\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO..\n.XOX..\n..O...\n..OX..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OXX.\n..OOX.\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...XO.\nXXXO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..XO..\n.XOOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\nXXXO..\nO...O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OO..\n..XOX.\n...O..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...OO.\n..XOO.\n..XXO.\n..X...\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..X...\n.OXO..\nOOOO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\n.XOO..\n.XXO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X....\nOOOO..\n.XOO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.X....\nOOOO..\n.XOOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n...O..\n.OOO..\n..OO..\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": ".X....\n..X..O\n..OXO.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "..O...\n...O..\n.OXOO.\n.XXX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n.OXXO.\nO...X.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.XO..O\n..XXO.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O.O..\n.XXOX.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OX..\n..OOX.\n..OOOX\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..XOX.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n.XOX..\n.OOX..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.OXX..\n..OX..\n..OO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "XO....\n.X....\n.OXO..\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "...O..\n..OO..\n..XO..\n.XOO..\n....O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "X.....\nOXO...\n.OOO..\n..OX..\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....XO\n....O.\n..XOX.\n..OO..\n...O..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OO..\n..XOXX\n..X.O.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..O...\n..OO..\n..OO..\n..OX..\n.O..X.",
+  "black_to_move": false
+ },
+ {
+  "board": "......\nOOO...\n..XO..\n.XOX..\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n...X..\n.OOX..\n.OOOO.\n.O....\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "....O.\n..OO..\n..OX..\n..OXO.\n...X..\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n......\n.OOO..\n..OXO.\n....X.\n....OX",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..OOO.\n..OO..\n..OX..\n...OX.\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "O.....\n.O....\n.OOXX.\n..OOO.\n......\n......",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n.O....\n..OO..\n..OO..\n...XOO\n...X..",
+  "black_to_move": false
+ },
+ {
+  "board": "......\n..XO..\n..XO..\n..XOX.\n...O..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XOX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..XOX.\n.XO...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOOO.\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OO..\n.OXO..\n..X...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OOOO.\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n.OOOO.\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OX..\n..OX..\n.XO...",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OX..\n.OXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OXO..\n..O...\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOX..\n..OX..\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XX..\n..OOOO\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..XXO.\n...XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O..X.\n..OX..\n..XO..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XXO.\n..XXO.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.OOX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXX...\n..OOO.\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOOO\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....O.\n.XXO..\n..OXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n..XOOO\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n..XOX.\n....O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.O.X..\n.XOO..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOX.\n..O.X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n.OOOO.\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..XO..\n...XOX\n.....O",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n.XXO..\n..OOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OO..\n.OXO..\n.X....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..XXX.\nOOO...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n.OOOX.\n....X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OX..\n..XO..\n.X..O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOX.\n..X.O.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n...O..\n..OXO.\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n....X.\n..OOOO\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OX...\n..OX..\n.OXO..\n..X...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n.OXX..\n..OO..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\nXXX...\n..OX..\n..OO..\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "...O..\n..XOX.\n..XO..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X.O.\n..XO..\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n..OO..\n..XO..\n...XXX\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XOO.\n..XO..\n...O..\n...O..",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..XOX.\n....X.\n....X.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OXXX.\n..OX..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\nOOOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOOO\n..X...\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "..O...\n..O...\n..OX..\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XXO.\n..OOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": ".O....\n..O...\n..XOO.\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XOO.\n..OX..\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOOO.\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.....X\n..OOX.\n..OX..\n.O.X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n...X..\n.XXO..\n..OO..\n.O....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OOOO.\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OOO..\n...XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n....O.\n..OXO.\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n.XXOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XOO..\n.OXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OOO.\n..XX..\n.XXX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n..XX..\n..OOO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\nOOOX..\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...OOO\n.XXX..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n.XXX..\n.OOOO.\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..XX..\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.OXX..\n.OXX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..OX..\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.X....\n..XX..\n..OOO.\n..OX..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O.OX.\n.XOX..\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\nO.OX..\n.OXXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..OX..\n..XX..\n...X..\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OOX..\n...O..\n....O.",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.XO...\n..OX..\n..OXX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OO..\n..XXO.\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\n..OXO.\n..OOX.\n..O...\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.OXX..\n.OOX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.OOX..\n.OXXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OXO..\n..O...\n.O....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...O..\n.XXO..\n..XO..\n...OX.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....X.\n..XX..\n..XO..\n.OOO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..O...\n.XOX..\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "....O.\n...O..\n..OXO.\n..XXX.\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n..OOO.\n..XX..\n.X....",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XXO.\n..XO.O\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..X...\n..XX..\n.OOOO.\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..XO..\n..XX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n......\n..OX..\n.XXOX.\n..O.O.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..OO..\n.OXX..\n....X.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n...X..\n..OXO.\n..XO..\n...XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOX..\n.XOO..\nX.....\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n..XO..\n..XO..\n..XO..\n...XO.\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.OOO..\n..OXX.\n..XO..\n......\n......",
+  "black_to_move": true
+ },
+ {
+  "board": "......\n.O....\n.XOX..\n..OXX.\n..O...\n......",
+  "black_to_move": true
+ }
+]
