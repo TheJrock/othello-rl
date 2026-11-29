@@ -6,9 +6,10 @@ played once in each colour (spec D4).
 
 from __future__ import annotations
 
+import itertools
 import json
 import math
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -300,6 +301,30 @@ def block_means(m: np.ndarray, groups: Sequence[str]) -> tuple[list[str], np.nda
     member = {a: np.array([g == a for g in groups]) for a in names}
     blocks = [[np.nan if a == b else m[np.ix_(member[a], member[b])].mean() for b in names] for a in names]
     return names, np.array(blocks, dtype=float)
+
+
+def permutation_test(
+    statistic: Callable[[np.ndarray], float], labels: Sequence[bool]
+) -> tuple[float, int, int]:
+    """Exact one-sided permutation test of a statistic of two groups of units (runs), e.g. E8's
+    (spec §4.8). `statistic(mask)` takes a boolean mask over the units, True = the first group, and
+    returns a number predicted to be high for the true grouping `labels`.
+
+    Every relabelling that keeps the first group's size is enumerated, the true one included:
+    C(8, 4) = 70 for 8 runs split 4/4. Returns (observed, count, total), where `count` relabellings
+    have a statistic at least the observed one, so the one-sided p is count / total. Ties count as
+    at least as extreme, which is conservative; the 1e-12 absorbs float error from summing the same
+    numbers in a different order."""
+    labels = np.asarray(labels, dtype=bool)
+    n, k = labels.size, int(labels.sum())
+    observed = float(statistic(labels))
+    count = total = 0
+    for members in itertools.combinations(range(n), k):
+        mask = np.zeros(n, dtype=bool)
+        mask[list(members)] = True
+        count += statistic(mask) >= observed - 1e-12
+        total += 1
+    return observed, int(count), total
 
 
 FINAL_POINTS = 10  # summarize_run's "final" window, in eval points (spec §4.7; 3 until Nov 27)

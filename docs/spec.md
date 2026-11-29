@@ -128,7 +128,7 @@ othello-rl/
 │   ├── selfplay.py            # batched games; cuts transitions per `target` (A: through opponent reply)
 │   ├── pool.py                # opponent sampling: `sampling` = naive | pool; loads from the run's ckpt/
 │   ├── train.py               # main loop: `python -m othello_rl.train --config ... --target ... --sampling ... --seed ...`
-│   ├── evaluate.py            # opening banks, matches, score + Wilson CI, cross-play
+│   ├── evaluate.py            # opening banks, matches, score + Wilson CI, cross-play, permutation test
 │   ├── regret.py              # MADRID-style position regret (§4.7)
 │   ├── export.py              # ONNX, parity fixtures, demo JSON
 │   ├── config.py              # dataclass config; YAML + CLI overrides
@@ -149,6 +149,9 @@ othello-rl/
 │   ├── analyze.py             # runs/ → figures/ + tables/
 │   ├── watch.py               # live progress bars for running experiments (read-only; `make watch`)
 │   ├── backfill.py            # 6×6 endgame accuracy from checkpoints, for runs that trained without it
+│   ├── crossplay.py           # E3: round robins within and across runs (`make crossplay`)
+│   ├── regret.py              # E5: checkpoint regret of every final agent (`make regret`)
+│   ├── e8_tests.py            # E8's pre-registered tests, run once (`make e8-tests`)
 │   └── export_demo.py         # chosen run → web/public/
 ├── tests/
 │   ├── conftest.py            # NotImplementedError → "skipped: TODO" until Dec 1, so CI stays green
@@ -521,6 +524,18 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 - **Mechanics:**
   - E6's across-run round robin waits until all 8 runs finish, since `crossplay.py` skips it while any run is unfinished. The within-run ones don't wait.
   - E8 runs before E2+ (the user's call, Nov 28), so F9 has a better chance of making the Dec 7 deck. E2+ (~13 h) follows on the GPU when E8 finishes.
+  - *Tests implemented Nov 28, while E8 trains* (`scripts/e8_tests.py`, `make e8-tests`). Writing them before any N run finished means nothing about the analysis is chosen after seeing results.
+    - **It refuses to run early.** It checks that the experiment has 4 env and 4 negamax runs, that all are finished, and that `crossplay_finals.json` is current by `crossplay.py`'s own skip rule. It does this before reading any score, so it can't show a partial result. On `runs/e6-8x8` today it stops at "4 of 8 runs unfinished".
+    - **Output:** the three tests (Q1 primary, Q1 secondary, Q2), each with its statistic, p as a count of the 70 splits, and whether it meets the bar. Also each group's early and late greedy levels, and a per-run table: early, late, drop, and score vs the other target's runs from the start and from the bank. Written to `tables/e6-8x8/e8_tests.{txt,json}`.
+    - **The permutation test** is `evaluate.permutation_test`. It enumerates every relabelling and counts ties as at least as extreme. It reproduces E2's 6×6 start result exactly (0.647, p = 7/924 = 0.008, and 0.511 from the bank). It also matches `scipy.stats.permutation_test`'s exact mode on both statistics.
+    - **The drop windows** are written out (40k, 60k, 80k, 100k, and 820k to 1M every 20k), and a log without exactly those points is an error. On E6's four A runs they reproduce the plan's drops: 0.211–0.289, mean 0.237.
+    - **Tests:** `tests/test_e8_tests.py` uses made-up runs with E8's schedule and matrices with known answers. It also checks the refusals. 15 of 16 planted bugs were caught. The one missed (`>` for `>=`) behaves identically, because of the float tolerance.
+  - **After E8 finishes, in order:**
+    1. `make crossplay EXPS=e6-8x8`: the N runs' within-run matrices and the 8-run across matrix.
+    2. `make e8-tests`, once.
+    3. `make figures EXPS=e6-8x8`: F9 (F2/F3 for 8×8), T1 and F4.
+    - F9 waits until then: `analyze.py` draws every run with a log, so drawing it now would show E8's partial N curves, which is the log-watching the rules exclude.
+  - **Logs seen so far** *(noted Nov 28, for the record)*. Two progress checks printed the latest eval row of each N run, at 20k and 140k games, and so showed their scores vs greedy and positional. Neither point is in Q2's windows, and the tests were fixed in code before the runs finish. From now on, progress checks print games and time only.
 
 *E1 results (Nov 24, `runs/e1-4x4/`).* Means ± sd over 5 seeds of the last 10 eval points (games 21k–30k), except the last row. Scores are from 240-game matches through the opening bank, greedy.
 
@@ -617,7 +632,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - Found after looking, so report it as exploratory.
 
 *E5 results (Nov 28, `make regret EXPS="e1-4x4 e2-6x6"`, CPU, 4 processes, beside E8).* Every run's final checkpoint T; shares are of positions, as means ± sd over seeds. E2's numbers are from 3 seeds and get recomputed after E2+.
-- **Cost:** E2 took 24 min (~8 min per target, as measured). E1 took 1 h 46 min, but ~4.8 min per target outside an unexplained slowdown from 10:00 to 11:31 that also slowed E8. It wasn't sleep: the laptop was on AC, with no sleep or thermal events logged.
+- **Cost:** E2 took 24 min (~8 min per target, as measured). E1 took ~4.8 min per target.
 
 | Share with regret > 0 | A-naive | A-pool | N-naive | N-pool |
 |---|---|---|---|---|
@@ -914,7 +929,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 
 **Fri Dec 4** (~4–5 h)
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
-- [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins.
+- [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics.)*
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`.
 
 **Sat Dec 5** (~3–4 h) — **M3**

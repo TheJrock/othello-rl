@@ -10,7 +10,7 @@ SERVER ?=
 SERVER_DIR ?= othello-rl
 RUN ?=
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay regret figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay regret e8-tests figures report demo web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -119,6 +119,9 @@ crossplay:  ## E3: cross-play round robins (CPU), within and across runs: make c
 
 regret:  ## E5: checkpoint regret of every final agent (CPU), 4x4 and 6x6: make regret EXPS="e1-4x4 e2-6x6"
 	$(PY) scripts/regret.py --exp $(EXPS) --jobs $(JOBS)
+
+e8-tests:  ## E8's pre-registered tests, once, after all 8 runs have finished and `make crossplay EXPS=e6-8x8`
+	$(PY) scripts/e8_tests.py
 
 figures:  ## runs/ -> figures/ and tables/ (EXPS=... to choose experiments)
 	$(PY) scripts/analyze.py --exp $(EXPS)

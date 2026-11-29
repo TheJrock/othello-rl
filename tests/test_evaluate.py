@@ -19,6 +19,7 @@ from othello_rl.evaluate import (
     load_states,
     opening_bank,
     optimal_move_accuracy,
+    permutation_test,
     play_match,
     q_solver_corr,
     q_solver_mse,
@@ -401,3 +402,45 @@ def test_summarize_run_other_keys_and_missing_rows():
     assert summarize_run(rows, key="accuracy_4x4")["peak"] == 0.8
     with pytest.raises(ValueError):
         summarize_run(rows, key="endgame_accuracy")
+
+
+def test_permutation_test_counts_every_split():
+    # 8 units split 4/4: C(8, 4) = 70 relabellings.
+    labels = np.array([True] * 4 + [False] * 4)
+    values = np.arange(8.0)[::-1]  # the first group holds the 4 largest
+    gap = lambda mask: values[mask].mean() - values[~mask].mean()
+    assert permutation_test(gap, labels) == (4.0, 1, 70)  # only the true split is that extreme
+    assert permutation_test(lambda mask: -gap(mask), labels) == (-4.0, 70, 70)  # the wrong direction
+    assert permutation_test(lambda mask: 0.5, labels) == (0.5, 70, 70)  # ties count as extreme
+    # In floats 0.1 + 0.2 > 0.3 + 0.0, but the split {2, 3} ties with the observed {0, 1}, so it
+    # counts, along with {0, 2} (0.4) and {1, 2} (0.5): 4 of the 6.
+    tiny = np.array([0.1, 0.2, 0.3, 0.0])
+    assert permutation_test(lambda m: tiny[m].sum(), [1, 1, 0, 0])[1:] == (4, 6)
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_permutation_test_matches_scipy(seed):
+    """scipy's exact permutation test (n_resamples=inf enumerates every partition) as an independent
+    check, for both of E8's statistics: a difference of group means, and a block mean of a matrix."""
+    from scipy import stats
+
+    gen = np.random.default_rng(seed)
+    labels = gen.permutation([True] * 4 + [False] * 4)
+    values = gen.normal(size=8) + 0.8 * labels
+    _, count, total = permutation_test(lambda m: values[m].mean() - values[~m].mean(), labels)
+    want = stats.permutation_test(
+        (values[labels], values[~labels]), lambda x, y: x.mean() - y.mean(),
+        permutation_type="independent", alternative="greater", n_resamples=np.inf, vectorized=False,
+    )  # fmt: skip
+    assert count / total == pytest.approx(want.pvalue)
+
+    m = gen.random((8, 8))
+    m = np.where(np.eye(8, dtype=bool), np.nan, (m + 1 - m.T) / 2)  # cells of a pair add to 1
+    m[np.ix_(labels, ~labels)] += 0.1 * seed
+    _, count, total = permutation_test(lambda k: m[np.ix_(k, ~k)].mean(), labels)
+    idx = np.arange(8)
+    want = stats.permutation_test(
+        (idx[labels], idx[~labels]), lambda x, y: m[np.ix_(x, y)].mean(),
+        permutation_type="independent", alternative="greater", n_resamples=np.inf, vectorized=False,
+    )  # fmt: skip
+    assert count / total == pytest.approx(want.pvalue)
