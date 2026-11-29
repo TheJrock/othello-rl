@@ -23,6 +23,7 @@ The untrained net is never a reference: it is an arbitrary fixed policy, not a p
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -242,15 +243,35 @@ def summarize(R: np.ndarray, names: Sequence[str]) -> dict[str, Any]:
 
 
 def regret_grid(
-    positions: Sequence[State], max_regret: np.ndarray, empties_bins: np.ndarray, diff_bins: np.ndarray
-) -> np.ndarray:
-    """Mean max-regret per (empties × disc-differential) cell (MADRID Fig. 6 analog); NaN for empty
-    cells. The bins are edges, as in np.histogram2d (the last bin includes its right edge);
-    positions outside them are left out. Shape (len(empties_bins) − 1, len(diff_bins) − 1)."""
-    e = np.array([empties(s) for s in positions], dtype=float)
-    d = np.array([disc_differential(s) for s in positions], dtype=float)
+    empties: np.ndarray,
+    disc_diff: np.ndarray,
+    values: np.ndarray,
+    empties_bins: np.ndarray,
+    diff_bins: np.ndarray,
+    min_count: int = 1,
+) -> tuple[np.ndarray, np.ndarray]:
+    """(mean of `values` per (empties × disc-differential) cell, positions per cell): MADRID's
+    Fig. 6 analog, with `values` usually each position's max regret. Cells with fewer than
+    `min_count` positions are NaN. The bins are edges, as in np.histogram2d (the last bin includes
+    its right edge); positions outside them are left out. Both arrays have shape
+    (len(empties_bins) − 1, len(diff_bins) − 1)."""
+    e, d = np.asarray(empties, dtype=float), np.asarray(disc_diff, dtype=float)
     bins = [np.asarray(empties_bins, dtype=float), np.asarray(diff_bins, dtype=float)]
-    totals, _, _ = np.histogram2d(e, d, bins=bins, weights=np.asarray(max_regret, dtype=float))
+    totals, _, _ = np.histogram2d(e, d, bins=bins, weights=np.asarray(values, dtype=float))
     counts, _, _ = np.histogram2d(e, d, bins=bins)
     with np.errstate(invalid="ignore", divide="ignore"):
-        return np.where(counts > 0, totals / counts, np.nan)
+        return np.where(counts >= max(min_count, 1), totals / counts, np.nan), counts.astype(int)
+
+
+def recovery(R: np.ndarray, lost: np.ndarray, ks: Sequence[int]) -> np.ndarray:
+    """For each k, the expected share of the `lost` positions (a boolean mask, e.g. true regret > 0)
+    where at least one of k references, drawn uniformly without replacement from R's rows, has
+    regret > 0 (F8). Exact, not sampled: if m of the n references find a position, k of them all
+    miss it with probability C(n − m, k) / C(n, k)."""
+    n = R.shape[0]
+    if any(not 1 <= k <= n for k in ks):
+        raise ValueError(f"every k must be in 1..{n}, got {list(ks)}")
+    m = (R[:, np.asarray(lost, dtype=bool)] > 0).sum(axis=0)
+    if m.size == 0:
+        return np.full(len(ks), np.nan)
+    return np.array([1 - np.mean([math.comb(n - mi, k) / math.comb(n, k) for mi in m]) for k in ks])

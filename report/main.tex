@@ -255,8 +255,10 @@ checkpoints beat the final agent; self-history vs.\ held-out regret.}
 \begin{figure}[t]
   \centering
   \figfile{e2-6x6/f7_regret.pdf}{1.7in}
-  \caption[F7]{Left: self-history regret by reference checkpoint for the final \naiveS{} and \poolS{}
-  agents. Right: regret over (empty squares $\times$ disc differential). TODO: takeaway.}
+  \caption[F7]{Left two panels: for each earlier checkpoint, the share of positions where it does
+  better against the final agent than the final agent does against itself (self-history regret
+  $>0$), \naiveS{} vs.\ \poolS{}, $6\times6$, mean and range over seeds. Right: mean max held-out
+  regret by (empty squares $\times$ disc differential), all runs pooled. TODO: takeaway.}
   \label{fig:regret}
 \end{figure}
 

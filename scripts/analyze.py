@@ -33,7 +33,7 @@ import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter
 
-from othello_rl import rundir
+from othello_rl import regret, rundir
 from othello_rl.evaluate import FINAL_POINTS, block_means, summarize_run
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -598,16 +598,175 @@ def fig_endgame_6x6(logs: Logs, out: Path) -> None:
     )
 
 
+# Checkpoint regret (F7, F8), from scripts/regret.py's runs/<exp>/*/seed*/regret.npz. The grid uses
+# the reference palette's sequential blue (steps 100-700): one hue, light = little regret.
+SEQUENTIAL = ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"]
+GRID_MIN_POSITIONS = 5  # grid cells with fewer distinct positions are left blank: too few to average
+GRID_STEPS = {4: (1, 2), 6: (2, 4)}  # (empties, disc differential) bin widths per board; the disc
+# differential has the parity of the disc count, so 1-wide bins would leave every other column empty
+
+
+def load_regret(exp: str, root: Path) -> dict[Condition, list[tuple[dict[str, Any], dict[str, Any]]]]:
+    """(arrays, meta) of every run's regret.npz by condition, one per seed that has one."""
+    results: dict[Condition, list] = defaultdict(list)
+    for run in rundir.find_runs(root, exp):
+        path = run / rundir.REGRET_FILE
+        if path.exists():
+            target, sampling, _ = rundir.run_condition(run)
+            results[(target, sampling)].append(regret.load_regret_file(path))
+    return dict(results)
+
+
+def self_regret_rows(results: Sequence[tuple[dict[str, Any], dict[str, Any]]]) -> list[list[dict[str, Any]]]:
+    """Per seed, the share of positions where each self-history checkpoint has regret > 0 against
+    the final agent, as log-like rows {"games", "self_positive"}, so _plot_condition can draw them."""
+    rows = []
+    for arrays, _ in results:
+        games = [int(name.rsplit("@g", 1)[1]) for name in arrays["self_names"]]
+        share = (np.asarray(arrays["self_R"]) > 0).mean(axis=1)
+        rows.append([{"games": g, "self_positive": float(x)} for g, x in zip(games, share, strict=True)])
+    return rows
+
+
+def pooled_grid(
+    results: Sequence[tuple[dict[str, Any], dict[str, Any]]], board: int
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(mean max held-out regret per cell over every run, empties edges, disc-differential edges).
+    Every run has the same positions, so the pooled mean is the mean of the runs' cell means; cells
+    with fewer than GRID_MIN_POSITIONS positions are NaN."""
+    first = results[0][0]
+    e, d = np.asarray(first["empties"]), np.asarray(first["disc_diff"])
+    if any(not np.array_equal(a["empties"], e) or not np.array_equal(a["disc_diff"], d) for a, _ in results):
+        raise ValueError("the runs' regret files cover different positions")
+    e_step, d_step = GRID_STEPS.get(board, GRID_STEPS[6])
+    e_edges = np.arange(e.min() - 0.5, e.max() + e_step, e_step)
+    lo = d.min() - (d.min() % d_step)  # align the bins to multiples of the step
+    d_edges = np.arange(lo - 0.5, d.max() + d_step, d_step)
+    best = np.mean([np.asarray(a["heldout_R"]).max(axis=0) for a, _ in results], axis=0)
+    grid, _ = regret.regret_grid(e, d, best, e_edges, d_edges, min_count=GRID_MIN_POSITIONS)
+    return grid, e_edges, d_edges
+
+
 def fig_regret(exp: str, root: Path, out: Path) -> None:
-    """F7: self-history regret by reference checkpoint for final naive vs pool agents (MADRID Fig. 4b
-    analog), plus the regret grid over (empties × disc differential) (Fig. 6 analog).
-    Writes f7_regret.pdf."""
-    raise NotImplementedError("analyze.fig_regret")
+    """F7 (spec §4.9): checkpoint regret of the final agents, from scripts/regret.py's files.
+    Writes f7_regret.pdf, three panels:
+
+    1-2. env | negamax: for each earlier checkpoint of the run (x), the share of positions where it
+         has regret > 0 against the final agent (self-history; MADRID Fig. 4b analog). Naive vs
+         pool as in F1, mean over seeds with a min-max band. Higher = the final agent does worse
+         there than that checkpoint would have (forgetting, H2).
+    3.   where: mean max held-out regret per (empties × disc differential) cell, pooled over every
+         run (MADRID Fig. 6 analog; the conditions' grids look alike). Blank cells hold too few
+         positions."""
+    results = load_regret(exp, root)
+    if not results:
+        raise Skip(f"no regret.npz in {exp}'s runs (make regret EXPS={exp})")
+    conds = [(t, s) for t in TARGETS for s in SAMPLINGS if (t, s) in results]
+    board = rundir.load_run_config(rundir.find_runs(root, exp)[0]).board
+    grid, e_edges, d_edges = pooled_grid([r for c in conds for r in results[c]], board)
+
+    from matplotlib.colors import LinearSegmentedColormap
+
+    cmap = LinearSegmentedColormap.from_list("regret", SEQUENTIAL).with_extremes(bad="white")
+    peak = float(np.nanmax(grid)) if np.isfinite(grid).any() else 0.0  # all blank: too few positions
+    vmax = max(0.25, math.ceil(peak * 4 - 1e-9) / 4)
+    with plt.rc_context(STYLE):
+        fig = plt.figure(figsize=(WIDTH, 1.7), layout="constrained")
+        left, right = fig.subfigures(1, 2, width_ratios=[2.1, 1])
+        lines = left.subplots(1, 2, sharey=True)
+        for ax, target in zip(lines, TARGETS):
+            for sampling in SAMPLINGS:
+                rows = self_regret_rows(results.get((target, sampling), []))
+                _plot_condition(ax, rows, "self_positive", COLORS[sampling], label=sampling)
+            ax.set_title(f"{target} ({SHORT[target]})", loc="left", color=INK)
+            _thousands(ax)
+        lines[0].set_ylim(bottom=0)
+        lines[0].set_ylabel("positions where it\nbeats the final agent")
+        lines[0].yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.0%}"))
+        left.supxlabel("earlier checkpoint (training games)", fontsize=8, color=INK_2)
+        _legend(left, lines)  # its own row: the panels are too narrow to share their title row with it
+
+        ax = right.subplots()
+        image = ax.pcolormesh(d_edges, e_edges, grid, cmap=cmap, vmin=0, vmax=vmax)
+        _heatmap_axes(ax)
+        ax.set_title("where (held-out, all runs)", loc="left", color=INK)
+        ax.set_xlabel("disc differential")
+        ax.set_ylabel("empty squares")
+        bar = right.colorbar(image, ax=ax, fraction=0.08, pad=0.03, aspect=15, ticks=[0, vmax / 2, vmax])
+        bar.outline.set_visible(False)
+        bar.ax.tick_params(length=0, labelsize=6.5)
+        bar.set_label("mean max regret", fontsize=7, color=INK_2)
+        _save(fig, out / "f7_regret.pdf")
+        plt.close(fig)
+
+
+RECOVERY_KS = (1, 2, 3, 5, 10, 20, 50, 100)  # plus each set's full size
+
+
+def reference_sets(arrays: dict[str, Any]) -> dict[str, np.ndarray]:
+    """A regret file's matrices split three ways for F8: self-history, the held-out set's
+    checkpoints, and its heuristic players (the held-out names without "@g")."""
+    held = np.asarray(arrays["heldout_R"])
+    is_ckpt = np.array(["@g" in name for name in arrays["heldout_names"]], dtype=bool)
+    return {
+        "self-history": np.asarray(arrays["self_R"]),
+        "held-out checkpoints": held[is_ckpt],
+        "heuristics": held[~is_ckpt],
+    }
+
+
+def recovery_curves(
+    results: Sequence[tuple[dict[str, Any], dict[str, Any]]],
+) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    """F8's data: for each of reference_sets, (k, expected share found[run, k]) of the positions
+    with true regret > 0 that some reference among k random ones also has regret > 0 on
+    (regret.recovery). k runs over RECOVERY_KS up to the set's size, and the size itself; for
+    the heuristics only all 3 together."""
+    per_run = [(reference_sets(arrays), np.asarray(arrays["true"]) > 0) for arrays, _ in results]
+    curves = {}
+    for name in per_run[0][0]:
+        sizes = {len(sets[name]) for sets, _ in per_run}
+        if len(sizes) != 1:
+            raise ValueError(f"runs have different numbers of {name} references: {sorted(sizes)}")
+        n = sizes.pop()
+        ks = np.array([n] if name == "heuristics" else sorted({k for k in RECOVERY_KS if k < n} | {n}))
+        curves[name] = (ks, np.array([regret.recovery(sets[name], lost, ks) for sets, lost in per_run]))
+    return curves
 
 
 def fig_true_vs_checkpoint_regret(exp: str, root: Path, out: Path) -> None:
-    """F8 (4×4): checkpoint-estimated vs true regret. Writes f8_true_vs_checkpoint_regret.pdf."""
-    raise NotImplementedError("analyze.fig_true_vs_checkpoint_regret")
+    """F8 (4×4, spec §4.9): can checkpoints stand in for the optimal policy? Of the positions where
+    the final agent throws away a result π* keeps (true regret > 0), the share that k references
+    drawn at random also find (regret > 0), against k on a log axis: the self-history and held-out
+    checkpoints as curves (mean over every run, min-max band), the 3 heuristics as one point.
+    Exact expectations over the draws (regret.recovery). Writes f8_true_vs_checkpoint_regret.pdf."""
+    results = [r for runs in load_regret(exp, root).values() for r in runs if "true" in r[0]]
+    if not results:
+        raise Skip(f"no regret.npz with true regret in {exp}'s runs (4×4 only; make regret EXPS={exp})")
+    curves = recovery_curves(results)
+    styles = {"held-out checkpoints": INK, "self-history": MUTED}
+    with plt.rc_context(STYLE):
+        fig, ax = plt.subplots(figsize=(3.3, 1.8), layout="constrained")
+        for name, color in styles.items():
+            ks, shares = curves[name]
+            label = f"{name} (all {ks[-1]})"
+            ax.plot(ks, shares.mean(axis=0), color=color, marker="o", markersize=2.5, label=label)
+            if len(shares) > 1:
+                ax.fill_between(ks, shares.min(axis=0), shares.max(axis=0), color=color, alpha=0.18, lw=0)
+        ks, shares = curves["heuristics"]
+        ax.plot(ks, shares.mean(axis=0), linestyle="none", marker="o", markersize=4, markerfacecolor="white",
+                markeredgecolor=INK_2, markeredgewidth=1.0, label="the 3 heuristics")  # fmt: skip
+        ax.legend(loc="lower right", handlelength=1.6, borderaxespad=0.2)
+        ax.set_xscale("log")
+        ax.set_xticks([1, 3, 10, 30, 100], ["1", "3", "10", "30", "100"])
+        ax.minorticks_off()
+        ax.set_ylim(0, 1.02)
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:.0%}"))
+        ax.set_xlabel("references drawn at random")
+        ax.set_ylabel("true-regret positions\nthey also find")
+        ax.set_title(f"{len(results)} runs, all conditions", loc="left", color=INK)
+        _save(fig, out / "f8_true_vs_checkpoint_regret.pdf")
+        plt.close(fig)
 
 
 # --- T1 -----------------------------------------------------------------------------------------------

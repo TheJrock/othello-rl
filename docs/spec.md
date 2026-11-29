@@ -487,7 +487,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E2 | 6×6 2×2 | 4 × 3 seeds = 12 | 400k games (decided Nov 25). Chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. **Done Nov 26:** launched 01:42, finished 20:37 (18 h 55 min; 6.0–6.4 h per run, 4 at a time; the estimate was ~16½ h). Every `meta.json`: commit 6b040df, clean. Results below |
 | E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8 |
 | E3 | Cross-play round robins *(revised Nov 27)*: within each run (15 checkpoints) and across runs (every final checkpoint of an experiment), §4.7 | — | CPU only, minutes per experiment (`make crossplay EXPS=...`). **4×4 and 6×6 done Nov 27** (results below); 8×8 within runs done Nov 28 for E6 (the N runs once E8 finishes), across once E8 finishes; E2's across matrix again after E2+ (the 3-seed one stays here) |
-| E5 | Checkpoint regret (self-history + held-out; + true regret on 4×4) | — | Dec 2 (4×4) / Dec 4 (6×6) |
+| E5 | Checkpoint regret (self-history + held-out; + true regret on 4×4) | — | ~~Dec 2 (4×4) / Dec 4 (6×6)~~ **Done Nov 28 on 4×4 and 6×6** (`make regret`, results below). E2's again after E2+, which changes its held-out set |
 | E4 | *(Could)* ~~A-naive replay-buffer ablation (¼ size)~~ Replay-buffer size, or pool mix 80/20. *4×4 part done Nov 24 (`make replay-4x4`): a buffer that keeps every transition removes E1's post-peak decline (results below). A 6×6 version, if any, waits for the pilots* | 3 seeds | Only with spare compute |
 | P8 | *(Could)* 8×8 pilot: A-naive, 1M games (`make pilot-8x8`) | 1 | Launched Nov 24 alongside P (gate 1 passed Nov 24). **Done Nov 25 in 22h09m:** ~0.90 vs positional from 200k games on (final 0.88), while the score vs greedy fell from 0.92 to ~0.68 |
 | E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all. **Done Nov 28 08:48:** 28.8–36.2 h per run, all four at 1M games |
@@ -616,6 +616,37 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - **Why the bank misses it:** the bank starts at ply 6 from random moves, so it never tests a net's own opening.
     - Found after looking, so report it as exploratory.
 
+*E5 results (Nov 28, `make regret EXPS="e1-4x4 e2-6x6"`, CPU, 4 processes, beside E8).* Every run's final checkpoint T; shares are of positions, as means ± sd over seeds. E2's numbers are from 3 seeds and get recomputed after E2+.
+- **Cost:** E2 took 24 min (~8 min per target, as measured). E1 took 1 h 46 min, but ~4.8 min per target outside an unexplained slowdown from 10:00 to 11:31 that also slowed E8. It wasn't sleep: the laptop was on AC, with no sleep or thermal events logged.
+
+| Share with regret > 0 | A-naive | A-pool | N-naive | N-pool |
+|---|---|---|---|---|
+| 4×4 true regret (vs π\*) | 26.9 ± 1.0% | 26.5 ± 0.9% | 24.2 ± 0.6% | 24.0 ± 0.8% |
+| 4×4 self-history (29 refs) | 24.3 ± 1.3% | 23.9 ± 1.0% | 21.6 ± 0.7% | 21.4 ± 1.1% |
+| 4×4 held-out (117 refs) | 27.3 ± 0.9% | 26.9 ± 1.0% | 24.5 ± 0.6% | 24.3 ± 0.8% |
+| 6×6 self-history (39 refs) | 32.9 ± 0.5% | 32.4 ± 0.4% | 30.7 ± 0.5% | 30.6 ± 0.5% |
+| 6×6 held-out (91 refs) | 35.7 ± 0.6% | 35.3 ± 0.3% | 34.7 ± 0.3% | 35.0 ± 0.2% |
+
+- **On 4×4, checkpoints recover nearly all true regret (F8's question).**
+  - At 99.7% of the positions where T throws away a result π\* keeps, some reference beats T there too. The held-out checkpoints alone find 98.7%, self-history alone 88–89%, the 3 heuristics alone 79–83%.
+  - References almost never claim more than π\* does: one beats π\*'s result at 0.8–0.9% of positions.
+  - Per position, max reference regret and true regret correlate at 0.988.
+  - **Caveat:** this is with 146 references on a board whose final agents err at about a quarter of positions.
+- **H2's regret test: a pool edge in self-history under A, which D8's bias explains as well as H2 does.**
+  - **Overall,** pool − naive in the self-history share is −0.4 (A) and −0.2 (N) points on 4×4, and −0.5 and −0.1 on 6×6, all within the seed spread.
+  - **Against the later checkpoints the gap is clearer under A** (F7, seen in the plot): on 6×6, over the checkpoints from 150k on, A-pool is 1.0 point below A-naive, with every pool seed below every naive seed. That's permutation p = 1/20, the smallest 3 against 3 allows. On 4×4, from 15k on, it is −0.7 points (p = 0.11), and −0.6 under N (p = 0.17). N on 6×6 shows nothing (0.0).
+  - **But the cutoffs were picked after looking at the plot.** And this is exactly what D8's bias predicts: pool agents trained against these very checkpoints.
+  - **The held-out set has no such bias** and shows no pool effect on either board (35.3 vs 35.7% under A on 6×6). So the report should call it consistent with H2 but not evidence for it.
+- **Target: N has less regret on 4×4 by every measure,** −2.6 points of true regret. This matches its +2.7 points of accuracy (E1).
+  - **On 6×6:** N is lower in self-history (−2.0 points) but nearly level in held-out (−0.6).
+  - **Against every target,** held-out checkpoints from N runs average ~0.05 more regret per reference than those from A runs. N's checkpoints are the better movers.
+- **By reference checkpoint (F7's main panel):**
+  - **4×4:** the share > 0 falls from 0.11–0.15 against the 1k checkpoint to 0.05–0.06 against 29k. Mean regret is slightly positive at 9k–13k (+0.03–0.04 under A-naive and both N; ≈ 0 under A-pool), around E1's accuracy peak (8k–12k), and ≈ 0 at 25k–29k. So position-level regret sees the small post-peak decline that whole games didn't (E3: 0.49–0.50 against the final checkpoint).
+  - **6×6:** mean regret rises from −0.35 to −0.47 against the 10k checkpoint to ≈ 0 by 280k. The share > 0 peaks at 0.11–0.13 around 170k–280k and is 0.09–0.11 at 390k.
+- **6×6 specifics:**
+  - **Almost all held-out regret comes from checkpoints:** the 3 heuristics alone find ~5% of positions, against ~22% on 4×4.
+  - **By position:** held-out mean max regret rises with empties, from ~0.31 at 8–11 to ~1.0 at 28, the same in every condition. More moves left means more room for another mover to steer T into a mistake, and more lines for a max over 91 references to find.
+
 **Compute:** On Tue Nov 24, measure games/s and gradient steps/s on your laptop and server, then fix the 6×6 game budget so one run takes ≤ 6 h. ~~Run as many seeds in parallel on the server as it has cores for (`tmux`), and `rsync` `runs/` back.~~ *Revised Nov 24: the server is too small (below), so every 6×6/8×8 run goes on the laptop GPU, four at a time (`JOBS=4`; `DEVICE` defaults to `mps` on macOS). Keep the laptop plugged in and awake: run sweeps under `caffeinate -i`, inside `tmux` so closing the terminal doesn't kill them, with the lid open. Watch them with `make watch` (Nov 25): one bar per run, games out of its fixed budget, the latest score vs positional (accuracy on 4×4) and vs the previous checkpoint, an ETA, and flags for stalled or failed runs. Bars move at eval points.* **Fallback:** if the 12 E2 runs can't finish by Thu Dec 3, run 3 seeds for the A pair and 2 seeds for the N pair (10 runs).
 
 Measured Nov 19 on the laptop (M1 Pro): one Double-DQN gradient step at batch 256, with the §4.5 network. Steps per game and per-run times were recomputed Nov 23 for both sides' transitions (D2), which doubles both.
@@ -673,7 +704,15 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 | F9 | *(Could, E6)* 8×8: score vs positional and self-play score, A-naive vs A-pool, two seeds each (F2/F3 layout, same code) | report; slides if done by Dec 6 |
 | F10 | *(Could, E7)* 4×4 accuracy vs games (F1 layout), old vs new settings, per condition with seed bands. Does faster value propagation help every condition equally, or does it change the naive-vs-pool gap? | report (discussion or appendix) |
 
-*Implemented Nov 24 (`scripts/analyze.py`, `make figures`; `EXPS=...` picks experiments): F1, F2 (+ `f2_scores_appendix.pdf` with random and greedy), F3, F5, T1.* *F4 implemented Nov 27* (from `make crossplay`'s files; [skip] until they exist). F7 and F8 wait for `regret.py`.
+*Implemented Nov 24 (`scripts/analyze.py`, `make figures`; `EXPS=...` picks experiments): F1, F2 (+ `f2_scores_appendix.pdf` with random and greedy), F3, F5, T1.* *F4 implemented Nov 27* (from `make crossplay`'s files; [skip] until they exist). *F7 and F8 implemented Nov 28* (from `make regret`'s files, [skip] until they exist; the layouts were chosen by the user from proposals):
+  - **F7** (`f7_regret.pdf`, one per experiment; the report's main text uses 6×6):
+    - **Two line panels, env | negamax, naive vs pool as in F1:** for each earlier checkpoint, the share of positions where it has regret > 0 against the final agent (self-history), as mean and min–max band over seeds.
+    - **A grid panel:** mean max held-out regret per (empties × disc differential) cell, pooled over every run, because the conditions' grids look alike. Cells with fewer than 5 positions are blank.
+    - **Bins:** 1 empty square × 2 discs on 4×4, 2 × 4 on 6×6. The disc differential has the parity of the disc count, so 1-wide bins would leave every other column empty.
+    - **Colours:** the palette's sequential blue.
+  - **F8** (`f8_true_vs_checkpoint_regret.pdf`, 4×4): of the positions where the final agent loses a result π\* keeps, the share that k references drawn at random also find, against k on a log axis. Curves for self-history and held-out checkpoints (mean and min–max band over all 20 runs), and one point for the 3 heuristics.
+    - **Exact:** `regret.recovery` computes the expectation over the draws in closed form, so the curves have no sampling noise. If m of n references find a position, k of them all miss it with probability C(n−m, k)/C(n, k).
+  - **Tests:** 12 of 12 planted bugs were caught. `regret.regret_grid` now takes the files' empties and disc-differential arrays, not States, and also returns the counts.
 - **F4 files:**
   - `f4_crossplay.pdf`: one heatmap per condition, mean over seeds (the seeds share their checkpoints, so the cells line up). Cell (i, j) is checkpoint i's score against checkpoint j, from the first trained checkpoint (top left) to the final one (bottom right).
   - `f4_final_vs_earlier.pdf`: the heatmaps' bottom rows as curves, in F1's layout: the final checkpoint's score against each earlier one, mean and min–max band over seeds. Below the dotted line, an earlier checkpoint beats the final one (H2).
@@ -864,7 +903,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 within runs done Nov 28 for E6; the across matrix waits for E8.)*
 
 **Wed Dec 2** (~4–5 h)
-- [ ] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is running on E1 and E2. F7/F8 are next.)*
+- [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
 - [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1.
 
 **Thu Dec 3** (~4–5 h)
@@ -874,7 +913,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3.
 
 **Fri Dec 4** (~4–5 h)
-- [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 waits for `regret.py`.)*
+- [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
 - [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins.
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`.
 

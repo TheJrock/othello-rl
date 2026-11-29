@@ -128,11 +128,35 @@ def test_regret_grid():
         (12, 0),
         (12, 0),
     ]
-    grid = regret.regret_grid(
-        positions, np.array([2, 0, 1, 0]), np.array([11.5, 12.5, 13.5]), np.array([-1.5, -0.5, 0.5, 1.5])
-    )
-    assert grid.shape == (2, 3)
+    e = [regret.empties(s) for s in positions]
+    d = [regret.disc_differential(s) for s in positions]
+    bins = np.array([11.5, 12.5, 13.5]), np.array([-1.5, -0.5, 0.5, 1.5])
+    grid, counts = regret.regret_grid(e, d, np.array([2, 0, 1, 0]), *bins)
+    assert grid.shape == counts.shape == (2, 3)
     np.testing.assert_array_equal(grid, [[np.nan, 0.5, np.nan], [2.0, np.nan, 0.0]])  # rows: 12, 13 empties
+    np.testing.assert_array_equal(counts, [[0, 2, 0], [1, 0, 1]])
+    grid, _ = regret.regret_grid(e, d, np.array([2, 0, 1, 0]), *bins, min_count=2)
+    np.testing.assert_array_equal(grid, [[np.nan, 0.5, np.nan], [np.nan, np.nan, np.nan]])
+
+
+def test_recovery():
+    # 3 references, 4 positions; position 3 isn't lost. Position 0 is found by 1 reference,
+    # position 1 by 2, position 2 by none.
+    R = np.array([[1, 1, 0, 2], [0, 2, -1, 0], [-1, 0, 0, 0]], dtype=np.int8)
+    lost = np.array([True, True, True, False])
+    found = regret.recovery(R, lost, [1, 2, 3])
+    # k=1: (1/3 + 2/3 + 0) / 3; k=2: (1 - 1/3 + 1 + 0) / 3 (C(2,2)/C(3,2) = 1/3 miss position 0); k=3: 2/3.
+    np.testing.assert_allclose(found, [1 / 3, 5 / 9, 2 / 3])
+    # Matches brute force over every subset.
+    from itertools import combinations
+
+    brute = [
+        np.mean([(R[list(c)][:, lost] > 0).any(0).mean() for c in combinations(range(3), k)]) for k in (1, 2)
+    ]
+    np.testing.assert_allclose(found[:2], brute)
+    with pytest.raises(ValueError):
+        regret.recovery(R, lost, [4])
+    assert np.isnan(regret.recovery(R, np.zeros(4, bool), [1])).all()
 
 
 def test_regret_file_round_trip(tmp_path):

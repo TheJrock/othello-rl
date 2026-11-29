@@ -333,3 +333,119 @@ def test_colour_scale_is_symmetric_and_rounded_up():
     assert analyze._vlim(np.array([[0.5, 0.5]])) == pytest.approx(0.05)  # never narrower than ±0.05
     assert analyze._vlim(np.array([[0.2, 0.6]])) == pytest.approx(0.30)  # exactly on a step stays there
     assert analyze._cond_name(("negamax", "pool")) == analyze._cond_name("negamax-pool") == "N-pool"
+
+
+# --- checkpoint regret (F7, F8) ------------------------------------------------------------------
+
+P = 240  # positions in the fake regret files: empties 2..7 (40 each), disc differential -5..4 (4 each)
+
+
+def _regret_file(root, cond, seed, rng, board=4, true=True):
+    from othello_rl import regret
+    from othello_rl.config import Config
+
+    run = root / "t" / cond / f"seed{seed}"
+    run.mkdir(parents=True)
+    Config(board=board).save(run / "config.yaml")
+    arrays = {
+        "v_tt": rng.integers(-1, 2, P).astype(np.int8),
+        "self_names": [f"self@g{g}" for g in (1000, 2000, 3000)],
+        "self_R": rng.integers(-2, 3, (3, P)).astype(np.int8),
+        "heldout_names": ["random", "greedy", "positional", "x-y/seed0@g3000", "x-y/seed1@g3000"],
+        "heldout_R": rng.integers(-2, 3, (5, P)).astype(np.int8),
+        "empties": np.repeat(np.arange(2, 8), 40).astype(np.int8),
+        "disc_diff": np.tile(np.arange(-5, 5), 24).astype(np.int8),
+    }
+    if true:
+        arrays["true"] = rng.integers(-1, 3, P).astype(np.int8)
+    regret.save_regret_file(run / "regret.npz", arrays, {"format": 1})
+    return arrays
+
+
+@pytest.fixture
+def regret_runs(tmp_path):
+    rng = np.random.default_rng(0)
+    root = tmp_path / "runs"
+    files = {
+        (t, s, k): _regret_file(root, f"{t}-{s}", k, rng)
+        for t in ("env", "negamax")
+        for s in ("naive", "pool")
+        for k in (0, 1)
+    }
+    return root, files
+
+
+def test_self_regret_rows(regret_runs):
+    root, files = regret_runs
+    results = analyze.load_regret("t", root)
+    assert sorted(results) == [("env", "naive"), ("env", "pool"), ("negamax", "naive"), ("negamax", "pool")]
+    rows = analyze.self_regret_rows(results[("negamax", "pool")])
+    assert [r["games"] for r in rows[1]] == [1000, 2000, 3000]
+    expected = (files[("negamax", "pool", 1)]["self_R"] > 0).mean(axis=1)
+    assert [r["self_positive"] for r in rows[1]] == pytest.approx(list(expected))
+
+
+def test_pooled_grid(regret_runs):
+    from othello_rl import regret
+
+    root, files = regret_runs
+    results = [r for runs in analyze.load_regret("t", root).values() for r in runs]
+    grid, e_edges, d_edges = analyze.pooled_grid(results, board=4)
+    assert list(e_edges) == [1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5]  # one row per empties count on 4×4
+    assert list(d_edges) == [-6.5, -4.5, -2.5, -0.5, 1.5, 3.5, 5.5]  # 2 wide: one of each parity per bin
+    a = next(iter(files.values()))
+    best = np.mean([f["heldout_R"].max(axis=0) for f in files.values()], axis=0)
+    expected, counts = regret.regret_grid(a["empties"], a["disc_diff"], best, e_edges, d_edges)
+    expected[counts < analyze.GRID_MIN_POSITIONS] = np.nan  # the edge bins hold one value, 4 positions
+    np.testing.assert_array_equal(grid, expected)
+    assert np.isnan(grid[:, 0]).all() and not np.isnan(grid[:, 1:-1]).any()
+
+    other = {**results[1][0], "empties": results[1][0]["empties"][::-1]}
+    with pytest.raises(ValueError, match="different positions"):
+        analyze.pooled_grid([results[0], (other, {})], board=4)
+
+
+def test_recovery_curves(regret_runs):
+    from othello_rl import regret
+
+    root, _ = regret_runs
+    results = [r for runs in analyze.load_regret("t", root).values() for r in runs]
+    curves = analyze.recovery_curves(results)
+    assert list(curves) == ["self-history", "held-out checkpoints", "heuristics"]
+    assert [list(curves[n][0]) for n in curves] == [[1, 2, 3], [1, 2], [3]]
+    arrays = results[0][0]
+    lost = arrays["true"] > 0
+    np.testing.assert_allclose(
+        curves["self-history"][1][0], regret.recovery(arrays["self_R"], lost, [1, 2, 3])
+    )
+    np.testing.assert_allclose(
+        curves["held-out checkpoints"][1][0], regret.recovery(arrays["heldout_R"][3:], lost, [1, 2])
+    )
+    np.testing.assert_allclose(
+        curves["heuristics"][1][0], regret.recovery(arrays["heldout_R"][:3], lost, [3])
+    )
+
+
+def test_regret_figures(regret_runs, tmp_path):
+    root, _ = regret_runs
+    analyze.fig_regret("t", root, tmp_path)
+    analyze.fig_true_vs_checkpoint_regret("t", root, tmp_path)
+    for name in ("f7_regret", "f8_true_vs_checkpoint_regret"):
+        pdf = (tmp_path / f"{name}.pdf").read_bytes()
+        assert len(pdf) > 1000 and b"/CreationDate" not in pdf
+
+
+def test_regret_figures_skip_without_files(tmp_path):
+    with pytest.raises(analyze.Skip, match="make regret"):
+        analyze.fig_regret("t", tmp_path, tmp_path)
+    rng = np.random.default_rng(0)
+    _regret_file(tmp_path / "runs", "env-naive", 0, rng, board=6, true=False)  # 6×6: no true regret
+    with pytest.raises(analyze.Skip, match="4×4 only"):
+        analyze.fig_true_vs_checkpoint_regret("t", tmp_path / "runs", tmp_path)
+
+
+def test_regret_figure_with_a_blank_grid(regret_runs, tmp_path, monkeypatch):
+    root, _ = regret_runs
+    monkeypatch.setattr(analyze, "GRID_MIN_POSITIONS", 10**6)  # every cell too sparse to show
+    analyze.fig_regret("t", root, tmp_path)
+    assert (tmp_path / "f7_regret.pdf").exists()
