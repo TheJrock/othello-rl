@@ -11,7 +11,7 @@ SERVER_DIR ?= othello-rl
 RUNS ?=
 DEFAULT ?=
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay regret e8-tests calibration figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -126,6 +126,9 @@ e8-tests:  ## E8's pre-registered tests, once, after all 8 runs have finished an
 
 calibration:  ## value-estimate calibration of every final net (CPU, spec §5.3): make calibration EXPS=e6-8x8
 	$(PY) scripts/q_calibration.py --exp $(EXPS)
+
+lievaart-check:  ## E9: download + compile Lievaart's 1987 engine into data/cache/lievaart/ and check the Python port against it (~10 min)
+	$(PY) scripts/lievaart_c.py --agents runs/e6-8x8/env-pool/seed0 runs/e6-8x8/negamax-naive/seed1
 
 figures:  ## runs/ -> figures/ and tables/ (EXPS=... to choose experiments)
 	$(PY) scripts/analyze.py --exp $(EXPS)

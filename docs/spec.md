@@ -9,13 +9,21 @@ Companion to `docs/proposal.md` · Written Wed Nov 18, 2026 · Rev. 4 (2×2 desi
 | Thu Nov 26 – Sat Nov 28 | Thanksgiving: light days, no new code on the critical path |
 | Mon Nov 30 | 8×8 gate 2: pilot review (§4.8). *Done early, Nov 25, once every pilot had finished: passed* |
 | **Tue Dec 1** | **M2** — Experiment code frozen; final 6×6 runs launched (plus the 8×8 pair if gate 2 passed). *Pulled forward: E2 and E6 launch Nov 25 as one chain, and training code is frozen from then* |
+| **Thu Dec 3** | **Presentation** *(moved up from Dec 10 by the instructor, Nov 30)* |
 | **Sat Dec 5** | **M3** — All figures final; demo's play view live on your domain |
-| **Thu Dec 10** | Presentation |
+| ~~Thu Dec 10~~ | ~~Presentation~~ *(moved to Dec 3)* |
 | **Thu Dec 17** | Report due |
 
 Sundays are left unscheduled as rest/buffer.
 
 **Done by Dec 10 means:** (1) 4×4 and 6×6 results for the 2×2 design (target type × opponent sampling) across seeds, (2) the self-play-win-rate-vs-external-metric figure and the checkpoint-regret figure, (3) a rehearsed deck, (4) a playable demo on your portfolio domain. 8×8 is not part of this list. It is a gated Could (D9, §4.8).
+
+**Revised Nov 30: the presentation is Thu Dec 3.** The instructor moved it up and said what an early presentation is judged on:
+- It isn't expected to be a complete project.
+- The criterion is that it **teaches the class about the project, the topic, and the RL concepts and foundations at its core**.
+- Results and a complete demo are a bonus.
+
+So for Dec 3, done means a rehearsed deck that teaches those foundations (§8). The bonus is already in hand: results on all three boards and a working demo. Items (1), (2) and (4) above become report goals (Dec 17). The demo deploy is no longer tied to the talk.
 
 ---
 
@@ -92,7 +100,7 @@ The proposal's MDP row ("opponent's policy is part of the environment") describe
 **D9. 8×8 is an add-on, not a third board in the design.** It asks one question: does the 6×6 A-row result (pool vs naive) still hold on the full board? It runs only the A pair, because A is where the pool's mechanism operates (D1). With two seeds per arm (one, until gate 2 on Nov 25) it is illustrative and never evidence for H1–H4 on its own. It runs only if it costs nothing on the critical path:
 - It runs on hardware E2 doesn't use, such as the laptop GPU (`--device mps`).
 - It needs no new code after M2, only `configs/8x8.yaml`.
-- It never takes time from Dec 7–9.
+- It never takes time from Dec 7–9. *(Nov 30: the deck days are now Dec 1–2.)*
 
 Two gates decide whether it runs at all (§4.8). Code costs almost nothing extra because the engine, players, network, and web engine are all size-generic. Compute is the limit.
 
@@ -131,6 +139,7 @@ othello-rl/
 │   ├── evaluate.py            # opening banks, matches, score + Wilson CI, cross-play, permutation test
 │   ├── regret.py              # MADRID-style position regret (§4.7)
 │   ├── export.py              # ONNX, parity fixtures, demo JSON
+│   ├── lievaart.py            # E9: port of Lievaart's 1987 IOCCC engine as a player. CC BY-SA 4.0, its own license (§4.8)
 │   ├── config.py              # dataclass config; YAML + CLI overrides
 │   └── rundir.py              # run dirs, meta.json, checkpoint paths, JSONL logs
 ├── configs/
@@ -142,7 +151,7 @@ othello-rl/
 │   ├── endgame6.jsonl
 │   ├── regret_positions_6x6.json
 │   ├── teaching_positions.json
-│   └── cache/                 # gitignored: solve4x4.npz (cheap to rebuild)
+│   └── cache/                 # gitignored: solve4x4.npz (cheap to rebuild); lievaart/ (the original C program, built by `make lievaart-check`)
 ├── scripts/                   # thin CLIs; logic lives in the package
 │   ├── build_data.py          # solve 4×4; build openings / endgame / regret / teaching sets
 │   ├── sweep.py               # launch the 2×2×seeds grid as parallel processes
@@ -153,6 +162,7 @@ othello-rl/
 │   ├── regret.py              # E5: checkpoint regret of every final agent (`make regret`)
 │   ├── e8_tests.py            # E8's pre-registered tests, run once (`make e8-tests`)
 │   ├── q_calibration.py       # value-estimate calibration of every final net (`make calibration`, §5.3)
+│   ├── lievaart_c.py          # E9: download + compile the original engine, check the port against it (`make lievaart-check`)
 │   └── export_demo.py         # chosen runs (one agent each) → web/public/
 ├── tests/
 │   ├── conftest.py            # NotImplementedError → "skipped: TODO" until Dec 1, so CI stays green
@@ -161,6 +171,7 @@ othello-rl/
 │   ├── test_solver.py
 │   ├── test_targets.py        # both modes: sign, forced pass, terminal, no NaNs
 │   ├── test_selfplay.py       # A-mode step: opponent reply ends game, auto-pass
+│   ├── test_lievaart.py       # E9 port: evaluation, the C program's quirks, recorded replies, parity (if built)
 │   └── test_export.py         # torch vs ONNX outputs
 ├── runs/                      # gitignored; rsync from the server
 │   └── e2-6x6/env-pool/seed0/{config.yaml, meta.json, log.jsonl, stdout.log, ckpt/g0005000.pt …, backfill.jsonl?}
@@ -497,6 +508,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all. **Done Nov 28 08:48:** 28.8–36.2 h per run, all four at 1M games |
 | E8 | *(Planned Nov 27; launched Nov 28 after E6, ahead of E2+ by the user's choice)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Launched Nov 28 09:37** (`caffeinate -i make sweep-8x8-negamax`): all four `meta.json` at 6b040df, clean. **Finished Nov 30** after 43 h 34 m, with 0 failed. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27; questions confirmed by the user and test details fixed Nov 28, before launch; the user confirmed the test details the same day, before any N result was looked at):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
+| E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30; harness and run to go.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
 
 *E8 plan (Nov 27; pre-registered before launch. The user confirmed the questions on Nov 28, and the test details below were fixed the same day, before launch. The user confirmed those too, the same day, before any N result had been looked at.)* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
 - **The test, for both questions.** An exact permutation test over the 70 ways to split the 8 runs 4/4.
@@ -684,6 +696,79 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - N: negamax-naive/seed1 0.671, negamax-naive/seed0 0.664, negamax-pool/seed1 0.636, negamax-pool/seed0 0.557.
   - The rule picks **env-pool/seed0** and **negamax-naive/seed1**. N's top two are 0.007 apart, within noise, but the rule decides.
 
+*E9 plan (Nov 30; the user asked for it after the demo's N agent beat hewgill.com's Hard engine 55–9 as Black, §5.2. Written before anything was run).* The goal is to turn that one game into numbers we can quote: how the A and N agents do against a small search engine, at several strengths, over many openings.
+
+- **The engine.** Roemer B. Lievaart's IOCCC 1987 Grand Prize entry. Source: [ioccc.org/1987/lievaart](https://www.ioccc.org/1987/lievaart/index.html) (`lievaart2.c` is the author's unrestricted version, with the full endgame logic). License: CC BY-SA 4.0 (© Landon Curt Noll).
+  - **What it does.** Alpha-beta negamax to a fixed depth, scanning moves in order a1…h8 and keeping the first best (strict `>`). The leaf value is ±300 per corner, ∓50 per X-square next to an empty corner, plus 8 × the number of legal moves at the last two levels (a mobility term). Two passes in a row end the game: 8000 + the disc difference when the side to move is ahead, the difference − 8000 otherwise, so **a draw scores −8000, like a loss**. A node stops searching once a move scores 8003 or more. There's no randomness, so it plays the same way every time. *(Corrected Nov 30 while porting: this said "±(8000 + disc difference)", which gets draws wrong.)*
+  - **Levels.**
+    - The C program takes a level 0–10. **Level L searches L + 1 plies**: the leaf test is `d > L`, with the root at `d = 0`, and a pass counts as a ply. Once fewer than 15 squares are empty, it adds 2 to the level on each of its moves while the level is below 10, so an odd level ends at 11. That makes its endgame strong. *(Corrected Nov 30 while porting: this called the level the search depth.)*
+    - **hewgill.com's port has no such endgame deepening.** Its Easy / Medium / Hard pass the levels 1 / 2 / 3 straight to the search (read from the page's script, Nov 30). So the user's game was against **level 3 (4 plies), without deepening**.
+  - **Quirks of the C program.** It always plays White, always starts from the standard position, and its game loop only stops when the board is full. A wipeout or a blocked board would leave it waiting forever, so a harness must decide when the game is over and stop it.
+- **Plan: port it, then check the port against the original.**
+  1. **Port the engine** to `src/othello_rl/lievaart.py` as a player: `LievaartPlayer(level)`, which plays either colour from any position.
+     - Square mapping: our action `a = 8r + c` is the C program's square `10(r + 1) + (c + 1)`, and both scan in the same order.
+     - It's the no-deepening variant, so the port needs no memory between moves and matches hewgill exactly.
+     - **License:** the port adapts CC BY-SA code, so the file carries its own attribution and CC BY-SA 4.0 notice. The repo has no LICENSE file yet. *(Decided Nov 30, the user: the port goes in the repo, in its own file with that notice.)*
+     - ***Done Nov 30.*** `search(state, level) → (move, value)` returns the move the program plays and the root value it prints ("Value:"). `LievaartPlayer(level)` wraps it as a Player for levels 0–10, and `search` also takes 11, which the deepening can reach. `HEWGILL_LEVELS = {easy: 1, medium: 2, hard: 3}`.
+       - **Move generation uses our bitboard engine**, not the program's 10×10 board, for speed. The legal moves, their order and the positions they lead to are the same, so only the search and evaluation are ported. `_search` follows the C function `S()` statement by statement.
+       - **The quirks are kept.** The last two levels search with a full window and return a beta cutoff's value without the mobility bonus. A pass is searched with the window unchanged. A draw is −8000. A node stops at 8003.
+       - **The file's header** gives the attribution (Lievaart; IOCCC 1987 Grand Prize; © 1987–2024 Landon Curt Noll, from the entry page) and links to the source and the license. It lists the changes: Python, bitboard move generation, no deepening, no game loop. It says CC BY-SA 4.0 covers that file only.
+       - **Speed** (Python, laptop CPU, from the parity check): ~0.02 s a move at level 3, ~0.06–0.1 s at levels 4–5, ~2 s at level 6.
+  2. **Compile the original** `lievaart2.c` into `data/cache/lievaart/`, which is gitignored and downloaded by the script, not committed. On macOS: `cc -std=gnu89 -w`, matching IOCCC's own Makefile (`-std=gnu89`).
+     - ***Done Nov 30:*** `scripts/lievaart_c.py` (`make lievaart-check`).
+       - It downloads `lievaart2.c` from the IOCCC's GitHub repo and checks a pinned SHA-256, the same file as the IOCCC's own copy.
+       - It compiles with `cc -std=gnu89 -w -include prelude.h`. The prelude is generated, and it leaves the 1987 source untouched. It does two things:
+         - adds the prototypes the source never declares. On arm64, calling an unprototyped `printf` can pass its arguments in the wrong registers. Clang happened to get it right without them here, but the prototypes make it certain.
+         - adds a constructor that turns off stdout buffering, so the program's replies reach a pipe as soon as it prints them.
+       - The C program always plays White. The script feeds it Black's moves (99 for a pass) and parses each `Value:` and `move:` line.
+  3. **Check the port against the original:** the same move at every turn, from the standard start. Our agents' moves are fed in as Black's, at levels 1–6, comparing only while 15 or more squares are empty, since the original deepens after that. Unit tests cover the leaf value, the double-pass terminal value, the square mapping, and colour symmetry. The parity test is skipped when no C compiler is available.
+     - ***Done Nov 30, stronger than planned.*** The check compares the move and the printed value, and it plays **whole games**. Once the original deepens, the port is given the same deepened level, so passes, finished games inside the search, and level 11 are compared too.
+       - Black is played by random players (10 seeds per level) and the two demo agents, at levels 0–6.
+       - **Result (`make lievaart-check`, ~10 min): every move and every value matches.** 2,531 White moves over 84 whole games (12 per level), 591 of them at a deepened level:
+
+         | Level | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+         |---|---|---|---|---|---|---|---|
+         | White moves compared | 354 | 364 | 372 | 374 | 317 | 370 | 380 |
+         | ... at a deepened level | 79 | 76 | 88 | 93 | 73 | 89 | 93 |
+         | Time | 0.6 s | 0.8 s | 2.1 s | 6.9 s | 23 s | 95 s | 489 s |
+
+         The time is the Python port's. The agents' games are the slow ones at levels 5–6.
+     - **Planted bugs** (one at a time, Nov 30). Each was run against the C check (levels 0–3, whole games) and against the unit tests alone (no binary, as in CI).
+       - The C check catches 8 of 10:
+         - tie-breaking toward the last move;
+         - alpha kept at the last two levels;
+         - one ply fewer;
+         - X-square worth 40;
+         - mobility worth 7;
+         - mobility on the last level only;
+         - the pass flag lost;
+         - a draw counted as a win. That one needed closer games: random, positional and greedy Black players, up to 20 seeds.
+       - The unit tests alone catch 9 of 11, missing the same two. The 11th bug was a shuffled corner/X-square pairing, which they catch.
+       - **The two misses can't matter.**
+         - "Mobility added to a beta cutoff" is an equivalent mutant. A cutoff's value is ignored by its parent. Only a pass node takes a child's value without comparing it, and that chain always ends at a loop node before the root. The 8003 early-out can't fire at the last two levels, because a finished game can't be seen below them.
+         - "Stop at 8004 instead of 8003" needs a win by exactly 3. That means an odd disc total, so a game that ends with a square still empty, and none turned up in 200k random games. The threshold is copied from the source (`w>=8003`). A unit test pins the early-out itself with a position: g8 is tried first and wins by 6, so the engine stops even though h8 wins by 10.
+     - **Unit tests** (`tests/test_lievaart.py`, 24, ~3 s):
+       - square mapping and the start position;
+       - the leaf value, case by case;
+       - finished-game values for a win, a loss and a draw;
+       - level L = L + 1 plies, shown in a position where the game ends 3 plies down: levels 0–1 return 1208, levels 2+ return 8064;
+       - the sure-win position;
+       - the original's recorded replies at levels 0–5, so CI checks exact C output without the binary;
+       - the player: passes, refusals, a match;
+       - whole games against the original at levels 0–3, skipped if it isn't built.
+  4. **Harness:** `scripts/engine_match.py` (`make engine-match`) → `tables/e6-8x8/engine_match.{txt,json}`. It uses `evaluate.play_match` on the 100-opening 8×8 bank, each opening played with each colour. CPU only, one process per job.
+- **The analysis (fixed now, before running).**
+  - **Main result:** the demo's two finals (env-pool/seed0 for A, negamax-naive/seed1 for N) against levels 1, 2 and 3 (hewgill's Easy, Medium, Hard: 2, 3 and 4 plies). Each is 200 bank games, reported as a score with a Wilson 95% interval, plus the two games from the standard start (one per colour, both fully deterministic).
+  - **Target comparison (exploratory):** all 8 finals against level 3, 200 bank games each, as a per-run table. The statistic is N's mean score minus A's, with the exact permutation test over the 70 4/4 splits, as in E8. This matters because the demo's two agents are each the best of four runs, so the two of them alone can't compare the targets. It's labelled exploratory, since it comes after E8 and wasn't part of it.
+  - **The original program, from the standard start:** our two agents as Black against the compiled C program, with its endgame deepening, at levels 1–6. That's one game per level, the user's hewgill setup in its original form, with ~6 s of engine time a game at most.
+  - **If time:** levels 4 and 5 for the two demo agents, on the first 50 openings (100 games), to find where each starts to lose.
+  - **No changes after seeing results.** No added levels, openings or agents, beyond the "if time" row.
+  - *(Wording fixed Nov 30, before anything was run: the plan said "depth" for the program's level, which is one ply short of its search depth. Same engines, same games; the analysis is unchanged.)*
+- **Cost:**
+  - **Build:** ~2 h for the port and the parity check, ~1 h for the harness and tests.
+  - **Play:** a depth-3 engine move in Python should take ~0.05–0.2 s, so 200 games is ~10 min. The main result is ~30 min, and the 8-run comparison ~80 min, or ~20 min with 4 processes. *(Measured Nov 30: ~0.02 s a move at level 3, so 200 games take ~2–3 min including the nets. The main result is ~15 min and the 8-run comparison ~20 min, in one process.)*
+- **For the deck and report:** a line such as "the N agent scores X% against a 1987 search engine at level 3 (4 plies); A scores Y%". The 8-run table answers whether that's the target or the pick.
+
 **Compute:** On Tue Nov 24, measure games/s and gradient steps/s on your laptop and server, then fix the 6×6 game budget so one run takes ≤ 6 h. ~~Run as many seeds in parallel on the server as it has cores for (`tmux`), and `rsync` `runs/` back.~~ *Revised Nov 24: the server is too small (below), so every 6×6/8×8 run goes on the laptop GPU, four at a time (`JOBS=4`; `DEVICE` defaults to `mps` on macOS). Keep the laptop plugged in and awake: run sweeps under `caffeinate -i`, inside `tmux` so closing the terminal doesn't kill them, with the lid open. Watch them with `make watch` (Nov 25): one bar per run, games out of its fixed budget, the latest score vs positional (accuracy on 4×4) and vs the previous checkpoint, an ETA, and flags for stalled or failed runs. Bars move at eval points.* **Fallback:** if the 12 E2 runs can't finish by Thu Dec 3, run 3 seeds for the A pair and 2 seeds for the N pair (10 runs).
 
 Measured Nov 19 on the laptop (M1 Pro): one Double-DQN gradient step at batch 256, with the §4.5 network. Steps per game and per-run times were recomputed Nov 23 for both sides' transitions (D2), which doubles both.
@@ -722,7 +807,7 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 **8×8 gates (D9).** 8×8 runs only if both gates pass. If either fails, 8×8 returns to Won't and nothing else in the plan changes.
 - **Gate 1 (Tue Nov 24, throughput):** measure 8×8 alongside 6×6, then set `games` in `configs/8x8.yaml` (and rescale `replay_capacity` to ≈ 10% of all transitions, both sides, D2). It passes if one 8×8 run of that budget fits in ≤ 24 h on hardware E2 doesn't need. A CPU-only setup fails.
 - **Gate 2 (Mon Nov 30, pilot review):** it passes if (a) the 6×6 pilots learned (≥ 50% vs positional, the §7 bar) and (b) P8 reached ≥ 50% vs positional on 8×8. *Passed Nov 25, reviewed early once every pilot had finished: the 6×6 pilots score 0.88–0.92 vs positional, and P8 scores 0.88.*
-- **Cutoffs:** results by Sun Dec 6 earn a slide; results by Mon Dec 14 go in the report; later results are dropped. 8×8 never takes compute from E2, and it never justifies a code change after M2.
+- **Cutoffs:** results by Sun Dec 6 earn a slide; results by Mon Dec 14 go in the report; later results are dropped. *(Nov 30: the talk moved to Dec 3, so a result earns a slide only if it exists by Wed Dec 2.)* 8×8 never takes compute from E2, and it never justifies a code change after M2.
 - **Scope:** score vs random/greedy/positional, self-play score (D5), F9, and *(added Nov 27)* E3's round robins, which run on the CPU in minutes (§4.7). No regret or endgame metrics on 8×8.
 
 ### 4.9 Figures
@@ -813,6 +898,17 @@ Conventions:
 3. **Watch it learn.** A slider over training checkpoints updates (a) Q heatmaps on teaching positions and (b) the learning curve, with the flat self-play line (F3) and the current checkpoint marked.
 4. **Pick an A or an N agent** *(promoted from Could, Nov 29; **built Nov 30**, §5.2)*. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
 5. *(Could)* **Watch two snapshots play** each other, or an A agent play an N agent.
+   - *(Could, future improvement; the user's call, Nov 30)* **Lookahead:** the agent searches a few plies with its net's values (shallow negamax), and solves the last ~10 empties exactly. It would be offered as a labelled option, keeping the plain net as the default, so the demo still shows what the network learned. N's values are minimax values, so they suit search directly. This comes after the core demo, only if there's time.
+     - **Not in the report or the presentation** *(the user, Nov 30)*. No slide, no results, and no discussion point, including the Q2 remark below. At most it gets a mention as future work, e.g. one sentence in the report's "Limitations and future work" (§9), which already lists search. The measurement below stays here as background for that sentence.
+     - *Measured Nov 30 (exploratory, scratchpad script, CPU; the demo's N final, negamax-naive/seed1; 100 bank openings × both colours, 200 games each).* Negamax search with the net's max Q as the leaf value:
+
+       | Search | vs positional | vs greedy | vs the plain net |
+       |---|---|---|---|
+       | none (the plain net) | 0.89 | 0.69 (E8's late level) | — |
+       | 1 ply ahead | 1.000 | 0.975 | 0.925 |
+       | 2 plies ahead | 0.995 | 0.990 | 0.960 |
+
+       One ply of lookahead is one batched forward pass over the children, so it's cheap even in the browser. It beats the plain net 92.5% of the time, and it all but removes the late drop against greedy (Q2). So the network evaluates positions well, and its weakness is mostly a lack of lookahead. In Python the 2-ply search took 43 min for 600 games, but the time was tree building in Python, not the net. A TS version would batch the leaves.
 6. **About:** a three-sentence summary, the MDP, and links to the code and report.
 
 ### 5.2 Architecture
@@ -857,6 +953,12 @@ web/ (Vite + TypeScript, no framework)
       - Tests: 322 Python and 29 web. They cover manifest validation, the export end to end with an A and an N run, stale-file removal, the refusals, labels, and parity for both agents' models.
       - In headless Chrome: all 8 models load and open a game. Switching N → A on Midway stays on Midway, the ranks work for both, all About numbers are filled, there's no horizontal scroll at 360 px, and there are no console errors.
       - Right after an agent's opening, A gives the three replies a shared rank 1, where N ranks them 1, 2, 2.
+  - **How strong it feels (Nov 30, the user's games; anecdotes, one game each).**
+    - The user beat the final N agent 24–0 (a wipeout) as White, on the first try.
+    - As Black, the same agent beat hewgill.com/othello's engine on Hard 55–9. That's Roemer Lievaart's 1987 IOCCC engine, which searches, and which the user couldn't beat in a game or two before training. The final A agent had lost to it.
+    - Not a bug: the exact `.onnx` the browser loads, played greedily in onnxruntime, scores 0.880 vs positional over 200 games (torch 0.890; the log's 0.868).
+    - The reading: a net with no search, playing the same way every time, has uneven strength. It's good enough to beat a searching engine, but a human who steers it into positions it never met can wipe it out, and the same line will keep working. "88% vs positional" is a low bar (cf. §4.8 E8 results: the benchmark doesn't separate A from N).
+    - The decision: lookahead is a future improvement (§5.1); no change to the demo now. It stays out of the report and the presentation, apart from a possible future-work mention (the user, Nov 30).
   - **Not built yet:** "Watch it learn" (`ui/learn.ts`), teaching positions (`data/teaching_positions.json`; `heatmaps.json` is empty until they exist), the GitHub Actions workflow, and the deploy.
 
 `manifest.json` as exported Nov 30 (abridged; `web/src/types.ts` has the full contract):
@@ -994,13 +1096,20 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 ### Week 2 — 6×6 experiments and demo (Nov 30 – Dec 5)
 
 **Mon Nov 30** (~4 h)
+- [ ] **Sign up for a Thu Dec 3 presentation slot.** The instructor asked for it, and it confirms you've seen the change. Check the slot's length: §8 assumes ~15 minutes.
 - [x] Review E1 and the pilots. If 6×6 isn't learning, change at most 2 shared knobs (lr, budget, ε schedule), the same for all four conditions. *(Done Nov 25. All four 6×6 pilots learned: 0.88–0.92 vs positional, 0.82–0.85 endgame accuracy, with no decline. No knobs changed.)*
 - [x] Set E2's budget from the pilot curves: 200k if they've plateaued by then, up to 400k if still rising. Rescale `replay_capacity` and `eval_every` with it (§4.5 budget rule). *(Nov 25: **400k**, so nothing to rescale. The pilots plateaued by ~100k, so the rule says 200k. But it was written to save compute, and the GPU would otherwise sit idle until Dec 1. 400k is the exact config the pilots validated, with no decline out to 400k. A 200k run would compress the ε schedule and the buffer, so the pilots would only approximate it.)*
 - [x] ~~*(Before the Dec 1 code freeze, optional)* Smooth progress bars: have `train.py` overwrite a one-line `progress.json` in the run directory every round (games, wall time). `scripts/watch.py` then reads it when present, so bars move every round instead of only at eval points. The run's results don't change.~~ *(Noted Nov 25, when the watcher was built. Dropped the same night: training code is frozen from E2's launch, because the sweep starts later batches as new processes that load whatever code is on disk. The bars move at eval points: every ~10 min per 6×6 run, less often for 8×8.)*
 - [x] **8×8 gate 2** (§4.8): go/no-go on E6. If go, set E6's budget (≤ 1M) from P8's curve and rescale likewise. *(Passed Nov 25. E6 runs **1M games**, P8's config unchanged, because P8's score vs greedy was still falling at 1M, the dynamic the pool run should be compared on. **2 seeds per condition.** A-naive seed 0 is P8 itself: same config, seed and training code (the training modules are unchanged since P8's commit 4d458d1). Since runs are deterministic per seed, rerunning it would reproduce P8. `make sweep-8x8` copies P8 into `runs/e6-8x8/env-naive/seed0` and trains the other three.)*
 - [x] 6×6 endgame solver + 500-position test set, cached. Then set `endgame_set: data/endgame6.jsonl` in `configs/6x6.yaml` again (before E2), and backfill the pilots' endgame accuracy from their checkpoints. *(Done Nov 24, §4.4, and `endgame_set` restored. Pilots backfilled Nov 25 with `scripts/backfill.py` into each run's `backfill.jsonl`, §4.1. A test shows the backfill reproduces training's logged values exactly. On the pilots' real checkpoints, CPU and GPU agree on 163 of 164, and the other differs by one position.)*
 
+- [ ] **E9:** the engine match (§4.8 E9 plan). Port and parity check, harness, run, write-up. *(Planned Nov 30; to run later Nov 30 or after. Port and parity check done Nov 30: `src/othello_rl/lievaart.py`, `make lievaart-check`. Harness, run and write-up to go, after the Dec 3 talk: E9 isn't needed for it.)*
+
 **Tue Dec 1** (~4 h) — **M2: experiment code freeze**
+- [ ] **Draft the deck** from the rewritten §8 outline *(moved up from Dec 7, Nov 30)*.
+  - Concept slides come first, since they're what's graded (parts 2–6).
+  - Results use figures that already exist: F3 (`figures/e1-4x4/`, `figures/e2-6x6/`), F1, F2, F9 (`figures/e6-8x8/f2_scores.pdf`), and E8's Q1 (`tables/e6-8x8/e8_tests.txt`).
+  - New diagrams needed: the agent–environment loop for Othello, a DQN update, the two views (A vs N), and naive vs pool.
 - [x] Launch **E2** (6×6 2×2, 12 runs, endgame accuracy in eval): `caffeinate -i make sweep-6x6` on the laptop GPU, four at a time in three batches, ~8½ h at 200k or ~16½ h at 400k. *(Pulled forward to Nov 25, 400k, chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. Commit first, so every `meta.json` records a clean commit. A CPU smoke run of E2's config, negamax-pool with the live endgame eval, passed that night. **Done Nov 26:** launched 01:42, finished 20:37, 12/12 runs clean at 6b040df. Results in §4.8.)*
 - [x] If gate 2 passed: launch **E6** (8×8 A pair) ~~on hardware E2 doesn't use~~ on the laptop GPU once E2 has finished (`make sweep-8x8`), on Dec 2 at the latest. *(Nov 25: runs straight after E2 in the same chain. Three new runs: A-naive seed 1, A-pool seeds 0 and 1. A CPU smoke run of 8×8 A-pool, the one 8×8 path P8 didn't exercise, passed. Started Nov 26 20:37, straight after E2.)*
 - [ ] *(If time)* **E2+**: `make sweep-6x6-extra` once E6 has finished (8 runs, ~13 h on the GPU). Follow §4.8's rules: run both seeds, analyse once at 5 seeds, then regenerate E2's figures and T1.
@@ -1008,14 +1117,18 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 within runs done Nov 28 for E6; the across matrix waits for E8.)*
 
 **Wed Dec 2** (~4–5 h)
+- [ ] **Finish the deck, with a full timed rehearsal and a cut to time,** then a second rehearsal *(moved up from Dec 8–9, Nov 30)*.
+- [ ] **Decide how the demo appears:** live from the laptop (`make web-dev`), the deployed site if it's up by then, or the backup video.
+- [ ] **Record the 60–90 s backup video** *(moved up from Dec 5)*.
 - [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
-- [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1.
+- [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week.)*
 
-**Thu Dec 3** (~4–5 h)
+**Thu Dec 3** — **Presentation** *(moved up from Dec 10, Nov 30)*
+- [ ] Present. Note the questions you get, for the report's discussion section.
 - [x] Web: scaffold Vite + TS, port the engine, engine parity test passing. *(Nov 28, §5.4)*
 - [x] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now). *(Nov 28, from E6's A-naive seed 0, which is P8. `web/public/` holds that export until the Dec 4 pick, §5.3.)*
 - [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2. Nov 29: the overlay shows ranks, not win chances, §5.1.)*
-- [ ] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3.
+- [x] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3. *(Not needed: play has worked since Nov 28.)*
 
 **Fri Dec 4** (~4–5 h)
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
@@ -1023,23 +1136,20 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3)~~ *(all done Nov 30, §5.2)*. Still open: teaching positions.)*
 
 **Sat Dec 5** (~3–4 h) — **M3**
-- [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio.
+- [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call.)*
 - [ ] "Watch it learn" view if time allows (otherwise Dec 11–16).
-- [ ] Test desktop + phone; record the backup video.
+- [ ] Test desktop + phone; ~~record the backup video~~ *(moved to Dec 2)*.
 
-### Week 3 — Presentation (Dec 7–10)
+### Week 3 — ~~Presentation~~ Demo, E9, and a head start on the report (Dec 7–10)
 
-**Mon Dec 7** (~4 h)
-- [ ] Draft the deck from §8 with all figures in. The 8×8 slide goes in only if F9 exists today. Otherwise 8×8 is report-only.
+*Revised Nov 30: the talk moved to Dec 3, and its items moved to Dec 1–3. These days are now free. Suggested uses:*
+- *E9's harness and run (the port is done);*
+- *teaching positions and "Watch it learn";*
+- *the 4×4 figures;*
+- *E2+, if wanted (the user's call);*
+- *starting the report early. Method and Setup can start any time.*
 
-**Tue Dec 8** (~3 h)
-- [ ] Finish the deck; full timed rehearsal; cut to time.
-
-**Wed Dec 9** (~2 h) — buffer day
-- [ ] Second rehearsal; QR code to the demo; backup video embedded; finish anything that slipped.
-
-**Thu Dec 10**
-- [ ] Present. Note the questions you get for the report's discussion section.
+~~**Mon Dec 7:** draft the deck. **Tue Dec 8:** finish it, timed rehearsal. **Wed Dec 9:** second rehearsal, QR code, backup video. **Thu Dec 10:** present.~~
 
 ### Week 4 — Report + demo polish (Dec 11–17)
 
@@ -1061,32 +1171,63 @@ No new experiments in report week. Extra seeds may run in the background if they
 | Sign/pass bug in N targets | 4×4 Q doesn't correlate with solver values | Target unit tests; debugging ladder; E0. If N still isn't right by Nov 25, launch the A runs anyway and finish N on Nov 30 (it's the contrast arm). *Ruled out Nov 24: rung 3 plays the minimax move on 98% of its own positions, Q corr 0.82 (§4.6)* |
 | DQN instability | Loss spikes, Q saturates at ±1 | Lower lr, more frequent target updates, confirm grad clipping; never per condition |
 | 6×6 too slow / 12 runs don't fit | Measured budget > 6 h/run or too few server cores (on CPU, gradient steps alone are ~11.6 h with both sides stored; §4.8) | Train on a GPU (`DEVICE=cuda`, or `mps` on the laptop), shrink the net to 32 channels, cut the game budget, use the §4.8 seed fallback |
-| 8×8 too slow or not learning | Gate 1: > 24 h/run on spare hardware. Gate 2: P8 < 50% vs positional | Drop 8×8 to future work. Never delay E2, change code after M2, or borrow from Dec 7–9 for it |
+| 8×8 too slow or not learning | Gate 1: > 24 h/run on spare hardware. Gate 2: P8 < 50% vs positional | Drop 8×8 to future work. Never delay E2, change code after M2, or borrow from Dec 7–9 for it *(now Dec 1–2, the deck days)* |
 | 6×6 not learning by Dec 1 | Pilot score vs positional < 50% | 4×4 becomes the main result; present 6×6 as preliminary |
 | Pool ≈ naive everywhere | Overlapping seed bands in both rows | That's a result: lean on F3, F7, and the D1 framing (the replay buffer is already an implicit pool). In the A row, also note the D2 dilution: only ~25% of A-pool transitions face a past snapshot |
-| Demo eats presentation time | Not playable by Dec 3 | Play view only for the talk; the rest moves to Dec 11–16 |
+| Demo eats presentation time | Not playable by Dec 3 | Play view only for the talk; the rest moves to Dec 11–16. *Resolved: play has worked since Nov 28, and the talk only needs it as a bonus* |
 | Server unavailable | — | Run on the laptop GPU (`mps`) overnight with a reduced 6×6 budget and the seed fallback. 8×8 is dropped, because E2 needs the laptop. *This happened (Nov 24): the server is 2 ARM cores with no GPU. The laptop GPU carries everything. A 6×6 run is 1.5 h alone or ~2.7 h with four sharing, so no budget cut was needed. 8×8 takes turns with E2 instead of being dropped (§4.8)* |
 
-**Slip rule:** if any milestone slips by more than one day, apply the matching cut immediately rather than borrowing from the Dec 7–9 presentation days.
+**Slip rule:** if any milestone slips by more than one day, apply the matching cut immediately rather than borrowing from the Dec 7–9 presentation days. *(Nov 30: the deck days are now Dec 1–2.)*
 
 ---
 
-## 8. Presentation outline (~15 minutes)
+## 8. Presentation outline (~15 minutes, Thu Dec 3)
 
-1. **Hook:** F3. "This line says the agent is stuck. This one says it's improving. Which do you believe?" Put the demo QR code up.
-2. **Self-play as non-stationary RL:** the opponent changes with every update; replayed data comes from older players.
-3. **Two views of self-play (D1):** opponent-as-environment (learn a best response; passes are just dynamics) vs negamax (learn the minimax value; passes need explicit sign flips). Use a small diagram. Prediction: the pool should matter more for the first view.
-4. **Setup:** the 2×2, boards, reference opponents, solvers as ground truth.
-5. **4×4 results:** F1 (accuracy against exact play) + T1.
-6. **6×6 results:** F2, H4 gap. *(If F9 exists by Dec 6)* one 8×8 slide: does the A-row result hold on the full board? Two seeds per arm.
-7. **What self-play hides:** F3 + F7. Earlier checkpoints beat the final agent from specific positions, and self-play score never shows it (MADRID's cross-play-minus-self-play idea). *(Nov 27: in whole games, no earlier checkpoint beats the final one on 4×4 or 6×6 (E3), so this point now rests on E5's position-level regret. If E5 finds nothing either, the honest version is "self-play misses the rate of improvement, and there was no forgetting to miss".)*
-8. **Takeaways + demo:** "Watch it learn" (F6 or live demo).
+*Rewritten Nov 30.* The talk moved up to Dec 3, and the instructor said what it's judged on: teaching the class about the project, the topic, and the RL concepts and foundations at its core. Results and a complete demo are a bonus. So the talk teaches first, with about two-thirds on concepts and one-third on results and the demo. The old outline led with results; it's in git history. Times assume a 15-minute slot, which is still to be confirmed.
+
+1. **Hook (1 min).** Show the board, or the demo for a few seconds, and ask: an agent that only ever plays itself wins about half its games no matter what, so how do you know it's getting better? F3 comes back in part 6.
+2. **Othello as an RL problem (2 min).** The MDP:
+   - **State:** the board and whose turn it is.
+   - **Actions:** up to 64 squares, plus a pass when nothing else is legal.
+   - **Reward:** +1, 0 or −1, only at the end of the game, so credit has to travel back through the whole game.
+   - **Transitions:** the rules are deterministic, but the next state also depends on the opponent's choice. That's why self-play isn't an ordinary single-agent MDP.
+3. **Learning values (2–3 min).**
+   - Q(s, a): how good a move is.
+   - The Bellman optimality equation and the Q-learning update, with its TD target.
+   - ε-greedy exploration, and why learning is off-policy.
+   - One worked transition on the 4×4 board.
+4. **Deep Q-networks (2 min).**
+   - A conv net replaces the table: 4×4 has 7,912 positions, while 8×8 has ~10²⁸.
+   - What keeps it stable: the replay buffer, the target network, and Double DQN against overestimation.
+   - What Othello adds: masking illegal moves, and the board's 8 symmetries as free extra data.
+5. **Self-play, the core of the project (3 min).** The opponent is a copy of the learner, and it changes with every update, so the environment is non-stationary.
+   - **Two views (D1), with a diagram.**
+     - **A (opponent as environment):** the target looks through the opponent's reply, so the agent learns a best response to whatever it's playing.
+     - **N (negamax):** the game is zero-sum, so there's one value from the mover's side, with its sign flipped each ply. The agent learns the minimax value.
+     - Passes show the difference: in A they're part of the dynamics, while in N they need an explicit sign flip.
+   - **Whom to play.**
+     - **Naive:** the latest copy.
+     - **Pool:** a mix of past checkpoints, to guard against forgetting and cycling. The replay buffer is already an implicit pool.
+     - AlphaGo sampled past opponents; AlphaZero's minimax-style targets used only the latest network. That contrast is the prediction that the pool helps A more than N (H4).
+   - **The 2×2 design:** target × sampling, with everything else shared.
+6. **How do you know it's improving? (2 min).**
+   - The self-play score sits near 50% whatever happens (F3).
+   - **Fixed opponents:** random, greedy and positional.
+   - **Exact answers where possible:** 4×4 is fully solved, and 6×6 endgames are solved.
+   - **Cross-play** between checkpoints.
+   - **Position-level regret** (MADRID).
+7. **Results so far (bonus, 2–3 min).**
+   - **Pool vs naive:** little or no difference at this scale. On 4×4 it's +0.2 points of accuracy and +1.2 ± 0.6 head to head (E3); on 6×6, nothing. On 4×4, the replay buffer's size matters more (~3 points of accuracy).
+   - **N vs A:** N is ahead in 4×4 accuracy and 6×6 endgame accuracy. On 8×8 it beats A head to head from the start (E8's Q1, p = 1/70), while the positional benchmark can't tell them apart (0.88–0.90 for all four conditions).
+   - **The self-play score** tracks how fast the agent is improving, not how good it is.
+   - **Figures:** F1, F2 or F9, F3, and E8's Q1.
+8. **Demo and wrap-up (1–2 min).** Play the N agent with the ranks on. Takeaways, and what's next: the report.
 
 ## 9. Report outline
 
 4–6 pages, single-column conference template (NeurIPS or ICLR style). Figures count toward the limit; references and the appendix don't. The limit is soft, but no padding: every paragraph has a purpose and figures stay modest (full width, ≤ 1.7 in tall). Working budget: ~2,600 words + ~1.3 pages of figures/tables ≈ 5.5 pages.
 
-Abstract · 1 Introduction and question · 2 Background and related work (self-play, DQN, opponent pools, MADRID checkpoint regret) · 3 Formulation (MDP, both views, targets, passes) · 4 Method (network, Double DQN, symmetries, pool) · 5 Experimental setup (2×2, boards, seeds, budgets, opponents, solvers, metrics, regret) · 6 Results · 7 Discussion (what self-play metrics hide; when pools matter) · 8 Limitations and future work (a full 8×8 study with the N row and more seeds, prioritized pool sampling, search, MAP-Elites over positions) · 9 Conclusion · Appendix (hyperparameters and the Nov 24 settings change with E7/F10 if run, validation, demo link, 8×8 A pair if E6 ran)
+Abstract · 1 Introduction and question · 2 Background and related work (self-play, DQN, opponent pools, MADRID checkpoint regret) · 3 Formulation (MDP, both views, targets, passes) · 4 Method (network, Double DQN, symmetries, pool) · 5 Experimental setup (2×2, boards, seeds, budgets, opponents, solvers, metrics, regret) · 6 Results · 7 Discussion (what self-play metrics hide; when pools matter) · 8 Limitations and future work (a full 8×8 study with the N row and more seeds, prioritized pool sampling, search, MAP-Elites over positions). *Search* can name lookahead for the trained agent in one sentence, without the §5.1 numbers (the user, Nov 30) · 9 Conclusion · Appendix (hyperparameters and the Nov 24 settings change with E7/F10 if run, validation, demo link, 8×8 A pair if E6 ran)
 
 **Citation to settle before writing the validation appendix:** our 4×4 solve reproduces the published perfect-play result exactly, *White wins 3–11* (§4.4). So far that figure has only been seen in Wikipedia's *Computer Othello* article (via a mirror), which isn't a citable primary source. Check Takizawa (2023) below for a primary citation of the 4×4 (and 6×6) result. If it doesn't give one, follow that article's references. The 6×6 result (White wins 16–20) is credited to Joel Feinstein (1993, *British Othello Federation* newsletter).
 
@@ -1099,7 +1240,7 @@ Abstract · 1 Introduction and question · 2 Background and related work (self-p
 
 ## 11. Open items
 
-- [x] Presentation: ~15 minutes. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
+- [x] Presentation: ~15 minutes *(Nov 30: confirm this still holds for the early Dec 3 slot)*. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
 - [x] Server specs: CPU cores, GPU? These decide whether all 12 E2 runs fit and whether 8×8 can run beside them (Nov 24). *Run on the server: `nproc`, `nvidia-smi`, and `scripts/throughput.py` for 6×6 and 8×8 (CPU with `--torch-threads 1`, plus `--device cuda` if it has a GPU), with `--json`.* *Setup (Nov 24): the server is compute-only for this project. Clone it to `/srv/othello-rl` with a read-only deploy key (step 3 of the server's own project guide). Use a Python venv and `tmux`, with no compose stack, Caddy block, or database. Bring results back with `make sync SERVER=… SERVER_DIR=/srv/othello-rl`. Other sites share the machine, so leave cores free when setting `JOBS`.* *Specs (Nov 24): 2 ARM cores (Neoverse-N1), ~11 GB RAM, no NVIDIA GPU, Ubuntu 24.04, tests pass (205 passed, 2 skipped). A 6×6 run takes 50 h there, so everything heavy goes on the laptop GPU (§4.8).* A GPU matters for 6×6 too: on CPU, gradient steps alone take ~11.6 h per 6×6 run with both sides stored, about twice the 6 h/run limit (§4.8). Without enough GPU, use the `transitions_per_grad_step: 32` fallback.
 - [x] Demo URL: `othello.johnnygoodlad.dev` (portfolio is a project site with a custom domain; §5.5).
 - [x] Opponent transitions: the instructor asked for the opponent's moves to be included in training. D2 was revised on Nov 23 to store both sides' moves in all four conditions. `pool_p_latest` stays at 0.5, and the resulting A-pool dilution (~25% past-snapshot environment) goes in the report (D2).
