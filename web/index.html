@@ -15,7 +15,7 @@
       <a class="back-link" href="https://johnnygoodlad.dev/#portfolio">&larr; johnnygoodlad.dev</a>
       <div class="container">
         <h1>Othello RL</h1>
-        <p class="tagline">A self-play reinforcement learning agent for <span data-fill="board">8×8</span> Othello. Play it, and see what it thinks of your moves.</p>
+        <p class="tagline">Two self-play reinforcement learning agents for <span data-fill="board">8×8</span> Othello, trained two different ways. Play either one, and see which moves it would pick.</p>
       </div>
     </header>
 
@@ -34,20 +34,46 @@
         <div class="container narrow">
           <div class="section-heading">
             <h3>About</h3>
-            <h2>How it learned</h2>
+            <h2>How they learned</h2>
           </div>
           <p>
-            The agent taught itself Othello by playing <span data-fill="games">1,000,000</span> games against itself, with no
-            human games and no hand-written strategy. A deep Q-network looks at the board and estimates, for every legal move,
-            how the game will end if that move is played, and the agent plays the move it rates highest. With “Show the moves
-            it would pick” on, the board numbers your legal moves by how the agent rates them from your side: 1 is the move it
-            would play in your place. Moves it rates almost equally share a number, because its preference between them
-            often flips from one checkpoint to the next.
+            Both agents taught themselves Othello by playing <span data-fill="games">1,000,000</span> games against
+            themselves, with no human games and no hand-written strategy. Each has a deep Q-network that looks at the board
+            and estimates, for every legal move, how the game will end if that move is played, and it plays the move it rates
+            highest. The two differ only in what their network is trained to estimate:
+          </p>
+          <dl class="mdp agents">
+            <div data-agent="a">
+              <dt>Agent A</dt>
+              <dd>Treats its opponent as part of the environment. It learns how well each move works out for itself once the
+              opponent has replied, so it learns the best reply to the opponents it trained against: copies of itself.</dd>
+            </div>
+            <div data-agent="n">
+              <dt>Agent N</dt>
+              <dd>Uses the negamax target: a position is worth to one player exactly minus what it is worth to the other, so
+              it learns as if both sides play their best.</dd>
+            </div>
+          </dl>
+          <p>
+            On the full board the negamax target is clearly stronger. Across four training runs of each, N's agents took 73%
+            of the points against A's, playing from the starting position, even though both score about 90% against a fixed
+            positional strategy. Each agent here is the strongest of its target's four runs.
           </p>
           <p>
-            Those ratings are not win chances. They are the network's guess at the final result, and this agent guesses high:
-            in the first third of its games against itself, its estimates amount to about an 84% chance of winning whichever
-            side it plays. Both sides can't be that likely to win, so the board shows only the order.
+            With “Show the moves it would pick” on, the board numbers your legal moves by how the agent you're playing rates
+            them from your side: 1 is the move it would play in your place. Moves it rates almost equally share a number,
+            because its preference between them often flips from one checkpoint to the next.
+          </p>
+          <p>
+            Those ratings are not win chances, and the two agents show why.
+            <span data-agent="a">Agent A's estimates run high: in the first third of its games against itself, it rates its
+            own chances at about <span data-fill="a-black">84%</span> as Black and <span data-fill="a-white">85%</span> as
+            White, and both sides can't be that likely to win.</span>
+            <span data-agent="n">Agent N's add up: <span data-fill="n-black">49%</span> as Black and
+            <span data-fill="n-white">50%</span> as White, close to the <span data-fill="n-score">47%</span> Black actually
+            scores.</span>
+            Even estimates that add up assume both sides keep playing the way the agent does, so the board shows only the
+            order.
           </p>
           <dl class="mdp">
             <div><dt>State</dt><dd>The board from the side to move: its discs, the opponent's, and its legal squares.</dd></div>
@@ -55,8 +81,9 @@
             <div><dt>Reward</dt><dd>+1 for a win, 0 for a draw, −1 for a loss, given only when the game ends.</dd></div>
           </dl>
           <p class="faded">
-            This is one training run (<span data-fill="run">seed 0</span>) of <span data-fill="condition">one condition</span>, from a
-            class project comparing four ways to train an agent by self-play. The snapshots are checkpoints from that run.
+            From a class project comparing four ways to train an agent by self-play: the two targets, each with naive
+            self-play (always against its latest self) or an opponent pool of its past checkpoints. Each agent's training
+            stages are checkpoints from its own run.
           </p>
           <p class="links">
             <a class="btn btn-light" href="https://github.com/TheJrock/othello-rl" target="_blank" rel="noopener">Code on GitHub</a>

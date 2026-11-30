@@ -152,7 +152,8 @@ othello-rl/
 │   ├── crossplay.py           # E3: round robins within and across runs (`make crossplay`)
 │   ├── regret.py              # E5: checkpoint regret of every final agent (`make regret`)
 │   ├── e8_tests.py            # E8's pre-registered tests, run once (`make e8-tests`)
-│   └── export_demo.py         # chosen run → web/public/
+│   ├── q_calibration.py       # value-estimate calibration of every final net (`make calibration`, §5.3)
+│   └── export_demo.py         # chosen runs (one agent each) → web/public/
 ├── tests/
 │   ├── conftest.py            # NotImplementedError → "skipped: TODO" until Dec 1, so CI stays green
 │   ├── test_infra.py          # config + run-dir plumbing
@@ -810,7 +811,7 @@ Conventions:
    - **Passes are never automatic for the visitor.** With no legal square, the board says so ("No legal moves: you must pass") and the visitor presses a Pass button themselves, so it's clear the pass was forced. When the agent has to pass, the board says so too ("The agent has no legal moves and passes"). A turn with a single legal square is an ordinary turn: the visitor taps it. (The Python game runner auto-plays forced passes, but it only runs bot-vs-bot games for training and evaluation; this rule is for the play view.)
 2. **See what it's thinking.** A toggle ("Show the moves it would pick") numbers the visitor's legal squares by how the agent ranks them from the visitor's side: 1 is the move it would play in their place, then 2 and 3. Moves less than 0.02 apart in Q share a rank, and the rest keep the plain legal-move dot. *(Nov 29: ranks replaced the win probability `(Q+1)/2`, because Q isn't a win chance (§5.3).)*
 3. **Watch it learn.** A slider over training checkpoints updates (a) Q heatmaps on teaching positions and (b) the learning curve, with the flat self-play line (F3) and the current checkpoint marked.
-4. **Pick an A or an N agent** *(promoted from Could, Nov 29; built after E8)*. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
+4. **Pick an A or an N agent** *(promoted from Could, Nov 29; **built Nov 30**, §5.2)*. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
 5. *(Could)* **Watch two snapshots play** each other, or an A agent play an N agent.
 6. **About:** a three-sentence summary, the MDP, and links to the code and report.
 
@@ -819,11 +820,11 @@ Conventions:
 ```
 train.py ──► runs/.../ckpt/*.pt
                 │
-export.py ──────┼──► web/public/models/<snapshot>.onnx       (play)
-                ├──► web/public/data/manifest.json           (snapshot list + stats)
-                ├──► web/public/data/curves.json             (learning curves)
-                ├──► web/public/data/heatmaps.json           (Q for teaching positions × all checkpoints)
-                └──► web/tests/fixtures/*.json               (parity tests)
+export.py ──────┼──► web/public/models/<agent>/<snapshot>.onnx   (play; agent = a | n)
+                ├──► web/public/data/manifest.json               (agents: ladders, stats, calibration)
+                ├──► web/public/data/<agent>/curves.json         (learning curves)
+                ├──► web/public/data/<agent>/heatmaps.json       (Q for teaching positions × all checkpoints)
+                └──► web/tests/fixtures/*.json                   (parity tests; model-<agent>.json each)
 
 web/ (Vite + TypeScript, no framework)
   src/engine.ts   port of engine.py
@@ -836,27 +837,43 @@ web/ (Vite + TypeScript, no framework)
 - Heatmaps and curves are precomputed JSON, so the slider needs no inference.
 - The agent plays greedy, breaking exact ties randomly, with a ~400 ms delay.
 - *As built (Nov 28):*
-  - **Export:** the torch.export-based exporter (`dynamo=True`, `dynamic_shapes` for the batch axis), since the TorchScript one is deprecated in torch 2.15. Weights are inline, so each snapshot is one file of ~650 KB on 8×8. `make demo RUN=...` writes everything; the manifest also carries the run, seed, budget and each snapshot's score vs random.
+  - **Export:** the torch.export-based exporter (`dynamo=True`, `dynamic_shapes` for the batch axis), since the TorchScript one is deprecated in torch 2.15. Weights are inline, so each snapshot is one file of ~650 KB on 8×8. `make demo RUN=...` writes everything; the manifest also carries the run, seed, budget and each snapshot's score vs random. *(Nov 30: now `make demo RUNS="..." DEFAULT=n`, one agent per run; see the picker below.)*
   - **Runtime:** `onnxruntime-web/wasm`, the CPU build, 54 KB of JS, loaded only when the first agent is needed. A Vite resolve condition (`onnxruntime-web-use-extern-wasm`) keeps its 15 MB `.wasm` out of `dist/`; it comes from jsDelivr at the installed version (~4 MB compressed). One thread: GitHub Pages can't send the headers threads need, and a forward pass takes about a millisecond. Each snapshot's session is cached, so switching back is instant.
   - **Code:** `src/game.ts` holds the play view's rules and status messages, with no DOM, so they're unit-tested. `src/ui/board.ts` draws an SVG board. `src/ui/play.ts` is the controller: a generation counter drops an agent reply that arrives after a new game started.
   - **Look** *(the user's request, Nov 28: most visitors come from the portfolio)*. It follows johnnygoodlad.dev: the portfolio repo's palette under the same `--jg-*` names, Source Sans Pro, a brown-gradient masthead, a white-smoke Play section, a brown-gradient About section, and a jet-black footer. Section labels are gold uppercase, primary buttons terracotta, cards white smoke with soft shadows. The CSS is written by hand rather than pulling in Bootstrap.
   - **The board** is wooden in the portfolio's browns: a stone-brown surface (about as dark as a classic green board, so both disc colours read), shaded discs, gold-light legal-move dots, and a terracotta last-move marker. A placed disc pops in and flipped discs turn, unless the visitor prefers reduced motion.
   - **Checked in headless Chrome** (1280 px and 360 px) against the production build: moves against Final, the overlay, White vs Untrained (the agent moves first), and a full game to "Play again", with no console errors. At 360 px the page has no horizontal scroll and the 8×8 board is 328 px (~38 px a square).
   - **Ranked overlay (Nov 29).** `rankMoves` in `src/agent.ts` turns Q into ranks (§5.1 item 2). Each rank is anchored to its best move, so a run of small steps can't chain into one rank. Rank 1 is a gold number in a gold ring, and 2 and 3 are white-smoke numbers with a dark outline, so they stay readable over a white disc's hover preview. Screen readers hear "Play e2, the agent's top choice". Tests cover the ranks, the tie edge, the anchoring, the cap at 3, and ties. Five planted bugs were all caught. In the browser, the four opening moves share rank 1, as the symmetry demands, and a midgame position showed 1, 2, 2, 2, 2, 3, 3, 3 plus one dot. The About text now explains the ranks and why there are no percentages.
+  - **A/N picker (Nov 30, §5.1 item 4).**
+    - **Export.** `make demo RUNS="runs/e6-8x8/env-pool/seed0 runs/e6-8x8/negamax-naive/seed1" DEFAULT=n` makes one agent per run. The id comes from the target: `a` for env, `n` for negamax, so there's at most one run per target, all on one board.
+      - Each agent gets its own ladder under `models/<id>/`, its curves and heatmaps under `data/<id>/`, and its own model fixture. The agents appear in `--run` order, and `--default` is the one selected on load.
+      - The script picks every run's snapshots before it touches a file, so a run without a milestone leaves the previous export intact. Then it empties `models/` and `data/` (keeping their `.gitkeep`) and removes old `model*.json` fixtures, so nothing stale is left.
+      - The manifest stores each agent's value calibration: `evaluate.value_calibration` on its final net, from the same 200 openings as `scripts/q_calibration.py`. The About text fills its numbers from there, so they can't go stale when the runs change.
+    - **Page.**
+      - An "Agent" control sits above the ladder, now called "Training stage". It's hidden when only one agent is exported.
+      - Its caption names the condition and seed (`src/labels.ts`), and the score pill says "Agent N (white)". Switching agents keeps the stage and starts a new game.
+      - The About text is rewritten for two agents: what each target learns, E8's Q1 result (73% of the points, though both score ~90% vs positional; static text from §4.8), the ranks, and the two calibrations side by side. Text about an agent that wasn't exported is hidden.
+    - **Checked.**
+      - Tests: 322 Python and 29 web. They cover manifest validation, the export end to end with an A and an N run, stale-file removal, the refusals, labels, and parity for both agents' models.
+      - In headless Chrome: all 8 models load and open a game. Switching N → A on Midway stays on Midway, the ranks work for both, all About numbers are filled, there's no horizontal scroll at 360 px, and there are no console errors.
+      - Right after an agent's opening, A gives the three replies a shared rank 1, where N ranks them 1, 2, 2.
   - **Not built yet:** "Watch it learn" (`ui/learn.ts`), teaching positions (`data/teaching_positions.json`; `heatmaps.json` is empty until they exist), the GitHub Actions workflow, and the deploy.
 
-`manifest.json` sketch (numbers are placeholders):
+`manifest.json` as exported Nov 30 (abridged; `web/src/types.ts` has the full contract):
 ```json
 {
-  "board_size": 6,
-  "condition": "A-pool",
-  "snapshots": [
-    {"id": "untrained", "label": "Untrained", "games": 0,      "model": "models/untrained.onnx", "score_vs_positional": 0.08},
-    {"id": "early",     "label": "Early",     "games": 15000,  "model": "models/early.onnx",     "score_vs_positional": 0.31},
-    {"id": "mid",       "label": "Midway",    "games": 60000,  "model": "models/mid.onnx",       "score_vs_positional": 0.55},
-    {"id": "final",     "label": "Final",     "games": 200000, "model": "models/final.onnx",     "score_vs_positional": 0.80}
+  "board_size": 8,
+  "default_agent": "n",
+  "agents": [
+    {"id": "a", "label": "Agent A", "target": "env", "sampling": "pool", "condition": "env-pool", "seed": 0,
+     "run": "e6-8x8/env-pool/seed0", "games": 1000000,
+     "snapshots": [{"id": "untrained", "label": "Untrained", "games": 0, "model": "models/a/untrained.onnx",
+                    "score_vs_random": 0.64, "score_vs_positional": 0.15}, "..."],
+     "curves": "data/a/curves.json", "heatmaps": "data/a/heatmaps.json",
+     "calibration": {"black_estimate": 0.8442, "white_estimate": 0.8548, "black_score": 0.5075, "games": 200}},
+    {"id": "n", "label": "Agent N", "...": "..."}
   ],
-  "teaching_positions": ["corner_vs_flips", "x_square_trap", "endgame_parity"]
+  "teaching_positions": []
 }
 ```
 
@@ -873,7 +890,7 @@ web/ (Vite + TypeScript, no framework)
   - **E6 A-naive seed 0 (8×8):** 0.85 for Black and 0.83 for White. Both sides think they're winning; Black actually scores 0.53.
   - **E2 A-pool seed 0 (6×6):** 0.80 and 0.65, against Black's actual 0.57.
   - **E2 N-pool seed 0 (6×6):** 0.49 and 0.53, which sum to about 1, against Black's actual 0.45.
-  - **All eight 8×8 finals (Nov 30, after E8's tests; same method with 200 games per net, the same 200 random openings for every net, scratchpad script):**
+  - **All eight 8×8 finals (Nov 30, after E8's tests; same method with 200 games per net, the same 200 random openings for every net; `make calibration EXPS=e6-8x8` → `tables/e6-8x8/q_calibration.txt`, which reproduces these numbers exactly):**
 
     | Run | Black's estimate | White's estimate | Sum | Black's actual score |
     |---|---|---|---|---|
@@ -886,7 +903,7 @@ web/ (Vite + TypeScript, no framework)
   - **For the report:** a sentence in the discussion, next to Q1. The A target's Q is the value of a best response to its recent selves, which is optimistic from both seats (D1). N's Q is a minimax value, so the two seats' estimates add up.
   - **Why:** consistent with D1. A's Q is a best response's value, with the opponent's reply (ε = 0.1 exploration in training) inside the environment, so it is optimistic. N's is the minimax value.
   - **For the demo:** an A agent's overlay tells visitors they have ~80% while it beats them. That argues for an N agent (E8) whatever the score rule picks, or a caveat beside the toggle. Decide Dec 4, with E8's results. The same comparison may be worth a sentence in the report's discussion.
-  - **Decided Nov 29: ranks, no percentages, for both targets.** Even a calibrated N net's (Q+1)/2 means "your chance if you played like the agent from here on", not the visitor's chance. Othello has no luck, so a position is simply a win, draw or loss with perfect play, and any percentage depends on who plays the rest of the game. The alternatives were weighed and dropped. Offline calibration (fit estimate → observed score over self-play games) gives a real frequency, but of agent-vs-agent games. Live rollouts carry the same assumption and are slow on 8×8. Exact endgame solving is true but isn't a percentage. "Confidence" still reads as a probability. The over-optimism stays visible in the About text instead: "Both sides can't be that likely to win" is a fact (expected scores sum to 1), not a sample estimate. **When the demo's runs change, rewrite that sentence's 85%/83%** for the new runs, or drop it for an N agent if its estimates add up. *(Nov 30: the current page's sentence now says "about 84% whichever side it plays", from the 200-game measurement of the run it still shows. For the picker: the A pick, env-pool/seed0, rates itself 84% as Black and 86% as White. The N pick, negamax-naive/seed1, gives 49% and 50%, against Black's actual 47%, so its estimates add up. The About text can contrast the two.)*
+  - **Decided Nov 29: ranks, no percentages, for both targets.** Even a calibrated N net's (Q+1)/2 means "your chance if you played like the agent from here on", not the visitor's chance. Othello has no luck, so a position is simply a win, draw or loss with perfect play, and any percentage depends on who plays the rest of the game. The alternatives were weighed and dropped. Offline calibration (fit estimate → observed score over self-play games) gives a real frequency, but of agent-vs-agent games. Live rollouts carry the same assumption and are slow on 8×8. Exact endgame solving is true but isn't a percentage. "Confidence" still reads as a probability. The over-optimism stays visible in the About text instead: "Both sides can't be that likely to win" is a fact (expected scores sum to 1), not a sample estimate. **When the demo's runs change, rewrite that sentence's 85%/83%** for the new runs, or drop it for an N agent if its estimates add up. *(Nov 30: the current page's sentence now says "about 84% whichever side it plays", from the 200-game measurement of the run it still shows. For the picker: the A pick, env-pool/seed0, rates itself 84% as Black and 85% as White (0.8548; "86%" here earlier came from rounding 0.855). The N pick, negamax-naive/seed1, gives 49% and 50%, against Black's actual 47%, so its estimates add up. The About text can contrast the two.)* **Resolved Nov 30:** the About text now contrasts the two, and fills the numbers from the manifest's per-agent calibration, so they follow whatever runs are exported.
 - **The tie threshold for ranks** *(exploratory, Nov 29; `scripts/rank_ties.py`, temporary, rerun on the picks and deleted Nov 30; recover it from commit e7e5b6a if needed)*. For each run's last four checkpoints, play 300 games in which each move is random with probability 0.25 and the final net picks the rest. In every position with two or more moves, take the final net's top two and check how often the three earlier checkpoints order them the same way:
 
   | gap between the top two (Q) | E6 A-naive s0 (8×8) | E2 A-pool s0 (6×6) | E2 N-pool s0 (6×6) |
@@ -1003,7 +1020,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 **Fri Dec 4** (~4–5 h)
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
 - [x] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics. **Done Nov 30**, with E8's tests: §4.8 E8 results.)*
-- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it),~~ *(done Nov 30)*, then export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3).)*
+- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3)~~ *(all done Nov 30, §5.2)*. Still open: teaching positions.)*
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio.

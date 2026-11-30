@@ -1,12 +1,11 @@
 import { type Agent, loadAgent, rankMoves } from "../agent";
 import { passAction } from "../engine";
 import { Game, type Move, statusText } from "../game";
-import type { Manifest, Snapshot } from "../types";
+import { agentCaption, pct } from "../labels";
+import type { AgentInfo, Manifest, Snapshot } from "../types";
 import { renderBoard } from "./board";
 
 const AGENT_DELAY_MS = 400; // spec §5.2: the agent "thinks" at least this long, so its move is visible
-
-const pct = (x: number): string => `${Math.round(x * 100)}%`;
 
 function snapshotCaption(s: Snapshot): string {
   if (s.games === 0) return "Random weights, before any training.";
@@ -14,14 +13,16 @@ function snapshotCaption(s: Snapshot): string {
 }
 
 /**
- * The play view (spec §5.1 items 1 and 2): pick an opponent snapshot and a colour, play, and
- * optionally see how the agent ranks your legal moves (1 = the move it would play in your place).
- * Ranks, not numbers: its Q-values aren't win chances (spec §5.3). Changing the opponent or colour
- * starts a new game.
+ * The play view (spec §5.1 items 1, 2 and 4): pick an agent (A or N), a stage of its training and a
+ * colour, play, and optionally see how the agent ranks your legal moves (1 = the move it would play
+ * in your place). Ranks, not numbers: its Q-values aren't win chances (spec §5.3). Changing the
+ * agent, stage or colour starts a new game; switching agents keeps the stage.
  */
 export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: string): void {
   const n = manifest.board_size;
-  const snapshots = manifest.snapshots;
+  const agents = manifest.agents;
+  let info: AgentInfo = agents.find((a) => a.id === manifest.default_agent) ?? agents[0];
+  let snapshot: Snapshot = info.snapshots.find((s) => s.id === "final") ?? info.snapshots[info.snapshots.length - 1];
   root.innerHTML = `
     <div class="play">
       <div class="play-board">
@@ -37,15 +38,20 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
         </div>
       </div>
       <aside class="play-controls card">
-        <fieldset>
-          <legend>Opponent</legend>
-          <div class="segmented" data-group="snapshot">
-            ${snapshots
+        <fieldset data-group="agent-field" ${agents.length < 2 ? "hidden" : ""}>
+          <legend>Agent</legend>
+          <div class="segmented" data-group="agent">
+            ${agents
               .map(
-                (s) => `<label><input type="radio" name="snapshot" value="${s.id}" ${s.id === "final" ? "checked" : ""}><span>${s.label}</span></label>`,
+                (a) => `<label><input type="radio" name="agent" value="${a.id}" ${a.id === info.id ? "checked" : ""}><span>${a.label}</span></label>`,
               )
               .join("")}
           </div>
+          <p class="caption" data-caption="agent"></p>
+        </fieldset>
+        <fieldset>
+          <legend>Training stage</legend>
+          <div class="segmented" data-group="snapshot"></div>
           <p class="caption" data-caption="snapshot"></p>
         </fieldset>
         <fieldset>
@@ -71,9 +77,10 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const passBtn = q<HTMLButtonElement>('[data-action="pass"]');
   const againBtn = q<HTMLButtonElement>('[data-action="again"]');
   const overlayBox = q<HTMLInputElement>('[data-action="overlay"]');
-  const captionEl = q<HTMLElement>('[data-caption="snapshot"]');
+  const ladderEl = q<HTMLElement>('[data-group="snapshot"]');
+  const agentCaptionEl = q<HTMLElement>('[data-caption="agent"]');
+  const snapshotCaptionEl = q<HTMLElement>('[data-caption="snapshot"]');
 
-  let snapshot = snapshots.find((s) => s.id === "final") ?? snapshots[snapshots.length - 1];
   let game = new Game(n, true);
   let generation = 0; // bumped by every new game, so a stale agent reply is dropped
   let thinking = false;
@@ -82,6 +89,15 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   let overlay: { state: Game["state"]; ranks: Map<number, number> } | null = null;
 
   const agentFor = (s: Snapshot): Promise<Agent> => loadAgent(`${baseUrl}${s.model}`);
+
+  /** The training-stage buttons for the current agent (each agent has its own ladder). */
+  function renderLadder(): void {
+    ladderEl.innerHTML = info.snapshots
+      .map(
+        (s) => `<label><input type="radio" name="snapshot" value="${s.id}" ${s.id === snapshot.id ? "checked" : ""}><span>${s.label}</span></label>`,
+      )
+      .join("");
+  }
 
   function render(move?: Move): void {
     const humanColor = game.humanIsBlack ? "black" : "white";
@@ -101,12 +117,13 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       el.querySelector(".chip")!.className = `chip ${color}`;
       el.querySelector("b")!.textContent = String(score[side]);
       el.classList.toggle("to-move", game.turn() === side);
-      el.querySelector(".who")!.textContent = `${side === "human" ? "You" : "Agent"} (${color})`;
+      el.querySelector(".who")!.textContent = `${side === "human" ? "You" : info.label} (${color})`;
     }
     statusEl.textContent = error ?? (loading && game.turn() === "agent" ? "Loading the agent…" : statusText(game, thinking));
     passBtn.hidden = !!error || thinking || !game.mustPass();
     againBtn.hidden = game.turn() !== "over";
-    captionEl.textContent = snapshotCaption(snapshot);
+    agentCaptionEl.textContent = agentCaption(info);
+    snapshotCaptionEl.textContent = snapshotCaption(snapshot);
   }
 
   async function refreshOverlay(): Promise<void> {
@@ -177,14 +194,20 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     render();
     void refreshOverlay();
   });
-  for (const input of root.querySelectorAll<HTMLInputElement>('input[name="snapshot"]')) {
-    input.addEventListener("change", () => {
-      snapshot = snapshots.find((s) => s.id === input.value)!;
-      newGame();
-    });
-  }
+  q('[data-group="agent"]').addEventListener("change", (e) => {
+    info = agents.find((a) => a.id === (e.target as HTMLInputElement).value)!;
+    // Keep the stage: Midway of A becomes Midway of N.
+    snapshot = info.snapshots.find((s) => s.id === snapshot.id) ?? info.snapshots[info.snapshots.length - 1];
+    renderLadder();
+    newGame();
+  });
+  ladderEl.addEventListener("change", (e) => {
+    snapshot = info.snapshots.find((s) => s.id === (e.target as HTMLInputElement).value)!;
+    newGame();
+  });
   for (const input of root.querySelectorAll<HTMLInputElement>('input[name="color"]')) {
     input.addEventListener("change", newGame);
   }
+  renderLadder();
   newGame();
 }

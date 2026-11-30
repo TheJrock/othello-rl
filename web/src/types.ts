@@ -4,22 +4,44 @@ export interface Snapshot {
   id: string; // "untrained" | "early" | "mid" | "final"
   label: string;
   games: number;
-  model: string; // path relative to the site base, e.g. "models/final.onnx"
+  model: string; // path relative to the site base, e.g. "models/a/final.onnx"
   score_vs_random: number;
   score_vs_positional: number;
 }
 
-export interface Manifest {
-  board_size: number;
+// How the agent's final net's own estimates compare with its results against itself
+// (evaluate.value_calibration): (Q + 1) / 2 of the moves it chose over the first third of the game.
+export interface Calibration {
+  black_estimate: number;
+  white_estimate: number;
+  black_score: number; // Black's actual score in the same games
+  games: number;
+}
+
+// One exported run (spec §5.1 item 4): "a" for the A target (env), "n" for the N target (negamax).
+export interface AgentInfo {
+  id: string;
+  label: string; // "Agent A"
+  target: string; // "env" | "negamax"
+  sampling: string; // "naive" | "pool"
   condition: string; // e.g. "env-pool"
   seed: number;
-  run: string; // e.g. "e6-8x8/env-naive/seed0"
+  run: string; // e.g. "e6-8x8/env-pool/seed0"
   games: number; // the run's training budget
-  snapshots: Snapshot[];
+  snapshots: Snapshot[]; // the opponent ladder
+  curves: string; // e.g. "data/a/curves.json"
+  heatmaps: string;
+  calibration: Calibration;
+}
+
+export interface Manifest {
+  board_size: number;
+  default_agent: string; // the id selected on load
+  agents: AgentInfo[]; // in picker order
   teaching_positions: string[];
 }
 
-// web/public/data/curves.json: one value per eval point, null where it lacks the metric
+// web/public/data/<agent>/curves.json: one value per eval point, null where it lacks the metric
 export interface Curves {
   games: number[];
   score_random: (number | null)[];
@@ -28,7 +50,7 @@ export interface Curves {
   score_selfplay: (number | null)[];
 }
 
-// web/public/data/heatmaps.json
+// web/public/data/<agent>/heatmaps.json
 export interface Heatmaps {
   checkpoints: number[];
   positions: {
@@ -58,7 +80,7 @@ export interface EngineFixtureGame {
   plies: EngineFixturePly[];
 }
 
-// web/tests/fixtures/model.json
+// web/tests/fixtures/model-<agent>.json
 export interface ModelFixture {
   n: number;
   model: string;

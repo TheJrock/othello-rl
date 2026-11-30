@@ -1,0 +1,11 @@
+Value-estimate calibration (spec §5.3), runs/e6-8x8: each final net plays itself greedily from 200 openings of 4 random plies. Estimates are the mean (Q + 1) / 2 of the chosen moves over plies 4-19; a calibrated net's Black and White estimates sum to ~1.
+
+run                    Black est White est    sum   Black actual all plies
+env-naive/seed0            0.838     0.843   1.68  0.328 ± 0.033     0.724
+env-naive/seed1            0.844     0.849   1.69  0.465 ± 0.035     0.728
+env-pool/seed0             0.844     0.855   1.70  0.507 ± 0.034     0.722
+env-pool/seed1             0.872     0.869   1.74  0.487 ± 0.035     0.736
+negamax-naive/seed0        0.531     0.541   1.07  0.583 ± 0.034     0.534
+negamax-naive/seed1        0.491     0.496   0.99  0.468 ± 0.035     0.501
+negamax-pool/seed0         0.462     0.464   0.93  0.458 ± 0.035     0.473
+negamax-pool/seed1         0.503     0.490   0.99  0.383 ± 0.034     0.525

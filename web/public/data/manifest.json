@@ -1,41 +1,110 @@
 {
  "board_size": 8,
- "condition": "env-naive",
- "seed": 0,
- "run": "e6-8x8/env-naive/seed0",
- "games": 1000000,
- "snapshots": [
+ "default_agent": "n",
+ "agents": [
   {
-   "id": "untrained",
-   "label": "Untrained",
-   "games": 0,
-   "model": "models/untrained.onnx",
-   "score_vs_random": 0.64,
-   "score_vs_positional": 0.15
-  },
-  {
-   "id": "early",
-   "label": "Early",
-   "games": 40000,
-   "model": "models/early.onnx",
-   "score_vs_random": 0.99,
-   "score_vs_positional": 0.565
-  },
-  {
-   "id": "mid",
-   "label": "Midway",
-   "games": 160000,
-   "model": "models/mid.onnx",
-   "score_vs_random": 1.0,
-   "score_vs_positional": 0.845
-  },
-  {
-   "id": "final",
-   "label": "Final",
+   "id": "a",
+   "label": "Agent A",
+   "target": "env",
+   "sampling": "pool",
+   "condition": "env-pool",
+   "seed": 0,
+   "run": "e6-8x8/env-pool/seed0",
    "games": 1000000,
-   "model": "models/final.onnx",
-   "score_vs_random": 0.995,
-   "score_vs_positional": 0.88
+   "snapshots": [
+    {
+     "id": "untrained",
+     "label": "Untrained",
+     "games": 0,
+     "model": "models/a/untrained.onnx",
+     "score_vs_random": 0.64,
+     "score_vs_positional": 0.15
+    },
+    {
+     "id": "early",
+     "label": "Early",
+     "games": 40000,
+     "model": "models/a/early.onnx",
+     "score_vs_random": 0.9975,
+     "score_vs_positional": 0.505
+    },
+    {
+     "id": "mid",
+     "label": "Midway",
+     "games": 140000,
+     "model": "models/a/mid.onnx",
+     "score_vs_random": 1.0,
+     "score_vs_positional": 0.83
+    },
+    {
+     "id": "final",
+     "label": "Final",
+     "games": 1000000,
+     "model": "models/a/final.onnx",
+     "score_vs_random": 0.99,
+     "score_vs_positional": 0.9075
+    }
+   ],
+   "curves": "data/a/curves.json",
+   "heatmaps": "data/a/heatmaps.json",
+   "calibration": {
+    "black_estimate": 0.8442,
+    "white_estimate": 0.8548,
+    "black_score": 0.5075,
+    "games": 200
+   }
+  },
+  {
+   "id": "n",
+   "label": "Agent N",
+   "target": "negamax",
+   "sampling": "naive",
+   "condition": "negamax-naive",
+   "seed": 1,
+   "run": "e6-8x8/negamax-naive/seed1",
+   "games": 1000000,
+   "snapshots": [
+    {
+     "id": "untrained",
+     "label": "Untrained",
+     "games": 0,
+     "model": "models/n/untrained.onnx",
+     "score_vs_random": 0.4125,
+     "score_vs_positional": 0.22
+    },
+    {
+     "id": "early",
+     "label": "Early",
+     "games": 20000,
+     "model": "models/n/early.onnx",
+     "score_vs_random": 0.995,
+     "score_vs_positional": 0.5575
+    },
+    {
+     "id": "mid",
+     "label": "Midway",
+     "games": 100000,
+     "model": "models/n/mid.onnx",
+     "score_vs_random": 0.995,
+     "score_vs_positional": 0.835
+    },
+    {
+     "id": "final",
+     "label": "Final",
+     "games": 1000000,
+     "model": "models/n/final.onnx",
+     "score_vs_random": 0.985,
+     "score_vs_positional": 0.8675
+    }
+   ],
+   "curves": "data/n/curves.json",
+   "heatmaps": "data/n/heatmaps.json",
+   "calibration": {
+    "black_estimate": 0.4908,
+    "white_estimate": 0.4955,
+    "black_score": 0.4675,
+    "games": 200
+   }
   }
  ],
  "teaching_positions": []

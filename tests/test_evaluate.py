@@ -29,6 +29,7 @@ from othello_rl.evaluate import (
     summarize_run,
     wilson_interval,
 )
+from othello_rl.nets import QNet
 from othello_rl.players import NetPlayer, RandomPlayer
 
 
@@ -444,3 +445,94 @@ def test_permutation_test_matches_scipy(seed):
         permutation_type="independent", alternative="greater", n_resamples=np.inf, vectorized=False,
     )  # fmt: skip
     assert count / total == pytest.approx(want.pvalue)
+
+
+# --- value calibration (spec §5.3) ---
+
+
+class ConstantQ(torch.nn.Module):
+    """Every action gets the same Q, so greedy play takes the lowest legal square."""
+
+    def __init__(self, n, value):
+        super().__init__()
+        self.n, self.value = n, value
+
+    def forward(self, x):
+        return torch.full((x.shape[0], self.n * self.n + 1), self.value)
+
+
+def _calibration_one_game_at_a_time(net, n, openings, first, last):
+    """The plain version of value_calibration, one game and one forward pass at a time, as the
+    exploratory script of Nov 30 did it: (Black's estimate, White's, Black's score, all plies)."""
+    black_est, white_est, scores, every = [], [], [], []
+    for opening in openings:
+        s = E.initial(n)
+        for a in opening:
+            s, _, _ = E.step(s, a)
+        ply, done, est = len(opening), False, {True: [], False: []}
+        while not done:
+            legal = np.flatnonzero(E.legal_mask(s))
+            if legal[0] == n * n:
+                a = n * n
+            else:
+                with torch.no_grad():
+                    q = net(torch.from_numpy(E.to_planes(s)[None]))[0].numpy()
+                a = int(legal[np.argmax(q[legal])])
+                v = (float(q[a]) + 1) / 2
+                every.append(v)
+                if first <= ply <= last:
+                    est[s.black_to_move].append(v)
+            s, _, done = E.step(s, a)
+            ply += 1
+        black = E.outcome(s) if s.black_to_move else -E.outcome(s)
+        scores.append((black + 1) / 2)
+        if est[True]:
+            black_est.append(np.mean(est[True]))
+        if est[False]:
+            white_est.append(np.mean(est[False]))
+    return np.mean(black_est), np.mean(white_est), np.mean(scores), np.mean(every)
+
+
+def test_random_openings():
+    openings = evaluate.random_openings(6, 50, 4, np.random.default_rng(0))
+    assert len(openings) == 50 and all(len(o) == 4 for o in openings)
+    assert openings == evaluate.random_openings(
+        6, 50, 4, np.random.default_rng(0)
+    )  # same seed, same openings
+    assert len({tuple(o) for o in openings}) > 25  # random, not one line repeated
+    for o in openings:
+        s, done = E.initial(6), False
+        for a in o:
+            assert E.legal_mask(s)[a]
+            s, _, done = E.step(s, a)
+        assert not done
+    # 4×4 games are short, so some 11-ply openings end the game (3 of the first 33 with this seed);
+    # those are drawn again.
+    for o in evaluate.random_openings(4, 30, 11, np.random.default_rng(1)):
+        s, done = E.initial(4), False
+        for a in o:
+            s, _, done = E.step(s, a)
+        assert not done
+
+
+def test_value_calibration_constant_net():
+    openings = evaluate.random_openings(6, 20, 4, np.random.default_rng(0))
+    c = evaluate.value_calibration(ConstantQ(6, 0.4), 6, openings)
+    assert c.black_estimate == pytest.approx(0.7) and c.white_estimate == pytest.approx(0.7)
+    assert c.estimate_all_plies == pytest.approx(0.7) and c.games == 20
+    want = _calibration_one_game_at_a_time(ConstantQ(6, 0.4), 6, openings, *evaluate.CALIBRATION_PLIES)
+    assert c.black_score == pytest.approx(want[2])
+    assert 0 < c.black_score < 1 and c.black_score_se > 0
+
+
+def test_value_calibration_matches_one_game_at_a_time():
+    """Batching every game into one forward pass a ply must not change a single choice: a random net
+    has a different Q in every position, so a mixed-up row would show."""
+    torch.manual_seed(0)
+    net = QNet(6, channels=8, layers=1).eval()
+    openings = evaluate.random_openings(6, 40, 4, np.random.default_rng(2))
+    for plies in (evaluate.CALIBRATION_PLIES, (6, 9)):
+        c = evaluate.value_calibration(net, 6, openings, plies)
+        want = _calibration_one_game_at_a_time(net, 6, openings, *plies)
+        got = (c.black_estimate, c.white_estimate, c.black_score, c.estimate_all_plies)
+        assert got == pytest.approx(want, abs=1e-6)

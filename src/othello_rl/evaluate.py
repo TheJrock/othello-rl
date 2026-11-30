@@ -19,7 +19,7 @@ import torch
 
 from . import solver
 from .config import Config
-from .engine import State, from_string, initial, is_terminal, legal_mask, step, to_string
+from .engine import State, from_string, initial, is_terminal, legal_mask, outcome, step, to_planes, to_string
 from .players import GreedyPlayer, NetPlayer, Player, PositionalPlayer, RandomPlayer
 from .selfplay import play_games
 
@@ -376,3 +376,113 @@ def summarize_run(
         "forgetting_events": entries,
         "spearman": rho,
     }
+
+
+# --- value calibration (spec §5.3) ------------------------------------------------------------
+
+CALIBRATION_GAMES = 200
+CALIBRATION_RANDOM_PLIES = 4
+CALIBRATION_PLIES = (4, 19)  # the plies whose estimates count: the first third of an 8×8 game
+
+
+@dataclass(frozen=True)
+class Calibration:
+    """How a net's own value estimates compare with its results against itself. The estimates are
+    (Q + 1) / 2 of the moves it chooses, on the score scale (win 1, draw ½, loss 0).
+
+    black_estimate, white_estimate   the mean over games of each game's mean estimate for that
+                                     side's moves in CALIBRATION_PLIES. Black's and White's expected
+                                     scores sum to exactly 1, so a net calibrated against itself has
+                                     the two sum to ~1
+    black_score, black_score_se      Black's actual mean score in the same games, and its SE
+    estimate_all_plies               the mean estimate over every choice in every game
+    games                            the number of games"""
+
+    black_estimate: float
+    white_estimate: float
+    black_score: float
+    black_score_se: float
+    estimate_all_plies: float
+    games: int
+
+
+def random_openings(n: int, games: int, plies: int, rng: np.random.Generator) -> list[list[int]]:
+    """`games` openings of `plies` uniformly random legal actions each (a forced pass counts as a
+    ply), drawn one game after another. An opening that would end the game is drawn again."""
+    out: list[list[int]] = []
+    while len(out) < games:
+        s, actions, done = initial(n), [], False
+        for _ in range(plies):
+            a = int(rng.choice(np.flatnonzero(legal_mask(s))))
+            actions.append(a)
+            s, _, done = step(s, a)
+            if done:
+                break
+        if not done:
+            out.append(actions)
+    return out
+
+
+def value_calibration(
+    net: torch.nn.Module,
+    n: int,
+    openings: Sequence[Sequence[int]],
+    plies: tuple[int, int] = CALIBRATION_PLIES,
+) -> Calibration:
+    """Play the net against itself greedily (exact ties to the lowest action) from each opening, all
+    games in lockstep so each ply is one batched forward pass, and compare its estimates with the
+    results (see Calibration). A forced pass is no choice, so it has no estimate. A side with no
+    estimate in `plies` in some game leaves that game out of its mean."""
+    first, last = plies
+    net = net.eval()
+    states = []
+    for opening in openings:
+        s = initial(n)
+        for a in opening:
+            s, _, _ = step(s, a)
+        states.append(s)
+    ply = [len(o) for o in openings]
+    estimates: list[dict[bool, list[float]]] = [{True: [], False: []} for _ in states]
+    every: list[float] = []
+    black_score = [math.nan] * len(states)
+    active = [i for i, s in enumerate(states) if not is_terminal(s)]
+    if len(active) != len(states):
+        raise ValueError("an opening ends the game")
+    while active:
+        masks = {i: legal_mask(states[i]) for i in active}
+        choosing = [i for i in active if not masks[i][n * n]]
+        actions = dict.fromkeys(active, n * n)
+        if choosing:
+            with torch.no_grad():
+                q = net(torch.from_numpy(np.stack([to_planes(states[i]) for i in choosing]))).numpy()
+            for row, i in enumerate(choosing):
+                legal = np.flatnonzero(masks[i])
+                a = int(legal[np.argmax(q[row, legal])])
+                v = (float(q[row, a]) + 1) / 2
+                every.append(v)
+                if first <= ply[i] <= last:
+                    estimates[i][states[i].black_to_move].append(v)
+                actions[i] = a
+        still = []
+        for i in active:
+            s2, _, done = step(states[i], actions[i])
+            states[i], ply[i] = s2, ply[i] + 1
+            if done:
+                black = outcome(s2) if s2.black_to_move else -outcome(s2)
+                black_score[i] = (black + 1) / 2
+            else:
+                still.append(i)
+        active = still
+
+    def side_mean(black: bool) -> float:
+        return float(np.mean([np.mean(e[black]) for e in estimates if e[black]]))
+
+    scores = np.array(black_score)
+    return Calibration(
+        black_estimate=side_mean(True),
+        white_estimate=side_mean(False),
+        black_score=float(scores.mean()),
+        black_score_se=float(scores.std(ddof=1) / math.sqrt(len(scores))) if len(scores) > 1 else math.nan,
+        estimate_all_plies=float(np.mean(every)),
+        games=len(scores),
+    )

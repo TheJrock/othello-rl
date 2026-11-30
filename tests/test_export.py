@@ -13,7 +13,7 @@ import onnxruntime as ort
 import pytest
 import torch
 
-from othello_rl import engine, export, nets, rundir
+from othello_rl import engine, evaluate, export, nets, rundir
 from othello_rl.config import Config
 from othello_rl.export import export_onnx, select_snapshots
 from othello_rl.nets import QNet
@@ -111,9 +111,9 @@ def test_model_fixtures(tmp_path):
     torch.manual_seed(0)
     net = QNet(6, channels=8, layers=2).eval()
     path = tmp_path / "model.json"
-    export.write_model_fixtures(net, path, n=6, count=12)
+    export.write_model_fixtures(net, path, n=6, model="models/a/final.onnx", count=12)
     fixture = json.loads(path.read_text())
-    assert fixture["n"] == 6 and fixture["model"] == "models/final.onnx" and len(fixture["cases"]) == 12
+    assert fixture["n"] == 6 and fixture["model"] == "models/a/final.onnx" and len(fixture["cases"]) == 12
     for case in fixture["cases"]:
         s = engine.from_string(case["board"], case["black_to_move"])
         planes = engine.to_planes(s)
@@ -123,16 +123,17 @@ def test_model_fixtures(tmp_path):
         np.testing.assert_allclose(case["q"], want, rtol=0, atol=1e-7)
 
 
-def _fake_run(root, board=6, eval_every=10, last=40, positional=(0.1, 0.3, 0.6, 0.85, 0.9)):
+def _fake_run(root, board=6, eval_every=10, last=40, positional=(0.1, 0.3, 0.6, 0.85, 0.9), target="env",
+              sampling="pool", seed=1):  # fmt: skip
     cfg = Config(
         exp="demo", board=board, channels=4, layers=1, games=last, eval_every=eval_every,
-        target="env", sampling="pool", seed=1, pool_groups=1, openings=f"data/openings_{board}x{board}.json",
+        target=target, sampling=sampling, seed=seed, pool_groups=1, openings=f"data/openings_{board}x{board}.json",
         solver_table=None, runs_root=str(root),
     )  # fmt: skip
     run = rundir.prepare_run_dir(cfg)
     with rundir.JsonlLogger(run / rundir.LOG_FILE) as log:
         for i, g in enumerate(range(0, last + 1, eval_every)):
-            torch.manual_seed(g)
+            torch.manual_seed(1000 * seed + g + (500 if target == "negamax" else 0))
             nets.save_checkpoint(rundir.checkpoint_path(run, g), nets.build_net(cfg))
             log.log({"games": g, "score_random": 0.3 + 0.2 * i, "score_greedy": 0.5, "score_positional": positional[i],
                      **({"score_selfplay": 0.5} if g else {})})  # fmt: skip
@@ -145,15 +146,45 @@ def test_manifest_curves_and_heatmaps(tmp_path):
     snapshots = select_snapshots(rows)
     assert snapshots == {"untrained": 0, "early": 20, "mid": 30, "final": 40}  # positional: .6, .85
 
-    export.write_manifest(tmp_path / "manifest.json", cfg, run, snapshots, rows, ["a"])
-    manifest = json.loads((tmp_path / "manifest.json").read_text())
-    assert manifest["board_size"] == 6 and manifest["condition"] == "env-pool" and manifest["seed"] == 1
-    assert manifest["run"] == "demo/env-pool/seed1" and manifest["teaching_positions"] == ["a"]
-    assert [s["id"] for s in manifest["snapshots"]] == ["untrained", "early", "mid", "final"]
-    assert manifest["snapshots"][2] == {
-        "id": "mid", "label": "Midway", "games": 30, "model": "models/mid.onnx",
+    calibration = evaluate.Calibration(0.81234567, 0.79, 0.5, 0.03, 0.7, 200)
+    a = export.agent_entry(cfg, run, snapshots, rows, calibration)
+    assert a["id"] == "a" and a["label"] == "Agent A" and a["condition"] == "env-pool" and a["seed"] == 1
+    assert a["run"] == "demo/env-pool/seed1" and a["games"] == 40
+    assert a["curves"] == "data/a/curves.json" and a["heatmaps"] == "data/a/heatmaps.json"
+    assert a["calibration"] == {
+        "black_estimate": 0.8123,
+        "white_estimate": 0.79,
+        "black_score": 0.5,
+        "games": 200,
+    }
+    assert [s["id"] for s in a["snapshots"]] == ["untrained", "early", "mid", "final"]
+    assert a["snapshots"][2] == {
+        "id": "mid", "label": "Midway", "games": 30, "model": "models/a/mid.onnx",
         "score_vs_random": pytest.approx(0.9), "score_vs_positional": 0.85,
     }  # fmt: skip
+    n_cfg, n_run = _fake_run(tmp_path / "runs", target="negamax", sampling="naive", seed=2)
+    n = export.agent_entry(n_cfg, n_run, snapshots, rows, calibration)
+    assert (
+        n["id"] == "n" and n["label"] == "Agent N" and n["snapshots"][0]["model"] == "models/n/untrained.onnx"
+    )
+
+    export.write_manifest(tmp_path / "manifest.json", [n, a], ["t1"], "a")
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert (
+        manifest["board_size"] == 6
+        and manifest["default_agent"] == "a"
+        and manifest["teaching_positions"] == ["t1"]
+    )
+    assert [x["id"] for x in manifest["agents"]] == ["n", "a"]  # the order given
+    assert "board_size" not in manifest["agents"][0]
+    with pytest.raises(ValueError, match="different targets"):
+        export.write_manifest(tmp_path / "m.json", [a, a], [], "a")
+    with pytest.raises(ValueError, match="default agent"):
+        export.write_manifest(tmp_path / "m.json", [a, n], [], "x")
+    with pytest.raises(ValueError, match="different boards"):
+        export.write_manifest(tmp_path / "m.json", [a, {**n, "board_size": 8}], [], "a")
+    with pytest.raises(ValueError, match="one or more"):
+        export.write_manifest(tmp_path / "m.json", [], [], "a")
 
     export.write_curves(tmp_path / "curves.json", rows)
     curves = json.loads((tmp_path / "curves.json").read_text())
@@ -183,29 +214,88 @@ def test_manifest_curves_and_heatmaps(tmp_path):
         )
 
 
-def test_export_demo_script(tmp_path):
-    """scripts/export_demo.py end to end: the four snapshots run in onnxruntime as their checkpoints
-    do in torch, and the fixtures and data files are there."""
-    cfg, run = _fake_run(tmp_path / "runs")
+def _export_demo():
     spec = importlib.util.spec_from_file_location("export_demo", ROOT / "scripts" / "export_demo.py")
     script = importlib.util.module_from_spec(spec)
     sys.modules["export_demo"] = script
     spec.loader.exec_module(script)
-    web = tmp_path / "web"
-    script.main(["--run", str(run), "--web", str(web), "--teaching", str(tmp_path / "none.json")])
+    return script
 
-    x = np.stack([engine.to_planes(engine.initial(6))])
+
+def test_export_demo_script(tmp_path):
+    """scripts/export_demo.py end to end with an A and an N run: every snapshot runs in onnxruntime as
+    its checkpoint does in torch, each agent's data, calibration and fixture are there, and files
+    from an earlier export are gone."""
+    a_cfg, a_run = _fake_run(tmp_path / "runs")
+    n_cfg, n_run = _fake_run(tmp_path / "runs", target="negamax", sampling="naive", seed=2,
+                             positional=(0.2, 0.55, 0.6, 0.82, 0.9))  # fmt: skip
+    web = tmp_path / "web"
+    stale = [web / "public" / "models" / "final.onnx", web / "public" / "data" / "curves.json",
+             web / "tests" / "fixtures" / "model.json"]  # fmt: skip
+    for f in stale:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("old")
+    keep = [web / "public" / "models" / ".gitkeep", web / "public" / "data" / ".gitkeep"]
+    for f in keep:
+        f.write_text("")
+    args = ["--web", str(web), "--teaching", str(tmp_path / "none.json")]
+    _export_demo().main(["--run", str(a_run), "--run", str(n_run), "--default", "n", *args])
+
     manifest = json.loads((web / "public" / "data" / "manifest.json").read_text())
-    assert [(s["id"], s["games"]) for s in manifest["snapshots"]] == [
-        ("untrained", 0), ("early", 20), ("mid", 30), ("final", 40)
-    ]  # fmt: skip
-    for snap in manifest["snapshots"]:
-        got = ort.InferenceSession(str(web / "public" / snap["model"])).run(["q"], {"planes": x})[0]
-        with torch.no_grad():
-            want = nets.load_net(rundir.checkpoint_path(run, snap["games"]), cfg)(torch.from_numpy(x)).numpy()
-        np.testing.assert_allclose(got, want, atol=1e-5)
-    for name in ("manifest.json", "curves.json", "heatmaps.json"):
-        assert (web / "public" / "data" / name).exists()
-    model_fixture = json.loads((web / "tests" / "fixtures" / "model.json").read_text())
-    assert model_fixture["n"] == 6 and len(model_fixture["cases"]) == 100
+    assert manifest["board_size"] == 6 and manifest["default_agent"] == "n"
+    assert [a["id"] for a in manifest["agents"]] == ["a", "n"]  # --run order
+    ladders = {a["id"]: [(s["id"], s["games"]) for s in a["snapshots"]] for a in manifest["agents"]}
+    assert ladders == {
+        "a": [("untrained", 0), ("early", 20), ("mid", 30), ("final", 40)],  # positional .6 at 20, .85 at 30
+        "n": [("untrained", 0), ("early", 10), ("mid", 30), ("final", 40)],  # .55 at 10, .82 at 30
+    }
+    x = np.stack([engine.to_planes(engine.initial(6))])
+    openings = evaluate.random_openings(6, evaluate.CALIBRATION_GAMES, evaluate.CALIBRATION_RANDOM_PLIES,
+                                        np.random.default_rng(0))  # fmt: skip
+    for agent, cfg, run in zip(manifest["agents"], (a_cfg, n_cfg), (a_run, n_run), strict=True):
+        for snap in agent["snapshots"]:
+            got = ort.InferenceSession(str(web / "public" / snap["model"])).run(["q"], {"planes": x})[0]
+            with torch.no_grad():
+                want = nets.load_net(rundir.checkpoint_path(run, snap["games"]), cfg)(
+                    torch.from_numpy(x)
+                ).numpy()
+            np.testing.assert_allclose(got, want, atol=1e-5)
+        for key in ("curves", "heatmaps"):
+            assert (web / "public" / agent[key]).exists()
+        cal = evaluate.value_calibration(nets.load_net(rundir.checkpoint_path(run, 40), cfg), 6, openings)
+        assert agent["calibration"]["black_estimate"] == pytest.approx(cal.black_estimate, abs=1e-4)
+        fixture = json.loads((web / "tests" / "fixtures" / f"model-{agent['id']}.json").read_text())
+        assert fixture["n"] == 6 and fixture["model"] == f"models/{agent['id']}/final.onnx"
+        assert len(fixture["cases"]) == 100
+    assert not any(f.exists() for f in stale)
+    assert all(f.exists() for f in keep)  # git's placeholders stay
     assert {g["n"] for g in json.loads((web / "tests" / "fixtures" / "engine.json").read_text())} == {4, 6, 8}
+
+
+def test_export_demo_refuses_bad_runs(tmp_path, capsys):
+    _, a_run = _fake_run(tmp_path / "runs")
+    _, a_run2 = _fake_run(tmp_path / "runs", seed=3)
+    _, n8_run = _fake_run(tmp_path / "runs", board=8, target="negamax", sampling="naive", seed=4)
+    args = ["--web", str(tmp_path / "web"), "--teaching", str(tmp_path / "none.json")]
+    for runs, message in (
+        ([a_run, a_run2], "one run per target"),
+        ([a_run, n8_run], "same board size"),
+        ([a_run], "--default 'n'"),
+    ):
+        flags = [f for r in runs for f in ("--run", str(r))]
+        extra = ["--default", "n"] if message.startswith("--default") else []
+        with pytest.raises(SystemExit):
+            _export_demo().main([*flags, *extra, *args])
+        assert message in capsys.readouterr().err
+    assert not (tmp_path / "web").exists()  # nothing written
+
+    # A run that never reaches Midway fails before the previous export is touched.
+    _, flat = _fake_run(
+        tmp_path / "runs", target="negamax", sampling="naive", seed=5, positional=(0.1, 0.6, 0.6, 0.6, 0.9)
+    )
+    old = tmp_path / "web" / "public" / "models" / "a" / "final.onnx"
+    old.parent.mkdir(parents=True)
+    old.write_text("previous export")
+    with pytest.raises(ValueError, match="vs positional"):
+        _export_demo().main(["--run", str(a_run), "--run", str(flat), *args])
+    assert old.read_text() == "previous export"

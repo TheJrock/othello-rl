@@ -3,15 +3,20 @@
 Formats (mirrored by web/src/types.ts):
     web/tests/fixtures/engine.json   [{"n": 6, "plies": [{"board", "black_to_move", "legal": [int], "action",
                                        "next_board", "next_black_to_move", "reward", "done"}, ...]}, ...]
-    web/tests/fixtures/model.json    {"n": 6, "model": "models/final.onnx",
+    web/tests/fixtures/model-<agent>.json
+                                     {"n": 6, "model": "models/<agent>/final.onnx",
                                       "cases": [{"board", "black_to_move", "planes": [float], "q": [float]}, ...]}
-    web/public/data/manifest.json    Manifest: board size, run, snapshots, teaching position ids
-    web/public/data/curves.json      Curves: {"games": [...], "score_random": [...], ...}, null where missing
-    web/public/data/heatmaps.json    Heatmaps: every checkpoint's Q on every teaching position's legal moves
+    web/public/data/manifest.json    Manifest: board size, the agents (one per exported run: its run,
+                                     snapshots, data paths and value calibration), the default agent,
+                                     teaching position ids
+    web/public/data/<agent>/curves.json     Curves: {"games": [...], "score_random": [...], ...}, null where missing
+    web/public/data/<agent>/heatmaps.json   Heatmaps: every checkpoint's Q on every teaching position's legal moves
+    web/public/models/<agent>/<snapshot>.onnx
 
-Board strings are engine.to_string's (X = side to move). Q-values are rounded to 4 decimals in the demo
-data (win probability (Q + 1) / 2 is shown to the nearest percent), but not in the model fixture, which
-the web side compares to 1e-4.
+An agent's id comes from its run's target: "a" for env (the A target), "n" for negamax (N), so a demo
+shows at most one run per target (spec §5.1 item 4). Board strings are engine.to_string's (X = side to
+move). Q-values are rounded to 4 decimals in the demo data, but not in the model fixture, which the web
+side compares to 1e-4.
 """
 
 from __future__ import annotations
@@ -25,10 +30,12 @@ from typing import Any
 import numpy as np
 import torch
 
-from . import engine, nets, rundir
+from . import engine, evaluate, nets, rundir
 from .config import Config
 
 SNAPSHOT_LABELS = {"untrained": "Untrained", "early": "Early", "mid": "Midway", "final": "Final"}
+AGENT_IDS = {"env": "a", "negamax": "n"}  # by target (spec §5.1 item 4)
+AGENT_LABELS = {"a": "Agent A", "n": "Agent N"}
 EARLY_POSITIONAL = 0.50  # spec §5.3: Early = first trained checkpoint with this score vs positional
 MID_POSITIONAL = 0.80  # Midway = first checkpoint after Early with this score vs positional
 CURVE_KEYS = ("score_random", "score_greedy", "score_positional", "score_selfplay")
@@ -139,9 +146,9 @@ def write_model_fixtures(
     net: torch.nn.Module,
     path: str | Path,
     n: int,
+    model: str,
     count: int = 100,
     seed: int = 0,
-    model: str = "models/final.onnx",
 ) -> None:
     """`count` positions from random games, at random plies, with the planes engine.to_planes builds
     and the net's Q-vectors (format above), for web/tests/model.parity.test.ts. `model` is the
@@ -168,35 +175,74 @@ def load_teaching_positions(path: str | Path) -> list[dict[str, Any]]:
     return json.loads(Path(path).read_text())
 
 
-def write_manifest(
-    path: str | Path,
+def agent_id(cfg: Config) -> str:
+    """The demo's id for a run's agent: "a" or "n", from its target."""
+    return AGENT_IDS[cfg.target]
+
+
+def agent_entry(
     cfg: Config,
     run_dir: str | Path,
     snapshots: dict[str, int],
     rows: Sequence[dict[str, Any]],
-    teaching_ids: Sequence[str],
-) -> None:
-    """web/public/data/manifest.json in the spec §5.2 format (types.ts: Manifest). Each snapshot
-    carries its logged scores vs random and positional, for the snapshot picker."""
+    calibration: evaluate.Calibration,
+) -> dict[str, Any]:
+    """One agent of the manifest (types.ts: AgentInfo): its run, its snapshot ladder (each with its
+    logged scores vs random and positional, for the opponent picker), where its data files are, and
+    its final net's value calibration (evaluate.value_calibration), which the About text quotes."""
     by_games = {r["games"]: r for r in rows}
     run_dir = Path(run_dir)
-    manifest = {
-        "board_size": cfg.board,
+    ident = agent_id(cfg)
+    return {
+        "id": ident,
+        "label": AGENT_LABELS[ident],
+        "target": cfg.target,
+        "sampling": cfg.sampling,
         "condition": f"{cfg.target}-{cfg.sampling}",
         "seed": cfg.seed,
         "run": f"{run_dir.parent.parent.name}/{run_dir.parent.name}/{run_dir.name}",
         "games": cfg.games,
+        "board_size": cfg.board,
         "snapshots": [
             {
                 "id": snap_id,
                 "label": SNAPSHOT_LABELS[snap_id],
                 "games": games,
-                "model": f"models/{snap_id}.onnx",
+                "model": f"models/{ident}/{snap_id}.onnx",
                 "score_vs_random": by_games[games]["score_random"],
                 "score_vs_positional": by_games[games]["score_positional"],
             }
             for snap_id, games in snapshots.items()
         ],
+        "curves": f"data/{ident}/curves.json",
+        "heatmaps": f"data/{ident}/heatmaps.json",
+        "calibration": {
+            "black_estimate": round(calibration.black_estimate, DECIMALS),
+            "white_estimate": round(calibration.white_estimate, DECIMALS),
+            "black_score": round(calibration.black_score, DECIMALS),
+            "games": calibration.games,
+        },
+    }
+
+
+def write_manifest(
+    path: str | Path, agents: Sequence[dict[str, Any]], teaching_ids: Sequence[str], default_agent: str
+) -> None:
+    """web/public/data/manifest.json in the spec §5.2 format (types.ts: Manifest): the agents in the
+    order given (the order of the picker), the one selected on load, and the teaching positions.
+    ValueError for no agents, two of one target, mixed board sizes, or an unknown default."""
+    ids = [a["id"] for a in agents]
+    if not agents or len(set(ids)) != len(ids):
+        raise ValueError(f"need one or more agents with different targets, got {ids}")
+    sizes = {a["board_size"] for a in agents}
+    if len(sizes) != 1:
+        raise ValueError(f"the agents' runs are on different boards: {sorted(sizes)}")
+    if default_agent not in ids:
+        raise ValueError(f"default agent {default_agent!r} is not one of {ids}")
+    manifest = {
+        "board_size": sizes.pop(),
+        "default_agent": default_agent,
+        "agents": [{k: v for k, v in a.items() if k != "board_size"} for a in agents],
         "teaching_positions": list(teaching_ids),
     }
     _write_json(path, manifest)

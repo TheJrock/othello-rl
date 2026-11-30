@@ -216,8 +216,10 @@ a {
   box-shadow: var(--focus-ring);
 }
 
-.btn[hidden] {
-  display: none;
+/* `hidden` must win over any display rule (buttons, the agent fieldset, About text for an agent
+   that wasn't exported). */
+[hidden] {
+  display: none !important;
 }
 
 .btn-primary {
