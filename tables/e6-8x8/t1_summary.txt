@@ -1,0 +1,11 @@
+T1 (score_positional; final = mean of the last 10 eval points; condition rows mean ± sd over seeds, gap rows difference ± SE). From start: start-position cross-play score vs the other conditions, each run's last 5 checkpoints (gap SEs are rough: the runs played each other).
+                                          Final                Peak        Max drawdown   Forgetting events        Spearman rho          From start
+env-naive                         0.881 ± 0.004       0.949 ± 0.016       0.111 ± 0.019           2.0 ± 2.8        -0.11 ± 0.01       0.329 ± 0.006
+env-pool                          0.892 ± 0.006       0.956 ± 0.009       0.116 ± 0.005           1.0 ± 0.0        -0.11 ± 0.39       0.363 ± 0.112
+negamax-naive                     0.902 ± 0.001       0.950 ± 0.011       0.089 ± 0.002           0.0 ± 0.0         0.02 ± 0.01       0.696 ± 0.006
+negamax-pool                      0.896 ± 0.013       0.955 ± 0.007       0.096 ± 0.030           1.5 ± 2.1        -0.02 ± 0.02       0.613 ± 0.041
+pool - naive (env)               +0.011 ± 0.005      +0.008 ± 0.013      +0.005 ± 0.014          -1.0 ± 2.0        -0.00 ± 0.28      +0.033 ± 0.079
+pool - naive (negamax)           -0.006 ± 0.009      +0.005 ± 0.009      +0.007 ± 0.021          +1.5 ± 1.5        -0.04 ± 0.02      -0.083 ± 0.029
+negamax - env (naive)            +0.020 ± 0.003      +0.001 ± 0.014      -0.023 ± 0.014          -2.0 ± 2.0        +0.13 ± 0.01      +0.367 ± 0.006
+negamax - env (pool)             +0.003 ± 0.010      -0.001 ± 0.008      -0.020 ± 0.022          +0.5 ± 1.5        +0.09 ± 0.28      +0.250 ± 0.084
+H4: env gap - negamax gap        +0.017 ± 0.011      +0.003 ± 0.016      -0.002 ± 0.026          -2.5 ± 2.5        +0.04 ± 0.28      +0.117 ± 0.085
