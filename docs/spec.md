@@ -1041,6 +1041,15 @@ web/ (Vite + TypeScript, no framework)
 - The server's wildcard DNS (`*.johnnygoodlad.dev` points at the server) doesn't conflict: a specific `othello` CNAME record takes precedence over a wildcard. Never add an `othello.johnnygoodlad.dev` block to the server's Caddyfile.
 - `.dev` is HSTS-preloaded, so browsers will only load the subdomain over HTTPS. Until GitHub issues its certificate, it shows a certificate error, so don't link it from the portfolio until HTTPS works.
 - *Fallback:* copy `web/dist` into a folder of your portfolio repo.
+- **Status (checked Nov 30).** The setup above is all done:
+  - Pages builds from GitHub Actions.
+  - The custom domain is verified, the `othello` CNAME resolves to `thejrock.github.io`, and the certificate was issued (expires Feb 16, 2027) with HTTPS enforced.
+  - The site still serves the empty scaffold from the only deploy, a manual `deploy-demo` run on Nov 19.
+  - The current production build passes the headless browser check: the default agent, all 8 models with the ONNX runtime from jsDelivr, the ranks for both agents, the About numbers, and no overflow at 360 px.
+  - **Auto-deploy is on** (Nov 30, the user's call). `deploy-demo` now runs on every push to `main` that touches `web/` or the workflow itself, after the web tests pass, and it can still be run by hand. `cancel-in-progress` is now `false`, so a newer push waits for a running deploy instead of cutting it off. The meta description now describes both agents.
+  - What's left:
+    1. push, which deploys the current demo, since the push touches `web/`;
+    2. uncomment the "Live demo" button on the portfolio's Othello RL card.
 - Link it from the portfolio home page. Test on desktop Chrome/Safari and on a phone (tap-to-move, fits at 360 px).
 - Record a 60–90 s screen capture as a presentation backup.
 
@@ -1136,7 +1145,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3)~~ *(all done Nov 30, §5.2)*. Still open: teaching positions.)*
 
 **Sat Dec 5** (~3–4 h) — **M3**
-- [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call.)*
+- [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call. Pulled forward Nov 30: Pages, DNS and HTTPS were already set up, and auto-deploy is on, so the next push deploys it. The portfolio link is still to do, §5.5.)*
 - [ ] "Watch it learn" view if time allows (otherwise Dec 11–16).
 - [ ] Test desktop + phone; ~~record the backup video~~ *(moved to Dec 2)*.
 

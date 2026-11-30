@@ -1,23 +1,24 @@
 name: deploy-demo
 
-# Builds web/ and deploys it to GitHub Pages (spec §5.5).
-# One-time setup: repo Settings → Pages → Source: "GitHub Actions".
-# Until then, run it manually from the Actions tab. Once Pages is configured (target: Dec 3–5),
-# uncomment `push` to deploy on every change to web/.
+# Builds web/ and deploys it to GitHub Pages at https://othello.johnnygoodlad.dev (spec §5.5).
+# Runs on every push to main that touches web/ (or this file), after the web tests pass, and can
+# also be run by hand from the Actions tab.
 on:
   workflow_dispatch:
-  # push:
-  #   branches: [main]
-  #   paths: ["web/**"]
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# One deploy at a time. A newer push waits for the running deploy instead of cancelling it halfway,
+# and runs queued behind it collapse to the latest.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
