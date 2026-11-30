@@ -51,19 +51,31 @@ def _rows(*points):
 
 
 def test_select_snapshots():
-    rows = _rows((0, 0.3, 0.1), (10, 0.5, 0.2), (20, 0.7, 0.3), (30, 0.9, 0.5), (40, 0.95, 0.7), (50, 1, 0.8))
-    assert select_snapshots(rows) == {"untrained": 0, "early": 20, "mid": 30, "final": 50}
-    assert select_snapshots(rows[::-1]) == select_snapshots(rows)  # order doesn't matter
+    # E6's A-naive seed 0 (8×8), every eval point to 200k then the final one: random saturates at
+    # once, positional keeps climbing.
+    e6 = _rows(
+        (0, 0.64, 0.15), (20_000, 0.983, 0.445), (40_000, 0.99, 0.565), (60_000, 1, 0.595),
+        (80_000, 1, 0.615), (100_000, 0.99, 0.6), (120_000, 1, 0.703), (140_000, 0.995, 0.748),
+        (160_000, 1, 0.845), (180_000, 1, 0.823), (200_000, 1, 0.912), (1_000_000, 0.995, 0.88),
+    )  # fmt: skip
+    assert select_snapshots(e6) == {"untrained": 0, "early": 40_000, "mid": 160_000, "final": 1_000_000}
+    assert select_snapshots(e6[::-1]) == select_snapshots(e6)  # order doesn't matter
 
-    # An untrained net can clear the random bar by chance (E6's seed-0 nets: 0.64), and on 6×6 the
-    # first trained checkpoint clears both bars (E2: 0.95 and 0.70 at 10k).
-    fast = _rows((0, 0.64, 0.15), (10, 0.95, 0.70), (20, 0.96, 0.77), (30, 0.98, 0.72))
-    assert select_snapshots(fast) == {"untrained": 0, "early": 10, "mid": 20, "final": 30}
+    # Exactly on a bar counts; the score vs random plays no part.
+    rows = _rows(
+        (0, 0.1, 0.1), (10, 0.1, 0.4), (20, 0.1, 0.5), (30, 0.1, 0.79), (40, 0.1, 0.8), (50, 0.1, 0.9)
+    )
+    assert select_snapshots(rows) == {"untrained": 0, "early": 20, "mid": 40, "final": 50}
 
-    with pytest.raises(ValueError, match="vs random"):
-        select_snapshots(_rows((0, 0.3, 0.1), (10, 0.5, 0.6), (20, 0.55, 0.7)))
-    with pytest.raises(ValueError, match="vs positional"):
-        select_snapshots(_rows((0, 0.3, 0.1), (10, 0.7, 0.6), (20, 0.8, 0.4), (30, 0.9, 0.9)))  # only final
+    # An untrained net that clears the early bar is skipped, and when the first trained checkpoint
+    # clears both bars, Midway is the next one that clears its bar.
+    fast = _rows((0, 0.64, 0.55), (10, 0.95, 0.85), (20, 0.96, 0.7), (30, 0.98, 0.82), (40, 0.98, 0.9))
+    assert select_snapshots(fast) == {"untrained": 0, "early": 10, "mid": 30, "final": 40}
+
+    with pytest.raises(ValueError, match="≥ 0.5 vs positional"):
+        select_snapshots(_rows((0, 0.3, 0.6), (10, 0.9, 0.45), (20, 0.95, 0.9)))  # only untrained, final
+    with pytest.raises(ValueError, match="≥ 0.8 vs positional"):
+        select_snapshots(_rows((0, 0.3, 0.1), (10, 0.7, 0.6), (20, 0.8, 0.75), (30, 0.9, 0.9)))  # only final
     with pytest.raises(ValueError, match="game 0"):
         select_snapshots(_rows((10, 0.7, 0.6)))
 
@@ -111,7 +123,7 @@ def test_model_fixtures(tmp_path):
         np.testing.assert_allclose(case["q"], want, rtol=0, atol=1e-7)
 
 
-def _fake_run(root, board=6, eval_every=10, last=40, positional=(0.1, 0.3, 0.6, 0.7, 0.8)):
+def _fake_run(root, board=6, eval_every=10, last=40, positional=(0.1, 0.3, 0.6, 0.85, 0.9)):
     cfg = Config(
         exp="demo", board=board, channels=4, layers=1, games=last, eval_every=eval_every,
         target="env", sampling="pool", seed=1, pool_groups=1, openings=f"data/openings_{board}x{board}.json",
@@ -131,7 +143,7 @@ def test_manifest_curves_and_heatmaps(tmp_path):
     cfg, run = _fake_run(tmp_path / "runs")
     rows = rundir.read_log(run)
     snapshots = select_snapshots(rows)
-    assert snapshots == {"untrained": 0, "early": 20, "mid": 30, "final": 40}  # random: .3 .5 .7 ...
+    assert snapshots == {"untrained": 0, "early": 20, "mid": 30, "final": 40}  # positional: .6, .85
 
     export.write_manifest(tmp_path / "manifest.json", cfg, run, snapshots, rows, ["a"])
     manifest = json.loads((tmp_path / "manifest.json").read_text())
@@ -140,12 +152,12 @@ def test_manifest_curves_and_heatmaps(tmp_path):
     assert [s["id"] for s in manifest["snapshots"]] == ["untrained", "early", "mid", "final"]
     assert manifest["snapshots"][2] == {
         "id": "mid", "label": "Midway", "games": 30, "model": "models/mid.onnx",
-        "score_vs_random": pytest.approx(0.9), "score_vs_positional": 0.7,
+        "score_vs_random": pytest.approx(0.9), "score_vs_positional": 0.85,
     }  # fmt: skip
 
     export.write_curves(tmp_path / "curves.json", rows)
     curves = json.loads((tmp_path / "curves.json").read_text())
-    assert curves["games"] == [0, 10, 20, 30, 40] and curves["score_positional"] == [0.1, 0.3, 0.6, 0.7, 0.8]
+    assert curves["games"] == [0, 10, 20, 30, 40] and curves["score_positional"] == [0.1, 0.3, 0.6, 0.85, 0.9]
     assert curves["score_selfplay"] == [None, 0.5, 0.5, 0.5, 0.5]
 
     s = engine.initial(6)

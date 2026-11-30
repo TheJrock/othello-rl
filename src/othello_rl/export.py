@@ -29,8 +29,8 @@ from . import engine, nets, rundir
 from .config import Config
 
 SNAPSHOT_LABELS = {"untrained": "Untrained", "early": "Early", "mid": "Midway", "final": "Final"}
-EARLY_RANDOM = 0.60  # spec §5.3: Early = first trained checkpoint with this score vs random
-MID_POSITIONAL = 0.50  # Midway = first checkpoint after Early with this score vs positional
+EARLY_POSITIONAL = 0.50  # spec §5.3: Early = first trained checkpoint with this score vs positional
+MID_POSITIONAL = 0.80  # Midway = first checkpoint after Early with this score vs positional
 CURVE_KEYS = ("score_random", "score_greedy", "score_positional", "score_selfplay")
 DECIMALS = 4
 
@@ -59,21 +59,28 @@ def select_snapshots(rows: Sequence[dict[str, Any]]) -> dict[str, int]:
     """Demo snapshots chosen by skill milestone (spec §5.3), as {id: games}:
 
     untrained  game 0
-    early      the first trained checkpoint (games > 0) scoring ≥ 0.60 vs random. Trained, because
-               an untrained net can clear 0.60 by chance (E6's seed-0 nets score 0.64)
-    mid        the first checkpoint after `early` scoring ≥ 0.50 vs positional. After, because on
-               6×6 the first trained checkpoint already clears both bars, and the demo needs
-               four different players
+    early      the first trained checkpoint (games > 0) scoring ≥ 0.50 vs positional
+    mid        the first checkpoint after `early` scoring ≥ 0.80 vs positional. After, because on
+               6×6 the first trained checkpoint can clear both bars, and the demo needs four
+               different players
     final      the last checkpoint
+
+    Both bars are on the positional score because the score vs random saturates at once: on 8×8
+    the first trained checkpoint (20k) already scores 0.98, so no bar on it spreads the ladder
+    (decided Nov 29, before any N curve at 8×8 was looked at).
 
     ValueError if a milestone is never reached (or no checkpoint is left between early and final)."""
     rows = sorted(rows, key=lambda r: r["games"])
     if not rows or rows[0]["games"] != 0:
         raise ValueError("the log has no eval point at game 0")
     final = rows[-1]["games"]
-    early = next((r["games"] for r in rows if r["games"] > 0 and r["score_random"] >= EARLY_RANDOM), None)
+    early = next(
+        (r["games"] for r in rows if r["games"] > 0 and r["score_positional"] >= EARLY_POSITIONAL), None
+    )
     if early is None or early >= final:
-        raise ValueError(f"no trained checkpoint before the final one scores ≥ {EARLY_RANDOM} vs random")
+        raise ValueError(
+            f"no trained checkpoint before the final one scores ≥ {EARLY_POSITIONAL} vs positional"
+        )
     mid = next(
         (r["games"] for r in rows if early < r["games"] < final and r["score_positional"] >= MID_POSITIONAL),
         None,

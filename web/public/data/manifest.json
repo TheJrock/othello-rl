@@ -16,18 +16,18 @@
   {
    "id": "early",
    "label": "Early",
-   "games": 20000,
+   "games": 40000,
    "model": "models/early.onnx",
-   "score_vs_random": 0.9825,
-   "score_vs_positional": 0.445
+   "score_vs_random": 0.99,
+   "score_vs_positional": 0.565
   },
   {
    "id": "mid",
    "label": "Midway",
-   "games": 40000,
+   "games": 160000,
    "model": "models/mid.onnx",
-   "score_vs_random": 0.99,
-   "score_vs_positional": 0.565
+   "score_vs_random": 1.0,
+   "score_vs_positional": 0.845
   },
   {
    "id": "final",
