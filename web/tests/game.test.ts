@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { greedy } from "../src/agent";
+import { greedy, RANK_TIE, rankMoves } from "../src/agent";
 import * as E from "../src/engine";
 import { Game, squareName, statusText } from "../src/game";
 
@@ -87,5 +87,30 @@ describe("greedy", () => {
     expect(greedy(q, [0, 1, 2], () => 0)).toBe(0);
     expect(greedy(q, [0, 1, 2], () => 0.99)).toBe(1); // 0.9 at action 3 is illegal here
     expect(greedy(q, [2, 3], () => 0.5)).toBe(3);
+  });
+});
+
+describe("rankMoves", () => {
+  const ranks = (...args: Parameters<typeof rankMoves>) => Object.fromEntries(rankMoves(...args));
+
+  it("groups legal moves into the top three ranks", () => {
+    expect(RANK_TIE).toBe(0.02);
+    const q = [0.3, 0.1, 0.295, 0.25, 0.9, 0.24, 0.2, 0.05]; // 0.9 at action 4 is illegal
+    const legal = [0, 1, 2, 3, 5, 6, 7];
+    expect(ranks(q, legal)).toEqual({ 0: 1, 2: 1, 3: 2, 5: 2, 6: 3 });
+    expect(ranks(q, [...legal].reverse())).toEqual(ranks(q, legal)); // order of `legal` doesn't matter
+    expect(ranks(q, legal, RANK_TIE, 1)).toEqual({ 0: 1, 2: 1 });
+  });
+
+  it("anchors each rank to its best move, and a gap of exactly `tie` starts a new rank", () => {
+    // Steps of 0.125 never reach the tie of 0.25, but chaining them would put all six in rank 1.
+    const q = [1, 0.875, 0.75, 0.625, 0.5, 0.375];
+    expect(ranks(q, [0, 1, 2, 3, 4, 5], 0.25)).toEqual({ 0: 1, 1: 1, 2: 2, 3: 2, 4: 3, 5: 3 });
+  });
+
+  it("handles exact ties, a single move, and no moves", () => {
+    expect(ranks([0.1, 0.1, 0.1], [0, 1, 2])).toEqual({ 0: 1, 1: 1, 2: 1 });
+    expect(ranks([0.1, 0.2, -0.4], [2])).toEqual({ 2: 1 });
+    expect(ranks([0.1], [])).toEqual({});
   });
 });

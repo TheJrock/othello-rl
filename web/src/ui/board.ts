@@ -6,8 +6,8 @@ export interface BoardOptions {
   clickable: number[];
   /** The visitor's colour, for the hover preview of a move. */
   humanColor: "black" | "white";
-  /** Optional per-square overlay, e.g. win chance (Q + 1) / 2 on the visitor's legal squares. */
-  overlay?: Map<number, number>;
+  /** Optional ranks for the visitor's legal squares, from rankMoves: 1 is the agent's top choice. */
+  ranks?: Map<number, number>;
   lastMove?: number;
   /** Animate this move: the placed disc pops in, the flipped ones turn over. Pass it only on the
    * render right after the move, so later renders don't replay it. */
@@ -16,6 +16,7 @@ export interface BoardOptions {
 }
 
 const SVG = "http://www.w3.org/2000/svg";
+const CHOICE = ["", "top", "second", "third"]; // for the screen-reader label of a ranked square
 const CELL = 100;
 const GUTTER = 44; // top and left: room for the coordinates
 const EDGE = 22; // bottom and right: just the frame
@@ -67,7 +68,6 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
 
   const clickable = new Set(opts.clickable);
   const flipped = new Set(opts.animate?.flipped ?? []);
-  const best = opts.overlay?.size ? Math.max(...opts.overlay.values()) : null;
   const sideToMove = s.blackToMove ? "black" : "white";
   const other = s.blackToMove ? "white" : "black";
 
@@ -85,16 +85,16 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
       if (opts.lastMove === a) el("circle", { class: "last", cx, cy, r: 8 }, cell);
     } else if (clickable.has(a)) {
       cell.classList.add("legal");
-      const value = opts.overlay?.get(a);
+      const rank = opts.ranks?.get(a);
       el("circle", { class: `preview ${opts.humanColor}`, cx, cy, r: 40, fill: `url(#disc-${opts.humanColor})` }, cell);
-      if (value === undefined) {
+      if (rank === undefined) {
         el("circle", { class: "hint", cx, cy, r: 11 }, cell);
       } else {
-        const text = el("text", { class: `q${value === best ? " best" : ""}`, x: cx, y: cy }, cell);
-        text.textContent = `${Math.round(value * 100)}%`;
+        if (rank === 1) el("circle", { class: "rank-ring", cx, cy, r: 36 }, cell);
+        el("text", { class: `rank${rank === 1 ? " top" : ""}`, x: cx, y: cy }, cell).textContent = String(rank);
       }
       const hit = el("rect", { class: "hit", x, y, width: CELL, height: CELL }, cell);
-      const label = value === undefined ? `Play ${squareName(a, n)}` : `Play ${squareName(a, n)}, win chance ${Math.round(value * 100)}%`;
+      const label = rank === undefined ? `Play ${squareName(a, n)}` : `Play ${squareName(a, n)}, the agent's ${CHOICE[rank] ?? `number ${rank}`} choice`;
       cell.setAttribute("role", "button");
       cell.setAttribute("tabindex", "0");
       cell.setAttribute("aria-label", label);

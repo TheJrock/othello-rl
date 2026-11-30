@@ -60,6 +60,41 @@ async function createAgent(modelUrl: string): Promise<Agent> {
   };
 }
 
+/**
+ * How close two moves' Q-values must be to share a rank in the play view (spec §5.1 item 2). Below
+ * this gap, a run's last few checkpoints disagree on which of a position's top two moves is better
+ * 22–44% of the time (spec §5.3), so the order isn't one the net can really claim.
+ */
+export const RANK_TIE = 0.02;
+/** The play view numbers the moves in ranks 1 to this; the rest keep the plain legal-move dot. */
+export const SHOWN_RANKS = 3;
+
+/**
+ * The legal moves grouped into ranks by Q, as {action: rank} for ranks 1..`shown`. Rank 1 is the
+ * best move and every move less than `tie` below it; rank 2 starts at the best move left and takes
+ * every move less than `tie` below that; and so on. Each rank is anchored to its best move, so a
+ * long run of small steps doesn't chain into one rank.
+ */
+export function rankMoves(
+  q: ArrayLike<number>,
+  legal: number[],
+  tie: number = RANK_TIE,
+  shown: number = SHOWN_RANKS,
+): Map<number, number> {
+  const ranks = new Map<number, number>();
+  let rank = 0;
+  let top = Infinity;
+  for (const a of [...legal].sort((x, y) => q[y] - q[x])) {
+    if (top - q[a] >= tie) {
+      rank++;
+      top = q[a];
+    }
+    if (rank > shown) break;
+    ranks.set(a, rank);
+  }
+  return ranks;
+}
+
 /** The legal action with the highest Q, a uniformly random one among exact ties. */
 export function greedy(q: ArrayLike<number>, legal: number[], random: () => number): number {
   let best = -Infinity;

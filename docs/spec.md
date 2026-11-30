@@ -47,7 +47,7 @@ A null result on H1/H2 is still a valid finding ("at this scale, naive self-play
 |---|---|
 | **Must** (Dec 10) | Engine + tests · random/greedy/positional opponents · 4×4 exact solver · DQN with both target types · 2×2 on 4×4 (5 seeds) and 6×6 (3 seeds; fallback in §4.8) · external-metric and self-play curves · demo play view · deck |
 | **Should** | MADRID-style checkpoint regret analysis (§4.7) · 6×6 endgame-accuracy metric · cross-play matrices · "Watch it learn" view (can slip into Dec 11–16) |
-| **Could** | **8×8 A pair (A-naive vs A-pool, ~~1 seed~~ 2 seeds each since Nov 25), only if both gates pass (D9, §4.8)** · snapshot-vs-snapshot autoplay in the demo · let demo visitors pick an A or N agent · 4×4 "perfect play" coach mode · replay-buffer-size ablation for A-naive (§3 D1) · pool-mix ablation (80/20) |
+| **Could** | **8×8 A pair (A-naive vs A-pool, ~~1 seed~~ 2 seeds each since Nov 25), only if both gates pass (D9, §4.8)** · snapshot-vs-snapshot autoplay in the demo · ~~let demo visitors pick an A or N agent~~ (promoted to the demo plan Nov 29, §5.1) · 4×4 "perfect play" coach mode · replay-buffer-size ablation for A-naive (§3 D1) · pool-mix ablation (80/20) |
 | **Won't** | Anything on 8×8 beyond the gated A pair: ~~the N row,~~ more seeds, regret, endgame accuracy (future work) · MAP-Elites/CMA-ME search. *(Nov 27: E3's cross-play now covers 8×8, and the N pair is planned as E8 because the schedule is ahead, §4.8.)* Small Othello position sets can be enumerated or sampled directly (§4.7). |
 
 ---
@@ -787,10 +787,11 @@ Conventions:
 
 1. **Play the agent** on a 6×6 board, or on 8×8 if the 8×8 agent qualifies (§5.3). Pick a color and pick an opponent snapshot: *Untrained → Early → Midway → Final*.
    - **Passes are never automatic for the visitor.** With no legal square, the board says so ("No legal moves: you must pass") and the visitor presses a Pass button themselves, so it's clear the pass was forced. When the agent has to pass, the board says so too ("The agent has no legal moves and passes"). A turn with a single legal square is an ordinary turn: the visitor taps it. (The Python game runner auto-plays forced passes, but it only runs bot-vs-bot games for training and evaluation; this rule is for the play view.)
-2. **See what it's thinking.** A toggle overlays the agent's value estimate on each legal square as win probability `(Q+1)/2`.
+2. **See what it's thinking.** A toggle ("Show the moves it would pick") numbers the visitor's legal squares by how the agent ranks them from the visitor's side: 1 is the move it would play in their place, then 2 and 3. Moves less than 0.02 apart in Q share a rank, and the rest keep the plain legal-move dot. *(Nov 29: ranks replaced the win probability `(Q+1)/2`, because Q isn't a win chance (§5.3).)*
 3. **Watch it learn.** A slider over training checkpoints updates (a) Q heatmaps on teaching positions and (b) the learning curve, with the flat self-play line (F3) and the current checkpoint marked.
-4. *(Could)* **Watch two snapshots play** each other, or play an A agent vs an N agent.
-5. **About:** a three-sentence summary, the MDP, and links to the code and report.
+4. **Pick an A or an N agent** *(promoted from Could, Nov 29; built after E8)*. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
+5. *(Could)* **Watch two snapshots play** each other, or an A agent play an N agent.
+6. **About:** a three-sentence summary, the MDP, and links to the code and report.
 
 ### 5.2 Architecture
 
@@ -820,6 +821,7 @@ web/ (Vite + TypeScript, no framework)
   - **Look** *(the user's request, Nov 28: most visitors come from the portfolio)*. It follows johnnygoodlad.dev: the portfolio repo's palette under the same `--jg-*` names, Source Sans Pro, a brown-gradient masthead, a white-smoke Play section, a brown-gradient About section, and a jet-black footer. Section labels are gold uppercase, primary buttons terracotta, cards white smoke with soft shadows. The CSS is written by hand rather than pulling in Bootstrap.
   - **The board** is wooden in the portfolio's browns: a stone-brown surface (about as dark as a classic green board, so both disc colours read), shaded discs, gold-light legal-move dots, and a terracotta last-move marker. A placed disc pops in and flipped discs turn, unless the visitor prefers reduced motion.
   - **Checked in headless Chrome** (1280 px and 360 px) against the production build: moves against Final, the overlay, White vs Untrained (the agent moves first), and a full game to "Play again", with no console errors. At 360 px the page has no horizontal scroll and the 8×8 board is 328 px (~38 px a square).
+  - **Ranked overlay (Nov 29).** `rankMoves` in `src/agent.ts` turns Q into ranks (§5.1 item 2). Each rank is anchored to its best move, so a run of small steps can't chain into one rank. Rank 1 is a gold number in a gold ring, and 2 and 3 are white-smoke numbers with a dark outline, so they stay readable over a white disc's hover preview. Screen readers hear "Play e2, the agent's top choice". Tests cover the ranks, the tie edge, the anchoring, the cap at 3, and ties. Five planted bugs were all caught. In the browser, the four opening moves share rank 1, as the symmetry demands, and a midgame position showed 1, 2, 2, 2, 2, 3, 3, 3 plus one dot. The About text now explains the ranks and why there are no percentages.
   - **Not built yet:** "Watch it learn" (`ui/learn.ts`), teaching positions (`data/teaching_positions.json`; `heatmaps.json` is empty until they exist), the GitHub Actions workflow, and the deploy.
 
 `manifest.json` sketch (numbers are placeholders):
@@ -840,7 +842,8 @@ web/ (Vite + TypeScript, no framework)
 ### 5.3 Snapshot and teaching-position selection
 
 - **Board size (decide Dec 4):** use 8×8 if E6 has finished and its better final agent scores ≥ 70% vs positional. Otherwise use 6×6. The web engine is size-generic and `manifest.json` carries `board_size`. If the play view takes its size from there (Dec 3), this is an export choice, not a code change.
-- Use one seed from the condition with the highest final score on the chosen board, and state in the About text which condition and that it's one seed.
+- ~~Use one seed from the condition with the highest final score on the chosen board, and state in the About text which condition and that it's one seed.~~ **Revised Nov 29, for the A/N picker (§5.1 item 4):** from each target, show its strongest final net. That's the run with the highest mean score against the other seven finals in E8's across-run cross-play (`make crossplay EXPS=e6-8x8`; the start-position matrix). Choose after `make e8-tests` has run, so the choice can't touch the pre-registered test. Then apply the snapshot rule below to the two winners. The About text says each agent is the strongest of its target's four runs, and points to the report for the A-vs-N comparison, since one run of each can't show it.
+  - *Why not seed 0:* a fixed seed is a typical run, and the best of four isn't. But no claim in the report rests on the demo's runs, and visitors should meet the strongest opponent. Both targets get the same best-of-four selection, so the pair stays fair. The within-run round robin can't make this choice, since it only compares one run's checkpoints.
 - **Untrained** = game 0. **Early** = first trained checkpoint with ≥ 50% vs positional. **Midway** = first checkpoint after Early with ≥ 80% vs positional. **Final** = last checkpoint. *(Bars raised Nov 29, decided before any N curve at 8×8 was looked at. The rule was Early ≥ 60% vs random, Midway ≥ 50% vs positional.)*
   - *Nov 28, from implementing it (`export.select_snapshots`):* Early must be a trained checkpoint, because an untrained net can clear a bar by chance (E6's seed-0 nets score 0.64 vs random). Midway must come after Early, because on 6×6 the first trained checkpoint can clear both bars.
   - **Why the bars were raised (Nov 29).** Under the old rule the ladder was compressed: on E6's A-naive seed 0, Early and Midway were 20k and 40k, then Final at 1M. The score vs random can't spread it, since the first trained checkpoint already scores 0.98. The score vs positional keeps climbing (0.45 at 20k, 0.57 at 40k, 0.70 at 120k, 0.85 at 160k) until it flattens at ~0.88–0.93 from 200k. The new rule gives 40k and 160k on that run. The within-run round robin (§4.7) confirms the top step is real: Final scores 0.88 against the 160k net and 0.96 against the 20k net. `make demo` re-exported it: only `early.onnx`, `mid.onnx` and `manifest.json` changed, and all four snapshots load and play in the browser.
@@ -850,6 +853,20 @@ web/ (Vite + TypeScript, no framework)
   - **E2 N-pool seed 0 (6×6):** 0.49 and 0.53, which sum to about 1, against Black's actual 0.45.
   - **Why:** consistent with D1. A's Q is a best response's value, with the opponent's reply (ε = 0.1 exploration in training) inside the environment, so it is optimistic. N's is the minimax value.
   - **For the demo:** an A agent's overlay tells visitors they have ~80% while it beats them. That argues for an N agent (E8) whatever the score rule picks, or a caveat beside the toggle. Decide Dec 4, with E8's results. The same comparison may be worth a sentence in the report's discussion.
+  - **Decided Nov 29: ranks, no percentages, for both targets.** Even a calibrated N net's (Q+1)/2 means "your chance if you played like the agent from here on", not the visitor's chance. Othello has no luck, so a position is simply a win, draw or loss with perfect play, and any percentage depends on who plays the rest of the game. The alternatives were weighed and dropped. Offline calibration (fit estimate → observed score over self-play games) gives a real frequency, but of agent-vs-agent games. Live rollouts carry the same assumption and are slow on 8×8. Exact endgame solving is true but isn't a percentage. "Confidence" still reads as a probability. The over-optimism stays visible in the About text instead: "Both sides can't be that likely to win" is a fact (expected scores sum to 1), not a sample estimate. **When the demo's runs change, rewrite that sentence's 85%/83%** for the new runs, or drop it for an N agent if its estimates add up.
+- **The tie threshold for ranks** *(exploratory, Nov 29; `scripts/rank_ties.py`, which is temporary: delete it once the demo's runs are exported after E8)*. For each run's last four checkpoints, play 300 games in which each move is random with probability 0.25 and the final net picks the rest. In every position with two or more moves, take the final net's top two and check how often the three earlier checkpoints order them the same way:
+
+  | gap between the top two (Q) | E6 A-naive s0 (8×8) | E2 A-pool s0 (6×6) | E2 N-pool s0 (6×6) |
+  |---|---|---|---|
+  | < 0.005 | 0.58 | 0.68 | 0.70 |
+  | 0.005–0.01 | 0.67 | 0.72 | 0.68 |
+  | 0.01–0.02 | 0.78 | 0.56 | 0.65 |
+  | 0.02–0.04 | 0.82 | 0.77 | 0.64 |
+  | 0.04–0.08 | 0.86 | 0.88 | 0.85 |
+  | 0.08–0.16 | 0.90 | 0.93 | 0.93 |
+  | ≥ 0.16 | 0.97 | 0.98 | 0.98 |
+
+  There's no sharp edge. Below 0.02, nearby checkpoints disagree 22–44% of the time on every run, so 0.02 (one point on the old 0–100% scale) is where `RANK_TIE` sits. On 8×8 the median gap is only 0.014 (quartiles 0.005–0.036), so the top rank is often shared. That's the honest picture: the net often barely separates its best moves. Rerun it on the two chosen runs before export: `python scripts/rank_ties.py <run> <run>`.
 - Teaching positions should have ≤ 12 empties so the endgame solver can confirm the correct move. Search cost depends mostly on the number of empties, so this should also work on 8×8. Check it on Dec 4 if 8×8 is chosen.
 
 ### 5.4 Correctness
@@ -946,13 +963,13 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 **Thu Dec 3** (~4–5 h)
 - [x] Web: scaffold Vite + TS, port the engine, engine parity test passing. *(Nov 28, §5.4)*
 - [x] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now). *(Nov 28, from E6's A-naive seed 0, which is P8. `web/public/` holds that export until the Dec 4 pick, §5.3.)*
-- [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2.)*
+- [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2. Nov 29: the overlay shows ranks, not win chances, §5.1.)*
 - [ ] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3.
 
 **Fri Dec 4** (~4–5 h)
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
 - [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics.)*
-- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, §5.3. Still open: A vs N given the overlay finding, §5.3.)*
+- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests: pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About's 85%/83% sentence.)*
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio.

@@ -561,17 +561,31 @@ legend {
   fill: transparent;
 }
 
-.board .q {
+/* The "moves it would pick" overlay: 1 in gold inside a gold ring, 2 and 3 in white. The dark
+   outline keeps the numbers readable over the hover preview of a white disc. */
+.board .rank {
   fill: var(--jg-white-smoke);
-  font-size: 30px;
+  font-size: 34px;
   font-weight: 700;
   text-anchor: middle;
   dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(10, 9, 8, 0.55);
+  stroke-width: 6px;
+  stroke-linejoin: round;
   pointer-events: none;
 }
 
-.board .q.best {
+.board .rank.top {
   fill: var(--jg-gold-light);
+  font-size: 40px;
+}
+
+.board .rank-ring {
+  fill: none;
+  stroke: var(--jg-gold-light);
+  stroke-width: 5;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,4 +1,4 @@
-import { type Agent, loadAgent } from "../agent";
+import { type Agent, loadAgent, rankMoves } from "../agent";
 import { passAction } from "../engine";
 import { Game, type Move, statusText } from "../game";
 import type { Manifest, Snapshot } from "../types";
@@ -15,8 +15,9 @@ function snapshotCaption(s: Snapshot): string {
 
 /**
  * The play view (spec §5.1 items 1 and 2): pick an opponent snapshot and a colour, play, and
- * optionally see the agent's value estimate on each of your legal squares. Changing the opponent or
- * colour starts a new game.
+ * optionally see how the agent ranks your legal moves (1 = the move it would play in your place).
+ * Ranks, not numbers: its Q-values aren't win chances (spec §5.3). Changing the opponent or colour
+ * starts a new game.
  */
 export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: string): void {
   const n = manifest.board_size;
@@ -57,7 +58,8 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
         </fieldset>
         <fieldset>
           <legend>What it's thinking</legend>
-          <label class="toggle"><input type="checkbox" data-action="overlay"><span>Show its win chance for each of your moves</span></label>
+          <label class="toggle"><input type="checkbox" data-action="overlay"><span>Show the moves it would pick</span></label>
+          <p class="caption">1 is the move it would play in your place. Moves it rates almost equally share a number.</p>
         </fieldset>
         <button type="button" class="btn btn-dark btn-block" data-action="new">New game</button>
       </aside>
@@ -77,17 +79,17 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   let thinking = false;
   let loading = false;
   let error: string | null = null;
-  let overlay: { state: Game["state"]; values: Map<number, number> } | null = null;
+  let overlay: { state: Game["state"]; ranks: Map<number, number> } | null = null;
 
   const agentFor = (s: Snapshot): Promise<Agent> => loadAgent(`${baseUrl}${s.model}`);
 
   function render(move?: Move): void {
     const humanColor = game.humanIsBlack ? "black" : "white";
-    const shownOverlay = overlayBox.checked && overlay?.state === game.state ? overlay.values : undefined;
+    const ranks = overlayBox.checked && overlay?.state === game.state ? overlay.ranks : undefined;
     renderBoard(boardEl, game.state, {
       clickable: thinking || error ? [] : game.humanSquares(),
       humanColor,
-      overlay: shownOverlay,
+      ranks,
       lastMove: game.last && game.last.action !== passAction(n) ? game.last.action : undefined,
       animate: move && move.action !== passAction(n) ? { placed: move.action, flipped: move.flipped } : undefined,
       onMove: humanMove,
@@ -113,7 +115,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     try {
       const values = await (await agentFor(snapshot)).qValues(state);
       if (state !== game.state) return; // the game moved on
-      overlay = { state, values: new Map(game.humanSquares().map((a) => [a, (values[a] + 1) / 2])) };
+      overlay = { state, ranks: rankMoves(values, game.humanSquares()) };
       render();
     } catch {
       // The status line reports load failures; the overlay just stays off.

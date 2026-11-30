@@ -39,8 +39,15 @@
           <p>
             The agent taught itself Othello by playing <span data-fill="games">1,000,000</span> games against itself, with no
             human games and no hand-written strategy. A deep Q-network looks at the board and estimates, for every legal move,
-            the result the player to move can expect from it, and the agent plays the move it rates highest. The win chance
-            shown on the board is that estimate rescaled from [−1, 1] to [0, 1], with a draw counted as half a win.
+            how the game will end if that move is played, and the agent plays the move it rates highest. With “Show the moves
+            it would pick” on, the board numbers your legal moves by how the agent rates them from your side: 1 is the move it
+            would play in your place. Moves it rates almost equally share a number, because its preference between them
+            often flips from one checkpoint to the next.
+          </p>
+          <p>
+            Those ratings are not win chances. They are the network's guess at the final result, and this agent guesses high:
+            in the first third of its games against itself, its estimates amount to about an 85% chance of winning when it
+            plays Black and 83% when it plays White. Both sides can't be that likely to win, so the board shows only the order.
           </p>
           <dl class="mdp">
             <div><dt>State</dt><dd>The board from the side to move: its discs, the opponent's, and its legal squares.</dd></div>
