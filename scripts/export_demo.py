@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> None:
     export.write_curves(data / "curves.json", rows)
     export.write_heatmaps(data / "heatmaps.json", args.run, cfg, teaching)
 
-    export.write_engine_fixtures(fixtures / "engine.json", n=cfg.board)
+    export.write_engine_fixtures(fixtures / "engine.json")  # every board size, not just this run's
     final = nets.load_net(rundir.checkpoint_path(args.run, snapshots["final"]), cfg)
     export.write_model_fixtures(final, fixtures / "model.json", n=cfg.board)
     print(f"demo data -> {data}; fixtures -> {fixtures}")

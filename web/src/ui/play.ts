@@ -1,0 +1,188 @@
+import { type Agent, loadAgent } from "../agent";
+import { passAction } from "../engine";
+import { Game, type Move, statusText } from "../game";
+import type { Manifest, Snapshot } from "../types";
+import { renderBoard } from "./board";
+
+const AGENT_DELAY_MS = 400; // spec §5.2: the agent "thinks" at least this long, so its move is visible
+
+const pct = (x: number): string => `${Math.round(x * 100)}%`;
+
+function snapshotCaption(s: Snapshot): string {
+  if (s.games === 0) return "Random weights, before any training.";
+  return `Trained for ${s.games.toLocaleString("en-US")} games. Scores ${pct(s.score_vs_positional)} against the positional player.`;
+}
+
+/**
+ * The play view (spec §5.1 items 1 and 2): pick an opponent snapshot and a colour, play, and
+ * optionally see the agent's value estimate on each of your legal squares. Changing the opponent or
+ * colour starts a new game.
+ */
+export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: string): void {
+  const n = manifest.board_size;
+  const snapshots = manifest.snapshots;
+  root.innerHTML = `
+    <div class="play">
+      <div class="play-board">
+        <div class="scorebar" aria-live="off">
+          <span class="score" data-side="human"><span class="chip"></span><span class="who">You</span><b>2</b></span>
+          <span class="score" data-side="agent"><span class="chip"></span><span class="who">Agent</span><b>2</b></span>
+        </div>
+        <div class="board-wrap"></div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <div class="status-actions">
+          <button type="button" class="btn btn-primary" data-action="pass" hidden>Pass</button>
+          <button type="button" class="btn btn-primary" data-action="again" hidden>Play again</button>
+        </div>
+      </div>
+      <aside class="play-controls card">
+        <fieldset>
+          <legend>Opponent</legend>
+          <div class="segmented" data-group="snapshot">
+            ${snapshots
+              .map(
+                (s) => `<label><input type="radio" name="snapshot" value="${s.id}" ${s.id === "final" ? "checked" : ""}><span>${s.label}</span></label>`,
+              )
+              .join("")}
+          </div>
+          <p class="caption" data-caption="snapshot"></p>
+        </fieldset>
+        <fieldset>
+          <legend>You play</legend>
+          <div class="segmented" data-group="color">
+            <label><input type="radio" name="color" value="black" checked><span>Black</span></label>
+            <label><input type="radio" name="color" value="white"><span>White</span></label>
+          </div>
+          <p class="caption">Black moves first.</p>
+        </fieldset>
+        <fieldset>
+          <legend>What it's thinking</legend>
+          <label class="toggle"><input type="checkbox" data-action="overlay"><span>Show its win chance for each of your moves</span></label>
+        </fieldset>
+        <button type="button" class="btn btn-dark btn-block" data-action="new">New game</button>
+      </aside>
+    </div>`;
+
+  const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel)!;
+  const boardEl = q<HTMLElement>(".board-wrap");
+  const statusEl = q<HTMLElement>(".status");
+  const passBtn = q<HTMLButtonElement>('[data-action="pass"]');
+  const againBtn = q<HTMLButtonElement>('[data-action="again"]');
+  const overlayBox = q<HTMLInputElement>('[data-action="overlay"]');
+  const captionEl = q<HTMLElement>('[data-caption="snapshot"]');
+
+  let snapshot = snapshots.find((s) => s.id === "final") ?? snapshots[snapshots.length - 1];
+  let game = new Game(n, true);
+  let generation = 0; // bumped by every new game, so a stale agent reply is dropped
+  let thinking = false;
+  let loading = false;
+  let error: string | null = null;
+  let overlay: { state: Game["state"]; values: Map<number, number> } | null = null;
+
+  const agentFor = (s: Snapshot): Promise<Agent> => loadAgent(`${baseUrl}${s.model}`);
+
+  function render(move?: Move): void {
+    const humanColor = game.humanIsBlack ? "black" : "white";
+    const shownOverlay = overlayBox.checked && overlay?.state === game.state ? overlay.values : undefined;
+    renderBoard(boardEl, game.state, {
+      clickable: thinking || error ? [] : game.humanSquares(),
+      humanColor,
+      overlay: shownOverlay,
+      lastMove: game.last && game.last.action !== passAction(n) ? game.last.action : undefined,
+      animate: move && move.action !== passAction(n) ? { placed: move.action, flipped: move.flipped } : undefined,
+      onMove: humanMove,
+    });
+    const score = game.score();
+    for (const side of ["human", "agent"] as const) {
+      const el = q<HTMLElement>(`.score[data-side="${side}"]`);
+      const color = (side === "human") === game.humanIsBlack ? "black" : "white";
+      el.querySelector(".chip")!.className = `chip ${color}`;
+      el.querySelector("b")!.textContent = String(score[side]);
+      el.classList.toggle("to-move", game.turn() === side);
+      el.querySelector(".who")!.textContent = `${side === "human" ? "You" : "Agent"} (${color})`;
+    }
+    statusEl.textContent = error ?? (loading && game.turn() === "agent" ? "Loading the agent…" : statusText(game, thinking));
+    passBtn.hidden = !!error || thinking || !game.mustPass();
+    againBtn.hidden = game.turn() !== "over";
+    captionEl.textContent = snapshotCaption(snapshot);
+  }
+
+  async function refreshOverlay(): Promise<void> {
+    if (!overlayBox.checked || game.turn() !== "human" || game.humanSquares().length === 0) return;
+    const state = game.state;
+    try {
+      const values = await (await agentFor(snapshot)).qValues(state);
+      if (state !== game.state) return; // the game moved on
+      overlay = { state, values: new Map(game.humanSquares().map((a) => [a, (values[a] + 1) / 2])) };
+      render();
+    } catch {
+      // The status line reports load failures; the overlay just stays off.
+    }
+  }
+
+  async function agentTurn(): Promise<void> {
+    const mine = generation;
+    thinking = true;
+    loading = true;
+    render();
+    try {
+      const agent = await agentFor(snapshot);
+      loading = false;
+      if (mine !== generation) return;
+      render();
+      const [action] = await Promise.all([
+        agent.chooseMove(game.state),
+        new Promise((resolve) => setTimeout(resolve, AGENT_DELAY_MS)),
+      ]);
+      if (mine !== generation) return;
+      const move = game.play(action);
+      thinking = false;
+      render(move);
+      void refreshOverlay();
+    } catch (e) {
+      if (mine !== generation) return;
+      console.error(e);
+      thinking = loading = false;
+      error = "Couldn't load the agent. Check your connection, then press New game.";
+      render();
+    }
+  }
+
+  function humanMove(action: number): void {
+    if (thinking || game.turn() !== "human") return;
+    const move = game.play(action);
+    render(move);
+    if (game.turn() === "agent") void agentTurn();
+  }
+
+  function newGame(): void {
+    generation++;
+    thinking = loading = false;
+    error = null;
+    overlay = null;
+    const color = q<HTMLInputElement>('input[name="color"]:checked').value;
+    game = new Game(n, color === "black");
+    render();
+    void agentFor(snapshot).catch(() => {}); // start loading now; errors surface on the agent's turn
+    if (game.turn() === "agent") void agentTurn();
+    else void refreshOverlay();
+  }
+
+  passBtn.addEventListener("click", () => humanMove(passAction(n)));
+  againBtn.addEventListener("click", newGame);
+  q('[data-action="new"]').addEventListener("click", newGame);
+  overlayBox.addEventListener("change", () => {
+    render();
+    void refreshOverlay();
+  });
+  for (const input of root.querySelectorAll<HTMLInputElement>('input[name="snapshot"]')) {
+    input.addEventListener("change", () => {
+      snapshot = snapshots.find((s) => s.id === input.value)!;
+      newGame();
+    });
+  }
+  for (const input of root.querySelectorAll<HTMLInputElement>('input[name="color"]')) {
+    input.addEventListener("change", newGame);
+  }
+  newGame();
+}

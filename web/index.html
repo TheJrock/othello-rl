@@ -3,10 +3,67 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Othello RL</title>
+    <title>Othello RL | Johnny Goodlad</title>
+    <meta name="description" content="Play Othello against a deep Q-network that taught itself by self-play, and see what it thinks of each move." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <main id="app"></main>
+    <header class="masthead">
+      <a class="back-link" href="https://johnnygoodlad.dev/#portfolio">&larr; johnnygoodlad.dev</a>
+      <div class="container">
+        <h1>Othello RL</h1>
+        <p class="tagline">A self-play reinforcement learning agent for <span data-fill="board">8×8</span> Othello. Play it, and see what it thinks of your moves.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="content-section bg-light" id="play">
+        <div class="container">
+          <div class="section-heading">
+            <h3>Play</h3>
+            <h2>Can you beat it?</h2>
+          </div>
+          <div id="play-view"><p class="status">Loading…</p></div>
+        </div>
+      </section>
+
+      <section class="content-section bg-brown-gradient" id="about">
+        <div class="container narrow">
+          <div class="section-heading">
+            <h3>About</h3>
+            <h2>How it learned</h2>
+          </div>
+          <p>
+            The agent taught itself Othello by playing <span data-fill="games">1,000,000</span> games against itself, with no
+            human games and no hand-written strategy. A deep Q-network looks at the board and estimates, for every legal move,
+            the result the player to move can expect from it, and the agent plays the move it rates highest. The win chance
+            shown on the board is that estimate rescaled from [−1, 1] to [0, 1], with a draw counted as half a win.
+          </p>
+          <dl class="mdp">
+            <div><dt>State</dt><dd>The board from the side to move: its discs, the opponent's, and its legal squares.</dd></div>
+            <div><dt>Actions</dt><dd>The <span data-fill="squares">64</span> squares, plus pass when no square is legal.</dd></div>
+            <div><dt>Reward</dt><dd>+1 for a win, 0 for a draw, −1 for a loss, given only when the game ends.</dd></div>
+          </dl>
+          <p class="faded">
+            This is one training run (<span data-fill="run">seed 0</span>) of <span data-fill="condition">one condition</span>, from a
+            class project comparing four ways to train an agent by self-play. The snapshots are checkpoints from that run.
+          </p>
+          <p class="links">
+            <a class="btn btn-light" href="https://github.com/TheJrock/othello-rl" target="_blank" rel="noopener">Code on GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p><a href="https://johnnygoodlad.dev/">johnnygoodlad.dev</a></p>
+        <p class="faded small">Copyright &copy; Johnny Goodlad 2026</p>
+      </div>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

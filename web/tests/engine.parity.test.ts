@@ -19,6 +19,7 @@ describe.skipIf(!games)("engine parity with engine.py (spec §5.4)", () => {
         expect(E.toString(next)).toBe(ply.next_board);
         expect(next.blackToMove).toBe(ply.next_black_to_move);
         expect([reward, done]).toEqual([ply.reward, ply.done]);
+        if (done) expect(E.legalMask(next).some(Boolean)).toBe(false); // as engine.legal_mask at the end
       }
     }
   });

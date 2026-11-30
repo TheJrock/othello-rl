@@ -1,35 +1,655 @@
+/*
+ * The demo's look follows johnnygoodlad.dev (the portfolio repo's scss/_theme.scss and scss/site/),
+ * since most visitors arrive from there: the same palette under the same --jg-* names, Source Sans
+ * Pro, a brown-gradient masthead, white-smoke and brown-gradient sections with gold section labels,
+ * terracotta primary buttons, and white-smoke cards with soft shadows. Bootstrap's styles that the
+ * portfolio uses are written out by hand here rather than pulling in Bootstrap.
+ */
+
 :root {
-  --bg: #fafaf7;
-  --fg: #1c1c1a;
-  --muted: #6b6b66;
-  color-scheme: light dark;
+  --jg-stone-brown: #5e503f;
+  --jg-dusty-taupe: #a9927d;
+  --jg-white-smoke: #f2f4f3;
+  --jg-white-smoke-hover: #dadcdb;
+  --jg-white-smoke-pressed: #c2c3c2;
+  --jg-white-smoke-light: #f7f8f8;
+  --jg-jet-black: #22333b;
+  --jg-jet-black-hover: #1f2e35;
+  --jg-jet-black-pressed: #1b292f;
+  --jg-black: #0a0908;
+  --jg-terracotta: #bc6c25;
+  --jg-terracotta-hover: #a96121;
+  --jg-terracotta-pressed: #96561e;
+  --jg-terracotta-light: #d7a77c;
+  --jg-gold: #c08a28;
+  --jg-gold-light: #d9b97e;
+
+  /* The board: a wooden board in the portfolio's browns. The surface is about as dark as a classic
+     green board, so black and white discs both read (with their shading) and white text is 7:1. */
+  --board-frame: #4b4032;
+  --board-surface: var(--jg-stone-brown);
+  --board-line: rgba(10, 9, 8, 0.45);
+  --board-coord: rgba(242, 244, 243, 0.7);
+
+  --shadow: 0 4px 14px rgba(10, 9, 8, 0.35);
+  --shadow-soft: 0 4px 14px rgba(10, 9, 8, 0.12);
+  --focus-ring: 0 0 0 0.25rem rgba(188, 108, 37, 0.45);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161614;
-    --fg: #ecece6;
-    --muted: #9a9a93;
-  }
-}
-
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--fg);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--jg-jet-black);
 }
 
-main {
-  max-width: 720px;
+body {
+  color: var(--jg-black);
+  font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--jg-terracotta);
+}
+
+.container {
+  width: 100%;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 0 1rem;
 }
 
-.muted {
-  color: var(--muted);
+.container.narrow {
+  max-width: 760px;
+}
+
+@media (min-width: 992px) {
+  .container {
+    padding: 0 3rem;
+  }
+}
+
+/* --- masthead (portfolio: .masthead) ------------------------------------------------------------ */
+
+.masthead {
+  position: relative;
+  padding: 5rem 0 4rem;
+  text-align: center;
+  background: linear-gradient(135deg, var(--jg-stone-brown) 0%, var(--jg-dusty-taupe) 100%);
+  color: var(--jg-white-smoke);
+}
+
+.masthead h1 {
+  font-size: 3rem;
+  text-shadow: 0 2px 10px rgba(10, 9, 8, 0.5);
+}
+
+.masthead .tagline {
+  max-width: 34rem;
+  margin: 0.75rem auto 0;
+  font-size: 1.25rem;
+  text-shadow: 0 1px 4px rgba(10, 9, 8, 0.4);
+}
+
+.back-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  color: var(--jg-white-smoke);
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: 0 1px 3px rgba(10, 9, 8, 0.4);
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 992px) {
+  .masthead {
+    padding: 6rem 0 5rem;
+  }
+
+  .masthead h1 {
+    font-size: 4.5rem;
+  }
+}
+
+/* --- sections (portfolio: .content-section, .content-section-heading) ---------------------------- */
+
+.content-section {
+  padding: 4rem 0;
+}
+
+@media (min-width: 992px) {
+  .content-section {
+    padding: 6rem 0;
+  }
+}
+
+.bg-light {
+  background-color: var(--jg-white-smoke);
+}
+
+.bg-brown-gradient {
+  background: linear-gradient(135deg, var(--jg-dusty-taupe) 0%, var(--jg-stone-brown) 100%);
+  color: var(--jg-white-smoke);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-heading h3 {
+  color: var(--jg-gold);
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.section-heading h2 {
+  font-size: 2.25rem;
+}
+
+@media (min-width: 992px) {
+  .section-heading h2 {
+    font-size: 3rem;
+  }
+}
+
+#play .section-heading h2 {
+  text-shadow: 0 1px 2px rgba(10, 9, 8, 0.12);
+}
+
+.bg-brown-gradient .section-heading h2 {
+  text-shadow: 0 2px 6px rgba(10, 9, 8, 0.35);
+}
+
+.bg-brown-gradient .section-heading h3 {
+  color: var(--jg-white-smoke);
+  opacity: 0.85;
+  text-shadow: 0 1px 3px rgba(10, 9, 8, 0.3);
+}
+
+.faded {
+  color: rgba(242, 244, 243, 0.78);
+}
+
+.small {
+  font-size: 0.875rem;
+}
+
+/* --- buttons (portfolio: Bootstrap .btn with the theme's colours) --------------------------------- */
+
+.btn {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.btn:focus-visible {
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn-primary {
+  background-color: var(--jg-terracotta);
+  color: var(--jg-white-smoke);
+}
+
+.btn-primary:hover {
+  background-color: var(--jg-terracotta-hover);
+}
+
+.btn-primary:active {
+  background-color: var(--jg-terracotta-pressed);
+}
+
+.btn-dark {
+  background-color: var(--jg-jet-black);
+  color: var(--jg-white-smoke);
+}
+
+.btn-dark:hover {
+  background-color: var(--jg-jet-black-hover);
+}
+
+.btn-dark:active {
+  background-color: var(--jg-jet-black-pressed);
+}
+
+.btn-dark:focus-visible {
+  box-shadow: 0 0 0 0.25rem rgba(34, 51, 59, 0.35);
+}
+
+.btn-light {
+  background-color: var(--jg-white-smoke);
+  color: var(--jg-jet-black);
+  box-shadow: var(--shadow);
+}
+
+.btn-light:hover {
+  background-color: var(--jg-white-smoke-hover);
+}
+
+.btn-light:active {
+  background-color: var(--jg-white-smoke-pressed);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* --- play view ---------------------------------------------------------------------------------- */
+
+.play {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+@media (min-width: 900px) {
+  .play {
+    grid-template-columns: minmax(0, 560px) 300px;
+    justify-content: center;
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.play-board {
+  width: 100%;
+  max-width: 560px;
+}
+
+.board-wrap {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow);
+}
+
+.scorebar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.4rem;
+  border-radius: 999px;
+  color: var(--jg-jet-black);
+  font-size: 1rem;
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.score b {
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.score.to-move {
+  border-color: var(--jg-terracotta);
+}
+
+.chip {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(10, 9, 8, 0.4);
+}
+
+.chip.black {
+  background: radial-gradient(circle at 38% 32%, #4a4744, var(--jg-black));
+}
+
+.chip.white {
+  background: radial-gradient(circle at 38% 32%, #fff, #cfd2d0);
+}
+
+.status {
+  min-height: 3em;
+  margin: 1rem 0 0.5rem;
+  color: var(--jg-jet-black);
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.status-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 2.6rem; /* reserved, so the Pass button appearing doesn't shift the page */
+}
+
+/* The card (portfolio: .project-card), on the light section a shade lighter than its background */
+.card {
+  background-color: var(--jg-white-smoke-light);
+  color: var(--jg-jet-black);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.play-controls {
+  width: 100%;
+  max-width: 560px;
+  padding: 1.5rem;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--jg-stone-brown);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.caption {
+  margin: 0.5rem 0 0;
+  color: #5b6266;
+  font-size: 0.9rem;
+}
+
+/* Segmented control: radio buttons styled like the portfolio's pill badges, selected = filled */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.segmented label {
+  flex: 1 1 auto;
+}
+
+.segmented input,
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  display: block;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--jg-stone-brown);
+  border-radius: 999px;
+  color: var(--jg-stone-brown);
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.segmented span:hover {
+  background-color: rgba(94, 80, 63, 0.1);
+}
+
+.segmented input:checked + span {
+  background-color: var(--jg-stone-brown);
+  color: var(--jg-white-smoke);
+}
+
+.segmented input:focus-visible + span,
+.toggle input:focus-visible + span::before {
+  box-shadow: var(--focus-ring);
+}
+
+.toggle span {
+  position: relative;
+  display: block;
+  padding-left: 3.1rem;
+  min-height: 1.6rem;
+  cursor: pointer;
+}
+
+.toggle span::before,
+.toggle span::after {
+  content: "";
+  position: absolute;
+  top: 0.1rem;
+  left: 0;
+  transition: transform 0.15s, background-color 0.15s;
+}
+
+.toggle span::before {
+  width: 2.5rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background-color: var(--jg-white-smoke-pressed);
+}
+
+.toggle span::after {
+  top: 0.25rem;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(10, 9, 8, 0.3);
+}
+
+.toggle input:checked + span::before {
+  background-color: var(--jg-terracotta);
+}
+
+.toggle input:checked + span::after {
+  transform: translateX(1.1rem);
+}
+
+/* --- the board (ui/board.ts) -------------------------------------------------------------------- */
+
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board .frame {
+  fill: var(--board-frame);
+}
+
+.board .surface {
+  fill: var(--board-surface);
+}
+
+.board .grid {
+  stroke: var(--board-line);
+  stroke-width: 2;
+}
+
+.board .star {
+  fill: var(--board-line);
+}
+
+.board .coord {
+  fill: var(--board-coord);
+  font-size: 30px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.board .disc {
+  filter: drop-shadow(0 3px 2px rgba(10, 9, 8, 0.45));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.board .last {
+  fill: var(--jg-terracotta);
+  pointer-events: none;
+}
+
+.board .hint {
+  fill: var(--jg-gold-light);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.board .preview {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.board .legal {
+  cursor: pointer;
+  outline: none;
+}
+
+.board .legal:hover .preview,
+.board .legal:focus-visible .preview {
+  opacity: 0.5;
+}
+
+.board .legal:hover .hint,
+.board .legal:focus-visible .hint {
+  opacity: 0;
+}
+
+.board .legal:focus-visible .hit {
+  stroke: var(--jg-gold-light);
+  stroke-width: 6;
+}
+
+.board .hit {
+  fill: transparent;
+}
+
+.board .q {
+  fill: var(--jg-white-smoke);
+  font-size: 30px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.board .q.best {
+  fill: var(--jg-gold-light);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board .disc.placed {
+    animation: place 0.18s ease-out;
+  }
+
+  .board .disc.flipped {
+    animation: flip 0.32s ease-in-out;
+  }
+}
+
+@keyframes place {
+  from {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+}
+
+@keyframes flip {
+  0% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.05);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* --- about --------------------------------------------------------------------------------------- */
+
+#about p {
+  font-size: 1.1rem;
+}
+
+.mdp {
+  display: grid;
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.mdp div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  background-color: rgba(10, 9, 8, 0.14);
+}
+
+.mdp dt {
+  font-weight: 700;
+}
+
+.mdp dd {
+  margin: 0;
+}
+
+.links {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* --- footer (portfolio: footer.footer) ----------------------------------------------------------- */
+
+.footer {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--jg-white-smoke);
+}
+
+.footer p {
+  margin: 0 0 0.5rem;
+}
+
+.footer a {
+  color: var(--jg-white-smoke);
+  font-weight: 600;
 }

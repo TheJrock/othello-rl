@@ -813,6 +813,14 @@ web/ (Vite + TypeScript, no framework)
 - **Runtime:** `onnxruntime-web` with `ort.env.wasm.wasmPaths` pointed at a pinned jsDelivr version. Load each snapshot lazily, only when selected.
 - Heatmaps and curves are precomputed JSON, so the slider needs no inference.
 - The agent plays greedy, breaking exact ties randomly, with a ~400 ms delay.
+- *As built (Nov 28):*
+  - **Export:** the torch.export-based exporter (`dynamo=True`, `dynamic_shapes` for the batch axis), since the TorchScript one is deprecated in torch 2.15. Weights are inline, so each snapshot is one file of ~650 KB on 8×8. `make demo RUN=...` writes everything; the manifest also carries the run, seed, budget and each snapshot's score vs random.
+  - **Runtime:** `onnxruntime-web/wasm`, the CPU build, 54 KB of JS, loaded only when the first agent is needed. A Vite resolve condition (`onnxruntime-web-use-extern-wasm`) keeps its 15 MB `.wasm` out of `dist/`; it comes from jsDelivr at the installed version (~4 MB compressed). One thread: GitHub Pages can't send the headers threads need, and a forward pass takes about a millisecond. Each snapshot's session is cached, so switching back is instant.
+  - **Code:** `src/game.ts` holds the play view's rules and status messages, with no DOM, so they're unit-tested. `src/ui/board.ts` draws an SVG board. `src/ui/play.ts` is the controller: a generation counter drops an agent reply that arrives after a new game started.
+  - **Look** *(the user's request, Nov 28: most visitors come from the portfolio)*. It follows johnnygoodlad.dev: the portfolio repo's palette under the same `--jg-*` names, Source Sans Pro, a brown-gradient masthead, a white-smoke Play section, a brown-gradient About section, and a jet-black footer. Section labels are gold uppercase, primary buttons terracotta, cards white smoke with soft shadows. The CSS is written by hand rather than pulling in Bootstrap.
+  - **The board** is wooden in the portfolio's browns: a stone-brown surface (about as dark as a classic green board, so both disc colours read), shaded discs, gold-light legal-move dots, and a terracotta last-move marker. A placed disc pops in and flipped discs turn, unless the visitor prefers reduced motion.
+  - **Checked in headless Chrome** (1280 px and 360 px) against the production build: moves against Final, the overlay, White vs Untrained (the agent moves first), and a full game to "Play again", with no console errors. At 360 px the page has no horizontal scroll and the 8×8 board is 328 px (~38 px a square).
+  - **Not built yet:** "Watch it learn" (`ui/learn.ts`), teaching positions (`data/teaching_positions.json`; `heatmaps.json` is empty until they exist), the GitHub Actions workflow, and the deploy.
 
 `manifest.json` sketch (numbers are placeholders):
 ```json
@@ -834,6 +842,14 @@ web/ (Vite + TypeScript, no framework)
 - **Board size (decide Dec 4):** use 8×8 if E6 has finished and its better final agent scores ≥ 70% vs positional. Otherwise use 6×6. The web engine is size-generic and `manifest.json` carries `board_size`. If the play view takes its size from there (Dec 3), this is an export choice, not a code change.
 - Use one seed from the condition with the highest final score on the chosen board, and state in the About text which condition and that it's one seed.
 - **Untrained** = game 0. **Early** = first checkpoint with ≥ 60% vs random. **Midway** = first checkpoint with ≥ 50% vs positional. **Final** = last checkpoint.
+  - *Nov 28, from implementing it (`export.select_snapshots`):* Early must be a trained checkpoint, because an untrained net can clear 60% by chance (E6's seed-0 nets score 0.64). Midway must come after Early: on 6×6 the first trained checkpoint (10k) already clears both bars, at 0.95 vs random and ~0.70 vs positional.
+  - **The ladder is compressed (decide by Dec 4).** Learning is fast next to the eval grid, so Early and Midway sit one eval point apart near the start. On E6's A-naive seed 0 they are 20k and 40k (0.45 and 0.57 vs positional), then Final at 1M (0.88); on 6×6 they would be 10k and 20k. Options: keep the rule, raise the bars (e.g. Midway = first checkpoint at ≥ 75% vs positional), or pick Midway by training time (e.g. a tenth of the budget).
+- **The overlay's numbers depend on the target** *(exploratory, Nov 28; 20 greedy games per net after 4 random plies, finished runs only)*. Take the mean of (Q + 1)/2 of the chosen move over plies 4–19:
+  - **E6 A-naive seed 0 (8×8):** 0.85 for Black and 0.83 for White. Both sides think they're winning; Black actually scores 0.53.
+  - **E2 A-pool seed 0 (6×6):** 0.80 and 0.65, against Black's actual 0.57.
+  - **E2 N-pool seed 0 (6×6):** 0.49 and 0.53, which sum to about 1, against Black's actual 0.45.
+  - **Why:** consistent with D1. A's Q is a best response's value, with the opponent's reply (ε = 0.1 exploration in training) inside the environment, so it is optimistic. N's is the minimax value.
+  - **For the demo:** an A agent's overlay tells visitors they have ~80% while it beats them. That argues for an N agent (E8) whatever the score rule picks, or a caveat beside the toggle. Decide Dec 4, with E8's results. The same comparison may be worth a sentence in the report's discussion.
 - Teaching positions should have ≤ 12 empties so the endgame solver can confirm the correct move. Search cost depends mostly on the number of empties, so this should also work on 8×8. Check it on Dec 4 if 8×8 is chosen.
 
 ### 5.4 Correctness
@@ -841,6 +857,12 @@ web/ (Vite + TypeScript, no framework)
 - **Engine parity:** Python writes 500 random games (legal masks + resulting boards at every ply). The TS engine must match exactly.
 - **Model parity:** Python writes 100 positions with their Q-vectors. ORT-web output must match within 1e-4.
 - Run both with `vitest` in GitHub Actions before every deploy.
+- *Implemented Nov 28* (`export.py`, `web/src/engine.ts`, `web/tests/*.parity.test.ts`):
+  - **Engine fixture:** 100 random games on each of 4×4, 6×6 and 8×8 (~2.8 MB, mostly 8×8; 500 on one size was 5.6 MB). The web engine is size-generic, so it's checked on all three. Every ply's legal moves, next board, colour, reward and done must match. The parity test also checks that each finished game ends with no legal action.
+  - **Model fixture:** 100 positions from random games, with engine.to_planes' planes and PyTorch's Q. The test runs the exported `final.onnx` in onnxruntime-web itself, the browser's runtime, on its WebAssembly backend under Node. The input planes must match exactly and Q within 1e-4.
+  - **Planted bugs:** all 7 real engine bugs were caught by the parity tests alone (wraparound, a missing direction, a pass at game over, the reward sign, swapped planes, a dropped flip, the colour not flipping). Two more mutants turned out to behave identically.
+  - **Unit tests** (`web/tests/engine.test.ts`, `game.test.ts`) cover errors, parsing, a forced pass, a draw's reward (never −0), and every status message of the play view. The positions with passes come from engine.py's random games.
+  - **The fixtures are committed,** since CI can't run the export: it needs the checkpoints, which stay out of git.
 
 ### 5.5 Hosting
 
@@ -922,15 +944,15 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1.
 
 **Thu Dec 3** (~4–5 h)
-- [ ] Web: scaffold Vite + TS, port the engine, engine parity test passing.
-- [ ] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now).
-- [ ] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes.
+- [x] Web: scaffold Vite + TS, port the engine, engine parity test passing. *(Nov 28, §5.4)*
+- [x] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now). *(Nov 28, from E6's A-naive seed 0, which is P8. `web/public/` holds that export until the Dec 4 pick, §5.3.)*
+- [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2.)*
 - [ ] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3.
 
 **Fri Dec 4** (~4–5 h)
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
 - [ ] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics.)*
-- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`.
+- [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Still open: the compressed snapshot ladder, and A vs N given the overlay finding, §5.3.)*
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio.

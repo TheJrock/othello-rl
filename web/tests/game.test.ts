@@ -1,0 +1,91 @@
+import { describe, expect, it } from "vitest";
+import { greedy } from "../src/agent";
+import * as E from "../src/engine";
+import { Game, squareName, statusText } from "../src/game";
+
+// The play view's rules (spec §5.1). Positions with passes are from engine.py's random games.
+const MUST_PASS = "....\nXXXO\n.XOO\n.OOO"; // the side to move has no square, the other side does
+
+describe("Game", () => {
+  it("starts with Black to move", () => {
+    const game = new Game(8, true);
+    expect(game.turn()).toBe("human");
+    expect(game.humanSquares()).toEqual([19, 26, 37, 44]);
+    expect(statusText(game)).toBe("Your move.");
+    expect(new Game(8, false).turn()).toBe("agent");
+    expect(new Game(8, false).humanSquares()).toEqual([]);
+  });
+
+  it("alternates turns and names the agent's move", () => {
+    const game = new Game(8, true);
+    const mine = game.play(19); // d3
+    expect(mine).toEqual({ by: "human", action: 19, flipped: [27] });
+    expect(game.turn()).toBe("agent");
+    expect(statusText(game, true)).toBe("The agent is thinking…");
+    const reply = E.legalMask(game.state).indexOf(true);
+    game.play(reply);
+    expect(game.last?.by).toBe("agent");
+    expect(statusText(game)).toBe(`The agent played ${squareName(reply, 8)}. Your move.`);
+    expect(game.score()).toEqual({ human: 3, agent: 3 });
+  });
+
+  it("makes the visitor press Pass themselves", () => {
+    const game = new Game(4, true);
+    game.state = E.fromString(MUST_PASS, true);
+    expect(game.turn()).toBe("human");
+    expect(game.mustPass()).toBe(true);
+    expect(game.humanSquares()).toEqual([]);
+    expect(statusText(game)).toBe("You have no legal moves: you must pass.");
+    game.play(E.passAction(4));
+    expect(game.turn()).toBe("agent");
+    expect(game.last).toEqual({ by: "human", action: 16, flipped: [] });
+  });
+
+  it("announces the agent's pass", () => {
+    const game = new Game(4, false);
+    game.state = E.fromString(MUST_PASS, true); // Black (the agent) to move, with no square
+    expect(game.turn()).toBe("agent");
+    game.play(E.passAction(4));
+    expect(game.turn()).toBe("human");
+    expect(statusText(game)).toBe("The agent has no legal moves and passes. Your move.");
+  });
+
+  it("treats a single legal square as an ordinary turn", () => {
+    const game = new Game(4, true);
+    game.state = E.fromString("OOOX\nOOOX\nOOOO\n.XXX", true); // only square 12
+    expect(game.mustPass()).toBe(false);
+    expect(game.humanSquares()).toEqual([12]);
+    expect(statusText(game)).toBe("Your move.");
+  });
+
+  it("reports the result", () => {
+    const game = new Game(4, true);
+    game.state = E.fromString("XXXX\nXXXX\nXXXX\nXXXO", true);
+    expect(game.turn()).toBe("over");
+    expect(statusText(game)).toBe("You win, 15–1.");
+    game.state = E.fromString("XXXX\nXXXX\nXXXX\nXXXO", false); // the same board with White to move
+    expect(statusText(game)).toBe("The agent wins, 15–1.");
+    game.state = E.fromString("XXXO\nXXOO\nXOXX\nOOOO", false);
+    expect(statusText(game)).toBe("It's a draw, 8–8.");
+    expect(() => game.play(0)).toThrow("the game is over");
+  });
+
+  it("refuses illegal moves", () => {
+    expect(() => new Game(8, true).play(0)).toThrow("not a legal move");
+  });
+});
+
+describe("squareName", () => {
+  it("uses column letters and row numbers from the top", () => {
+    expect([squareName(0, 8), squareName(19, 8), squareName(63, 8), squareName(5, 6)]).toEqual(["a1", "d3", "h8", "f1"]);
+  });
+});
+
+describe("greedy", () => {
+  it("takes the best legal action and breaks exact ties at random", () => {
+    const q = [0.5, 0.5, 0.2, 0.9];
+    expect(greedy(q, [0, 1, 2], () => 0)).toBe(0);
+    expect(greedy(q, [0, 1, 2], () => 0.99)).toBe(1); // 0.9 at action 3 is illegal here
+    expect(greedy(q, [2, 3], () => 0.5)).toBe(3);
+  });
+});
