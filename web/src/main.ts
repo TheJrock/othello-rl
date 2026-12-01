@@ -1,5 +1,6 @@
 import "./style.css";
 import { pct } from "./labels";
+import type { Recording } from "./record";
 import type { Manifest } from "./types";
 import { mountPlayView } from "./ui/play";
 
@@ -27,6 +28,14 @@ function fillPage(manifest: Manifest): void {
   for (const el of document.querySelectorAll<HTMLElement>("[data-agent]")) el.hidden = !ids.has(el.dataset.agent!);
 }
 
+/** Recording visitors' games (spec §5.6) is on only in builds given a collector URL. */
+function recordingConfig(): Recording | undefined {
+  const url = import.meta.env.VITE_GAMES_URL;
+  const recording = url ? { url, site: (import.meta.env.VITE_COMMIT || "dev").toLowerCase() } : undefined;
+  for (const el of document.querySelectorAll<HTMLElement>("[data-recording]")) el.hidden = !recording;
+  return recording;
+}
+
 async function main(): Promise<void> {
   const base = import.meta.env.BASE_URL;
   const view = document.querySelector<HTMLElement>("#play-view")!;
@@ -35,7 +44,7 @@ async function main(): Promise<void> {
     if (!response.ok) throw new Error(`manifest.json: HTTP ${response.status}`);
     const manifest: Manifest = await response.json();
     fillPage(manifest);
-    mountPlayView(view, manifest, base);
+    mountPlayView(view, manifest, base, recordingConfig());
   } catch (e) {
     console.error(e);
     view.innerHTML = `<p class="status">The demo data didn't load. Try reloading the page.</p>`;

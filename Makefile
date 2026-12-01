@@ -11,7 +11,7 @@ SERVER_DIR ?= othello-rl
 RUNS ?=
 DEFAULT ?=
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -104,6 +104,12 @@ sweep-8x8-negamax:  ## E8: 8x8 negamax-naive + negamax-pool, seeds 0-1, 1M games
 sync:  ## copy runs/ back from the server: make sync SERVER=user@host
 	@test -n "$(SERVER)" || (echo "usage: make sync SERVER=user@host [SERVER_DIR=othello-rl]"; exit 1)
 	rsync -av $(SERVER):$(SERVER_DIR)/runs/ runs/
+
+visitor-games:  ## copy the visitor games the collector stored (spec §5.6) to data/cache/visitor_games.jsonl: make visitor-games SERVER=oracle
+	@test -n "$(SERVER)" || (echo "usage: make visitor-games SERVER=oracle"; exit 1)
+	@mkdir -p data/cache
+	ssh $(SERVER) "docker exec postgres psql -U postgres -d othello -Atc \"SELECT jsonb_build_object('received_at', received_at, 'record', record) FROM games ORDER BY received_at\"" > data/cache/visitor_games.jsonl
+	@echo "$$(wc -l < data/cache/visitor_games.jsonl | tr -d ' ') games in data/cache/visitor_games.jsonl"
 
 watch:  ## live progress bars for every experiment with a run still going (read-only)
 	$(PY) scripts/watch.py

@@ -1,0 +1,28 @@
+# The visitor-game collector (spec §5.6) as a stack on the server's platform: the server repo's
+# README, "Adding a project". On the server, in /srv/othello-rl/collector, with .env filled in
+# (see .env.example):
+#
+#   docker compose up -d --build
+#
+# Caddy serves it at https://othello-api.johnnygoodlad.dev (a block in platform/caddy/Caddyfile).
+name: othello
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: collector/Dockerfile
+    container_name: othello-web
+    env_file: .env
+    restart: unless-stopped
+    mem_limit: 256m
+    networks:
+      - web
+      - db
+    # No "ports:": only Caddy, over the web network, reaches it.
+
+networks:
+  web:
+    external: true
+  db:
+    external: true

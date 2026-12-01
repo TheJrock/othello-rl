@@ -2,6 +2,7 @@ import { type Agent, loadAgent, rankMoves } from "../agent";
 import { passAction } from "../engine";
 import { Game, type Move, statusText } from "../game";
 import { agentCaption, pct } from "../labels";
+import { buildRecord, type Recording, rememberSaving, savingAllowed, sendRecord, uuid, worthSending } from "../record";
 import type { AgentInfo, Manifest, Snapshot } from "../types";
 import { renderBoard } from "./board";
 
@@ -17,8 +18,12 @@ function snapshotCaption(s: Snapshot): string {
  * colour, play, and optionally see how the agent ranks your legal moves (1 = the move it would play
  * in your place). Ranks, not numbers: its Q-values aren't win chances (spec §5.3). Changing the
  * agent, stage or colour starts a new game; switching agents keeps the stage.
+ *
+ * With `recording`, each game the visitor moved in is sent when it ends or is abandoned (a new game,
+ * or the page closing), and whenever the tab is hidden mid-game, unless they turn "Save my games"
+ * off (spec §5.6, record.ts).
  */
-export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: string): void {
+export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: string, recording?: Recording): void {
   const n = manifest.board_size;
   const agents = manifest.agents;
   let info: AgentInfo = agents.find((a) => a.id === manifest.default_agent) ?? agents[0];
@@ -67,6 +72,11 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
           <label class="toggle"><input type="checkbox" data-action="overlay"><span>Show the moves it would pick</span></label>
           <p class="caption">1 is the move it would play in your place. Moves it rates almost equally share a number.</p>
         </fieldset>
+        <fieldset ${recording ? "" : "hidden"}>
+          <legend>Your games</legend>
+          <label class="toggle"><input type="checkbox" data-action="save" ${savingAllowed() ? "checked" : ""}><span>Save my games to help train future versions</span></label>
+          <p class="caption">Only the moves and the result, nothing about you. The agents here stay as they are.</p>
+        </fieldset>
         <button type="button" class="btn btn-dark btn-block" data-action="new">New game</button>
       </aside>
     </div>`;
@@ -77,6 +87,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const passBtn = q<HTMLButtonElement>('[data-action="pass"]');
   const againBtn = q<HTMLButtonElement>('[data-action="again"]');
   const overlayBox = q<HTMLInputElement>('[data-action="overlay"]');
+  const saveBox = q<HTMLInputElement>('[data-action="save"]');
   const ladderEl = q<HTMLElement>('[data-group="snapshot"]');
   const agentCaptionEl = q<HTMLElement>('[data-caption="agent"]');
   const snapshotCaptionEl = q<HTMLElement>('[data-caption="snapshot"]');
@@ -87,6 +98,23 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   let loading = false;
   let error: string | null = null;
   let overlay: { state: Game["state"]; ranks: Map<number, number> } | null = null;
+
+  // The current game's record: who it's against is fixed when the game starts, because changing
+  // the agent or stage updates `info`/`snapshot` before the old game is reported.
+  const session = uuid();
+  const freshRecord = () => ({ id: uuid(), agent: info, snapshot, hints: new Set<number>(), sentMoves: 0 });
+  let played = freshRecord();
+
+  /**
+   * Send the current game if the visitor has moved in it, saving is on, and it has moves the last
+   * send didn't. A game can go more than once (the tab hidden mid-game, then finished): it keeps its
+   * id, and the collector keeps the copy with the most moves.
+   */
+  function report(): void {
+    if (!recording || !saveBox.checked || !worthSending(game) || game.history.length === played.sentMoves) return;
+    played.sentMoves = game.history.length;
+    sendRecord(recording.url, buildRecord(game, { ...played, session, site: recording.site }));
+  }
 
   const agentFor = (s: Snapshot): Promise<Agent> => loadAgent(`${baseUrl}${s.model}`);
 
@@ -157,6 +185,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       const move = game.play(action);
       thinking = false;
       render(move);
+      if (game.turn() === "over") report();
       void refreshOverlay();
     } catch (e) {
       if (mine !== generation) return;
@@ -169,12 +198,17 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
 
   function humanMove(action: number): void {
     if (thinking || game.turn() !== "human") return;
+    const hinted = overlayBox.checked && overlay?.state === game.state; // the ranks were showing
     const move = game.play(action);
+    if (hinted) played.hints.add(game.history.length - 1);
     render(move);
     if (game.turn() === "agent") void agentTurn();
+    else if (game.turn() === "over") report();
   }
 
   function newGame(): void {
+    report(); // the old game, as abandoned unless it was already sent as finished
+    played = freshRecord();
     generation++;
     thinking = loading = false;
     error = null;
@@ -193,6 +227,13 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   overlayBox.addEventListener("change", () => {
     render();
     void refreshOverlay();
+  });
+  saveBox.addEventListener("change", () => rememberSaving(saveBox.checked));
+  // A phone may never fire pagehide for a tab that's switched away from and later discarded, but it
+  // does fire visibilitychange, so a game in progress goes then too (and again if it continues).
+  window.addEventListener("pagehide", report);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") report();
   });
   q('[data-group="agent"]').addEventListener("change", (e) => {
     info = agents.find((a) => a.id === (e.target as HTMLInputElement).value)!;

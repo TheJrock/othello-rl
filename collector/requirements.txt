@@ -1,0 +1,7 @@
+# The collector's image only (collector/Dockerfile); the training venv doesn't need these.
+# Pinned to releases at least two weeks old when added (Dec 1, 2026).
+numpy==2.5.5
+psycopg[binary]==3.3.9
+psycopg-pool==3.3.3
+starlette==1.10.0
+uvicorn==0.54.0

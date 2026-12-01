@@ -21,6 +21,7 @@ export interface Move {
 export class Game {
   state: State;
   last: Move | null = null;
+  readonly history: Move[] = []; // every move so far, both sides (record.ts sends it)
 
   constructor(
     readonly n: number,
@@ -52,6 +53,7 @@ export class Game {
     const flipped = action === passAction(this.n) ? [] : flips(this.state, action);
     this.state = step(this.state, action).next;
     this.last = { by, action, flipped };
+    this.history.push(this.last);
     return this.last;
   }
 

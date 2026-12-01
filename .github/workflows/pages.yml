@@ -35,7 +35,12 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm test
+      # Recording visitors' games (spec §5.6) is on only when the repo variable GAMES_URL is set (the
+      # collector's https://.../games). Unset, the site records nothing and hides "Your games".
       - run: npm run build
+        env:
+          VITE_GAMES_URL: ${{ vars.GAMES_URL }}
+          VITE_COMMIT: ${{ github.sha }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

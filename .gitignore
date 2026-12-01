@@ -33,6 +33,9 @@ report/*.synctex.gz
 # Course materials and papers stay out of the public repo
 docs/private/
 
+# The collector's secrets live only on the server (collector/.env.example is the template)
+collector/.env
+
 # OS / editor
 .DS_Store
 .vscode/

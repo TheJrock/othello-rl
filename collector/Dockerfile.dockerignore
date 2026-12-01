@@ -1,0 +1,8 @@
+# The build context is the repo root (compose.yml), so send only what the Dockerfile copies: not
+# runs/, .venv/ or web/node_modules/. BuildKit reads this file because it sits next to the Dockerfile.
+*
+!collector/requirements.txt
+!collector/app.py
+!collector/games.py
+!src/othello_rl/__init__.py
+!src/othello_rl/engine.py

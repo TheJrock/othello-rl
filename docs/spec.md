@@ -101,7 +101,7 @@ The proposal's MDP row ("opponent's policy is part of the environment") describe
 
 **D6. Fairness.** All four conditions use identical hyperparameters, game budgets, and gradient-step budgets. Tune shared knobs only far enough that the **naive pilots learn**, and never tune per condition.
 
-**D7. The demo is fully static: inference runs in the browser** (ONNX + `onnxruntime-web`, rules ported to TypeScript, hosted on GitHub Pages). **Your server is for training compute, not hosting.**
+**D7. The demo is fully static: inference runs in the browser** (ONNX + `onnxruntime-web`, rules ported to TypeScript, hosted on GitHub Pages). **Your server is for training compute, not hosting.** *(Dec 1: the demo is still static and works without the server. The server now also runs the optional game collector, §5.6, which the demo sends finished games to.)*
 
 **D8. Checkpoints have two jobs: training opponents (pool) and evaluation references (MADRID).** Keep every checkpoint from every run; they're ~0.5 MB each. Caveat: a pool agent was *trained against* its own checkpoints, so regret measured against its own history is biased in its favor. Always also report regret against a **common held-out reference set** (§4.7).
 
@@ -180,15 +180,17 @@ othello-rl/
 │   ├── test_targets.py        # both modes: sign, forced pass, terminal, no NaNs
 │   ├── test_selfplay.py       # A-mode step: opponent reply ends game, auto-pass
 │   ├── test_lievaart.py       # E9 port: evaluation, the C program's quirks, recorded replies, parity (if built)
+│   ├── test_collector.py      # §5.6: the collector's record check (shares web/tests/fixtures/record.json) and rate limit
 │   └── test_export.py         # torch vs ONNX outputs
 ├── runs/                      # gitignored; rsync from the server
 │   └── e2-6x6/env-pool/seed0/{config.yaml, meta.json, log.jsonl, stdout.log, ckpt/g0005000.pt …, backfill.jsonl?}
 ├── figures/  tables/          # written by analyze.py; committed (the report uses them)
 ├── web/
 │   ├── package.json  vite.config.ts  index.html
-│   ├── src/{main.ts, engine.ts, agent.ts, ui/…}     # engine.ts mirrors engine.py's API names
+│   ├── src/{main.ts, engine.ts, agent.ts, record.ts, ui/…}     # engine.ts mirrors engine.py's API names; record.ts: §5.6
 │   ├── public/{models/*.onnx, data/*.json}         # written by export_demo.py, committed
-│   └── tests/{engine.parity.test.ts, model.parity.test.ts, fixtures/}
+│   └── tests/{engine.parity.test.ts, model.parity.test.ts, record.test.ts, fixtures/}
+├── collector/                 # §5.6: stores visitors' games; app.py + games.py, Dockerfile, compose.yml (a stack on the server)
 ├── report/                    # main.tex (NeurIPS 2025 style) + references.bib; `make report`; notes.md (running list of findings to write up)
 └── .github/workflows/
     ├── tests.yml              # pytest + vitest on push
@@ -917,7 +919,7 @@ Conventions:
        | 2 plies ahead | 0.995 | 0.990 | 0.960 |
 
        One ply of lookahead is one batched forward pass over the children, so it's cheap even in the browser. It beats the plain net 92.5% of the time, and it all but removes the late drop against greedy (Q2). So the network evaluates positions well, and its weakness is mostly a lack of lookahead. In Python the 2-ply search took 43 min for 600 games, but the time was tree building in Python, not the net. A TS version would batch the leaves.
-   - *(Idea, the user, Nov 30; not planned)* **Learning from visitors' games.** The server stores visitors' games against the agents, and each agent is fine-tuned nightly (~10k games) with those games in its replay buffer. Notes from the discussion:
+   - *(Idea, the user, Nov 30; not planned)* **Learning from visitors' games.** The server stores visitors' games against the agents, and each agent is fine-tuned nightly (~10k games) with those games in its replay buffer. *(Dec 1: the recording half is built, so games are collected while visits peak (§5.6). The training half is still unplanned.)* Notes from the discussion:
      - **Why it could help:** it's targeted data, the positions people steer the agent into and self-play never visits, not just more data.
      - **Storage:** store move lists, not transitions; SQLite is enough. The nightly job replays each game through the engine, which also validates it.
      - **Training:** give visitor games a fixed share of each batch, or self-play's volume drowns them. It suits N, whose targets don't depend on who moved. It needs a continue-from-checkpoint training mode.
@@ -1068,6 +1070,55 @@ web/ (Vite + TypeScript, no framework)
     2. uncomment the "Live demo" button on the portfolio's Othello RL card.
 - Link it from the portfolio home page. Test on desktop Chrome/Safari and on a phone (tap-to-move, fits at 360 px).
 - Record a 60–90 s screen capture as a presentation backup.
+
+### 5.6 Recording visitors' games *(added Dec 1)*
+
+**Why now.** The user wants a later project: fine-tune agents on the positions visitors steer them into (the §5.1 idea). That part isn't planned, but the data can only be collected while people visit. Most visits are expected in the next few weeks, while the user shows the demo to friends. So the recording goes live now, and turning games into transitions and training on them waits.
+
+**What doesn't change.** The agents on the page are the class project's results and stay exactly as exported. The recording never touches them. A future fine-tuned agent would be a new export, kept apart from these. This is extra work: it isn't in the report or the talk.
+
+**What's recorded,** one record per game (fields documented in `collector/games.py`, built by `web/src/record.ts`):
+- every move, both sides (a pass is n²);
+- which agent, run, training stage and ONNX file played;
+- the visitor's colour, and which of their moves were made with the ranks showing (those may be the agent's own suggestions, so training may want to drop or down-weight them);
+- `finished` or `abandoned`, and the disc counts;
+- the site's git commit, and two random ids: one per game, one per page load.
+
+There are no cookies, no ids that outlive the page, and no IP addresses: the collector's rate limiter sees addresses in memory only, and uvicorn's access log is off. The About page says games are saved and what's in them. "Save my games to help train future versions" (on by default) turns it off, and the choice is remembered in that browser.
+
+**When a game is sent.**
+- When it ends.
+- When it's abandoned: a new game, a change of agent, stage or colour, or the page closing (`pagehide`).
+- When the tab is hidden mid-game (`visibilitychange`), because a phone may never fire `pagehide` for a tab it later discards.
+
+A game goes only if the visitor moved, and again only if it has moves the last send didn't. It keeps its id, and the collector keeps the copy with the most moves, from the same page session. Sending is fire-and-forget (`sendBeacon`, as `text/plain` so there's no CORS preflight). If the collector is down, the game is lost and the page is unaffected.
+
+**The collector** (`collector/`): Starlette on uvicorn, about 100 lines, run as its own compose stack on the server's platform (the server repo's README, "Adding a project").
+- `POST /games` replays every record through `engine.py`, the same rules training uses: the image copies just that file, so there's no torch. A record with unknown keys, an illegal move, or a score or end that doesn't match the replay is rejected (400). So only legal games against these agents get in.
+- It also checks the origin (403), the size (16 KB; 413) and a per-address rate (300 an hour, 3,000 overall; 429). It stores into `games(id uuid, received_at, record jsonb)` in its own database, `othello`, on the platform Postgres. That database is backed up nightly to R2 with the rest. `GET /health` checks the database.
+- Served at `https://othello-api.johnnygoodlad.dev` via the wildcard DNS. It's a different name from the demo's `othello` CNAME, which still points at Pages (§5.5).
+- *Verified Dec 1, locally:* the image built on arm64 (the server's architecture) with the pinned wheels, against a throwaway Postgres 18. Every response code behaved as above, and the upsert kept the longest copy and ignored other sessions. In headless Chrome on a production build:
+  - an abandoned game arrived with its hint flag;
+  - a whole game arrived as `finished`;
+  - a game hidden mid-way arrived, then was updated when the page closed;
+  - with saving off, nothing was sent, and the choice survived a reload;
+  - a build without the URL hid the recording UI and sent nothing.
+- Tests: `tests/test_collector.py` and `web/tests/record.test.ts` share `web/tests/fixtures/record.json`, so the demo's record and the collector's check can't drift apart.
+
+**Switching it on** (the user's steps; nothing is deployed yet):
+1. On the server: `/srv/server/scripts/new-db.sh othello`. Then `cd /srv/othello-rl && git pull`, copy `collector/.env.example` to `collector/.env` with the printed `DATABASE_URL` (`chmod 600`), and run `cd collector && docker compose up -d --build`.
+2. In the server repo's `platform/caddy/Caddyfile` (edit on the Mac, push, then `git pull` and reload Caddy on the server):
+   ```
+   # Othello RL visitor-game collector: TheJrock/othello-rl collector/, deployed in /srv/othello-rl/collector
+   othello-api.johnnygoodlad.dev {
+   	reverse_proxy othello-web:8000
+   }
+   ```
+3. Check `curl https://othello-api.johnnygoodlad.dev/health` prints `ok`.
+4. Set the repo variable `gh variable set GAMES_URL --body https://othello-api.johnnygoodlad.dev/games`, then push, or rerun `deploy-demo`. The build reads it, so until it's set the site records nothing and shows no notice. Unsetting it and redeploying turns recording off.
+5. Play one game on the live site and look for it: `docker logs othello-web` on the server, or `make visitor-games SERVER=oracle`, which copies every game to `data/cache/visitor_games.jsonl`, out of git.
+
+**Later, not now:** turn games into transitions (replay each one with `engine.py`), a continue-from-checkpoint training mode, and the eval gate (§5.1's idea note).
 
 ---
 
