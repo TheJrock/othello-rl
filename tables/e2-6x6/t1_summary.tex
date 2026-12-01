@@ -3,20 +3,20 @@
 \toprule
  & Final & Spearman $\rho$ & From start \\
 \midrule
-\envT{}-\naiveS{} & $0.904 \pm 0.003$ & $-0.24 \pm 0.25$ & $0.406 \pm 0.073$ \\
-\envT{}-\poolS{} & $0.907 \pm 0.003$ & $-0.25 \pm 0.15$ & $0.398 \pm 0.052$ \\
-\negT{}-\naiveS{} & $0.896 \pm 0.019$ & $-0.29 \pm 0.03$ & $0.544 \pm 0.070$ \\
-\negT{}-\poolS{} & $0.895 \pm 0.004$ & $-0.17 \pm 0.09$ & $0.652 \pm 0.098$ \\
+\envT{}-\naiveS{} & $0.902 \pm 0.004$ & $-0.19 \pm 0.19$ & $0.403 \pm 0.050$ \\
+\envT{}-\poolS{} & $0.905 \pm 0.005$ & $-0.19 \pm 0.14$ & $0.410 \pm 0.042$ \\
+\negT{}-\naiveS{} & $0.892 \pm 0.015$ & $-0.26 \pm 0.05$ & $0.544 \pm 0.042$ \\
+\negT{}-\poolS{} & $0.894 \pm 0.004$ & $-0.24 \pm 0.15$ & $0.643 \pm 0.064$ \\
 \midrule
-\poolS{}$-$\naiveS{}, \envT{} & $+0.004 \pm 0.003$ & $-0.01 \pm 0.17$ & $-0.007 \pm 0.051$ \\
-\poolS{}$-$\naiveS{}, \negT{} & $-0.000 \pm 0.011$ & $+0.12 \pm 0.06$ & $+0.107 \pm 0.069$ \\
-\negT{}$-$\envT{}, \naiveS{} & $-0.008 \pm 0.011$ & $-0.05 \pm 0.14$ & $+0.139 \pm 0.058$ \\
-\negT{}$-$\envT{}, \poolS{} & $-0.012 \pm 0.003$ & $+0.08 \pm 0.10$ & $+0.254 \pm 0.064$ \\
-H4: \envT{} gap $-$ \negT{} gap & $+0.004 \pm 0.012$ & $-0.13 \pm 0.18$ & $-0.115 \pm 0.086$ \\
+\poolS{}$-$\naiveS{}, \envT{} & $+0.003 \pm 0.003$ & $-0.01 \pm 0.10$ & $+0.007 \pm 0.029$ \\
+\poolS{}$-$\naiveS{}, \negT{} & $+0.002 \pm 0.007$ & $+0.01 \pm 0.07$ & $+0.099 \pm 0.034$ \\
+\negT{}$-$\envT{}, \naiveS{} & $-0.010 \pm 0.007$ & $-0.07 \pm 0.09$ & $+0.141 \pm 0.029$ \\
+\negT{}$-$\envT{}, \poolS{} & $-0.011 \pm 0.003$ & $-0.05 \pm 0.09$ & $+0.233 \pm 0.034$ \\
+H4: \envT{} gap $-$ \negT{} gap & $+0.001 \pm 0.007$ & $-0.02 \pm 0.13$ & $-0.092 \pm 0.045$ \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Metric: \texttt{score\_positional}; 3 seed(s) per condition. Final: mean of the last 10 eval points. Spearman $\rho$: self-play score vs the metric over each run's eval points. \emph{From start}: start-position cross-play score vs the other conditions, each run's last 5 checkpoints (gap SEs are rough: the runs played each other). Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error.
+\item[] Metric: \texttt{score\_positional}; 5 seed(s) per condition. Final: mean of the last 10 eval points. Spearman $\rho$: self-play score vs the metric over each run's eval points. \emph{From start}: start-position cross-play score vs the other conditions, each run's last 5 checkpoints (gap SEs are rough: the runs played each other). Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error.
 \end{tablenotes}
 \end{threeparttable}

@@ -3,20 +3,20 @@
 \toprule
  & Peak & Max drawdown & Forgetting events \\
 \midrule
-\envT{}-\naiveS{} & $0.934 \pm 0.006$ & $0.053 \pm 0.012$ & $0.0 \pm 0.0$ \\
-\envT{}-\poolS{} & $0.943 \pm 0.009$ & $0.064 \pm 0.016$ & $0.0 \pm 0.0$ \\
-\negT{}-\naiveS{} & $0.926 \pm 0.011$ & $0.052 \pm 0.022$ & $0.0 \pm 0.0$ \\
-\negT{}-\poolS{} & $0.932 \pm 0.008$ & $0.084 \pm 0.016$ & $0.3 \pm 0.6$ \\
+\envT{}-\naiveS{} & $0.932 \pm 0.008$ & $0.049 \pm 0.017$ & $0.0 \pm 0.0$ \\
+\envT{}-\poolS{} & $0.944 \pm 0.011$ & $0.075 \pm 0.019$ & $0.0 \pm 0.0$ \\
+\negT{}-\naiveS{} & $0.923 \pm 0.009$ & $0.054 \pm 0.016$ & $0.0 \pm 0.0$ \\
+\negT{}-\poolS{} & $0.932 \pm 0.007$ & $0.078 \pm 0.015$ & $0.2 \pm 0.4$ \\
 \midrule
-\poolS{}$-$\naiveS{}, \envT{} & $+0.009 \pm 0.006$ & $+0.011 \pm 0.011$ & $+0.0 \pm 0.0$ \\
-\poolS{}$-$\naiveS{}, \negT{} & $+0.006 \pm 0.008$ & $+0.032 \pm 0.016$ & $+0.3 \pm 0.3$ \\
-\negT{}$-$\envT{}, \naiveS{} & $-0.008 \pm 0.007$ & $-0.001 \pm 0.014$ & $+0.0 \pm 0.0$ \\
-\negT{}$-$\envT{}, \poolS{} & $-0.012 \pm 0.007$ & $+0.020 \pm 0.013$ & $+0.3 \pm 0.3$ \\
-H4: \envT{} gap $-$ \negT{} gap & $+0.003 \pm 0.010$ & $-0.021 \pm 0.019$ & $-0.3 \pm 0.3$ \\
+\poolS{}$-$\naiveS{}, \envT{} & $+0.012 \pm 0.006$ & $+0.027 \pm 0.011$ & $+0.0 \pm 0.0$ \\
+\poolS{}$-$\naiveS{}, \negT{} & $+0.009 \pm 0.005$ & $+0.024 \pm 0.010$ & $+0.2 \pm 0.2$ \\
+\negT{}$-$\envT{}, \naiveS{} & $-0.009 \pm 0.005$ & $+0.006 \pm 0.010$ & $+0.0 \pm 0.0$ \\
+\negT{}$-$\envT{}, \poolS{} & $-0.012 \pm 0.006$ & $+0.003 \pm 0.011$ & $+0.2 \pm 0.2$ \\
+H4: \envT{} gap $-$ \negT{} gap & $+0.004 \pm 0.008$ & $+0.003 \pm 0.015$ & $-0.2 \pm 0.2$ \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]
 \footnotesize
-\item[] Metric: \texttt{score\_positional}; 3 seed(s) per condition. Peak: the highest eval point. Max drawdown: the peak minus the lowest point at or after it. Forgetting events: falls of more than 10 points below the running maximum. Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error.
+\item[] Metric: \texttt{score\_positional}; 5 seed(s) per condition. Peak: the highest eval point. Max drawdown: the peak minus the lowest point at or after it. Forgetting events: falls of more than 10 points below the running maximum. Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error.
 \end{tablenotes}
 \end{threeparttable}

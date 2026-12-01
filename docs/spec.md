@@ -510,7 +510,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E1 | 4×4 2×2 | 4 × 5 seeds = 20 (minutes each) | ~~Launch Nov 25~~ Done Nov 24: 20/20 runs in 26 min (results below) |
 | P | 6×6 pilots, 400k games (their curves set E2's budget) | 4 × 1 seed | Launch Nov 25 on the laptop GPU (~6–7 h sharing it with P8). No endgame accuracy during training: backfilled from their checkpoints on Nov 25 (`make backfill EXPS=pilot-6x6`, ~2 s per run on the CPU) |
 | E2 | 6×6 2×2 | 4 × 3 seeds = 12 | 400k games (decided Nov 25). Chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. **Done Nov 26:** launched 01:42, finished 20:37 (18 h 55 min; 6.0–6.4 h per run, 4 at a time; the estimate was ~16½ h). Every `meta.json`: commit 6b040df, clean. Results below |
-| E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8. **Done Dec 1:** the user launched it Nov 30 18:04 (`caffeinate -i make sweep-6x6-extra` in `tmux`); it finished Dec 1 06:22, after 12 h 18 m, 8/8 clean. Every run reached 400k games with 41 checkpoints and finite losses throughout, and every `meta.json` is at 6b040df, clean. The 5-seed analysis (`make crossplay`, `make regret`, `make figures`, all with `EXPS=e2-6x6`) ran Dec 1 |
+| E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8. **Done Dec 1:** the user launched it Nov 30 18:04 (`caffeinate -i make sweep-6x6-extra` in `tmux`); it finished Dec 1 06:22, after 12 h 18 m, 8/8 clean. Every run reached 400k games with 41 checkpoints and finite losses throughout, and every `meta.json` is at 6b040df, clean. The 5-seed analysis (`make crossplay`, `make regret`, `make figures`, all with `EXPS=e2-6x6`) ran Dec 1. Results are in §4.8 under "E2 at 5 seeds" and in the 5-seed parts of E3 and E5 |
 | E3 | Cross-play round robins *(revised Nov 27)*: within each run (15 checkpoints) and across runs (every final checkpoint of an experiment), §4.7 | — | CPU only, minutes per experiment (`make crossplay EXPS=...`). **4×4 and 6×6 done Nov 27** (results below); 8×8 within runs done Nov 28 for E6 and Nov 30 for E8, and across all 8 runs Nov 30 (§4.8 E8 results); E2's across matrix again after E2+ (the 3-seed one stays here) |
 | E5 | Checkpoint regret (self-history + held-out; + true regret on 4×4) | — | ~~Dec 2 (4×4) / Dec 4 (6×6)~~ **Done Nov 28 on 4×4 and 6×6** (`make regret`, results below). E2's again after E2+, which changes its held-out set |
 | E4 | *(Could)* ~~A-naive replay-buffer ablation (¼ size)~~ Replay-buffer size, or pool mix 80/20. *4×4 part done Nov 24 (`make replay-4x4`): a buffer that keeps every transition removes E1's post-peak decline (results below). A 6×6 version, if any, waits for the pilots* | 3 seeds | Only with spare compute |
@@ -595,7 +595,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 - **Other logged differences.** Pool learners score 0.53–0.55 in training games, because they beat older snapshots. A-pool's loss is 0.032 vs A-naive's 0.024: more varied opponents make A's targets noisier. N's loss is 0.003.
 - **The runs' `meta.json` says `dirty: true`.** Only `docs/spec.md` was uncommitted at launch; the code is commit 091c38e.
 
-*E2 results (Nov 27, `runs/e2-6x6/`).* Means ± sd over 3 seeds of each run's mean over games 200k–400k (21 eval points). F2, F5 and T1 are in `figures/e2-6x6/` and `tables/e2-6x6/`.
+*E2 results (Nov 27, `runs/e2-6x6/`).* Means ± sd over 3 seeds of each run's mean over games 200k–400k (21 eval points). F2, F5 and T1 are in `figures/e2-6x6/` and `tables/e2-6x6/`. *(Kept as they were at 3 seeds. The 5-seed results after E2+, below them, are the ones the report uses; since Dec 1 the figures and T1 are drawn from 5 seeds.)*
 
 | 200k–400k | A-naive | A-pool | N-naive | N-pool |
 |---|---|---|---|---|
@@ -612,6 +612,28 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 - **The reference players saturate on 6×6:** ~0.99 vs random and ~0.97 vs greedy in every condition from ~20k games. Only positional and endgame accuracy have headroom, so lead with endgame accuracy (as the pilots suggested).
 - **The pilots aren't a 4th seed.** Their configs equal E2's except `exp` and `endgame_set`, and they show the same ordering of the four conditions. But pilot seed 0 starts from E2 seed 0's initial weights, and the two share the rng stream up to the game-0 eval (§4.7, Randomness).
 
+*E2 at 5 seeds (Dec 1, after E2+; analysed once, as the E2+ rules require).* Same windows and tests as above, over seeds 0–4.
+
+| 200k–400k, 5 seeds | A-naive | A-pool | N-naive | N-pool |
+|---|---|---|---|---|
+| Endgame accuracy | 82.2 ± 0.7% | 82.3 ± 0.7% | 83.2 ± 0.3% | 84.0 ± 0.5% |
+| Score vs positional | .895 ± .005 | .901 ± .004 | .890 ± .011 | .892 ± .003 |
+| Score vs greedy / random | .970 / .989 | .966 / .989 | .970 / .988 | .972 / .988 |
+| Learner's score in training games | .500 | .567 | .500 | .562 |
+
+- **Target: N beats A on endgame accuracy, +1.4 points** (Welch p = 0.0001), as at 3 seeds. 9 of the 10 N runs are above every A run: one A-naive seed (83.0) edges past one N-naive seed (82.9). Against positional, A is now ahead by 0.7 points (p = 0.03; 0.07 at 3 seeds), and against greedy and random the rows are identical. So N is the better endgame player and wins head to head (E3 below), while A does slightly better against one fixed heuristic.
+- **Sampling: still no detectable effect (H1 null).**
+  - **The main test, pooled over targets:** pool − naive is +0.45 points of endgame accuracy (p = 0.29) and +0.41 of score vs positional (p = 0.22).
+  - **E2+ was decided on +0.8 endgame points (p = 0.14) at 3 seeds, and the new seeds shrank it.** Both of A-pool's new seeds are below both of A-naive's (81.4 and 81.9 against 82.1 and 83.0).
+  - **Per target:** endgame +0.14 (A, p = 0.76) and +0.75 (N, p = 0.023); score vs positional +0.64 (A, p = 0.049) and +0.19 (N, p = 0.74).
+  - **The two nominal p < 0.05 don't survive multiple testing.** They're on different metrics under different targets. Four per-target tests put the Bonferroni bar at 0.0125, and rank tests give 0.056 and 0.095.
+  - **So report it as:** pool leans ahead by under a point almost everywhere, and nothing is significant.
+- **H4: a bounded null.** Interaction (A gap − N gap): +0.45 ± 0.58 points of score vs positional, −0.61 ± 0.51 of endgame accuracy. An interaction above ~1.2 points on either metric would have shown.
+- **H2 and H3: unchanged.**
+  - **H2:** score vs positional has slopes of −0.5 to +1.5 points per 100k games over 100k–400k, and endgame accuracy −0.2 to +0.8. There's one forgetting event in 20 runs, the same N-pool seed as before, and none in the 8 new runs. The plateau SD is 0.020 against a binomial 0.021, and noise alone gives drawdowns of 0.03–0.10; the runs' are 0.023–0.100.
+  - **H3:** the self-play score averages 0.55 at 20k–90k games, then 0.50 (range 0.41–0.58) from 100k on. Its Spearman ρ with score vs positional is −0.19 to −0.26 per condition overall, but −0.07 to +0.12 on the plateau.
+- **T1** (`tables/e2-6x6/`, regenerated Dec 1 from 20 runs): its final (last 10 points) has pool − naive at +0.3 (A) and +0.2 (N) points vs positional.
+
 *E3 results (Nov 27, `make crossplay EXPS="e1-4x4 e2-6x6"`: 82 s and ~3½ min on the CPU, 4 processes, beside E6).* Scores are `crossplay_matrix` cells: 240 games a pair on 4×4, 200 on 6×6. ± is a bootstrap SE over runs, resampling both sides; with 3 runs per condition on 6×6 it is rough and errs low.
 
 - **Within runs, no earlier checkpoint beats the final one, on either board.**
@@ -622,17 +644,22 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - **Same picture as 6×6 at the top:** the best earlier checkpoint scores 0.495–0.532 against the final one (mean 0.517).
     - **The drop vs greedy isn't a loss of strength.** Each final beats its own 100k checkpoint 0.93–0.98 from the bank, although that checkpoint scored ~0.9 vs greedy and the final scores 0.57–0.68. Each checkpoint's mean score against the run's other 14 rises from 0.09–0.12 at 100k to 0.65–0.68 at the end, still climbing until ~800k, while the score vs positional is flat at ~0.9 from 200k. So the late nets are much stronger players that greedy exploits more often: a non-transitivity against one heuristic, not forgetting. Q2 in the E8 plan asks whether that depends on the target.
     - **From the start,** the final scores 0.589–0.732 against its run's earlier checkpoints (2 games a pair, so noisy).
-- **Across runs, every effect is small. The target effect has the same sign on both boards; the sampling effect doesn't:**
+- **Across runs, every effect is small. The target effect has the same sign on both boards; the sampling effect doesn't** *(Dec 1: at 5 seeds it does; see the bullets after the table)*:
 
-| Head-to-head (row's score) | 4×4 (E1, 5 seeds) | 6×6 (E2, 3 seeds) |
-|---|---|---|
-| A-pool vs A-naive | .508 ± .009 | .494 ± .011 |
-| N-pool vs N-naive | .513 ± .006 | .506 ± .019 |
-| N-naive vs A-naive | .507 ± .004 | .515 ± .013 |
-| N-pool vs A-pool | .509 ± .009 | .504 ± .011 |
-| all pool vs all naive | .512 ± .006 | .506 ± .010 |
-| all N vs all A | .508 ± .006 | .511 ± .007 |
-| N-pool vs A-naive | .521 ± .007 | .524 ± .018 |
+| Head-to-head (row's score) | 4×4 (E1, 5 seeds) | 6×6 (E2, 3 seeds) | 6×6 (E2, 5 seeds, Dec 1) |
+|---|---|---|---|
+| A-pool vs A-naive | .508 ± .009 | .494 ± .011 | .511 ± .010 |
+| N-pool vs N-naive | .513 ± .006 | .506 ± .019 | .504 ± .010 |
+| N-naive vs A-naive | .507 ± .004 | .515 ± .013 | .529 ± .009 |
+| N-pool vs A-pool | .509 ± .009 | .504 ± .011 | .505 ± .007 |
+| all pool vs all naive | .512 ± .006 | .506 ± .010 | .509 ± .006 |
+| all N vs all A | .508 ± .006 | .511 ± .007 | .516 ± .006 |
+| N-pool vs A-naive | .521 ± .007 | .524 ± .018 | .526 ± .011 |
+
+  - **At 5 seeds (Dec 1; `make crossplay EXPS=e2-6x6` took under 3 min on the CPU, 4 processes, for the 8 new runs and the 20-run matrix).**
+    - **Target: N beats A by +1.6 ± 0.6 points on 6×6 (2.7 SE).** That's a little larger than at 3 seeds, and it's still small in whole games.
+    - **Sampling: pool now leads on 6×6 too, +0.9 ± 0.6 points (1.5 SE).** That's +1.1 under A and +0.4 under N, the same sign as 4×4's +1.2 ± 0.6. The −0.6 under A at 3 seeds was noise. Still not significant: small, consistent leans, as in E2.
+    - **Each condition against the other three:** A-naive 0.478, A-pool 0.500, N-naive 0.510, N-pool 0.511 (± 0.005–0.008). A-naive is last again, and the two N conditions now tie at the top.
 
   - **Target: N beats A head-to-head on both boards, by ~1 point (1.3–1.6 SE).** N's accuracy advantage (+2.7 points on 4×4, +1.4 of endgame accuracy on 6×6) becomes only a small edge in whole games.
   - **Sampling:** pool wins by +1.2 ± 0.6 points on 4×4 (positive under both targets), an edge the accuracy metric didn't show (+0.2). On 6×6 there's nothing: −0.6 under A, +0.6 under N. H1 stays null on 6×6 under its most direct test. No H4 interaction on either board.
@@ -655,6 +682,20 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - **The nets' own opening play is far from perfect, and it differs by target.** White wins only 52% of start-position games, although 6×6 is a White win.
     - **Why the bank misses it:** the bank starts at ply 6 from random moves, so it never tests a net's own opening.
     - Found after looking, so report it as exploratory.
+    - **It replicated on E2+'s fresh seeds (Dec 1).** Seeds 3–4 were trained after this was found, so they're a test it could have failed.
+      - **The new runs alone:** the 4 new N runs score 0.619 from the start against the 4 new A runs. An exact permutation over the 70 ways to split those 8 runs 4/4 gives p = 2/70 = 0.029 one-sided, where 1/70 is the smallest possible.
+      - **All 20 runs:** N vs A from the start is 0.640, and every N run scores above 0.5 against the A runs (0.55–0.77). Only 3 of the 184,756 ways to split the runs 10/10 do as well, so p = 1.6 × 10⁻⁵ one-sided.
+      - **Pool vs naive from the start** is 0.540: +1.4 points under A and +5.8 under N, with p = 0.19 one-sided. So nothing.
+      - **6×6 condition averages from the start, 5 seeds** (row's score; each run's last 5 checkpoints):
+
+        | | vs A-naive | vs A-pool | vs N-naive | vs N-pool |
+        |---|---|---|---|---|
+        | A-naive | – | .486 | .414 | .308 |
+        | A-pool | .514 | – | .396 | .320 |
+        | N-naive | .586 | .604 | – | .442 |
+        | N-pool | .692 | .680 | .558 | – |
+
+      - **For the report and talk:** this is now the clearest N vs A result on 6×6. It was found on 3 seeds and confirmed on 2 more, and it should be described exactly that way.
 
 *E5 results (Nov 28, `make regret EXPS="e1-4x4 e2-6x6"`, CPU, 4 processes, beside E8).* Every run's final checkpoint T; shares are of positions, as means ± sd over seeds. E2's numbers are from 3 seeds and get recomputed after E2+.
 - **Cost:** E2 took 24 min (~8 min per target, as measured). E1 took ~4.8 min per target.
@@ -666,6 +707,13 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | 4×4 held-out (117 refs) | 27.3 ± 0.9% | 26.9 ± 1.0% | 24.5 ± 0.6% | 24.3 ± 0.8% |
 | 6×6 self-history (39 refs) | 32.9 ± 0.5% | 32.4 ± 0.4% | 30.7 ± 0.5% | 30.6 ± 0.5% |
 | 6×6 held-out (91 refs) | 35.7 ± 0.6% | 35.3 ± 0.3% | 34.7 ± 0.3% | 35.0 ± 0.2% |
+| 6×6 self-history (39 refs), 5 seeds (Dec 1) | 33.0 ± 0.6% | 32.4 ± 0.4% | 30.9 ± 0.4% | 30.5 ± 0.5% |
+| 6×6 held-out (155 refs), 5 seeds (Dec 1) | 36.5 ± 0.6% | 36.4 ± 0.5% | 35.7 ± 0.4% | 35.5 ± 0.5% |
+
+- **E2 at 5 seeds (Dec 1, after E2+).** `make regret EXPS=e2-6x6` recomputed all 20 runs, because the new runs join every held-out set (155 references, up from 91). It took 2 h 32 min on the CPU with 4 processes.
+  - **The A-pool edge against late self-history didn't replicate.** At 3 seeds it was −1.0 point (p = 1/20, with a cutoff picked after looking). At 5 seeds it's −0.4 (exact one-sided p = 0.13 over 252 splits), and the new seeds reverse it: A-pool 11.9 and 11.6% against A-naive 11.6 and 10.9%. Under N it's −0.2 (p = 0.31). So the report shouldn't present the pool edge as evidence for H2. That matches the warning below: D8's bias, and a cutoff chosen after seeing the plot.
+  - **Target:** N is lower by 2.0 points in self-history and by 0.8 in held-out, as at 3 seeds.
+  - **By reference checkpoint:** as before. Mean regret goes from −0.35 to −0.46 against the 10k checkpoint to ≈ 0 by 280k. The share > 0 peaks at 0.11–0.12 around 170k–280k and is 0.09–0.10 at 390k.
 
 - **On 4×4, checkpoints recover nearly all true regret (F8's question).**
   - At 99.7% of the positions where T throws away a result π\* keeps, some reference beats T there too. The held-out checkpoints alone find 98.7%, self-history alone 88–89%, the 3 heuristics alone 79–83%.
@@ -1186,7 +1234,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
   - Concept slides come first, since they're what's graded (parts 2–6).
   - Results use figures that already exist: F3 (`figures/e1-4x4/`, `figures/e2-6x6/`), F1, F2, F9 (`figures/e6-8x8/f2_scores.pdf`), and E8's Q1 (`tables/e6-8x8/e8_tests.txt`).
   - New diagrams needed: the agent–environment loop for Othello, a DQN update, the two views (A vs N), and naive vs pool.
-- [ ] **E2+ analysis at 5 seeds** *(added Dec 1)*: `make crossplay`, `make regret`, `make figures` with `EXPS=e2-6x6` (run Dec 1). Then update §4.8's E2, E3 and E5 results with the 5-seed numbers, keeping the 3-seed ones, and §8 part 7's 6×6 line.
+- [x] **E2+ analysis at 5 seeds** *(added Dec 1)*: `make crossplay`, `make regret`, `make figures` with `EXPS=e2-6x6` (run Dec 1). Then update §4.8's E2, E3 and E5 results with the 5-seed numbers, keeping the 3-seed ones, and §8 part 7's 6×6 line. *(Done Dec 1. H1 is still null, with pool leaning ahead by under a point. N vs A from the start replicated on the new seeds (p = 2/70). The A-pool self-history regret edge didn't replicate. E2's figures and T1 now show 5 seeds.)*
 - [x] Launch **E2** (6×6 2×2, 12 runs, endgame accuracy in eval): `caffeinate -i make sweep-6x6` on the laptop GPU, four at a time in three batches, ~8½ h at 200k or ~16½ h at 400k. *(Pulled forward to Nov 25, 400k, chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. Commit first, so every `meta.json` records a clean commit. A CPU smoke run of E2's config, negamax-pool with the live endgame eval, passed that night. **Done Nov 26:** launched 01:42, finished 20:37, 12/12 runs clean at 6b040df. Results in §4.8.)*
 - [x] If gate 2 passed: launch **E6** (8×8 A pair) ~~on hardware E2 doesn't use~~ on the laptop GPU once E2 has finished (`make sweep-8x8`), on Dec 2 at the latest. *(Nov 25: runs straight after E2 in the same chain. Three new runs: A-naive seed 1, A-pool seeds 0 and 1. A CPU smoke run of 8×8 A-pool, the one 8×8 path P8 didn't exercise, passed. Started Nov 26 20:37, straight after E2.)*
 - [x] *(If time)* **E2+**: `make sweep-6x6-extra` once E6 has finished (8 runs, ~13 h on the GPU). Follow §4.8's rules: run both seeds, analyse once at 5 seeds, then regenerate E2's figures and T1. *(Done Dec 1: 8/8 clean in 12 h 18 m, §4.8.)*
@@ -1302,8 +1350,8 @@ No new experiments in report week. Extra seeds may run in the background if they
    - **Cross-play** between checkpoints.
    - **Position-level regret** (MADRID).
 7. **Results (2–3 min).**
-   - **Pool vs naive:** little or no difference at this scale. On 4×4 it's +0.2 points of accuracy and +1.2 ± 0.6 head to head (E3); on 6×6, nothing. On 4×4, the replay buffer's size matters more (~3 points of accuracy).
-   - **N vs A:** N is ahead in 4×4 accuracy and 6×6 endgame accuracy. On 8×8 it beats A head to head from the start (E8's Q1, p = 1/70), while the positional benchmark can't tell them apart (0.88–0.90 for all four conditions).
+   - **Pool vs naive:** little or no difference at this scale. On 4×4 it's +0.2 points of accuracy and +1.2 ± 0.6 head to head (E3). On 6×6 at 5 seeds, it's +0.45 endgame points (p = 0.29) and +0.9 ± 0.6 head to head: the same small lean, never significant. On 4×4, the replay buffer's size matters more (~3 points of accuracy). *(6×6 updated to 5 seeds Dec 1.)*
+   - **N vs A:** N is ahead in 4×4 accuracy and 6×6 endgame accuracy (+1.4 points, p = 0.0001 at 5 seeds). From the standard start it wins clearly: 0.64 on 6×6, found on 3 seeds and confirmed on 2 fresh ones (p = 2/70). On 8×8 it does the same (E8's Q1, p = 1/70). Meanwhile the positional benchmark can't tell them apart (0.88–0.90 for all four conditions).
    - **The self-play score** tracks how fast the agent is improving, not how good it is.
    - **Figures:** F1, F2 or F9, F3, and E8's Q1.
 8. **Demo and wrap-up (1–2 min).** Play the N agent with the ranks on. Takeaways, and what's next: the report.
