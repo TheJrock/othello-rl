@@ -9,9 +9,11 @@ Companion to `docs/proposal.md` · Written Wed Nov 18, 2026 · Rev. 4 (2×2 desi
 | Thu Nov 26 – Sat Nov 28 | Thanksgiving: light days, no new code on the critical path |
 | Mon Nov 30 | 8×8 gate 2: pilot review (§4.8). *Done early, Nov 25, once every pilot had finished: passed* |
 | **Tue Dec 1** | **M2** — Experiment code frozen; final 6×6 runs launched (plus the 8×8 pair if gate 2 passed). *Pulled forward: E2 and E6 launch Nov 25 as one chain, and training code is frozen from then* |
-| **Thu Dec 3** | **Presentation** *(moved up from Dec 10 by the instructor, Nov 30)* |
-| **Sat Dec 5** | **M3** — All figures final; demo's play view live on your domain |
+| ~~Thu Dec 3~~ | ~~Presentation~~ *(moved up from Dec 10 by the instructor, Nov 30; moved again to Dec 16, Dec 1)* |
+| **Sat Dec 5** | **M3** — All figures final; demo's play view live on your domain. *(The demo is live since Nov 30. Figures: E2's at 5 seeds and the 4×4 set by Dec 5; E9's by the Dec 12 slide cutoff)* |
 | ~~Thu Dec 10~~ | ~~Presentation~~ *(moved to Dec 3)* |
+| **Sat Dec 12** | **M4** — Report drafted; deck drafted and rehearsed once; slide cutoff for results *(added Dec 1)* |
+| **Wed Dec 16** | **Presentation** *(moved from Dec 3, Dec 1)* |
 | **Thu Dec 17** | Report due |
 
 Sundays are left unscheduled as rest/buffer.
@@ -24,6 +26,12 @@ Sundays are left unscheduled as rest/buffer.
 - Results and a complete demo are a bonus.
 
 So for Dec 3, done means a rehearsed deck that teaches those foundations (§8). The bonus is already in hand: results on all three boards and a working demo. Items (1), (2) and (4) above become report goals (Dec 17). The demo deploy is no longer tied to the talk.
+
+**Revised Dec 1: the presentation is Wed Dec 16,** the day before the report is due. What changes:
+- **The criterion stays:** the talk teaches the project, the topic, and the RL foundations (§8 keeps its two-thirds teaching split). The instructor's "results are a bonus" was said about early slots. By Dec 16, plan on showing results and the demo, which exist anyway: all three boards, E2 at 5 seeds (E2+ finished Dec 1), E9 if it's run by Dec 12, and the live site.
+- **Report first, then the deck.** The report is drafted Dec 7–9, and the deck is built from it Dec 10–12, reusing its figures and the formulation section's diagrams. A deck built first would be redone once the report settled the story.
+- **Two deadlines in two days.** The talk and the report land Dec 16–17, so both are drafted by Sat Dec 12 (M4). Dec 14–15 are for rehearsing and revising, not for new writing. Dec 17 only folds in the talk's questions and submits.
+- **Done by Dec 16 means:** a deck rehearsed at least twice, timed to the slot, with results, plus the demo (live or the backup video). Done by Dec 17 means items (1), (2) and (4) above, in the report.
 
 ---
 
@@ -100,7 +108,7 @@ The proposal's MDP row ("opponent's policy is part of the environment") describe
 **D9. 8×8 is an add-on, not a third board in the design.** It asks one question: does the 6×6 A-row result (pool vs naive) still hold on the full board? It runs only the A pair, because A is where the pool's mechanism operates (D1). With two seeds per arm (one, until gate 2 on Nov 25) it is illustrative and never evidence for H1–H4 on its own. It runs only if it costs nothing on the critical path:
 - It runs on hardware E2 doesn't use, such as the laptop GPU (`--device mps`).
 - It needs no new code after M2, only `configs/8x8.yaml`.
-- It never takes time from Dec 7–9. *(Nov 30: the deck days are now Dec 1–2.)*
+- It never takes time from Dec 7–9. *(Nov 30: the deck days are now Dec 1–2. Dec 1: now Dec 10–12, with rehearsals Dec 14–15.)*
 
 Two gates decide whether it runs at all (§4.8). Code costs almost nothing extra because the engine, players, network, and web engine are all size-generic. Compute is the limit.
 
@@ -500,7 +508,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E1 | 4×4 2×2 | 4 × 5 seeds = 20 (minutes each) | ~~Launch Nov 25~~ Done Nov 24: 20/20 runs in 26 min (results below) |
 | P | 6×6 pilots, 400k games (their curves set E2's budget) | 4 × 1 seed | Launch Nov 25 on the laptop GPU (~6–7 h sharing it with P8). No endgame accuracy during training: backfilled from their checkpoints on Nov 25 (`make backfill EXPS=pilot-6x6`, ~2 s per run on the CPU) |
 | E2 | 6×6 2×2 | 4 × 3 seeds = 12 | 400k games (decided Nov 25). Chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. **Done Nov 26:** launched 01:42, finished 20:37 (18 h 55 min; 6.0–6.4 h per run, 4 at a time; the estimate was ~16½ h). Every `meta.json`: commit 6b040df, clean. Results below |
-| E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8 |
+| E2+ | *(Should, if time)* E2 extension: seeds 3–4 of the same 2×2 | 4 × 2 seeds = 8 | Decided Nov 27, after seeing seeds 0–2 (pool's +0.8 endgame points had p = 0.14). On the GPU once E6 has finished: `make sweep-6x6-extra`, ~13 h. It trains from a git worktree of E2's commit 6b040df, so the code is E2's by construction and `meta.json` records that commit (smoke-tested Nov 27). **Rules, fixed now:** run both seeds whatever any interim log shows; analyse once, at 5 seeds; no further extension. The report gives the 5-seed numbers and says the extension came after 3 seeds; the 3-seed results stay in §4.8. **Done Dec 1:** the user launched it Nov 30 18:04 (`caffeinate -i make sweep-6x6-extra` in `tmux`); it finished Dec 1 06:22, after 12 h 18 m, 8/8 clean. Every run reached 400k games with 41 checkpoints and finite losses throughout, and every `meta.json` is at 6b040df, clean. The 5-seed analysis (`make crossplay`, `make regret`, `make figures`, all with `EXPS=e2-6x6`) ran Dec 1 |
 | E3 | Cross-play round robins *(revised Nov 27)*: within each run (15 checkpoints) and across runs (every final checkpoint of an experiment), §4.7 | — | CPU only, minutes per experiment (`make crossplay EXPS=...`). **4×4 and 6×6 done Nov 27** (results below); 8×8 within runs done Nov 28 for E6 and Nov 30 for E8, and across all 8 runs Nov 30 (§4.8 E8 results); E2's across matrix again after E2+ (the 3-seed one stays here) |
 | E5 | Checkpoint regret (self-history + held-out; + true regret on 4×4) | — | ~~Dec 2 (4×4) / Dec 4 (6×6)~~ **Done Nov 28 on 4×4 and 6×6** (`make regret`, results below). E2's again after E2+, which changes its held-out set |
 | E4 | *(Could)* ~~A-naive replay-buffer ablation (¼ size)~~ Replay-buffer size, or pool mix 80/20. *4×4 part done Nov 24 (`make replay-4x4`): a buffer that keeps every transition removes E1's post-peak decline (results below). A 6×6 version, if any, waits for the pilots* | 3 seeds | Only with spare compute |
@@ -547,7 +555,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     1. `make crossplay EXPS=e6-8x8`: the N runs' within-run matrices and the 8-run across matrix.
     2. `make e8-tests`, once.
     3. `make figures EXPS=e6-8x8`: F9 (F2/F3 for 8×8), T1 and F4.
-    - *Steps 2 and 3 were run by the user on Nov 30 (results below, "E8 results"). E2+ is on hold for now (the user's call, Nov 30).*
+    - *Steps 2 and 3 were run by the user on Nov 30 (results below, "E8 results"). E2+ is on hold for now (the user's call, Nov 30). Taken off hold the evening of Nov 30: the user is launching `caffeinate -i make sweep-6x6-extra` in tmux. It finished Dec 1, 8/8 clean (E2+ row above).*
     - F9 waits until then: `analyze.py` draws every run with a log, so drawing it now would show E8's partial N curves, which is the log-watching the rules exclude.
   - **Logs seen so far** *(noted Nov 28, for the record)*. Two progress checks printed the latest eval row of each N run, at 20k and 140k games, and so showed their scores vs greedy and positional. Neither point is in Q2's windows, and the tests were fixed in code before the runs finish. From now on, progress checks print games and time only.
   - **E8 finished Nov 30** (`finished 4 runs in 43h34m20s; 0 failed`). The completion check printed only games, checkpoints and time: all 8 runs in `runs/e6-8x8` are finished at 1,000,000 games with 51 checkpoints each, and the sweep's output has no errors. Step 1 (`make crossplay EXPS=e6-8x8`) started the same day. It has 5 jobs, all CPU: the 4 N runs' within-run matrices and the 8-run across matrix. The A runs' within-run files were already current. **Step 1 done Nov 30**, exit 0, no errors: `crossplay_finals.json` and the four N runs' `crossplay.json` were written. The crash check read no scores. `e8_tests.check_ready` passes, so step 2 waits only for the user's go.
@@ -807,7 +815,7 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 **8×8 gates (D9).** 8×8 runs only if both gates pass. If either fails, 8×8 returns to Won't and nothing else in the plan changes.
 - **Gate 1 (Tue Nov 24, throughput):** measure 8×8 alongside 6×6, then set `games` in `configs/8x8.yaml` (and rescale `replay_capacity` to ≈ 10% of all transitions, both sides, D2). It passes if one 8×8 run of that budget fits in ≤ 24 h on hardware E2 doesn't need. A CPU-only setup fails.
 - **Gate 2 (Mon Nov 30, pilot review):** it passes if (a) the 6×6 pilots learned (≥ 50% vs positional, the §7 bar) and (b) P8 reached ≥ 50% vs positional on 8×8. *Passed Nov 25, reviewed early once every pilot had finished: the 6×6 pilots score 0.88–0.92 vs positional, and P8 scores 0.88.*
-- **Cutoffs:** results by Sun Dec 6 earn a slide; results by Mon Dec 14 go in the report; later results are dropped. *(Nov 30: the talk moved to Dec 3, so a result earns a slide only if it exists by Wed Dec 2.)* 8×8 never takes compute from E2, and it never justifies a code change after M2.
+- **Cutoffs:** results by Sun Dec 6 earn a slide; results by Mon Dec 14 go in the report; later results are dropped. *(Nov 30: the talk moved to Dec 3, so a result earns a slide only if it exists by Wed Dec 2. Dec 1: the talk moved to Wed Dec 16, so the slide cutoff is Sat Dec 12 (M4). The report cutoff stays Mon Dec 14.)* 8×8 never takes compute from E2, and it never justifies a code change after M2.
 - **Scope:** score vs random/greedy/positional, self-play score (D5), F9, and *(added Nov 27)* E3's round robins, which run on the CPU in minutes (§4.7). No regret or endgame metrics on 8×8.
 
 ### 4.9 Figures
@@ -909,6 +917,13 @@ Conventions:
        | 2 plies ahead | 0.995 | 0.990 | 0.960 |
 
        One ply of lookahead is one batched forward pass over the children, so it's cheap even in the browser. It beats the plain net 92.5% of the time, and it all but removes the late drop against greedy (Q2). So the network evaluates positions well, and its weakness is mostly a lack of lookahead. In Python the 2-ply search took 43 min for 600 games, but the time was tree building in Python, not the net. A TS version would batch the leaves.
+   - *(Idea, the user, Nov 30; not planned)* **Learning from visitors' games.** The server stores visitors' games against the agents, and each agent is fine-tuned nightly (~10k games) with those games in its replay buffer. Notes from the discussion:
+     - **Why it could help:** it's targeted data, the positions people steer the agent into and self-play never visits, not just more data.
+     - **Storage:** store move lists, not transitions; SQLite is enough. The nightly job replays each game through the engine, which also validates it.
+     - **Training:** give visitor games a fixed share of each batch, or self-play's volume drowns them. It suits N, whose targets don't depend on who moved. It needs a continue-from-checkpoint training mode.
+     - **Deploying:** only behind an eval gate, against the current agent, positional and the Lievaart engine.
+     - **Hosting:** an endpoint on the server, with CORS for the demo's domain, and a note on the About page that games are recorded.
+     - **Compute:** ~2–3.5 h per agent per night on one CPU core (laptop numbers), so measure on the server first.
 6. **About:** a three-sentence summary, the MDP, and links to the code and report.
 
 ### 5.2 Architecture
@@ -958,6 +973,7 @@ web/ (Vite + TypeScript, no framework)
     - As Black, the same agent beat hewgill.com/othello's engine on Hard 55–9. That's Roemer Lievaart's 1987 IOCCC engine, which searches, and which the user couldn't beat in a game or two before training. The final A agent had lost to it.
     - Not a bug: the exact `.onnx` the browser loads, played greedily in onnxruntime, scores 0.880 vs positional over 200 games (torch 0.890; the log's 0.868).
     - The reading: a net with no search, playing the same way every time, has uneven strength. It's good enough to beat a searching engine, but a human who steers it into positions it never met can wipe it out, and the same line will keep working. "88% vs positional" is a low bar (cf. §4.8 E8 results: the benchmark doesn't separate A from N).
+    - Later the same day, on the live site, the user beat the same agent 21–0 as Black: a wipeout after 17 moves.
     - The decision: lookahead is a future improvement (§5.1); no change to the demo now. It stays out of the report and the presentation, apart from a possible future-work mention (the user, Nov 30).
   - **Not built yet:** "Watch it learn" (`ui/learn.ts`), teaching positions (`data/teaching_positions.json`; `heatmaps.json` is empty until they exist), the GitHub Actions workflow, and the deploy.
 
@@ -1105,35 +1121,39 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 ### Week 2 — 6×6 experiments and demo (Nov 30 – Dec 5)
 
 **Mon Nov 30** (~4 h)
-- [ ] **Sign up for a Thu Dec 3 presentation slot.** The instructor asked for it, and it confirms you've seen the change. Check the slot's length: §8 assumes ~15 minutes.
+- [x] ~~**Sign up for a Thu Dec 3 presentation slot.** The instructor asked for it, and it confirms you've seen the change. Check the slot's length: §8 assumes ~15 minutes.~~ *(Superseded Dec 1: the presentation moved to Wed Dec 16. Its slot length is checked on Dec 2.)*
 - [x] Review E1 and the pilots. If 6×6 isn't learning, change at most 2 shared knobs (lr, budget, ε schedule), the same for all four conditions. *(Done Nov 25. All four 6×6 pilots learned: 0.88–0.92 vs positional, 0.82–0.85 endgame accuracy, with no decline. No knobs changed.)*
 - [x] Set E2's budget from the pilot curves: 200k if they've plateaued by then, up to 400k if still rising. Rescale `replay_capacity` and `eval_every` with it (§4.5 budget rule). *(Nov 25: **400k**, so nothing to rescale. The pilots plateaued by ~100k, so the rule says 200k. But it was written to save compute, and the GPU would otherwise sit idle until Dec 1. 400k is the exact config the pilots validated, with no decline out to 400k. A 200k run would compress the ε schedule and the buffer, so the pilots would only approximate it.)*
 - [x] ~~*(Before the Dec 1 code freeze, optional)* Smooth progress bars: have `train.py` overwrite a one-line `progress.json` in the run directory every round (games, wall time). `scripts/watch.py` then reads it when present, so bars move every round instead of only at eval points. The run's results don't change.~~ *(Noted Nov 25, when the watcher was built. Dropped the same night: training code is frozen from E2's launch, because the sweep starts later batches as new processes that load whatever code is on disk. The bars move at eval points: every ~10 min per 6×6 run, less often for 8×8.)*
 - [x] **8×8 gate 2** (§4.8): go/no-go on E6. If go, set E6's budget (≤ 1M) from P8's curve and rescale likewise. *(Passed Nov 25. E6 runs **1M games**, P8's config unchanged, because P8's score vs greedy was still falling at 1M, the dynamic the pool run should be compared on. **2 seeds per condition.** A-naive seed 0 is P8 itself: same config, seed and training code (the training modules are unchanged since P8's commit 4d458d1). Since runs are deterministic per seed, rerunning it would reproduce P8. `make sweep-8x8` copies P8 into `runs/e6-8x8/env-naive/seed0` and trains the other three.)*
 - [x] 6×6 endgame solver + 500-position test set, cached. Then set `endgame_set: data/endgame6.jsonl` in `configs/6x6.yaml` again (before E2), and backfill the pilots' endgame accuracy from their checkpoints. *(Done Nov 24, §4.4, and `endgame_set` restored. Pilots backfilled Nov 25 with `scripts/backfill.py` into each run's `backfill.jsonl`, §4.1. A test shows the backfill reproduces training's logged values exactly. On the pilots' real checkpoints, CPU and GPU agree on 163 of 164, and the other differs by one position.)*
 
-- [ ] **E9:** the engine match (§4.8 E9 plan). Port and parity check, harness, run, write-up. *(Planned Nov 30; to run later Nov 30 or after. Port and parity check done Nov 30: `src/othello_rl/lievaart.py`, `make lievaart-check`. Harness, run and write-up to go, after the Dec 3 talk: E9 isn't needed for it.)*
+- [ ] **E9:** the engine match (§4.8 E9 plan). Port and parity check, harness, run, write-up. *(Planned Nov 30; to run later Nov 30 or after. Port and parity check done Nov 30: `src/othello_rl/lievaart.py`, `make lievaart-check`. Harness, run and write-up to go, after the Dec 3 talk: E9 isn't needed for it. Dec 1: now Dec 2–5, which leaves room before the Dec 12 slide cutoff.)*
 
 **Tue Dec 1** (~4 h) — **M2: experiment code freeze**
-- [ ] **Draft the deck** from the rewritten §8 outline *(moved up from Dec 7, Nov 30)*.
+- [ ] ~~**Draft the deck** from the rewritten §8 outline *(moved up from Dec 7, Nov 30)*.~~ *(Moved to Thu Dec 10, Dec 1. The notes below go with it.)*
   - Concept slides come first, since they're what's graded (parts 2–6).
   - Results use figures that already exist: F3 (`figures/e1-4x4/`, `figures/e2-6x6/`), F1, F2, F9 (`figures/e6-8x8/f2_scores.pdf`), and E8's Q1 (`tables/e6-8x8/e8_tests.txt`).
   - New diagrams needed: the agent–environment loop for Othello, a DQN update, the two views (A vs N), and naive vs pool.
+- [ ] **E2+ analysis at 5 seeds** *(added Dec 1)*: `make crossplay`, `make regret`, `make figures` with `EXPS=e2-6x6` (run Dec 1). Then update §4.8's E2, E3 and E5 results with the 5-seed numbers, keeping the 3-seed ones, and §8 part 7's 6×6 line.
 - [x] Launch **E2** (6×6 2×2, 12 runs, endgame accuracy in eval): `caffeinate -i make sweep-6x6` on the laptop GPU, four at a time in three batches, ~8½ h at 200k or ~16½ h at 400k. *(Pulled forward to Nov 25, 400k, chained with E6: `caffeinate -i sh -c 'make sweep-6x6 && make sweep-8x8'`. Commit first, so every `meta.json` records a clean commit. A CPU smoke run of E2's config, negamax-pool with the live endgame eval, passed that night. **Done Nov 26:** launched 01:42, finished 20:37, 12/12 runs clean at 6b040df. Results in §4.8.)*
 - [x] If gate 2 passed: launch **E6** (8×8 A pair) ~~on hardware E2 doesn't use~~ on the laptop GPU once E2 has finished (`make sweep-8x8`), on Dec 2 at the latest. *(Nov 25: runs straight after E2 in the same chain. Three new runs: A-naive seed 1, A-pool seeds 0 and 1. A CPU smoke run of 8×8 A-pool, the one 8×8 path P8 didn't exercise, passed. Started Nov 26 20:37, straight after E2.)*
-- [ ] *(If time)* **E2+**: `make sweep-6x6-extra` once E6 has finished (8 runs, ~13 h on the GPU). Follow §4.8's rules: run both seeds, analyse once at 5 seeds, then regenerate E2's figures and T1.
+- [x] *(If time)* **E2+**: `make sweep-6x6-extra` once E6 has finished (8 runs, ~13 h on the GPU). Follow §4.8's rules: run both seeds, analyse once at 5 seeds, then regenerate E2's figures and T1. *(Done Dec 1: 8/8 clean in 12 h 18 m, §4.8.)*
 - [x] Analysis scripts: seed-band curves, §4.7 summary numbers, Spearman ρ, H4 gap. *(Done Nov 24, §4.9: F1, F2, F3, F5, T1. E1's F1, F3 and T1 are in `figures/e1-4x4/` and `tables/e1-4x4/`.)*
 - [x] Cross-play script; run E3 on 4×4. *(Nov 27: both kinds of round robin, within and across runs (§4.7). **Done Nov 27 on 4×4 and 6×6** (§4.8 E3 results); 8×8 within runs done Nov 28 for E6; the across matrix waits for E8.)*
 
 **Wed Dec 2** (~4–5 h)
-- [ ] **Finish the deck, with a full timed rehearsal and a cut to time,** then a second rehearsal *(moved up from Dec 8–9, Nov 30)*.
-- [ ] **Decide how the demo appears:** live from the laptop (`make web-dev`), the deployed site if it's up by then, or the backup video.
-- [ ] **Record the 60–90 s backup video** *(moved up from Dec 5)*.
+- [ ] ~~**Finish the deck, with a full timed rehearsal and a cut to time,** then a second rehearsal *(moved up from Dec 8–9, Nov 30)*.~~ *(Moved to Dec 11–15, Dec 1.)*
+- [ ] ~~**Decide how the demo appears:** live from the laptop (`make web-dev`), the deployed site if it's up by then, or the backup video.~~ *(Moved to Dec 15, Dec 1.)*
+- [ ] ~~**Record the 60–90 s backup video** *(moved up from Dec 5)*.~~ *(Moved to Dec 12, Dec 1.)*
+- [ ] **Confirm the Dec 16 slot and its length** *(added Dec 1)*. §8 assumes ~15 minutes.
+- [ ] **E9:** start the harness (`scripts/engine_match.py`, §4.8 E9 plan). Settle decision #2 first: whether to include the 8-run comparison at level 3.
 - [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
-- [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week.)*
+- [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week. Dec 1: all of them by Sat Dec 5, ahead of the report draft.)*
 
-**Thu Dec 3** — **Presentation** *(moved up from Dec 10, Nov 30)*
-- [ ] Present. Note the questions you get, for the report's discussion section.
+**Thu Dec 3** — ~~**Presentation** *(moved up from Dec 10, Nov 30)*~~ *(moved to Wed Dec 16, Dec 1)*
+- [ ] ~~Present. Note the questions you get, for the report's discussion section.~~ *(Moved to Dec 16.)*
+- [ ] **E9:** run the matches and write up the results in §4.8 *(Dec 3–5, Dec 1)*.
 - [x] Web: scaffold Vite + TS, port the engine, engine parity test passing. *(Nov 28, §5.4)*
 - [x] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now). *(Nov 28, from E6's A-naive seed 0, which is P8. `web/public/` holds that export until the Dec 4 pick, §5.3.)*
 - [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2. Nov 29: the overlay shows ranks, not win chances, §5.1.)*
@@ -1146,30 +1166,33 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call. Pulled forward Nov 30: Pages, DNS and HTTPS were already set up, and auto-deploy is on, so the next push deploys it. The portfolio link is still to do, §5.5.)*
-- [ ] "Watch it learn" view if time allows (otherwise Dec 11–16).
-- [ ] Test desktop + phone; ~~record the backup video~~ *(moved to Dec 2)*.
+- [ ] "Watch it learn" view if time allows (otherwise Dec 11–16). *(Dec 1: optional. If it isn't done by Dec 5, it's future work, so it doesn't compete with the report.)*
+- [ ] Test desktop + phone; ~~record the backup video~~ *(moved to Dec 2; Dec 1: then to Dec 12)*.
+- [ ] Teaching positions (§5.3), if time *(Dec 1: same rule as "Watch it learn")*.
 
-### Week 3 — ~~Presentation~~ Demo, E9, and a head start on the report (Dec 7–10)
+### Week 3 — ~~Presentation~~ Report draft and deck (Dec 7–12)
 
-*Revised Nov 30: the talk moved to Dec 3, and its items moved to Dec 1–3. These days are now free. Suggested uses:*
-- *E9's harness and run (the port is done);*
-- *teaching positions and "Watch it learn";*
-- *the 4×4 figures;*
-- *E2+, if wanted (the user's call);*
-- *starting the report early. Method and Setup can start any time.*
+*Revised Nov 30: the talk moved to Dec 3, and these days were freed for E9, the demo and an early report start. Revised Dec 1: the talk moved to Wed Dec 16, so this week drafts the report, then builds the deck from it (the Dec 1 note under the milestones).*
+
+- [ ] **Mon Dec 7:** Report outline (§9); Formulation, Method and Setup (adapt §3–4 of this spec). Draw the diagrams once, for the report and the deck: the agent–environment loop, a DQN update, A vs N, naive vs pool.
+- [ ] **Tue Dec 8:** Results with figures and captions (E2 at 5 seeds, E3, E5, E6/E8, E9 if done).
+- [ ] **Wed Dec 9:** Intro, related work (MADRID, TiZero, AlphaGo/AlphaZero opponent handling), discussion, limitations and future work (lookahead goes here, §5.1). That makes a full draft.
+- [ ] **Thu Dec 10:** Draft the deck from §8 and the report: concept slides first (parts 2–6), then results.
+- [ ] **Fri Dec 11:** Finish the deck; first full timed rehearsal and a cut to time.
+- [ ] **Sat Dec 12 — M4:** Slide cutoff for results. Record the 60–90 s backup video, and put a QR code to the demo on the last slide. Report appendix (hyperparameters, engine/solver validation, demo link, F9).
 
 ~~**Mon Dec 7:** draft the deck. **Tue Dec 8:** finish it, timed rehearsal. **Wed Dec 9:** second rehearsal, QR code, backup video. **Thu Dec 10:** present.~~
 
-### Week 4 — Report + demo polish (Dec 11–17)
+### Week 4 — Rehearse, present, submit (Dec 14–17)
 
-- [ ] **Fri Dec 11:** Outline; Method and Setup sections (adapt §3–4 of this spec).
-- [ ] **Sat Dec 12:** Results with figures and captions. Finish "Watch it learn" if it slipped.
-- [ ] **Mon Dec 14:** Intro, related work (MADRID, TiZero, AlphaGo/AlphaZero opponent handling), discussion, limitations.
-- [ ] **Tue Dec 15:** Full draft; appendix (hyperparameters, engine/solver validation, demo link, F9 if E6 ran).
-- [ ] **Wed Dec 16:** Revise using presentation Q&A; proofread; repo README; link the report from the demo's About page.
-- [ ] **Thu Dec 17:** Submit.
+*Revised Dec 1. The old report-week plan (Dec 11–17) moved into week 3 above; it's in git history.*
 
-No new experiments in report week. Extra seeds may run in the background if they finish by Dec 14. The same cutoff applies to E6.
+- [ ] **Mon Dec 14:** Report cutoff for results. Revise the report draft. Second timed rehearsal.
+- [ ] **Tue Dec 15:** Proofread the report; repo README. Final rehearsal. Decide how the demo appears: the live site, `make web-dev` as a fallback, or the backup video. Test the site on desktop and phone.
+- [ ] **Wed Dec 16 — Presentation.** Note the questions you get, for the report's discussion section.
+- [ ] **Thu Dec 17:** Fold in the talk's questions (a few sentences in the discussion), a last proofread, link the report from the demo's About page, and submit.
+
+No new experiments in report week. Extra seeds may run in the background if they finish by Dec 14. The same cutoff applies to E6. *(Dec 1: no training runs are planned. E2+ was the last, so the GPU is free.)*
 
 ---
 
@@ -1180,19 +1203,21 @@ No new experiments in report week. Extra seeds may run in the background if they
 | Sign/pass bug in N targets | 4×4 Q doesn't correlate with solver values | Target unit tests; debugging ladder; E0. If N still isn't right by Nov 25, launch the A runs anyway and finish N on Nov 30 (it's the contrast arm). *Ruled out Nov 24: rung 3 plays the minimax move on 98% of its own positions, Q corr 0.82 (§4.6)* |
 | DQN instability | Loss spikes, Q saturates at ±1 | Lower lr, more frequent target updates, confirm grad clipping; never per condition |
 | 6×6 too slow / 12 runs don't fit | Measured budget > 6 h/run or too few server cores (on CPU, gradient steps alone are ~11.6 h with both sides stored; §4.8) | Train on a GPU (`DEVICE=cuda`, or `mps` on the laptop), shrink the net to 32 channels, cut the game budget, use the §4.8 seed fallback |
-| 8×8 too slow or not learning | Gate 1: > 24 h/run on spare hardware. Gate 2: P8 < 50% vs positional | Drop 8×8 to future work. Never delay E2, change code after M2, or borrow from Dec 7–9 for it *(now Dec 1–2, the deck days)* |
+| 8×8 too slow or not learning | Gate 1: > 24 h/run on spare hardware. Gate 2: P8 < 50% vs positional | Drop 8×8 to future work. Never delay E2, change code after M2, or borrow from Dec 7–9 for it *(now Dec 1–2, the deck days; Dec 1: now Dec 10–12)* |
 | 6×6 not learning by Dec 1 | Pilot score vs positional < 50% | 4×4 becomes the main result; present 6×6 as preliminary |
 | Pool ≈ naive everywhere | Overlapping seed bands in both rows | That's a result: lean on F3, F7, and the D1 framing (the replay buffer is already an implicit pool). In the A row, also note the D2 dilution: only ~25% of A-pool transitions face a past snapshot |
 | Demo eats presentation time | Not playable by Dec 3 | Play view only for the talk; the rest moves to Dec 11–16. *Resolved: play has worked since Nov 28, and the talk only needs it as a bonus* |
 | Server unavailable | — | Run on the laptop GPU (`mps`) overnight with a reduced 6×6 budget and the seed fallback. 8×8 is dropped, because E2 needs the laptop. *This happened (Nov 24): the server is 2 ARM cores with no GPU. The laptop GPU carries everything. A 6×6 run is 1.5 h alone or ~2.7 h with four sharing, so no budget cut was needed. 8×8 takes turns with E2 instead of being dropped (§4.8)* |
 
-**Slip rule:** if any milestone slips by more than one day, apply the matching cut immediately rather than borrowing from the Dec 7–9 presentation days. *(Nov 30: the deck days are now Dec 1–2.)*
+**Slip rule:** if any milestone slips by more than one day, apply the matching cut immediately rather than borrowing from the Dec 7–9 presentation days. *(Nov 30: the deck days are now Dec 1–2. Dec 1: the report and deck days are now Dec 7–12, and anything optional left on Dec 6 is dropped rather than carried into them: E9's write-up, "Watch it learn", teaching positions.)*
 
 ---
 
-## 8. Presentation outline (~15 minutes, Thu Dec 3)
+## 8. Presentation outline (~15 minutes, Wed Dec 16)
 
 *Rewritten Nov 30.* The talk moved up to Dec 3, and the instructor said what it's judged on: teaching the class about the project, the topic, and the RL concepts and foundations at its core. Results and a complete demo are a bonus. So the talk teaches first, with about two-thirds on concepts and one-third on results and the demo. The old outline led with results; it's in git history. Times assume a 15-minute slot, which is still to be confirmed.
+
+*Dec 1: the talk moved to Wed Dec 16. The outline stands: the teaching criterion is unchanged, so the split stays. Part 7 is no longer a bonus. It gets final numbers (E2 at 5 seeds, E9 if it makes the Dec 12 cutoff), and its 6×6 line is rewritten once the 5-seed analysis is in.*
 
 1. **Hook (1 min).** Show the board, or the demo for a few seconds, and ask: an agent that only ever plays itself wins about half its games no matter what, so how do you know it's getting better? F3 comes back in part 6.
 2. **Othello as an RL problem (2 min).** The MDP:
@@ -1225,7 +1250,7 @@ No new experiments in report week. Extra seeds may run in the background if they
    - **Exact answers where possible:** 4×4 is fully solved, and 6×6 endgames are solved.
    - **Cross-play** between checkpoints.
    - **Position-level regret** (MADRID).
-7. **Results so far (bonus, 2–3 min).**
+7. **Results (2–3 min).**
    - **Pool vs naive:** little or no difference at this scale. On 4×4 it's +0.2 points of accuracy and +1.2 ± 0.6 head to head (E3); on 6×6, nothing. On 4×4, the replay buffer's size matters more (~3 points of accuracy).
    - **N vs A:** N is ahead in 4×4 accuracy and 6×6 endgame accuracy. On 8×8 it beats A head to head from the start (E8's Q1, p = 1/70), while the positional benchmark can't tell them apart (0.88–0.90 for all four conditions).
    - **The self-play score** tracks how fast the agent is improving, not how good it is.
@@ -1249,7 +1274,7 @@ Abstract · 1 Introduction and question · 2 Background and related work (self-p
 
 ## 11. Open items
 
-- [x] Presentation: ~15 minutes *(Nov 30: confirm this still holds for the early Dec 3 slot)*. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
+- [x] Presentation: ~15 minutes *(Nov 30: confirm this still holds for the early Dec 3 slot. Dec 1: the talk is now Dec 16; confirm the length for that slot)*. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
 - [x] Server specs: CPU cores, GPU? These decide whether all 12 E2 runs fit and whether 8×8 can run beside them (Nov 24). *Run on the server: `nproc`, `nvidia-smi`, and `scripts/throughput.py` for 6×6 and 8×8 (CPU with `--torch-threads 1`, plus `--device cuda` if it has a GPU), with `--json`.* *Setup (Nov 24): the server is compute-only for this project. Clone it to `/srv/othello-rl` with a read-only deploy key (step 3 of the server's own project guide). Use a Python venv and `tmux`, with no compose stack, Caddy block, or database. Bring results back with `make sync SERVER=… SERVER_DIR=/srv/othello-rl`. Other sites share the machine, so leave cores free when setting `JOBS`.* *Specs (Nov 24): 2 ARM cores (Neoverse-N1), ~11 GB RAM, no NVIDIA GPU, Ubuntu 24.04, tests pass (205 passed, 2 skipped). A 6×6 run takes 50 h there, so everything heavy goes on the laptop GPU (§4.8).* A GPU matters for 6×6 too: on CPU, gradient steps alone take ~11.6 h per 6×6 run with both sides stored, about twice the 6 h/run limit (§4.8). Without enough GPU, use the `transitions_per_grad_step: 32` fallback.
 - [x] Demo URL: `othello.johnnygoodlad.dev` (portfolio is a project site with a custom domain; §5.5).
 - [x] Opponent transitions: the instructor asked for the opponent's moves to be included in training. D2 was revised on Nov 23 to store both sides' moves in all four conditions. `pool_p_latest` stays at 0.5, and the resulting A-pool dilution (~25% past-snapshot environment) goes in the report (D2).
