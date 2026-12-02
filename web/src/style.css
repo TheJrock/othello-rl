@@ -707,6 +707,160 @@ legend {
   font-size: 0.95rem;
 }
 
+/* --- section menu and "back to the game" (portfolio: .menu-toggle, #sidebar-wrapper, .scroll-to-top) --- */
+
+.rounded {
+  border-radius: 0.375rem;
+}
+
+.menu-toggle,
+.scroll-to-top {
+  position: fixed;
+  right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  color: var(--jg-white-smoke);
+  background: var(--jg-jet-black-pressed);
+  cursor: pointer;
+}
+
+.menu-toggle:hover,
+.scroll-to-top:hover {
+  background: var(--jg-jet-black-hover);
+}
+
+.menu-toggle:focus-visible,
+.scroll-to-top:focus-visible,
+.sidebar-nav a:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(242, 244, 243, 0.5);
+}
+
+.menu-toggle svg,
+.scroll-to-top svg {
+  height: 1em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-toggle {
+  top: 15px;
+  z-index: 999;
+}
+
+.menu-toggle .icon-close,
+.menu-toggle.active .icon-open {
+  display: none;
+}
+
+.menu-toggle.active .icon-close {
+  display: block;
+}
+
+.menu-toggle .icon-close path {
+  fill: none;
+  stroke-width: 64;
+}
+
+#sidebar-wrapper {
+  position: fixed;
+  z-index: 998;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 100%;
+  overflow-y: auto;
+  background: var(--jg-jet-black);
+  border-left: 1px solid rgba(242, 244, 243, 0.1);
+  transform: translateX(100%);
+  visibility: hidden; /* closed: out of the tab order too */
+  transition: transform 0.4s ease, visibility 0s linear 0.4s;
+}
+
+#sidebar-wrapper.active {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.4s ease, visibility 0s;
+}
+
+.sidebar-nav {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 15px;
+  color: var(--jg-white-smoke);
+  text-decoration: none;
+}
+
+.sidebar-nav a:hover {
+  background: var(--jg-jet-black-hover);
+}
+
+.sidebar-nav .sidebar-brand {
+  height: 80px;
+  padding: 15px;
+  font-size: 1.2rem;
+  line-height: 50px;
+  background: var(--jg-jet-black-pressed);
+}
+
+.sidebar-nav .sidebar-brand a {
+  padding: 0;
+}
+
+.sidebar-nav .sidebar-brand a:hover {
+  background: none;
+}
+
+.sidebar-nav .sidebar-nav-subitem a {
+  padding: 8px 15px 8px 30px;
+  font-size: 0.9rem;
+  color: rgba(242, 244, 243, 0.8);
+}
+
+.scroll-to-top {
+  bottom: 15px;
+  z-index: 997;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0s linear 0.2s;
+}
+
+.scroll-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s, visibility 0s;
+}
+
+.scroll-to-top svg path {
+  fill: none;
+  stroke-width: 64;
+}
+
+#nerd .topic {
+  scroll-margin-top: 1.5rem; /* a heading reached from the menu isn't flush with the window's edge */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sidebar-wrapper,
+  #sidebar-wrapper.active,
+  .scroll-to-top,
+  .scroll-to-top.visible {
+    transition: none;
+  }
+}
+
 /* --- footer (portfolio: footer.footer) ----------------------------------------------------------- */
 
 .footer {

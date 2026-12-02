@@ -2,6 +2,7 @@ import "./style.css";
 import { pct } from "./labels";
 import type { Recording } from "./record";
 import type { Manifest } from "./types";
+import { mountNav } from "./ui/nav";
 import { mountPlayView } from "./ui/play";
 
 // Views: play (ui/play.ts) now; "Watch it learn" (ui/learn.ts) to come (spec §5.1, timeline Dec 5).
@@ -37,6 +38,7 @@ function recordingConfig(): Recording | undefined {
 }
 
 async function main(): Promise<void> {
+  mountNav(); // first, so the menu works even if the demo data doesn't load
   const base = import.meta.env.BASE_URL;
   const view = document.querySelector<HTMLElement>("#play-view")!;
   try {

@@ -12,7 +12,30 @@
       href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic&display=swap"
       rel="stylesheet" />
   </head>
-  <body>
+  <body id="top">
+    <!-- The section menu and its ☰ button, as on johnnygoodlad.dev (src/ui/nav.ts opens it and adds the
+         "I'm a Nerd" topics from that section's headings). -->
+    <button type="button" class="menu-toggle rounded" aria-label="Open the menu" aria-expanded="false"
+      aria-controls="sidebar-wrapper">
+      <svg class="icon-open" viewBox="0 0 448 512" aria-hidden="true">
+        <rect y="64" width="448" height="64" rx="32" />
+        <rect y="224" width="448" height="64" rx="32" />
+        <rect y="384" width="448" height="64" rx="32" />
+      </svg>
+      <svg class="icon-close" viewBox="0 0 384 512" aria-hidden="true">
+        <path d="M64 128 320 384M320 128 64 384" />
+      </svg>
+    </button>
+    <nav id="sidebar-wrapper" aria-label="Sections">
+      <ul class="sidebar-nav">
+        <li class="sidebar-brand"><a href="#top">Othello RL</a></li>
+        <li class="sidebar-nav-item"><a href="#top">Home</a></li>
+        <li class="sidebar-nav-item"><a href="#play">Play</a></li>
+        <li class="sidebar-nav-item"><a href="#about">About</a></li>
+        <li class="sidebar-nav-item" data-topics><a href="#nerd">I'm a Nerd</a></li>
+        <li class="sidebar-nav-item"><a href="https://johnnygoodlad.dev/">&larr; johnnygoodlad.dev</a></li>
+      </ul>
+    </nav>
     <header class="masthead">
       <a class="back-link" href="https://johnnygoodlad.dev/#portfolio">&larr; johnnygoodlad.dev</a>
       <div class="container">
@@ -259,9 +282,9 @@
                  live version and isn't clearly worse against positional (AlphaGo Zero's gate).
                - Night 1 (Dec 1): neither passed (August 0.444, Nash 0.522), so Learning is still the original.
                - "Original" never changes. -->
-               <p>
-                More info coming soon! Play against the agents to contribute to their learning.
-               </p>
+           <p>
+            More info coming soon! Play against the agents to contribute to their learning.
+           </p>
         </div>
       </section>
     </main>
@@ -272,6 +295,10 @@
         <p class="faded small">Copyright &copy; Johnny Goodlad 2026</p>
       </div>
     </footer>
+    <!-- Back to the game: shown once the visitor has scrolled past the start of the Play section. -->
+    <a class="scroll-to-top rounded" href="#play" aria-label="Back to the game" title="Back to the game">
+      <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M64 352 224 192 384 352" /></svg>
+    </a>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
