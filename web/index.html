@@ -37,59 +37,52 @@
             <h2>How they learned</h2>
           </div>
           <p>
-            Both agents taught themselves Othello by playing <span data-fill="games">1,000,000</span> games against
-            themselves, with no human games and no hand-written strategy. Each has a deep Q-network that looks at the board
-            and estimates, for every legal move, how the game will end if that move is played, and it plays the move it rates
-            highest. The two differ only in what their network is trained to estimate:
+            Both August and Nash learned how to play Othello without any human guidance. They started with no knowledge of
+            the game and improved solely through self-play. They played <span data-fill="games">1,000,000</span> games
+            of Othello, slowly improving as they played, developing their own strategies. Each game was played against a
+            copy of themselves. Both August and Nash have learned their own estimates for how good each move is given the
+            current board state. They will always pick the highest rated move based on the estimates they have learned.
+          </p>
+          <p>
+            The primary difference between August and Nash is how they treat their opponent during training.
           </p>
           <dl class="mdp agents">
             <div data-agent="a">
               <dt>August</dt>
-              <dd>Treats its opponent as part of the environment. It learns how well each move works out for itself once the
-              opponent has replied, so it learns the best reply to the opponents it trained against: copies of itself.</dd>
+              <dd>While she was training, she viewed her opponent as part of the environment. So after each move she made,
+                she waited for her opponent to move before evaluating the outcome of her own move. This means that she
+                learns how her opponents are likely to respond to her moves. When she trained, her opponent was a random
+                past version of herself throughout the entire training process.</dd>
             </div>
             <div data-agent="n">
               <dt>Nash</dt>
-              <dd>Uses the negamax target: a position is worth to one player exactly minus what it is worth to the other, so
-              it learns as if both sides play their best.</dd>
+              <dd>While he was training, he viewed his opponent as another player trying to win. So after each move he made,
+                he evaluated how good his opponents' best next move would be before deciding how good his own move was. This
+                means that he would try to give his opponent the worst possible position at each turn. When he trained, his
+                opponent was always the latest checkpoint of himself throughout the entire training process.</dd>
             </div>
           </dl>
           <p>
-            On the full board the negamax target is clearly stronger. Across four training runs of each, the negamax runs took
-            73% of the points against the opponent-as-environment runs, playing from the starting position, even though both
-            score about 90% against a fixed positional strategy. August and Nash are each the strongest of their target's four
-            runs.
+            On the full board, Nash's negamax target is clearly stronger. Across four training runs of each, the negamax runs
+            took 73% of the points against August's opponent-as-environment runs, playing from the starting position, even
+            though both score about 90% against a fixed positional strategy. The August and Nash that you play against are
+            each the strongest of their target's four runs.
           </p>
           <p>
             With “Show the moves it would pick” on, the board numbers your legal moves by how the agent you're playing rates
-            them from your side: 1 is the move it would play in your place. Moves it rates almost equally share a number,
-            because its preference between them often flips from one checkpoint to the next.
+            them from your side: The circled 1 is the move it would play in your place. Moves it rates almost equally share a
+            number because the agent's preference between them often flips from one checkpoint to the next.
           </p>
-          <p>
-            Those ratings are not win chances, and the two agents show why.
-            <span data-agent="a">August's estimates run high: in the first third of its games against itself, it rates its
-            own chances at about <span data-fill="a-black">84%</span> as Black and <span data-fill="a-white">85%</span> as
-            White, and both sides can't be that likely to win.</span>
-            <span data-agent="n">Nash's add up: <span data-fill="n-black">49%</span> as Black and
-            <span data-fill="n-white">50%</span> as White, close to the <span data-fill="n-score">47%</span> Black actually
-            scores.</span>
-            Even estimates that add up assume both sides keep playing the way the agent does, so the board shows only the
-            order.
-          </p>
-          <dl class="mdp">
-            <div><dt>State</dt><dd>The board from the side to move: its discs, the opponent's, and its legal squares.</dd></div>
-            <div><dt>Actions</dt><dd>The <span data-fill="squares">64</span> squares, plus pass when no square is legal.</dd></div>
-            <div><dt>Reward</dt><dd>+1 for a win, 0 for a draw, −1 for a loss, given only when the game ends.</dd></div>
-          </dl>
           <p data-recording hidden>
             Games played here are saved, to train future versions separately: only the moves, which agent and stage you
-            played, your colour and the result, with nothing about you. The agents on this page stay exactly as they were
-            trained. You can turn saving off under “Your games”.
+            played, your colour and the result, with nothing about you. You can turn saving off under “Your games”.
           </p>
           <p class="faded">
-            From a class project comparing four ways to train an agent by self-play: the two targets, each with naive
-            self-play (always against its latest self) or an opponent pool of its past checkpoints. Each agent's training
-            stages are checkpoints from its own run.
+            The purpose of this class project was to explore a part of reinforcement learning that we wanted to learn more
+            about. For me, I decided that I wanted to understand how different self-play strategies affect the strength of
+            the resulting agents. I chose to explore this through Othello, a board game that my family loves to play.
+            Through this project, however, I've learned a lot about reward shaping and target design in reinforcement
+            learning that I didn't expect.
           </p>
           <p class="links">
             <a class="btn btn-light" href="https://github.com/TheJrock/othello-rl" target="_blank" rel="noopener">Code on GitHub</a>

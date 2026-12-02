@@ -70,7 +70,6 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
         <fieldset>
           <legend>Legal moves</legend>
           <label class="toggle"><input type="checkbox" data-action="legal" checked><span>Show legal moves</span></label>
-          <p class="caption">Toggle off to hide legal moves.</p>
         </fieldset>
         <fieldset>
           <legend>What it's thinking</legend>
@@ -79,8 +78,8 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
         </fieldset>
         <fieldset ${recording ? "" : "hidden"}>
           <legend>Your games</legend>
-          <label class="toggle"><input type="checkbox" data-action="save" ${savingAllowed() ? "checked" : ""}><span>Save my games to help train future versions</span></label>
-          <p class="caption">Only the moves and the result, nothing about you. The agents here stay as they are.</p>
+          <label class="toggle"><input type="checkbox" data-action="save" ${savingAllowed() ? "checked" : ""}><span>Learn from my games</span></label>
+          <p class="caption">With this on, your games will be used to train the agents. No personal information is collected.</p>
         </fieldset>
         <button type="button" class="btn btn-dark btn-block" data-action="new">New game</button>
       </aside>
