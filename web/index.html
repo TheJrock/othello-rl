@@ -44,20 +44,21 @@
           </p>
           <dl class="mdp agents">
             <div data-agent="a">
-              <dt>Agent A</dt>
+              <dt>August</dt>
               <dd>Treats its opponent as part of the environment. It learns how well each move works out for itself once the
               opponent has replied, so it learns the best reply to the opponents it trained against: copies of itself.</dd>
             </div>
             <div data-agent="n">
-              <dt>Agent N</dt>
+              <dt>Nash</dt>
               <dd>Uses the negamax target: a position is worth to one player exactly minus what it is worth to the other, so
               it learns as if both sides play their best.</dd>
             </div>
           </dl>
           <p>
-            On the full board the negamax target is clearly stronger. Across four training runs of each, N's agents took 73%
-            of the points against A's, playing from the starting position, even though both score about 90% against a fixed
-            positional strategy. Each agent here is the strongest of its target's four runs.
+            On the full board the negamax target is clearly stronger. Across four training runs of each, the negamax runs took
+            73% of the points against the opponent-as-environment runs, playing from the starting position, even though both
+            score about 90% against a fixed positional strategy. August and Nash are each the strongest of their target's four
+            runs.
           </p>
           <p>
             With “Show the moves it would pick” on, the board numbers your legal moves by how the agent you're playing rates
@@ -66,10 +67,10 @@
           </p>
           <p>
             Those ratings are not win chances, and the two agents show why.
-            <span data-agent="a">Agent A's estimates run high: in the first third of its games against itself, it rates its
+            <span data-agent="a">August's estimates run high: in the first third of its games against itself, it rates its
             own chances at about <span data-fill="a-black">84%</span> as Black and <span data-fill="a-white">85%</span> as
             White, and both sides can't be that likely to win.</span>
-            <span data-agent="n">Agent N's add up: <span data-fill="n-black">49%</span> as Black and
+            <span data-agent="n">Nash's add up: <span data-fill="n-black">49%</span> as Black and
             <span data-fill="n-white">50%</span> as White, close to the <span data-fill="n-score">47%</span> Black actually
             scores.</span>
             Even estimates that add up assume both sides keep playing the way the agent does, so the board shows only the

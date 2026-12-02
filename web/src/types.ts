@@ -21,7 +21,7 @@ export interface Calibration {
 // One exported run (spec §5.1 item 4): "a" for the A target (env), "n" for the N target (negamax).
 export interface AgentInfo {
   id: string;
-  label: string; // "Agent A"
+  label: string; // "August"
   target: string; // "env" | "negamax"
   sampling: string; // "naive" | "pool"
   condition: string; // e.g. "env-pool"

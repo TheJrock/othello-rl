@@ -35,7 +35,9 @@ from .config import Config
 
 SNAPSHOT_LABELS = {"untrained": "Untrained", "early": "Early", "mid": "Midway", "final": "Final"}
 AGENT_IDS = {"env": "a", "negamax": "n"}  # by target (spec §5.1 item 4)
-AGENT_LABELS = {"a": "Agent A", "n": "Agent N"}
+# Display names (spec §5.1 item 4, Dec 1): August after Cournot's best response (A's target), Nash after
+# the equilibrium (N's). Only the labels changed; the ids stay "a"/"n", which every stored game uses.
+AGENT_LABELS = {"a": "August", "n": "Nash"}
 EARLY_POSITIONAL = 0.50  # spec §5.3: Early = first trained checkpoint with this score vs positional
 MID_POSITIONAL = 0.80  # Midway = first checkpoint after Early with this score vs positional
 CURVE_KEYS = ("score_random", "score_greedy", "score_positional", "score_selfplay")

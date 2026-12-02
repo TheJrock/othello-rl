@@ -968,7 +968,20 @@ Conventions:
    - **Passes are never automatic for the visitor.** With no legal square, the board says so ("No legal moves: you must pass") and the visitor presses a Pass button themselves, so it's clear the pass was forced. When the agent has to pass, the board says so too ("The agent has no legal moves and passes"). A turn with a single legal square is an ordinary turn: the visitor taps it. (The Python game runner auto-plays forced passes, but it only runs bot-vs-bot games for training and evaluation; this rule is for the play view.)
 2. **See what it's thinking.** A toggle ("Show the moves it would pick") numbers the visitor's legal squares by how the agent ranks them from the visitor's side: 1 is the move it would play in their place, then 2 and 3. Moves less than 0.02 apart in Q share a rank, and the rest keep the plain legal-move dot. *(Nov 29: ranks replaced the win probability `(Q+1)/2`, because Q isn't a win chance (§5.3).)*
 3. **Watch it learn.** A slider over training checkpoints updates (a) Q heatmaps on teaching positions and (b) the learning curve, with the flat self-play line (F3) and the current checkpoint marked.
-4. **Pick an A or an N agent** *(promoted from Could, Nov 29; **built Nov 30**, §5.2)*. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
+4. **Pick an A or an N agent** *(promoted from Could, Nov 29; **built Nov 30**, §5.2)*. *(Dec 1, the user: display names chosen, and put on the site the same day. The report and talk keep A and N for the two targets.)*
+   - **August for A,** after Antoine Augustin Cournot, whose 1838 duopoly has each firm best-respond to the other: A's target learns a best response to its opponents. Repeatedly best-responding to the opponent's last move is the "Cournot adjustment process", which is what A-naive does. The demo's A is A-pool (env-pool/seed0), which best-responds to a mix of past selves, closer to fictitious play (Brown 1951; convergence in two-player zero-sum games by Julia Robinson, 1951).
+   - **Nash for N,** after the Nash equilibrium. N learns values as if both sides play their best, and in a two-player zero-sum game that's the equilibrium value. The name is a nod, not a claim of perfect play. The demo's N is N-naive (negamax-naive/seed1), the strongest N run by the §5.3 rule; for N, the sampling only changes which positions it sees.
+   - **The line for the talk:** a Nash equilibrium is where each side's strategy is a best response to the other's. August learns the best response to the players it has met; Nash aims for the equilibrium.
+   - **On the site (Dec 1):** the labels come from `AGENT_LABELS` in `src/othello_rl/export.py`, now `{"a": "August", "n": "Nash"}`, and the shipped `manifest.json` was edited to match.
+     - The About section names them too. Its cross-run sentence now says "the negamax runs" and "the opponent-as-environment runs" instead of "N's agents" and "A's".
+     - The ids `a` and `n` are unchanged, since every stored game record uses them.
+     - The status line still says "the agent".
+   - **Labels for the fine-tuned versions (§5.6; Dec 1, the user agreed).** Only one A and one N keep learning in public: the visitor copies. The controls are never shown and get no display names.
+     - **The fine-tuned versions keep the names, with a version label,** e.g. "August · Original" and "August · Learning (updated Dec 20)" on the site's version toggle.
+     - **A name stands for a method,** so it carries over: the copies start from the same weights with the same target. New names would mean four names for two methods.
+     - **The names fit the learning versions even better:** once August trains on visitor games, "the players it has met" includes the visitors.
+     - **A date suits a version that changes** whenever a night passes the gate: it says the agent is still learning and how fresh it is.
+     - **The originals are labelled "Original".** The About text should say they're the class project's results and never change. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
 5. *(Could)* **Watch two snapshots play** each other, or an A agent play an N agent.
    - *(Could, future improvement; the user's call, Nov 30)* **Lookahead:** the agent searches a few plies with its net's values (shallow negamax), and solves the last ~10 empties exactly. It would be offered as a labelled option, keeping the plain net as the default, so the demo still shows what the network learned. N's values are minimax values, so they suit search directly. This comes after the core demo, only if there's time.
      - **Not in the report or the presentation** *(the user, Nov 30)*. No slide, no results, and no discussion point, including the Q2 remark below. At most it gets a mention as future work, e.g. one sentence in the report's "Limitations and future work" (§9), which already lists search. The measurement below stays here as background for that sentence.
@@ -1264,7 +1277,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Worth checking first:** Oracle's Always Free tier allows up to 4 OCPUs and 24 GB on Ampere A1, so resizing the instance could double both.
   - **Keep the command movable:** `make nightly` takes the hours and the device as settings, so the same command could run there.
 
-**Fallbacks, proposed Dec 1 (for the user to accept):**
+**Fallbacks (proposed and accepted Dec 1):**
 1. **Pre-flight checks, before anything starts.** The command refuses to start, with a clear message, if:
    - the laptop isn't on AC power (`pmset -g batt`);
    - there's less than 20 GB of free disk;
@@ -1282,8 +1295,9 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 6. **Code changes between nights.** Each night records the commit and whether the tree was dirty, as every run does. The report warns when the code changed since the previous night; a change hits both arms alike, but it should be visible.
 
 **Still open:**
-- **The fallbacks above,** until the user accepts them.
-- **The site text (the user's):** About text for the fine-tuned version, and a check that the recording notice still fits.
+- **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
+  - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;
+  - the ids `a` and `n` are in every stored game record, so renaming them would split the data.
 - **To settle while building:** the run layout (e.g. `runs/ft-8x8/<a|n>-<visitor|control>/night-<k>/`).
 
 **How wipeout games teach (the user's question, Dec 1).**

@@ -4,7 +4,7 @@
  "agents": [
   {
    "id": "a",
-   "label": "Agent A",
+   "label": "August",
    "target": "env",
    "sampling": "pool",
    "condition": "env-pool",
@@ -56,7 +56,7 @@
   },
   {
    "id": "n",
-   "label": "Agent N",
+   "label": "Nash",
    "target": "negamax",
    "sampling": "naive",
    "condition": "negamax-naive",
