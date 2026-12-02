@@ -10,8 +10,12 @@ SERVER ?=
 SERVER_DIR ?= othello-rl
 RUNS ?=
 DEFAULT ?=
+# `make nightly` (spec §5.6): hours of training per night, and where the visitor games come from
+HOURS ?= 5
+NIGHT_SERVER ?= oracle
+CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly morning watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -107,9 +111,18 @@ sync:  ## copy runs/ back from the server: make sync SERVER=user@host
 
 visitor-games:  ## copy the visitor games the collector stored (spec §5.6) to data/cache/visitor_games.jsonl: make visitor-games SERVER=oracle
 	@test -n "$(SERVER)" || (echo "usage: make visitor-games SERVER=oracle"; exit 1)
-	@mkdir -p data/cache
-	ssh $(SERVER) "docker exec postgres psql -U postgres -d othello -Atc \"SELECT jsonb_build_object('received_at', received_at, 'record', record) FROM games ORDER BY received_at\"" > data/cache/visitor_games.jsonl
-	@echo "$$(wc -l < data/cache/visitor_games.jsonl | tr -d ' ') games in data/cache/visitor_games.jsonl"
+	$(PY) scripts/nightly.py pull --server $(SERVER)
+
+nightly:  ## fine-tune the demo's agents overnight (spec §5.6): starts detached in tmux and returns; `make morning` for the report
+	@command -v tmux >/dev/null || { echo "tmux isn't installed: brew install tmux"; exit 1; }
+	@if tmux has-session -t nightly 2>/dev/null; then echo "A night is already running: tmux attach -t nightly"; exit 1; fi
+	@tmux new-session -d -s nightly "$(CAFFEINATE) $(PY) scripts/nightly.py run --hours $(HOURS) --device $(DEVICE) --server $(NIGHT_SERVER)"
+	@echo "Night started: $(HOURS) h of training, then ~30 min of evals. You can close this terminal."
+	@echo "  watch it:  tmux attach -t nightly   (leave with Ctrl-b then d; Ctrl-C in there would stop the night)"
+	@echo "  tomorrow:  make morning"
+
+morning:  ## print the latest nightly fine-tuning report (spec §5.6)
+	@$(PY) scripts/nightly.py report
 
 watch:  ## live progress bars for every experiment with a run still going (read-only)
 	$(PY) scripts/watch.py

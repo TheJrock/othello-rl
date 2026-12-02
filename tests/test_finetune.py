@@ -1,0 +1,418 @@
+"""Nightly fine-tuning on visitors' games (spec §5.6): visitor games → transitions, the mixed
+sampling, the gate, the saved training state, whole nights on a tiny 4×4 setup (continuing, and
+recovering from a night cut short), and scripts/nightly.py's checks and report."""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import sys
+import uuid
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+from othello_rl import evaluate, finetune, nets, rundir, visitor
+from othello_rl.config import Config
+from othello_rl.engine import initial, is_terminal, legal_mask, legal_moves, pass_action, step
+from othello_rl.replay import ReplayBuffer
+from othello_rl.selfplay import cut_transitions
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _nightly():
+    spec = importlib.util.spec_from_file_location("nightly", ROOT / "scripts" / "nightly.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules["nightly"] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def _record(
+    n: int,
+    seed: int,
+    stop: int | None = None,
+    human: str = "black",
+    agent: str = "n",
+    snapshot: str = "final",
+):
+    """A random legal game as the demo would record it, cut off after `stop` moves (abandoned)."""
+    rng = np.random.default_rng(seed)
+    s, moves = initial(n), []
+    while not is_terminal(s) and (stop is None or len(moves) < stop):
+        a = int(rng.choice(np.flatnonzero(legal_mask(s))))
+        moves.append(a)
+        s = step(s, a)[0]
+    mine, theirs = s.me.bit_count(), s.opp.bit_count()
+    black, white = (mine, theirs) if s.black_to_move else (theirs, mine)
+    hb = human == "black"
+    return {
+        "v": 1, "id": str(uuid.UUID(int=seed + 1)), "session": str(uuid.UUID(int=7)), "site": "dev", "n": n,
+        "agent": agent, "run": "x", "snapshot": snapshot, "snapshot_games": 0, "model": f"models/{agent}/{snapshot}.onnx",
+        "human": human, "moves": moves, "hints": [], "end": "finished" if is_terminal(s) else "abandoned",
+        "score": {"human": black if hb else white, "agent": white if hb else black},
+    }  # fmt: skip
+
+
+def _same(t1, t2) -> bool:
+    return (
+        np.array_equal(t1.s, t2.s)
+        and t1.a == t2.a
+        and t1.r == t2.r
+        and np.array_equal(t1.s2, t2.s2)
+        and np.array_equal(t1.mask2, t2.mask2)
+        and t1.done == t2.done
+    )
+
+
+# --- visitor games ------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("mode", ["env", "negamax"])
+def test_finished_games_cut_exactly_as_training_does(mode):
+    for seed in range(5):
+        g = visitor.replay_record(_record(6, seed))
+        assert g.finished
+        for black in (True, False):
+            got = visitor.cut_visitor_transitions(g, black, mode)
+            assert len(got) == len(cut_transitions(g.traj, black, mode))
+            assert all(_same(a, b) for a, b in zip(got, cut_transitions(g.traj, black, mode)))
+
+
+@pytest.mark.parametrize("mode", ["env", "negamax"])
+def test_abandoned_games_give_a_prefix_of_the_full_game(mode):
+    """Cut a game off after k moves: each side's transitions are the first ones the whole game would
+    give, none of them terminal. Under negamax that's every move made; under env the side's last move
+    is dropped exactly when its next decision isn't in the record (the other side is to move, or the
+    side can only pass)."""
+    dropped = kept = 0
+    for seed in range(12):
+        full_rec = _record(6, seed)
+        full = visitor.replay_record(full_rec)
+        for k in range(1, len(full_rec["moves"]) - 1, 3):
+            part = visitor.replay_record(_record(6, seed, stop=k))
+            assert not part.finished and len(part.traj.plies) == k
+            for black in (True, False):
+                got = visitor.cut_visitor_transitions(part, black, mode)
+                whole = cut_transitions(full.traj, black, mode)
+                assert all(_same(a, b) for a, b in zip(got, whole)) and not any(t.done for t in got)
+                made = [i for i in range(k) if part.traj.plies[i].state.black_to_move == black]
+                if mode == "env":
+                    made = [i for i in made if part.traj.plies[i].action != pass_action(6)]
+                    mine_next = part.traj.final.black_to_move == black and legal_moves(part.traj.final) > 0
+                    expected = len(made) - (1 if made and not mine_next else 0)
+                    dropped += len(made) - expected
+                    kept += expected
+                else:
+                    expected = len(made)
+                assert len(got) == expected
+    if mode == "env":
+        assert dropped and kept  # both cases happened: the last move dropped, and kept
+
+
+def test_holdout_split_is_stable_and_about_one_in_ten():
+    ids = [str(uuid.UUID(int=i)) for i in range(3000)]
+    share = np.mean([visitor.is_holdout(i) for i in ids])
+    assert 0.08 < share < 0.12
+    assert [visitor.is_holdout(i) for i in ids[:50]] == [visitor.is_holdout(i) for i in ids[:50]]
+
+
+def test_load_games_skips_other_boards_and_bad_records(tmp_path):
+    path = tmp_path / "games.jsonl"
+    bad = _record(8, 3)
+    bad["moves"] = [0, *bad["moves"]]  # a1 isn't legal from the start
+    rows = [
+        {"received_at": "2026-12-02", "record": _record(8, 1)},
+        {"received_at": "2026-12-01", "record": _record(8, 2, stop=10)},
+        {"received_at": "2026-12-03", "record": _record(6, 4)},
+        {"received_at": "2026-12-04", "record": bad},
+    ]
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    games, skipped = visitor.load_games(path, 8)
+    assert [g.received_at for g in games] == ["2026-12-01", "2026-12-02"] and skipped == 2
+    assert [g.finished for g in games] == [False, True]
+    assert visitor.load_games(tmp_path / "missing.jsonl") == ([], 0)
+
+
+def test_agent_positions_in_lost_games():
+    lost = next(g for s in range(40) if (g := visitor.replay_record(_record(6, s))).agent_lost())
+    won = next(
+        g for s in range(40) if (g := visitor.replay_record(_record(6, s))).finished and not g.agent_lost()
+    )
+    early = visitor.replay_record({**_record(6, 0), "snapshot": "early"})
+    positions = visitor.agent_positions_in_lost_games([lost, won, early], "n")
+    assert positions and all(not s.black_to_move for s, _ in positions)  # the visitor was Black
+    assert all(legal_mask(s).sum() >= 2 and legal_mask(s)[a] for s, a in positions)
+    assert visitor.agent_positions_in_lost_games([lost], "a") == []
+
+
+# --- sampling, gate, state ----------------------------------------------------------------------
+
+
+def test_visitor_share_and_mixed_batches():
+    assert finetune.visitor_share(0, 100) == 0.0
+    assert finetune.visitor_share(30_000, 6_000_000) == pytest.approx(30_000 / 6_030_000)
+    g = visitor.replay_record(_record(4, 0))
+    own, vis = ReplayBuffer(1000, 4), ReplayBuffer(1000, 4)
+    own.extend(cut_transitions(g.traj, True, "negamax") * 50)
+    rng = np.random.default_rng(0)
+    batch, k = finetune.mixed_batch(own, None, 64, rng, True, "cpu")
+    assert k == 0 and batch.s.shape == (64, 3, 4, 4)
+    vis.extend(cut_transitions(g.traj, False, "negamax") * 50)  # as many as own: p = 0.5
+    ks = [finetune.mixed_batch(own, vis, 64, rng, True, "cpu")[1] for _ in range(200)]
+    assert 30 < np.mean(ks) < 34
+    batch, k = finetune.mixed_batch(own, vis, 64, rng, False, "cpu")
+    assert batch.a.shape == (64,) and batch.mask2.shape == (64, 17)
+
+
+def test_gate_decision():
+    g = finetune.gate_decision(0.56, 0.90, 0.90, 400)
+    assert g["passed"] and g["positional_floor"] == pytest.approx(0.90 - 2 * np.sqrt(2 * 0.09 / 400))
+    assert not finetune.gate_decision(0.549, 0.95, 0.90, 400)["passed"]  # not enough head to head
+    assert not finetune.gate_decision(0.60, 0.85, 0.90, 400)["passed"]  # positional fell too far
+    assert finetune.gate_decision(0.60, 0.87, 0.90, 400)["passed"]  # within 2 SE (≈ 0.042)
+
+
+def test_gate_bank_extends_the_standard_bank():
+    """The gate's 200 openings start with exactly data/openings_8x8.json's 100."""
+    standard = evaluate.load_states(ROOT / "data" / "openings_8x8.json")
+    bank = finetune.gate_bank(8)
+    assert len(bank) == 200 and bank[:100] == standard and len(set(bank)) == 200
+
+
+def test_state_round_trip(tmp_path):
+    cfg = Config(board=4, channels=4, layers=1, replay_capacity=200)
+    torch.manual_seed(0)
+    ckpt = tmp_path / "w.pt"
+    nets.save_checkpoint(ckpt, nets.build_net(cfg))
+    state = finetune.fresh_state(cfg, ckpt)
+    g = visitor.replay_record(_record(4, 1))
+    state.buffer.extend(cut_transitions(g.traj, True, "env") * 40)
+    loss = state.online(torch.ones(2, 3, 4, 4)).sum()
+    loss.backward()
+    state.opt.step()
+    state.games, state.grad_steps, state.night = 1234, 56, 3
+    finetune.save_state(state, tmp_path / "state")
+    back = finetune.load_state(tmp_path / "state", cfg)
+    assert (back.games, back.grad_steps, back.night) == (1234, 56, 3)
+    for a, b in zip(state.online.state_dict().values(), back.online.state_dict().values()):
+        assert torch.equal(a, b)
+    assert back.opt.state_dict()["state"][0]["step"] == state.opt.state_dict()["state"][0]["step"]
+    assert (back.buffer.size, back.buffer.ptr) == (state.buffer.size, state.buffer.ptr)
+    assert np.array_equal(back.buffer.s[: back.buffer.size], state.buffer.s[: state.buffer.size])
+    (tmp_path / "state" / "DONE").unlink()
+    with pytest.raises(FileNotFoundError):
+        finetune.load_state(tmp_path / "state", cfg)
+
+
+# --- whole nights on 4×4 ------------------------------------------------------------------------
+
+
+def _fake_source(root: Path, target: str, sampling: str, seed: int) -> Path:
+    cfg = Config(
+        exp="demo", board=4, channels=4, layers=1, games=40, eval_every=10, target=target, sampling=sampling,
+        seed=seed, pool_groups=1, openings="data/openings_4x4.json", solver_table=None, runs_root=str(root),
+        parallel_games=8, replay_capacity=400, batch_size=32, transitions_per_grad_step=4,
+    )  # fmt: skip
+    run = rundir.prepare_run_dir(cfg)
+    for g in range(0, 41, 10):
+        torch.manual_seed(g + seed)
+        nets.save_checkpoint(rundir.checkpoint_path(run, g), nets.build_net(cfg))
+    return run
+
+
+@pytest.fixture
+def setup(tmp_path):
+    runs = tmp_path / "runs"
+    _fake_source(runs, "env", "pool", 1)
+    _fake_source(runs, "negamax", "naive", 2)
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "agents": [
+                    {"id": "a", "run": "demo/env-pool/seed1"},
+                    {"id": "n", "run": "demo/negamax-naive/seed2"},
+                ]
+            }
+        )
+    )
+    games = tmp_path / "games.jsonl"
+    rows = [
+        {"received_at": f"t{i:03d}", "record": _record(4, i, stop=None if i % 3 else 5, agent="an"[i % 2])}
+        for i in range(40)
+    ]
+    games.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    return tmp_path, runs, manifest, games
+
+
+def _night(setup, name, **kw):
+    tmp, runs, manifest, games = setup
+    kw.setdefault("warmup", 100)
+    return finetune.run_night(
+        name, 1.5 / 3600, root=tmp / "ft", device="cpu", games_file=games, openings=4, lievaart=False,
+        manifest=manifest, runs_root=runs, **kw,
+    )  # fmt: skip
+
+
+def test_nights_continue_and_recover(setup):
+    tmp = setup[0]
+    d1 = _night(setup, "a-visitor")
+    assert d1.name == "0001" and (d1 / "state" / "DONE").exists()
+    m1 = json.loads((d1 / "meta.json").read_text())
+    ev = json.loads((d1 / "eval.json").read_text())
+    assert m1["seed"] == 1 and m1["training"]["games"] > 0 and m1["training"]["grad_steps"] > 0
+    assert m1["training"]["visitor_rows"] > 0 and 0 < m1["training"]["visitor_share_mean"] < 1
+    assert m1["visitor_games"]["train"] + m1["visitor_games"]["holdout"] == 40
+    assert set(ev) >= {
+        "vs_initial",
+        "vs_positional",
+        "vs_published",
+        "published_vs_positional",
+        "gate",
+        "holdout",
+    }
+    assert (
+        ev["vs_published"] == ev["vs_initial"]
+    )  # nothing published yet: the initial one is the published one
+    assert ev["vs_initial"]["games"] == 8 and "lievaart" not in ev
+    copy = json.loads((tmp / "ft" / "a-visitor" / "copy.json").read_text())
+    assert copy["source"].endswith("demo/env-pool/seed1")
+
+    d2 = _night(setup, "a-visitor")
+    m2 = json.loads((d2 / "meta.json").read_text())
+    assert d2.name == "0002" and m2["seed"] == 2
+    assert m2["total_games"] == m1["total_games"] + m2["training"]["games"]
+    assert m2["total_grad_steps"] == m1["total_grad_steps"] + m2["training"]["grad_steps"]
+    assert not (d1 / "state").exists() and (d2 / "state" / "DONE").exists()  # only the latest keeps one
+
+    # A night cut short: its folder (with a half-written state) is left as .partial.
+    partial = d2.parent / "0003.partial"
+    (partial / "state").mkdir(parents=True)
+    (partial / "log.jsonl").write_text("")
+    d3 = _night(setup, "a-visitor")
+    m3 = json.loads((d3 / "meta.json").read_text())
+    assert d3.name == "0003" and any("cut short" in n for n in m3["notes"])
+    failed = list(d3.parent.glob("0003.failed-*"))
+    assert len(failed) == 1 and not (failed[0] / "state").exists() and (failed[0] / "log.jsonl").exists()
+    assert m3["total_games"] == m2["total_games"] + m3["training"]["games"]  # continued from night 2
+    # August's pool: the source run's 5 checkpoints, plus one per complete night before this one.
+    pools = [rundir._read_jsonl(d / "log.jsonl")[0]["pool_size"] for d in (d1, d2, d3)]
+    assert pools == [5, 6, 7]
+
+
+def test_control_has_no_visitor_data_and_no_gate(setup):
+    d = _night(setup, "n-control")
+    meta = json.loads((d / "meta.json").read_text())
+    ev = json.loads((d / "eval.json").read_text())
+    assert meta["training"]["visitor_rows"] == 0 and meta["training"]["visitor_share_mean"] == 0
+    assert (
+        "gate" not in ev and "vs_published" not in ev and "holdout" in ev
+    )  # held-out metrics for all copies
+
+
+def test_restart_from_starts_afresh(setup):
+    _night(setup, "n-visitor")
+    source = setup[1] / "demo" / "negamax-naive" / "seed2"
+    d = _night(setup, "n-visitor", restart_from=rundir.list_checkpoints(source)[-1][1])
+    meta = json.loads((d / "meta.json").read_text())
+    assert meta["restarted_from"] and meta["total_games"] == meta["training"]["games"]
+
+
+def test_warmup_holds_back_gradient_steps(setup):
+    """A fresh start plays without learning until its own buffer holds the warm-up's transitions
+    (clamped to the buffer's capacity): far more than 1.5 s of 4×4 games make here."""
+    d = _night(setup, "n-control", warmup=10**9, overrides={"replay_capacity": 10**6})
+    t = json.loads((d / "meta.json").read_text())["training"]
+    assert t["games"] > 0 and t["grad_steps"] == 0 and not t["warm"]
+    assert t["warmup_transitions"] == t["transitions"] > 0
+
+
+def test_steps_only_count_transitions_after_the_warmup(setup):
+    """One step per transitions_per_grad_step (4 here) of the transitions collected after warming
+    up, never a burst for the warm-up's own."""
+    d = _night(setup, "n-control", warmup=350)  # ~3 rounds of 8 4×4 games
+    t = json.loads((d / "meta.json").read_text())["training"]
+    after = t["transitions"] - t["warmup_transitions"]
+    assert t["warm"] and t["warmup_transitions"] >= 350 and after > 0
+    assert after // 4 - 1 <= t["grad_steps"] <= after // 4
+
+
+# --- scripts/nightly.py -------------------------------------------------------------------------
+
+
+def test_ac_power_parsing():
+    nightly = _nightly()
+    assert nightly.on_ac_power("Now drawing from 'AC Power'\n -InternalBattery-0 (id=1)\t100%; charged;")
+    assert not nightly.on_ac_power("Now drawing from 'Battery Power'\n -InternalBattery-0\t80%; discharging;")
+    assert not nightly.on_ac_power("")
+
+
+def test_lock(tmp_path):
+    nightly = _nightly()
+    (tmp_path / "nightly.lock").write_text("999999999")  # no such process
+    taken, note = nightly.take_lock(tmp_path)
+    assert taken and "stale" in note
+    taken, note = nightly.take_lock(tmp_path)  # this process holds it now
+    assert not taken and "already running" in note
+
+
+def _fake_nights(copy_dir: Path, scores, restarted=()):
+    for i, s in enumerate(scores, start=1):
+        d = copy_dir / "nights" / f"{i:04d}"
+        d.mkdir(parents=True)
+        (d / "eval.json").write_text(json.dumps({"vs_initial": {"score": s}}))
+        (d / "meta.json").write_text(json.dumps({"restarted_from": "x" if i in restarted else None}))
+
+
+def test_rollback_rule(tmp_path):
+    nightly = _nightly()
+    _fake_nights(tmp_path / "n-visitor", [0.5, 0.44, 0.40, 0.43])
+    assert nightly.rollback_due(tmp_path, "n-visitor")
+    _fake_nights(tmp_path / "a-visitor", [0.44, 0.40, 0.46])
+    assert not nightly.rollback_due(tmp_path, "a-visitor")
+    _fake_nights(tmp_path / "x-visitor", [0.40, 0.40, 0.40, 0.40], restarted=(3,))  # only nights 3-4 count
+    assert not nightly.rollback_due(tmp_path, "x-visitor")
+
+
+def test_report(setup, tmp_path):
+    nightly = _nightly()
+    _night(setup, "a-visitor")
+    _night(setup, "n-control")
+    root = setup[0] / "ft"
+    args = argparse.Namespace(
+        hours=5.0,
+        device="mps",
+        copies=["a-visitor", "n-control", "n-visitor"],
+        games_file=setup[3],
+        root=root,
+    )
+    path = nightly.write_report(
+        root,
+        "2026-12-20",
+        ["collector health: ok"],
+        {"a-visitor": 0, "n-control": 0, "n-visitor": 1},
+        {"n-visitor": tmp_path / "none.log"},
+        args,
+    )
+    text = path.read_text()
+    assert "## a-visitor: August, with visitor games" in text and "gate:" in text
+    assert "## n-control: Nash, self-play only (control)" in text and "FAILED (exit 1)" in text
+    assert "collector health: ok" in text
+    assert nightly.write_report(root, "2026-12-20", [], {}, {}, args).name == "2026-12-20-2.md"
+    assert (root / "reports" / "latest.txt").read_text() == "2026-12-20-2.md"
+
+
+def test_visitor_results_counts_fine_tuned_versions_only(tmp_path):
+    nightly = _nightly()
+    win = {**_record(4, 1), "model": "models/n/ft-2026-12-20.onnx", "score": {"human": 3, "agent": 13}}
+    loss = {**_record(4, 2), "model": "models/n/ft-2026-12-20.onnx", "score": {"human": 10, "agent": 6}}
+    path = tmp_path / "g.jsonl"
+    path.write_text("".join(json.dumps({"record": r}) + "\n" for r in (win, loss, _record(4, 3))))
+    assert nightly.visitor_results(path) == [
+        "- models/n/ft-2026-12-20.onnx: the agent won 1, the visitor won 1, 0 drawn"
+    ]

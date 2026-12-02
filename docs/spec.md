@@ -1260,7 +1260,8 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
    - Nothing is lost by waiting: every game is already stored and will all be used.
    - The GPU is free before then, but the time to build isn't.
    - By Dec 17 there will be two weeks of games from the busiest stretch.
-5. **The nightly Lievaart measure** uses E9's match harness (`scripts/engine_match.py`, planned Dec 2–5), so E9 comes before night 1.
+   - *Dec 1: the user moved it up, and it was built the same day (below).*
+5. **The nightly Lievaart measure** *(revised Dec 1, as built)* doesn't wait for E9's harness. It plays `LievaartPlayer(3)` through `evaluate.play_match` in exactly E9's main-result setting: the 100 openings of `data/openings_8x8.json` from both sides (200 games), plus the two start-position games. E9's harness should use the same calls, so the numbers compare.
 
 **Decided Dec 1 (the user):**
 - **The site offers two versions of each agent:** the initial one (today's, never changed) and the latest fine-tuned one. No older fine-tuned versions.
@@ -1294,11 +1295,61 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
    - Reverting means pointing the manifest back at the previous file.
 6. **Code changes between nights.** Each night records the commit and whether the tree was dirty, as every run does. The report warns when the code changed since the previous night; a change hits both arms alike, but it should be visible.
 
+**Built Dec 1** *(not yet run for real: night 1 is the user's to start)*.
+- **The code:**
+  - `src/othello_rl/visitor.py`: stored games → transitions, and the fixed holdout split.
+  - `src/othello_rl/finetune.py`: one copy's night.
+  - `scripts/nightly.py`: the orchestrator, the morning report, and the pull.
+  - The Makefile targets.
+  - Training itself is untouched. `train.py`, `selfplay.py`, `replay.py`, `pool.py` and `targets.py` are imported, not changed, so the original runs' code is exactly as it was.
+- **The commands,** from `othello-rl` on the laptop:
+  - **`make nightly`** starts the night in a detached `tmux` session called `nightly`, under `caffeinate -i`, and returns. `HOURS=5` by default; `NIGHT_SERVER=oracle`.
+  - **`make morning`** prints the latest report.
+  - **`make visitor-games SERVER=oracle`** pulls the games now runs through the same code.
+- **The layout** (`runs/ft-8x8/`, which is outside git like all of `runs/`):
+
+  ```
+  <copy>/copy.json             agent, arm, source run (fixed on night 1)
+  <copy>/nights/0001/          ckpt.pt, log.jsonl, eval.json, meta.json, config.yaml
+  <copy>/nights/<latest>/state full training state (only the latest night keeps one)
+  <copy>/nights/<k>.failed-<t> a night cut short
+  logs/<date>-<copy>.log       each copy's stdout
+  reports/<date>.md            the morning report; reports/latest.txt names the newest
+  published.json               written on publish: each agent's published checkpoint (absent = initial)
+  nightly.lock
+  ```
+
+- **How the decisions map to the code:**
+  - **Copies:** a-visitor, a-control, n-visitor and n-control, from the manifest's runs: env-pool/seed0 and negamax-naive/seed1.
+  - **Each night's config** is the source run's, with seed = the night's number, ε fixed at `eps_end`, and 1 torch thread per copy.
+  - **Night 1, or a rollback,** loads the snapshot's weights, starts a fresh Adam, and warms up: rounds without gradient steps until the own buffer holds 1M transitions (the warm-up's own transitions never trigger steps).
+  - **Later nights** load `state/`.
+  - **August's pool** is the source run's 51 checkpoints, plus each complete night's.
+  - **The visitor share:** each batch row comes from the visitor buffer with probability p = V/(V+O), recomputed at every step. Controls get p = 0.
+  - **A non-finite loss** stops that copy, and its night stays incomplete.
+- **The evals, after training:** 400 games each (the gate's 200 openings are the seeded 6-ply bank extended, so its first 100 are exactly `data/openings_8x8.json`):
+  - against the initial snapshot;
+  - against positional;
+  - for visitor copies, against the published version and the published version against positional, which feeds the gate (≥ 0.55; positional floor at 2 SE of the difference);
+  - Lievaart level 3, in E9's setting (measured only);
+  - **the held-out visitor games:** the Bellman residual (Huber TD error, the net as its own target, no D4 transform) and the repeat rate. The repeat rate only uses games against the final snapshot or a fine-tuned version, not the demo's early stages, at moves with at least two legal actions.
+- **Tests:**
+  - `tests/test_finetune.py`, 21 tests. They cover the visitor cuts, the holdout split, sampling, the gate, the gate's bank against `data/openings_8x8.json`, the state round trip, and whole two- and three-night runs on 4×4 (continuing, a cut-short night recovered, the control, a restart, the warm-up). They also cover the orchestrator's power check, lock, rollback rule and report.
+    - Finished visitor games are cut exactly as training cuts them.
+    - Abandoned ones give a prefix of the full game's transitions, none terminal; under env, the last move is dropped exactly when the side's next decision isn't in the record.
+  - Planted bugs, one at a time: all 12 were caught. They were an inverted env drop rule, an abandoned last move marked terminal, the holdout at 30%, p = V/O, the same seed every night, old states kept, nightly checkpoints missing from the pool, Adam not restored, the control given visitor data, a gate ignoring positional, the rollback counting nights before a restart, and the warm-up's transitions triggering steps.
+- **Smoke test (Dec 1)** on the real 8×8 agents, written to a scratch folder, not `runs/ft-8x8`. It was a 2-minute night with a 20k warm-up and a 20-opening gate bank, using `--allow-battery`, a test-only flag that `make nightly` never passes.
+  - The pull fetched 7 games and the collector answered ok. All four copies warmed up, trained (~1.3k games, ~2.9k steps each), evaluated and saved, and the report came out as designed. That took 3 min 46 s.
+  - A second night continued from the saved state, through a detached `tmux` session as `make nightly` launches it.
+  - The pre-flight check had refused the first attempt, correctly: the laptop was on battery.
+  - **Disclosure:** that first smoke night ran the Lievaart measure. So 2-minute fine-tuned copies, nearly the snapshots, were scored against level 3 on E9's exact bank before E9 ran. E9's plan was fixed before any of this and doesn't change. The numbers aren't copied here, and later tests ran with `--no-lievaart`.
+
 **Still open:**
+- **`make publish`:** export a passing checkpoint as `web/public/models/<a|n>/ft-<date>.onnx`, add it to the manifest, write `published.json`, and run the web tests. It's waiting on the site toggle's manifest format (the user's site work). Until then, the gate's verdict and the candidate checkpoint's path are in the morning report.
+- **Throughput:** measure it on night 1; the 115k-games-a-night figure is an estimate.
 - **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
   - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;
   - the ids `a` and `n` are in every stored game record, so renaming them would split the data.
-- **To settle while building:** the run layout (e.g. `runs/ft-8x8/<a|n>-<visitor|control>/night-<k>/`).
 
 **How wipeout games teach (the user's question, Dec 1).**
 - **The reward is only win/draw/loss,** so a 29–0 loss is simply a loss. What makes wipeouts useful is that they end early, with an exact −1, in lines where the agent thought it was fine.
