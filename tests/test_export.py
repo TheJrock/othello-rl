@@ -148,8 +148,14 @@ def test_manifest_curves_and_heatmaps(tmp_path):
 
     calibration = evaluate.Calibration(0.81234567, 0.79, 0.5, 0.03, 0.7, 200)
     a = export.agent_entry(cfg, run, snapshots, rows, calibration)
-    assert a["id"] == "a" and a["label"] == export.AGENT_LABELS["a"] and a["condition"] == "env-pool" and a["seed"] == 1
+    assert (
+        a["id"] == "a"
+        and a["label"] == export.AGENT_LABELS["a"]
+        and a["condition"] == "env-pool"
+        and a["seed"] == 1
+    )
     assert a["run"] == "demo/env-pool/seed1" and a["games"] == 40
+    assert a["learning"] is None  # filled in by make publish
     assert a["curves"] == "data/a/curves.json" and a["heatmaps"] == "data/a/heatmaps.json"
     assert a["calibration"] == {
         "black_estimate": 0.8123,
@@ -164,7 +170,11 @@ def test_manifest_curves_and_heatmaps(tmp_path):
     }  # fmt: skip
     n_cfg, n_run = _fake_run(tmp_path / "runs", target="negamax", sampling="naive", seed=2)
     n = export.agent_entry(n_cfg, n_run, snapshots, rows, calibration)
-    assert n["id"] == "n" and n["label"] == export.AGENT_LABELS["n"] and n["snapshots"][0]["model"] == "models/n/untrained.onnx"
+    assert (
+        n["id"] == "n"
+        and n["label"] == export.AGENT_LABELS["n"]
+        and n["snapshots"][0]["model"] == "models/n/untrained.onnx"
+    )
 
     export.write_manifest(tmp_path / "manifest.json", [n, a], ["t1"], "a")
     manifest = json.loads((tmp_path / "manifest.json").read_text())

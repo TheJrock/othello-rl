@@ -81,6 +81,26 @@ describe("Game", () => {
   it("refuses illegal moves", () => {
     expect(() => new Game(8, true).play(0)).toThrow("not a legal move");
   });
+
+  it("names the agent in every line about it, and not in the visitor's own", () => {
+    const agentLines: [Game, boolean][] = [];
+    const thinking = new Game(8, true);
+    thinking.play(19);
+    agentLines.push([thinking, true]); // thinking
+    const replied = new Game(8, true);
+    replied.play(19);
+    replied.play(E.legalMask(replied.state).indexOf(true));
+    agentLines.push([replied, false]); // played a square
+    const passed = new Game(4, false);
+    passed.state = E.fromString(MUST_PASS, true);
+    passed.play(E.passAction(4));
+    agentLines.push([passed, false]); // passed
+    const lost = new Game(4, true);
+    lost.state = E.fromString("XXXX\nXXXX\nXXXX\nXXXO", false);
+    agentLines.push([lost, false]); // won
+    for (const [game, isThinking] of agentLines) expect(statusText(game, isThinking, "Nash")).toContain("Nash");
+    expect(statusText(new Game(8, true), false, "Nash")).not.toContain("Nash"); // an ordinary turn
+  });
 });
 
 describe("squareName", () => {

@@ -1,9 +1,10 @@
 import { type Agent, greedy, loadAgent, rankMoves } from "../agent";
 import { passAction } from "../engine";
 import { Game, type Move, squareName, statusText } from "../game";
-import { agentCaption, pct } from "../labels";
+import { agentCaption, overlayText, pct, versionCaption } from "../labels";
 import { buildRecord, type Recording, rememberSaving, savingAllowed, sendRecord, uuid, worthSending } from "../record";
 import type { AgentInfo, Manifest, Snapshot } from "../types";
+import { finalSnapshot, learningSnapshot, type Version } from "../versions";
 import { renderBoard } from "./board";
 
 const AGENT_DELAY_MS = 400; // spec §5.2: the agent "thinks" at least this long, so its move is visible
@@ -14,10 +15,11 @@ function snapshotCaption(s: Snapshot): string {
 }
 
 /**
- * The play view (spec §5.1 items 1, 2 and 4): pick an agent (A or N), a stage of its training and a
- * colour, play, and optionally see how the agent ranks your legal moves (1 = the move it would play
+ * The play view (spec §5.1 items 1, 2 and 4): pick an agent (A or N), its version (the Original,
+ * with a stage of its training, or the Learning version that keeps training nightly, spec §5.6) and
+ * a colour, play, and optionally see how the agent ranks your legal moves (1 = the move it would play
  * in your place). Ranks, not numbers: its Q-values aren't win chances (spec §5.3). Changing the
- * agent, stage or colour starts a new game; switching agents keeps the stage.
+ * agent, version, stage or colour starts a new game; switching agents keeps the version and stage.
  *
  * With `recording`, each game the visitor moved in is sent when it ends or is abandoned (a new game,
  * or the page closing), and whenever the tab is hidden mid-game, unless they turn "Save my games"
@@ -27,7 +29,12 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const n = manifest.board_size;
   const agents = manifest.agents;
   let info: AgentInfo = agents.find((a) => a.id === manifest.default_agent) ?? agents[0];
-  let snapshot: Snapshot = info.snapshots.find((s) => s.id === "final") ?? info.snapshots[info.snapshots.length - 1];
+  let version: Version = "original";
+  let stage: Snapshot = finalSnapshot(info); // the Original's training stage, kept while Learning is chosen
+  let snapshot: Snapshot = stage; // the net being played: `stage`, or the Learning version
+  const choose = (): void => {
+    snapshot = version === "learning" ? learningSnapshot(info) : stage;
+  };
   root.innerHTML = `
     <div class="play">
       <div class="play-board">
@@ -55,6 +62,14 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
           <p class="caption" data-caption="agent"></p>
         </fieldset>
         <fieldset>
+          <legend>Version</legend>
+          <div class="segmented" data-group="version">
+            <label><input type="radio" name="version" value="original" checked><span>Original</span></label>
+            <label><input type="radio" name="version" value="learning"><span>Learning</span></label>
+          </div>
+          <p class="caption" data-caption="version"></p>
+        </fieldset>
+        <fieldset data-group="stage-field">
           <legend>Training stage</legend>
           <div class="segmented" data-group="snapshot"></div>
           <p class="caption" data-caption="snapshot"></p>
@@ -72,14 +87,14 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
           <label class="toggle"><input type="checkbox" data-action="legal" checked><span>Show legal moves</span></label>
         </fieldset>
         <fieldset>
-          <legend>What it's thinking</legend>
-          <label class="toggle"><input type="checkbox" data-action="overlay"><span>Show the moves it would pick</span></label>
-          <p class="caption">The circled move is what it would play in your place. Moves it rates almost equally share a number.</p>
+          <legend data-text="overlay-legend">${overlayText(info).legend}</legend>
+          <label class="toggle"><input type="checkbox" data-action="overlay"><span data-text="overlay-label">${overlayText(info).label}</span></label>
+          <p class="caption" data-text="overlay-caption">${overlayText(info).caption}</p>
         </fieldset>
         <fieldset ${recording ? "" : "hidden"}>
           <legend>Your games</legend>
-          <label class="toggle"><input type="checkbox" data-action="save" ${savingAllowed() ? "checked" : ""}><span>Learn from my games</span></label>
-          <p class="caption">With this on, your games will be used to train the agents. No personal information is collected.</p>
+          <label class="toggle"><input type="checkbox" data-action="save" ${savingAllowed() ? "checked" : ""}><span>Let the agents learn from my games</span></label>
+          <p class="caption">With this on, your games will be used to train the Learning versions. No personal information is collected.</p>
         </fieldset>
         <button type="button" class="btn btn-dark btn-block" data-action="new">New game</button>
       </aside>
@@ -95,7 +110,14 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const saveBox = q<HTMLInputElement>('[data-action="save"]');
   const ladderEl = q<HTMLElement>('[data-group="snapshot"]');
   const agentCaptionEl = q<HTMLElement>('[data-caption="agent"]');
+  const overlayEls = {
+    legend: q<HTMLElement>('[data-text="overlay-legend"]'),
+    label: q<HTMLElement>('[data-text="overlay-label"]'),
+    caption: q<HTMLElement>('[data-text="overlay-caption"]'),
+  };
   const snapshotCaptionEl = q<HTMLElement>('[data-caption="snapshot"]');
+  const versionCaptionEl = q<HTMLElement>('[data-caption="version"]');
+  const stageField = q<HTMLElement>('[data-group="stage-field"]');
 
   let game = new Game(n, true);
   let generation = 0; // bumped by every new game, so a stale agent reply is dropped
@@ -128,7 +150,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   function renderLadder(): void {
     ladderEl.innerHTML = info.snapshots
       .map(
-        (s) => `<label><input type="radio" name="snapshot" value="${s.id}" ${s.id === snapshot.id ? "checked" : ""}><span>${s.label}</span></label>`,
+        (s) => `<label><input type="radio" name="snapshot" value="${s.id}" ${s.id === stage.id ? "checked" : ""}><span>${s.label}</span></label>`,
       )
       .join("");
   }
@@ -156,11 +178,17 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       el.classList.toggle("to-move", game.turn() === side);
       el.querySelector(".who")!.textContent = `${side === "human" ? "You" : info.label} (${color})`;
     }
-    statusEl.textContent = error ?? notice ?? (loading && game.turn() === "agent" ? "Loading the agent…" : statusText(game, thinking));
+    statusEl.textContent = error ?? notice ?? (loading && game.turn() === "agent" ? `Loading ${info.label}…` : statusText(game, thinking, info.label));
     passBtn.hidden = !!error || thinking || !game.mustPass();
     againBtn.hidden = game.turn() !== "over";
     agentCaptionEl.textContent = agentCaption(info);
-    snapshotCaptionEl.textContent = snapshotCaption(snapshot);
+    const overlayWords = overlayText(info); // in the selected agent's name and pronoun
+    overlayEls.legend.textContent = overlayWords.legend;
+    overlayEls.label.textContent = overlayWords.label;
+    overlayEls.caption.textContent = overlayWords.caption;
+    snapshotCaptionEl.textContent = snapshotCaption(stage);
+    versionCaptionEl.textContent = versionCaption(info, version);
+    stageField.hidden = version === "learning"; // the Learning version is one net, with no ladder
   }
 
   async function refreshOverlay(): Promise<void> {
@@ -203,7 +231,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       if (mine !== generation) return;
       console.error(e);
       thinking = loading = false;
-      error = "Couldn't load the agent. Check your connection, then press New game.";
+      error = `Couldn't load ${info.label}. Check your connection, then press New game.`;
       render();
     }
   }
@@ -263,12 +291,19 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   q('[data-group="agent"]').addEventListener("change", (e) => {
     info = agents.find((a) => a.id === (e.target as HTMLInputElement).value)!;
     // Keep the stage: Midway of A becomes Midway of N.
-    snapshot = info.snapshots.find((s) => s.id === snapshot.id) ?? info.snapshots[info.snapshots.length - 1];
+    stage = info.snapshots.find((s) => s.id === stage.id) ?? finalSnapshot(info);
+    choose();
     renderLadder();
     newGame();
   });
   ladderEl.addEventListener("change", (e) => {
-    snapshot = info.snapshots.find((s) => s.id === (e.target as HTMLInputElement).value)!;
+    stage = info.snapshots.find((s) => s.id === (e.target as HTMLInputElement).value)!;
+    choose();
+    newGame();
+  });
+  q('[data-group="version"]').addEventListener("change", (e) => {
+    version = (e.target as HTMLInputElement).value as Version;
+    choose();
     newGame();
   });
   for (const input of root.querySelectorAll<HTMLInputElement>('input[name="color"]')) {

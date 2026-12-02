@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { agentCaption, pct, SAMPLING, TARGETS } from "../src/labels";
+import { agentCaption, overlayText, PRONOUNS, pct, SAMPLING, TARGETS } from "../src/labels";
 import type { AgentInfo } from "../src/types";
 
 const agent = (target: string, sampling: string, seed: number) => ({ target, sampling, seed }) as AgentInfo;
@@ -23,6 +23,19 @@ describe("labels", () => {
     const caption = agentCaption(agent("other", "mix", 3));
     expect(caption).toContain("other");
     expect(caption).toContain("mix");
+  });
+
+  it("words the thinking toggle for the selected agent, with its own pronoun", () => {
+    for (const [id, label] of [["a", "August"], ["n", "Nash"]]) {
+      const text = overlayText({ id, label } as AgentInfo);
+      expect(text.legend).toContain(label);
+      expect(text.label).toContain(label);
+      for (const [other, p] of Object.entries(PRONOUNS)) {
+        if (other !== id && p !== PRONOUNS[id]) expect(text.caption).not.toMatch(new RegExp(`\\b${p}\\b`, "i"));
+      }
+    }
+    const unknown = overlayText({ id: "x", label: "Xavier" } as AgentInfo).caption;
+    for (const p of Object.values(PRONOUNS)) expect(unknown).not.toMatch(new RegExp(`\\b${p}\\b`, "i"));
   });
 
   it("rounds to whole percents", () => {

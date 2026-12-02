@@ -15,7 +15,7 @@ HOURS ?= 5
 NIGHT_SERVER ?= oracle
 CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly morning watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly morning publish watch backfill crossplay regret e8-tests calibration lievaart-check figures report demo web-figures web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -124,6 +124,9 @@ nightly:  ## fine-tune the demo's agents overnight (spec §5.6): starts detached
 morning:  ## print the latest nightly fine-tuning report (spec §5.6)
 	@$(PY) scripts/nightly.py report
 
+publish:  ## put the newest nightly version that passed its gate on the demo as "Learning" (spec §5.6); then commit web/public and push
+	$(PY) -m othello_rl.publish
+
 watch:  ## live progress bars for every experiment with a run still going (read-only)
 	$(PY) scripts/watch.py
 
@@ -158,6 +161,13 @@ report:  ## build report/main.pdf (needs tectonic: `brew install tectonic`, or l
 demo:  ## export runs for the web demo, one agent each: make demo RUNS="runs/e6-8x8/env-pool/seed0 runs/e6-8x8/negamax-naive/seed1" DEFAULT=n
 	@test -n "$(RUNS)" || (echo 'usage: make demo RUNS="runs/<exp>/<target>-<sampling>/seed<k> ..." [DEFAULT=a|n]'; exit 1)
 	$(PY) scripts/export_demo.py $(foreach r,$(RUNS),--run $(r)) $(if $(DEFAULT),--default $(DEFAULT))
+
+# The report's figures, as SVG for the demo's "I'm a Nerd" section. The PDFs and tables go to a
+# scratch folder, so figures/ and tables/ (which the report includes by path) are left alone.
+WEB_EXPS ?= e1-4x4 e2-6x6 e6-8x8
+
+web-figures:  ## the report's figures as SVG in web/public/figures, for the demo (figures/ untouched)
+	@tmp=$$(mktemp -d); $(PY) scripts/analyze.py --exp $(WEB_EXPS) --figures $$tmp/figures --tables $$tmp/tables --web web/public/figures > $$tmp/log.txt 2>&1 || { cat $$tmp/log.txt; rm -rf $$tmp; exit 1; }; grep -E '^\[(skip|todo|error)' $$tmp/log.txt; rm -rf $$tmp; echo "web/public/figures: $$(find web/public/figures -name '*.svg' | wc -l | tr -d ' ') SVGs"
 
 web-dev:  ## serve the demo locally
 	cd web && npm run dev

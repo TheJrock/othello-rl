@@ -976,13 +976,22 @@ Conventions:
    - **On the site (Dec 1):** the labels come from `AGENT_LABELS` in `src/othello_rl/export.py`, now `{"a": "August", "n": "Nash"}`, and the shipped `manifest.json` was edited to match.
      - The About section names them too. Its cross-run sentence now says "the negamax runs" and "the opponent-as-environment runs" instead of "N's agents" and "A's".
      - The ids `a` and `n` are unchanged, since every stored game record uses them.
-     - The status line still says "the agent".
+     - The status line still says "the agent". *(Changed Dec 2, the user's request: it names the agent, e.g. "Nash is thinking…", "Nash played c5. Your move.", "Loading August…". `statusText` in `web/src/game.ts` takes the name.)*
    - **Labels for the fine-tuned versions (§5.6; Dec 1, the user agreed).** Only one A and one N keep learning in public: the visitor copies. The controls are never shown and get no display names.
      - **The fine-tuned versions keep the names, with a version label,** e.g. "August · Original" and "August · Learning (updated Dec 20)" on the site's version toggle.
      - **A name stands for a method,** so it carries over: the copies start from the same weights with the same target. New names would mean four names for two methods.
      - **The names fit the learning versions even better:** once August trains on visitor games, "the players it has met" includes the visitors.
      - **A date suits a version that changes** whenever a night passes the gate: it says the agent is still learning and how fresh it is.
      - **The originals are labelled "Original".** The About text should say they're the class project's results and never change. Each has its own Untrained → Final ladder. With the ranks on, visitors can see that the two targets prefer different moves.
+     - **Built Dec 2 (the user's request):** a **Version** picker, *Original | Learning*, under the agent picker. The date goes in the caption under it, not in the button label ("Updated Dec 5, …"). Learning hides the training-stage ladder, since it's one net. Until a night passes its gate, Learning plays the original's final net, and its caption says so. Details in §5.6, "Built Dec 2".
+     - **About text (Dec 2, drafted for the user to reword):** a paragraph after the ranks paragraph explains the two versions:
+       - the Original never changes, and it has the earlier-stage ladder;
+       - Learning keeps training overnight, partly on visitors' saved games;
+       - a new version replaces Learning only if it scores ≥ 55% against it over 400 games;
+       - until one passes, Learning plays like the Original.
+       It's worded so it doesn't go stale after the first pass, and it points to the picker's caption for the update date.
+     - **The picker's captions name the selected agent** ("Nash keeps training overnight, …"), in the singular *(Dec 2, the user's request; `versionCaption` in `web/src/labels.ts`)*.
+     - **The thinking toggle uses the selected agent's name and pronoun** *(Dec 2, the user's request)*. For example, "What Nash is thinking", "Show the moves Nash would pick", "…what he would play…", and for August "she". The pronouns are `PRONOUNS` in `web/src/labels.ts`, by id; an agent with no entry gets "they". Names stay in `AGENT_LABELS` (`src/othello_rl/export.py`), so renaming an agent means changing both places.
 5. *(Could)* **Watch two snapshots play** each other, or an A agent play an N agent.
    - *(Could, future improvement; the user's call, Nov 30)* **Lookahead:** the agent searches a few plies with its net's values (shallow negamax), and solves the last ~10 empties exactly. It would be offered as a labelled option, keeping the plain net as the default, so the demo still shows what the network learned. N's values are minimax values, so they suit search directly. This comes after the core demo, only if there's time.
      - **Not in the report or the presentation** *(the user, Nov 30)*. No slide, no results, and no discussion point, including the Q2 remark below. At most it gets a mention as future work, e.g. one sentence in the report's "Limitations and future work" (§9), which already lists search. The measurement below stays here as background for that sentence.
@@ -1003,6 +1012,11 @@ Conventions:
      - **Hosting:** an endpoint on the server, with CORS for the demo's domain, and a note on the About page that games are recorded.
      - **Compute:** ~2–3.5 h per agent per night on one CPU core (laptop numbers), so measure on the server first.
 6. **About:** a three-sentence summary, the MDP, and links to the code and report.
+   - *(Dec 2, the user)* **Two levels.** The About text is the user's own, written for everyone whatever they know about RL (rewritten Dec 1–2, replacing the earlier draft). An **"I'm a Nerd"** button, the portfolio's large primary button (`btn btn-primary btn-xl`, as on "More about me"), scrolls smoothly to a section of details for those who want them (`#nerd`, after About).
+   - **The section's scaffold (built Dec 2):** headings for the game as an RL problem (the State/Actions/Reward list, moved from About), training, the two targets, who they trained against, measuring strength, why the board shows ranks (the calibration paragraph, moved from About), and learning from visitors' games. It also has six of the report's figures, with factual captions and alt text: 8×8 F2, F4 across runs, F4 within runs and F3; 4×4 F1; 6×6 F5. The prose is the user's to write. An HTML comment under each heading lists the facts and numbers to draw on, and none of it shows on the page.
+   - **The figures are the report's own:** `make web-figures` runs `scripts/analyze.py --web web/public/figures`, which saves every figure a second time as SVG (21 of them, 1.3 MB, all deployed, so any can be added). It sends the PDFs and tables to a scratch folder, so `figures/` and `tables/` aren't touched. The e1-4x4 PDFs redraw visually identical but not byte-identical, since they predate `pdf.fonttype: 42`. The SVGs are deterministic (`svg.hashsalt`): two runs gave identical files.
+   - **Not there yet:** E9 (Lievaart) hasn't run. Its figure can join "Measuring strength" once it has, after the
+     report has it. Lookahead stays out, as in the report and the talk (§5.1 item 5).
 
 ### 5.2 Architecture
 
@@ -1044,7 +1058,7 @@ web/ (Vite + TypeScript, no framework)
     - **Page.**
       - An "Agent" control sits above the ladder, now called "Training stage". It's hidden when only one agent is exported.
       - Its caption names the condition and seed (`src/labels.ts`), and the score pill says "Agent N (white)". Switching agents keeps the stage and starts a new game.
-      - The About text is rewritten for two agents: what each target learns, E8's Q1 result (73% of the points, though both score ~90% vs positional; static text from §4.8), the ranks, and the two calibrations side by side. Text about an agent that wasn't exported is hidden.
+      - The About text is rewritten for two agents: what each target learns, E8's Q1 result (73% of the points, though both score ~90% vs positional; static text from §4.8), the ranks, and the two calibrations side by side. Text about an agent that wasn't exported is hidden. *(Superseded Dec 1–2: the user rewrote the About text for a general audience. The State/Actions/Reward list and the calibration paragraph moved to the "I'm a Nerd" section, §5.1 item 6. The caption no longer shows the seed.)*
     - **Checked.**
       - Tests: 322 Python and 29 web. They cover manifest validation, the export end to end with an A and an N run, stale-file removal, the refusals, labels, and parity for both agents' models.
       - In headless Chrome: all 8 models load and open a game. Switching N → A on Midway stays on Midway, the ranks work for both, all About numbers are filled, there's no horizontal scroll at 360 px, and there are no console errors.
@@ -1274,7 +1288,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **One command to remember, run from `othello-rl` on the laptop:** `make nightly`.
   - **It detaches itself:** it starts its own `tmux` session (`nightly`) under `caffeinate -i` and returns. So closing the terminal, or pressing Ctrl-C in it, can't stop the night.
   - **Its schedule:** 5 h of training (`HOURS=` to change it), then the evals, ~30 min.
-  - **The morning:** `make morning` prints last night's report. `make publish` exports a version that passed the gate and runs the web tests; the user then commits and pushes.
+  - **The morning:** `make morning` prints last night's report. `make publish` puts a version that passed the gate on the site's Learning toggle (checking the exported model against torch); the user then commits and pushes, and the Pages deploy runs the web tests.
 - **No set end date.** The nightly runs go on as long as the user wants.
   - **Moving to the server later** (weekly or monthly windows, fully automated) is a possible next step, maybe never.
   - **The server is a tight fit:** 2 ARM cores, no GPU, ~11 GB RAM, and it hosts the web platform. A 6×6 gradient step there is ~39× slower than the laptop GPU (§4.8), and 8×8 is likely no better. So a whole week there is at most ~230k games for one copy, using both cores and starving the sites. That's about two laptop nights for one copy, or half a night each for four.
@@ -1294,7 +1308,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 3. **Each copy fails alone.** If one copy's loss goes non-finite or its process dies, that copy stops and keeps its last complete state. The others carry on, and the morning report flags it. A visitor copy and its control are compared only up to the last night both completed.
 4. **Watching collection.** The morning report shows how many visitor games arrived since the last pull, and the collector's health check. So a dead collector shows up the next morning, not weeks later.
 5. **Safe publishing.**
-   - `make publish` writes a new versioned file and runs the web tests, including model parity on the new ONNX, before anything is committed.
+   - `make publish` writes a new versioned file and checks it against torch before the manifest points at it. *(As built, Dec 2: it compares onnxruntime with torch on every position of 4 random games itself, rather than running the web tests. The web tests run in the Pages deploy anyway.)*
    - The initial version is always on the site.
    - Reverting means pointing the manifest back at the previous file.
 6. **Code changes between nights.** Each night records the commit and whether the tree was dirty, as every run does. The report warns when the code changed since the previous night; a change hits both arms alike, but it should be visible.
@@ -1348,9 +1362,33 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - The pre-flight check had refused the first attempt, correctly: the laptop was on battery.
   - **Disclosure:** that first smoke night ran the Lievaart measure. So 2-minute fine-tuned copies, nearly the snapshots, were scored against level 3 on E9's exact bank before E9 ran. E9's plan was fixed before any of this and doesn't change. The numbers aren't copied here, and later tests ran with `--no-lievaart`.
 
+**Night 1 (Dec 1–2, the first real night, 5 h on `mps`).**
+- **Throughput:** each copy trained ~136k–140k games and ~450k–470k gradient steps in 5 h, including the 1M-transition warm-up. The 115k estimate was low.
+- **Visitor data:** 27 games pulled, 24 for training and 3 held out, ~1,000 transitions per target. That's a visitor share of p ≈ 0.03%, as expected this early.
+- **Neither gate passed:** August's visitor copy scored 0.444 head to head against the original and Nash's 0.522, against a bar of 0.55. Both cleared the positional floor. So Learning is still the originals.
+- **August's visitor copy is below the rollback line** (0.444 < 0.45 against the initial). That's one night of the three in a row that a rollback needs. Its control scored 0.555, so one night's noise is likely (400 games: SE ≈ 0.025).
+
+**Built Dec 2: `make publish` and the site's Learning version.**
+- **`make publish`** (`src/othello_rl/publish.py`). For each agent, it takes the newest night of its visitor copy whose gate passed **against the version the site serves now**: eval.json's `published` must be the live checkpoint. A night that passed against an older version never met what's live, so it doesn't count. That night is then:
+  - exported to `web/public/models/<a|n>/ft-<night>.onnx`, named by night rather than by date, since nights are unique and ordered and the date is in the manifest;
+  - checked against torch;
+  - set as the agent's manifest `learning` entry (`model`, `night`, `updated`, `games`, `score_vs_original`, `score_vs_positional`);
+  - recorded in `runs/ft-8x8/published.json`, which the next night's gate reads.
+- **Only the original and the latest are kept:** older `ft-` files are removed.
+- **Re-running is safe:** a published version that `make demo` wiped is exported again. `make demo` now writes `learning: null`.
+- **Run for real on Dec 2:** nothing passed, so both agents got `learning: null`, the only change.
+- **Publish tests** (`tests/test_publish.py`, 5 tests): nothing passed; newest passing night; a night gated against an older version doesn't count; restoring after `make demo`; an export that disagrees with torch is refused, with nothing written. All 7 planted bugs were caught.
+- **The site:**
+  - `web/src/versions.ts`: `learningSnapshot` is the published net, or the original's final net under the id `learning`. So a game records which version the visitor chose (`snapshot: "learning"`) and which net actually played (`model`). `visitor.py` counts "learning" as a full-strength agent.
+  - `versionCaption` in `labels.ts` holds the caption wording, the user's to change.
+  - `web/tests/versions.test.ts` checks behaviour, not wording. The date test passes in the time zones furthest from UTC on both sides.
+- **Headless Chrome, 17 checks passed:**
+  - **Nothing published:** Learning hides the ladder, plays `models/n/final.onnx`, and records `snapshot: learning`.
+  - **Switching:** changing agents keeps Learning, and the Original keeps its chosen stage through a Learning detour.
+  - **Published (simulated by rewriting the manifest in flight):** August's Learning loads the published net, captions "Dec 5", and records `snapshot_games` 1.4M. Nash, with nothing published, keeps his own caption.
+  - **"I'm a Nerd":** it scrolls to the section; all 6 figures load; the six numbers in its text are filled from the manifest; no fact note shows as text; no horizontal scroll at 360 px.
+
 **Still open:**
-- **`make publish`:** export a passing checkpoint as `web/public/models/<a|n>/ft-<date>.onnx`, add it to the manifest, write `published.json`, and run the web tests. It's waiting on the site toggle's manifest format (the user's site work). Until then, the gate's verdict and the candidate checkpoint's path are in the morning report.
-- **Throughput:** measure it on night 1; the 115k-games-a-night figure is an estimate.
 - **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
   - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;
   - the ids `a` and `n` are in every stored game record, so renaming them would split the data.

@@ -69,23 +69,24 @@ export function squareName(a: number, n: number): string {
   return `${"abcdefgh"[a % n]}${Math.floor(a / n) + 1}`;
 }
 
-/** The status line under the board. `thinking`: the agent has been asked for a move. */
-export function statusText(game: Game, thinking = false): string {
+/** The status line under the board. `thinking`: the agent has been asked for a move. `name`: the
+ * agent's name, e.g. "Nash" (it starts every sentence it's in). */
+export function statusText(game: Game, thinking = false, name = "The agent"): string {
   const turn = game.turn();
   if (turn === "over") {
     const { human, agent } = game.score();
     if (human > agent) return `You win, ${human}–${agent}.`;
-    if (agent > human) return `The agent wins, ${agent}–${human}.`;
+    if (agent > human) return `${name} wins, ${agent}–${human}.`;
     return `It's a draw, ${human}–${agent}.`;
   }
-  if (turn === "agent") return thinking ? "The agent is thinking…" : "The agent's move.";
+  if (turn === "agent") return thinking ? `${name} is thinking…` : `${name}'s move.`;
   const last = game.last;
   let before = "";
   if (last?.by === "agent") {
     before =
       last.action === passAction(game.n)
-        ? "The agent has no legal moves and passes. "
-        : `The agent played ${squareName(last.action, game.n)}. `;
+        ? `${name} has no legal moves and passes. `
+        : `${name} played ${squareName(last.action, game.n)}. `;
   }
   if (game.mustPass()) return `${before}You have no legal moves: you must pass.`;
   return `${before}Your move.`;

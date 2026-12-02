@@ -1,11 +1,22 @@
 // Data contracts between the Python exporter (src/othello_rl/export.py) and the demo (spec §5.2).
 
 export interface Snapshot {
-  id: string; // "untrained" | "early" | "mid" | "final"
+  id: string; // "untrained" | "early" | "mid" | "final", or "learning" (versions.ts)
   label: string;
   games: number;
   model: string; // path relative to the site base, e.g. "models/a/final.onnx"
-  score_vs_random: number;
+  score_vs_random: number | null; // null for a Learning version: the nightly evals don't measure it
+  score_vs_positional: number;
+}
+
+// The agent's Learning version (spec §5.6): the newest nightly fine-tuned net that passed its gate,
+// written by `make publish` (src/othello_rl/publish.py).
+export interface Learning {
+  model: string; // e.g. "models/a/ft-0003.onnx"
+  night: number;
+  updated: string; // the night's date, e.g. "2026-12-05"
+  games: number; // all its self-play games: the original's plus the nights'
+  score_vs_original: number; // head to head against the original's final net
   score_vs_positional: number;
 }
 
@@ -32,6 +43,7 @@ export interface AgentInfo {
   curves: string; // e.g. "data/a/curves.json"
   heatmaps: string;
   calibration: Calibration;
+  learning: Learning | null; // null until a nightly version passes; Learning then plays the original
 }
 
 export interface Manifest {

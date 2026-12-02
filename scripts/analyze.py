@@ -76,13 +76,23 @@ STYLE = {
     "lines.linewidth": 1.4,
     "legend.frameon": False,
     "pdf.fonttype": 42,  # embed TrueType, so text stays text in the PDF
+    "svg.hashsalt": "othello-rl",  # fixed element ids, so a redrawn unchanged SVG is unchanged
 }
 EXTERNAL = {4: ("accuracy_4x4", "optimal-move accuracy"), 6: ("score_positional", "score vs positional")}
 
 
+WEB_FIGURES: Path | None = None  # --web: also save each figure here as SVG, for the demo site
+
+
 def _save(fig: plt.Figure, path: Path) -> None:
-    """Save without a creation date, so redrawing unchanged data leaves the committed PDF unchanged."""
+    """Save without a creation date, so redrawing unchanged data leaves the committed PDF unchanged.
+    With --web, the same figure also goes to <web>/<exp>/<name>.svg for the demo's "I'm a Nerd"
+    section (spec §5.1 item 6), so the site and the report show the same figures."""
     fig.savefig(path, metadata={"CreationDate": None})
+    if WEB_FIGURES is not None:
+        web = WEB_FIGURES / path.parent.name / path.with_suffix(".svg").name
+        web.parent.mkdir(parents=True, exist_ok=True)
+        fig.savefig(web, metadata={"Date": None})
 
 
 class Skip(Exception):
@@ -1003,7 +1013,12 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--runs-root", type=Path, default=ROOT / "runs")
     p.add_argument("--figures", type=Path, default=ROOT / "figures")
     p.add_argument("--tables", type=Path, default=ROOT / "tables")
+    p.add_argument(
+        "--web", type=Path, help="also save each figure as SVG here (the demo: web/public/figures)"
+    )
     args = p.parse_args(argv)
+    global WEB_FIGURES
+    WEB_FIGURES = args.web
     args.figures.mkdir(parents=True, exist_ok=True)
     args.tables.mkdir(parents=True, exist_ok=True)
 

@@ -271,6 +271,19 @@ a {
   width: 100%;
 }
 
+/* The portfolio's large section buttons ("More about me", "My Projects"). */
+.btn-xl {
+  padding: 1.25rem 2.5rem;
+  box-shadow: var(--shadow);
+}
+
+/* In-page links (the "I'm a Nerd" button) glide, as on the portfolio, unless motion is reduced. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* --- play view ---------------------------------------------------------------------------------- */
 
 .play {
@@ -652,6 +665,46 @@ legend {
 .links {
   margin-top: 2rem;
   text-align: center;
+}
+
+.links .btn {
+  margin: 0.5rem;
+}
+
+/* --- "I'm a Nerd" (spec §5.1 item 6): the details, with the report's figures ------------------------ */
+
+#nerd p {
+  font-size: 1.1rem;
+}
+
+#nerd .topic {
+  margin: 3rem 0 1rem;
+  font-size: 1.5rem;
+  color: var(--jg-jet-black);
+}
+
+#nerd .mdp div {
+  background-color: rgba(10, 9, 8, 0.06);
+}
+
+.figure {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background-color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.figure figcaption {
+  margin-top: 0.75rem;
+  color: var(--jg-stone-brown);
+  font-size: 0.95rem;
 }
 
 /* --- footer (portfolio: footer.footer) ----------------------------------------------------------- */

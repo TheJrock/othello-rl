@@ -4,18 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Othello RL | Johnny Goodlad</title>
-    <meta name="description" content="Play Othello against two deep Q-network agents that taught themselves by self-play, each trained a different way, and see which moves they would pick." />
+    <meta name="description" content="Play Othello against my two agents that taught themselves by self-play." />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700,400italic&display=swap"
+      rel="stylesheet" />
   </head>
   <body>
     <header class="masthead">
       <a class="back-link" href="https://johnnygoodlad.dev/#portfolio">&larr; johnnygoodlad.dev</a>
       <div class="container">
         <h1>Othello RL</h1>
-        <p class="tagline">This is my Reinforcement Learning project for Othello. August and Nash are two agents trained by self-play with different learning targets. Please try to beat them at the game!</p>
+        <p class="tagline">
+          This is my reinforcement learning project for Othello. August and Nash are two agents trained by self-play.
+        </p>
       </div>
     </header>
 
@@ -24,7 +28,7 @@
         <div class="container">
           <div class="section-heading">
             <h3>Play</h3>
-            <h2>Can you beat it?</h2>
+            <h2>Can you beat them?</h2>
           </div>
           <div id="play-view"><p class="status">Loading…</p></div>
         </div>
@@ -37,56 +41,227 @@
             <h2>How they learned</h2>
           </div>
           <p>
-            Both August and Nash learned how to play Othello without any human guidance. They started with no knowledge of
-            the game and improved solely through self-play. They played <span data-fill="games">1,000,000</span> games
-            of Othello, slowly improving as they played, developing their own strategies. Each game was played against a
-            copy of themselves. Both August and Nash have learned their own estimates for how good each move is given the
-            current board state. They will always pick the highest rated move based on the estimates they have learned.
+            Both August and Nash learned how to play Othello without any human guidance. They started knowing only which
+            moves were legal and improved solely through self-play. They played <span data-fill="games">1,000,000</span>
+            games of Othello, slowly developing and improving their own strategies as they played. Each game was played
+            against a copy of themselves. Each of them independently formed their own estimate of how good each move is
+            given the current board state. They will always pick the highest-rated move according to those estimates.
           </p>
           <p>
-            The primary difference between August and Nash is how they treat their opponent during training.
+            There were two differences between how August and Nash were trained. The first was how they treated their
+            opponent during training. This turned out to be the most significant difference between the two. The other
+            difference was which versions of themselves they would play against during training. This didn't have nearly
+            as much of an impact on their learning as I had expected it to.
           </p>
           <dl class="mdp agents">
             <div data-agent="a">
               <dt>August</dt>
-              <dd>While she was training, she viewed her opponent as part of the environment. So after each move she made,
-                she waited for her opponent to move before evaluating the outcome of her own move. This means that she
-                learns how her opponents are likely to respond to her moves. When she trained, her opponent was a random
-                past version of herself throughout the entire training process.</dd>
+              <dd>While she was training, she viewed her opponent as part of the environment. So after each move she
+                made, she waited to see what move her opponent would make before evaluating the outcome of her own move.
+                This way, she learned how her opponents were likely to respond to her moves (I refer to this as the
+                opponent-as-environment target). When she trained, her opponent was sampled from past versions of
+                herself half the time, and the other half was her current self.</dd>
             </div>
             <div data-agent="n">
               <dt>Nash</dt>
-              <dd>While he was training, he viewed his opponent as another player trying to win. So after each move he made,
-                he evaluated how good his opponents' best next move would be before deciding how good his own move was. This
-                means that he would try to give his opponent the worst possible position at each turn. When he trained, his
-                opponent was always the latest checkpoint of himself throughout the entire training process.</dd>
+              <dd>While he was training, he viewed his opponent as another player trying to win. So after each move he
+                made, he assumed his opponent would find the best move according to his estimation, then evaluated his
+                moves based on how good his opponent's best reply could be, and he picked moves that kept it as weak as
+                possible. In other words, he tried to give his opponent the worst possible position at each turn (this
+                is the negamax target). When he trained, his opponent was always his current self.</dd>
             </div>
           </dl>
           <p>
-            On the full board, Nash's negamax target is clearly stronger. Across four training runs of each, the negamax runs
-            took 73% of the points against August's opponent-as-environment runs, playing from the starting position, even
-            though both score about 90% against a fixed positional strategy. The August and Nash that you play against are
+            Nash's negamax target was clearly stronger. Across four training runs of each, the negamax runs took 73% of
+            the points against August's opponent-as-environment runs, playing from the starting position, even though
+            both scored about 90% against a fixed positional heuristic. The August and Nash that you play against are
             each the strongest of their target's four runs.
           </p>
           <p>
-            With “Show the moves it would pick” on, the board numbers your legal moves by how the agent you're playing rates
-            them from your side: The circled 1 is the move it would play in your place. Moves it rates almost equally share a
-            number because the agent's preference between them often flips from one checkpoint to the next.
+            With “Show the moves they would pick” on, the board numbers your legal moves by how the agent you're playing
+            rates them from your side: The circled 1 is the move they would play in your place. Moves they rate almost
+            equally share a number because the agent's preference between them often flips from one checkpoint to the
+            next.
+          </p>
+          <p>
+            Each agent comes in two versions, which you can pick under “Version”. The Original is the agent exactly as
+            it finished training for my class project, and it will never change. You can also play it at earlier stages
+            of its training to see how it improved. The Learning version started as a copy of the Original and keeps
+            training overnight on my laptop, partly on games saved from this page. A new night's version only replaces
+            it if it scores at least 55% against the current Learning version over 400 games. If nothing has passed yet,
+            Learning plays the same as the Original. I left a note under the picker saying when it was last updated.
           </p>
           <p data-recording hidden>
-            Games played here are saved, to train future versions separately: only the moves, which agent and stage you
-            played, your colour and the result, with nothing about you. You can turn saving off under “Your games”.
+            Games played here are saved to train the Learning version. Only the moves, which agent and stage you played,
+            your color and the result are kept, with nothing about you. You can turn saving off under “Your games”.
           </p>
-          <p class="faded">
-            The purpose of this class project was to explore a part of reinforcement learning that we wanted to learn more
-            about. For me, I decided that I wanted to understand how different self-play strategies affect the strength of
-            the resulting agents. I chose to explore this through Othello, a board game that my family loves to play.
-            Through this project, however, I've learned a lot about reward shaping and target design in reinforcement
-            learning that I didn't expect.
+          <p>
+            The purpose of this class project was to explore a part of reinforcement learning that we wanted to learn
+            more about. For me, this was understanding how different self-play strategies affect the strength of the
+            resulting agents. I chose to explore this through Othello, a board game that my family loves to play.
+            Through this project, however, I've learned a lot about target design in reinforcement learning that I
+            didn't expect.
           </p>
           <p class="links">
-            <a class="btn btn-light" href="https://github.com/TheJrock/othello-rl" target="_blank" rel="noopener">Code on GitHub</a>
+            <a class="btn btn-primary btn-xl" href="#nerd">I'm a Nerd</a>
+            <a class="btn btn-light btn-xl" href="https://github.com/TheJrock/othello-rl" target="_blank"
+              rel="noopener">Code on GitHub</a>
           </p>
+        </div>
+      </section>
+
+      <!-- The details, for visitors who want them (spec §5.1 item 6). Figures are the report's own, as SVG:
+           `make web-figures` writes every one of them to web/public/figures/<exp>/, so any can be added here. The
+           comment under each heading lists facts to draw on; it isn't page text. -->
+      <section class="content-section bg-light" id="nerd">
+        <div class="container narrow">
+          <div class="section-heading">
+            <h3>I'm a Nerd</h3>
+            <h2>How it works</h2>
+          </div>
+
+          <h3 class="topic">The game as a learning problem</h3>
+          <dl class="mdp">
+            <div>
+              <dt>State</dt>
+              <dd>The board from the side to move: its discs, the opponent's, and its legal squares.</dd>
+            </div>
+            <div>
+              <dt>Actions</dt>
+              <dd>The <span data-fill="squares">64</span> squares, plus pass when no square is legal.</dd>
+            </div>
+            <div><dt>Reward</dt><dd>+1 for a win, 0 for a draw, −1 for a loss, given only when the game ends.</dd></div>
+          </dl>
+
+          <h3 class="topic">Training</h3>
+          <!-- Facts (configs/8x8.yaml, spec §4.5):
+               - Deep Q-network: 5 convolutional layers of 64 channels. Input: 3 planes (own discs, opponent's discs,
+                 legal squares). Output: a value for each of the 65 actions (64 squares + pass).
+               - Double DQN, target network copied every 250 gradient steps, Huber loss, Adam (lr 3e-4), batch 256, one
+                 gradient step per 16 new transitions, γ = 1.
+               - Self-play 256 games at a time, both sides' moves stored. ε-greedy, 1.0 → 0.1 over the first 20% of
+                 games.
+               - Replay buffer of 6M transitions (~10% of training's). Each sampled transition is turned to a random one
+                 of the board's 8 symmetries.
+               - 1,000,000 games per run, 29–36 h each on the laptop GPU, 2 seeds per condition (8 runs). -->
+          <figure class="figure">
+            <a href="figures/e6-8x8/f2_scores.svg" target="_blank" rel="noopener">
+              <img src="figures/e6-8x8/f2_scores.svg" width="396" height="115" loading="lazy"
+                alt="Two line charts, one per target, of score against the positional heuristic over one million training games. Every condition climbs from about 0.2 to about 0.9 within the first 200,000 games, then levels off.">
+            </a>
+            <figcaption>
+              Score against the positional heuristic over training on the 8×8 board: the mean of two runs per condition,
+              with a band from the lower run to the higher. A is August's target, N is Nash's; naive and pool are who
+              they trained against.
+            </figcaption>
+          </figure>
+
+          <h3 class="topic">The two targets</h3>
+          <!-- Facts (src/othello_rl/targets.py, spec §4.8):
+               - August (opponent-as-environment): y = Q_target(s″, argmax Q_online(s″, ·)), where s″ is her next turn,
+                 after the opponent has replied.
+               - Nash (negamax): y = −Q_target(s′, argmax Q_online(s′, ·)), where s′ is the position right after his
+                 move, with the opponent to move.
+               - At the end of a game, y is the reward. γ = 1 in both.
+               - 8×8 (E8): the N runs took 73% of the points against the A runs from the start, 64% from the opening
+                 bank, though both score ~90% against positional.
+               - 6×6 (5 seeds each): N is 1.4 points more accurate in endgames (p = 0.0001), and scores 0.640 against A
+                 from the start. -->
+          <figure class="figure">
+            <a href="figures/e6-8x8/f4_finals.svg" target="_blank" rel="noopener">
+              <img src="figures/e6-8x8/f4_finals.svg" width="396" height="281" loading="lazy"
+                alt="Heatmaps of every 8×8 run against every other, with block averages and per-run dots. Rows of runs with the negamax target are blue against the opponent-as-environment runs: 0.62 to 0.65 from the opening bank and 0.68 to 0.81 from the starting position.">
+            </a>
+            <figcaption>
+              Every 8×8 run against every other; blue means the row's run scores more. Top: final checkpoints from 100
+              opening positions, playing both colors. Bottom: each run's last 5 checkpoints from the standard start. On
+              average, runs with Nash's target (N) score 64% against runs with August's (A) from the openings, and 73%
+              from the start.
+            </figcaption>
+          </figure>
+
+          <h3 class="topic">Who they trained against</h3>
+          <!-- Facts (spec §4.6):
+               - Naive: always the current network. Pool: half the games against the current network, half against a
+                 checkpoint drawn uniformly from all saved so far (one every 20,000 games, game 0 included).
+               - The effect was small: on 8×8, pool against naive within a target scores 0.49–0.51; on 6×6, pool − naive
+                 endgame accuracy is +0.45 points (p = 0.29). -->
+          <figure class="figure">
+            <a href="figures/e6-8x8/f4_crossplay.svg" target="_blank" rel="noopener">
+              <img src="figures/e6-8x8/f4_crossplay.svg" width="396" height="122" loading="lazy"
+                alt="Four heatmaps, one per condition, of each checkpoint against every other checkpoint of the same run. Later checkpoints are blue against earlier ones, and cells near the diagonal are pale.">
+            </a>
+            <figcaption>
+              Each checkpoint against every other checkpoint of its own run (8×8, two runs per condition); blue means
+              the row's checkpoint scores more. Later checkpoints beat earlier ones in every condition, by less and less
+              as training goes on.
+            </figcaption>
+          </figure>
+
+          <h3 class="topic">Measuring strength</h3>
+          <!-- Facts (spec §4.7):
+               - Fixed opponents: random, greedy (flips the most discs), and positional (square weights: corners high,
+                 the squares next to them low).
+               - Games start from 100 opening positions with each side playing both colors, so they aren't all the same
+                 game.
+               - 4×4 is solved exactly, and 6×6 endgames with an alpha-beta solver, so moves can be checked against
+                 perfect play. -->
+          <figure class="figure">
+            <a href="figures/e6-8x8/f3_selfplay_vs_external.svg" target="_blank" rel="noopener">
+              <img src="figures/e6-8x8/f3_selfplay_vs_external.svg" width="396" height="122" loading="lazy"
+                alt="Two line charts over one million training games. Solid lines, score against positional, climb to about 0.9. Dashed lines, score against the previous checkpoint, settle near 0.5.">
+            </a>
+            <figcaption>
+              Self-play can't show progress on its own: against its previous checkpoint (dashed) an agent scores about
+              50% for most of training, while its score against the fixed positional heuristic (solid) climbs to about
+              90%.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="figures/e1-4x4/f1_accuracy.svg" target="_blank" rel="noopener">
+              <img src="figures/e1-4x4/f1_accuracy.svg" width="396" height="115" loading="lazy"
+                alt="Two line charts of optimal-move accuracy on 4×4 over 30,000 training games. Both targets rise from chance, 49%, to about 0.75 for the opponent-as-environment target and 0.78 for negamax.">
+            </a>
+            <figcaption>
+              On a 4×4 board every position can be solved, so every move can be checked: the share of moves that are
+              optimal over training (chance is 49.4%). Nash's target (N) ends higher than August's (A).
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="figures/e2-6x6/f5_endgame.svg" target="_blank" rel="noopener">
+              <img src="figures/e2-6x6/f5_endgame.svg" width="396" height="115" loading="lazy"
+                alt="Two line charts of endgame accuracy on 6×6 over 400,000 training games. Both targets rise quickly from chance, 49%, to above 0.8, negamax slightly higher.">
+            </a>
+            <figcaption>
+              On 6×6, a solver checks moves near the end of the game: the share that are optimal over training (chance
+              is 48.6%). Nash's target (N) is slightly but consistently more accurate.
+            </figcaption>
+          </figure>
+
+          <h3 class="topic">Why the board shows ranks, not percentages</h3>
+          <p>
+            The agents' move ratings are not win chances, and the two agents show why. <span data-agent="a">August's
+            estimates run high: in the first third of its games against itself, it rates its own chances at about
+            <span data-fill="a-black">84%</span> as Black and <span data-fill="a-white">85%</span> as White, and both
+            sides can't be that likely to win.</span> <span data-agent="n">Nash's add up:
+            <span data-fill="n-black">49%</span> as Black and <span data-fill="n-white">50%</span> as White, close to
+            the <span data-fill="n-score">47%</span> Black actually scores.</span> Even estimates that add up assume
+            both sides keep playing the way the agent does, so the board shows only the order.
+          </p>
+
+          <h3 class="topic">Learning from your games</h3>
+          <!-- Facts (spec §5.6):
+               - Each night, copies of August and Nash train ~5 h on the laptop, continuing from the night before.
+                 Visitors' games are mixed into their batches in proportion to how many there are (p = V/(V+O)), so
+                 every stored move is equally likely to be drawn.
+               - Alongside each, a copy trains without visitors' games, as a control.
+               - A night's version goes live as "Learning" only if it scores at least 55% over 400 games against the
+                 live version and isn't clearly worse against positional (AlphaGo Zero's gate).
+               - Night 1 (Dec 1): neither passed (August 0.444, Nash 0.522), so Learning is still the original.
+               - "Original" never changes. -->
+               <p>
+                More info coming soon! Play against the agents to contribute to their learning.
+               </p>
         </div>
       </section>
     </main>

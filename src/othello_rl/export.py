@@ -191,7 +191,8 @@ def agent_entry(
 ) -> dict[str, Any]:
     """One agent of the manifest (types.ts: AgentInfo): its run, its snapshot ladder (each with its
     logged scores vs random and positional, for the opponent picker), where its data files are, and
-    its final net's value calibration (evaluate.value_calibration), which the About text quotes."""
+    its final net's value calibration (evaluate.value_calibration), which the About text quotes. Its
+    `learning` entry starts empty; `make publish` (publish.py) fills it once a nightly version passes."""
     by_games = {r["games"]: r for r in rows}
     run_dir = Path(run_dir)
     ident = agent_id(cfg)
@@ -224,6 +225,7 @@ def agent_entry(
             "black_score": round(calibration.black_score, DECIMALS),
             "games": calibration.games,
         },
+        "learning": None,  # the nightly fine-tuned version (spec §5.6), filled in by `make publish`
     }
 
 

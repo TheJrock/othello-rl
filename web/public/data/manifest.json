@@ -52,7 +52,8 @@
     "white_estimate": 0.8548,
     "black_score": 0.5075,
     "games": 200
-   }
+   },
+   "learning": null
   },
   {
    "id": "n",
@@ -104,7 +105,8 @@
     "white_estimate": 0.4955,
     "black_score": 0.4675,
     "games": 200
-   }
+   },
+   "learning": null
   }
  ],
  "teaching_positions": []
