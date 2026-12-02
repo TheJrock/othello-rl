@@ -539,22 +539,22 @@ legend {
   transition: opacity 0.12s;
 }
 
-.board .legal {
+.board .open {
   cursor: pointer;
   outline: none;
 }
 
-.board .legal:hover .preview,
-.board .legal:focus-visible .preview {
+.board .open:hover .preview,
+.board .open:focus-visible .preview {
   opacity: 0.5;
 }
 
-.board .legal:hover .hint,
-.board .legal:focus-visible .hint {
+.board .open:hover .hint,
+.board .open:focus-visible .hint {
   opacity: 0;
 }
 
-.board .legal:focus-visible .hit {
+.board .open:focus-visible .hit {
   stroke: var(--jg-gold-light);
   stroke-width: 6;
 }
@@ -563,8 +563,9 @@ legend {
   fill: transparent;
 }
 
-/* The "moves it would pick" overlay: 1 in gold inside a gold ring, 2 and 3 in white. The dark
-   outline keeps the numbers readable over the hover preview of a white disc. */
+/* The "moves it would pick" overlay: 1 in gold, 2 and 3 in white, and a gold ring around the one
+   move the agent would play (only one, even when several share rank 1). The dark outline keeps the
+   numbers readable over the hover preview of a white disc. */
 .board .rank {
   fill: var(--jg-white-smoke);
   font-size: 34px;

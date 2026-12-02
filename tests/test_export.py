@@ -148,7 +148,7 @@ def test_manifest_curves_and_heatmaps(tmp_path):
 
     calibration = evaluate.Calibration(0.81234567, 0.79, 0.5, 0.03, 0.7, 200)
     a = export.agent_entry(cfg, run, snapshots, rows, calibration)
-    assert a["id"] == "a" and a["label"] == "August" and a["condition"] == "env-pool" and a["seed"] == 1
+    assert a["id"] == "a" and a["label"] == export.AGENT_LABELS["a"] and a["condition"] == "env-pool" and a["seed"] == 1
     assert a["run"] == "demo/env-pool/seed1" and a["games"] == 40
     assert a["curves"] == "data/a/curves.json" and a["heatmaps"] == "data/a/heatmaps.json"
     assert a["calibration"] == {
@@ -159,12 +159,12 @@ def test_manifest_curves_and_heatmaps(tmp_path):
     }
     assert [s["id"] for s in a["snapshots"]] == ["untrained", "early", "mid", "final"]
     assert a["snapshots"][2] == {
-        "id": "mid", "label": "Midway", "games": 30, "model": "models/a/mid.onnx",
+        "id": "mid", "label": export.SNAPSHOT_LABELS["mid"], "games": 30, "model": "models/a/mid.onnx",
         "score_vs_random": pytest.approx(0.9), "score_vs_positional": 0.85,
     }  # fmt: skip
     n_cfg, n_run = _fake_run(tmp_path / "runs", target="negamax", sampling="naive", seed=2)
     n = export.agent_entry(n_cfg, n_run, snapshots, rows, calibration)
-    assert n["id"] == "n" and n["label"] == "Nash" and n["snapshots"][0]["model"] == "models/n/untrained.onnx"
+    assert n["id"] == "n" and n["label"] == export.AGENT_LABELS["n"] and n["snapshots"][0]["model"] == "models/n/untrained.onnx"
 
     export.write_manifest(tmp_path / "manifest.json", [n, a], ["t1"], "a")
     manifest = json.loads((tmp_path / "manifest.json").read_text())

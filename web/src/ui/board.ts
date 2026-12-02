@@ -8,11 +8,21 @@ export interface BoardOptions {
   humanColor: "black" | "white";
   /** Optional ranks for the visitor's legal squares, from rankMoves: 1 is the agent's top choice. */
   ranks?: Map<number, number>;
+  /** The one move the agent would play in the visitor's place, ringed. Moves tied with it in rank 1
+   * still show a 1, without the ring. */
+  pick?: number;
+  /** Dot the squares the visitor can play (the default). When false, every empty square looks and
+   * behaves the same on the visitor's turn: the same hover preview and the same keyboard focus, and
+   * a click on an illegal one goes to `onIllegal`, so hovering or tapping doesn't give the legal
+   * moves away. The ranks overlay still numbers the squares it ranks. */
+  showLegal?: boolean;
   lastMove?: number;
   /** Animate this move: the placed disc pops in, the flipped ones turn over. Pass it only on the
    * render right after the move, so later renders don't replay it. */
   animate?: { placed: number; flipped: number[] };
   onMove?: (action: number) => void;
+  /** A click on an empty square that isn't a legal move (only when `showLegal` is false). */
+  onIllegal?: (action: number) => void;
 }
 
 const SVG = "http://www.w3.org/2000/svg";
@@ -67,6 +77,7 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
   }
 
   const clickable = new Set(opts.clickable);
+  const hideLegal = opts.showLegal === false && clickable.size > 0; // every empty square is open
   const flipped = new Set(opts.animate?.flipped ?? []);
   const sideToMove = s.blackToMove ? "black" : "white";
   const other = s.blackToMove ? "white" : "black";
@@ -83,26 +94,36 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
       const anim = opts.animate?.placed === a ? " placed" : flipped.has(a) ? " flipped" : "";
       el("circle", { class: `disc ${color}${anim}`, cx, cy, r: 40, fill: `url(#disc-${color})` }, cell);
       if (opts.lastMove === a) el("circle", { class: "last", cx, cy, r: 8 }, cell);
-    } else if (clickable.has(a)) {
-      cell.classList.add("legal");
+    } else if (clickable.has(a) || hideLegal) {
+      const legal = clickable.has(a);
+      cell.classList.add("open");
       const rank = opts.ranks?.get(a);
       el("circle", { class: `preview ${opts.humanColor}`, cx, cy, r: 40, fill: `url(#disc-${opts.humanColor})` }, cell);
       if (rank === undefined) {
-        el("circle", { class: "hint", cx, cy, r: 11 }, cell);
+        if (!hideLegal) el("circle", { class: "hint", cx, cy, r: 11 }, cell);
       } else {
-        if (rank === 1) el("circle", { class: "rank-ring", cx, cy, r: 36 }, cell);
+        if (a === opts.pick) el("circle", { class: "rank-ring", cx, cy, r: 36 }, cell);
         el("text", { class: `rank${rank === 1 ? " top" : ""}`, x: cx, y: cy }, cell).textContent = String(rank);
       }
       const hit = el("rect", { class: "hit", x, y, width: CELL, height: CELL }, cell);
-      const label = rank === undefined ? `Play ${squareName(a, n)}` : `Play ${squareName(a, n)}, the agent's ${CHOICE[rank] ?? `number ${rank}`} choice`;
+      const play = `Play ${squareName(a, n)}`;
+      const label =
+        rank === undefined
+          ? play
+          : a === opts.pick
+            ? `${play}, the move the agent would play`
+            : rank === 1
+              ? `${play}, nearly tied with the agent's top choice`
+              : `${play}, the agent's ${CHOICE[rank] ?? `number ${rank}`} choice`;
       cell.setAttribute("role", "button");
       cell.setAttribute("tabindex", "0");
       cell.setAttribute("aria-label", label);
-      hit.addEventListener("click", () => opts.onMove?.(a));
+      const choose = () => (legal ? opts.onMove?.(a) : opts.onIllegal?.(a));
+      hit.addEventListener("click", choose);
       cell.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          opts.onMove?.(a);
+          choose();
         }
       });
     }

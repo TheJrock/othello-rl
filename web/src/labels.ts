@@ -9,8 +9,8 @@ export const TARGETS: Record<string, string> = {
 };
 
 export const SAMPLING: Record<string, string> = {
-  naive: "naive self-play (always against its latest self)",
-  pool: "an opponent pool of its past checkpoints",
+  naive: "naive self-play against its latest self",
+  pool: "a self-play pool of past checkpoints",
 };
 
 /** The caption under the agent picker, e.g. "Negamax target, trained with naive self-play (always
@@ -18,7 +18,7 @@ export const SAMPLING: Record<string, string> = {
 export function agentCaption(a: AgentInfo): string {
   const target = TARGETS[a.target] ?? a.target;
   const sampling = SAMPLING[a.sampling] ?? a.sampling;
-  return `${target}, trained with ${sampling}. Seed ${a.seed}.`;
+  return `${target}, trained with ${sampling}.`;
 }
 
 export const pct = (x: number): string => `${Math.round(x * 100)}%`;

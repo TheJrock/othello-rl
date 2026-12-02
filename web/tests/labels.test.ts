@@ -1,18 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { agentCaption, pct } from "../src/labels";
+import { agentCaption, pct, SAMPLING, TARGETS } from "../src/labels";
 import type { AgentInfo } from "../src/types";
 
 const agent = (target: string, sampling: string, seed: number) => ({ target, sampling, seed }) as AgentInfo;
 
+// These check that each agent is described by its own condition, not the exact wording, which can
+// change freely in labels.ts.
 describe("labels", () => {
-  it("describes an agent's condition in words", () => {
-    expect(agentCaption(agent("negamax", "naive", 1))).toBe(
-      "Negamax target, trained with naive self-play (always against its latest self). Seed 1.",
-    );
-    expect(agentCaption(agent("env", "pool", 0))).toBe(
-      "Opponent-as-environment target, trained with an opponent pool of its past checkpoints. Seed 0.",
-    );
-    expect(agentCaption(agent("other", "mix", 3))).toBe("other, trained with mix. Seed 3."); // unknown: as is
+  it("describes each agent by its own target and sampling", () => {
+    for (const target of Object.keys(TARGETS)) {
+      for (const sampling of Object.keys(SAMPLING)) {
+        const caption = agentCaption(agent(target, sampling, 1));
+        expect(caption).toContain(TARGETS[target]);
+        expect(caption).toContain(SAMPLING[sampling]);
+        for (const other of Object.keys(TARGETS)) if (other !== target) expect(caption).not.toContain(TARGETS[other]);
+        for (const other of Object.keys(SAMPLING)) if (other !== sampling) expect(caption).not.toContain(SAMPLING[other]);
+      }
+    }
+  });
+
+  it("shows an unknown condition as it is", () => {
+    const caption = agentCaption(agent("other", "mix", 3));
+    expect(caption).toContain("other");
+    expect(caption).toContain("mix");
   });
 
   it("rounds to whole percents", () => {

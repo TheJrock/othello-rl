@@ -4,14 +4,16 @@ import * as E from "../src/engine";
 import { Game, squareName, statusText } from "../src/game";
 
 // The play view's rules (spec §5.1). Positions with passes are from engine.py's random games.
+// The status line is checked for what it has to get right (the agent's square, telling one situation
+// from another), not its exact wording, which can change freely in game.ts.
 const MUST_PASS = "....\nXXXO\n.XOO\n.OOO"; // the side to move has no square, the other side does
+const YOUR_MOVE = statusText(new Game(8, true)); // an ordinary turn, nothing else to report
 
 describe("Game", () => {
   it("starts with Black to move", () => {
     const game = new Game(8, true);
     expect(game.turn()).toBe("human");
     expect(game.humanSquares()).toEqual([19, 26, 37, 44]);
-    expect(statusText(game)).toBe("Your move.");
     expect(new Game(8, false).turn()).toBe("agent");
     expect(new Game(8, false).humanSquares()).toEqual([]);
   });
@@ -21,11 +23,11 @@ describe("Game", () => {
     const mine = game.play(19); // d3
     expect(mine).toEqual({ by: "human", action: 19, flipped: [27] });
     expect(game.turn()).toBe("agent");
-    expect(statusText(game, true)).toBe("The agent is thinking…");
+    expect(statusText(game, true)).not.toBe(statusText(game, false));
     const reply = E.legalMask(game.state).indexOf(true);
     game.play(reply);
     expect(game.last?.by).toBe("agent");
-    expect(statusText(game)).toBe(`The agent played ${squareName(reply, 8)}. Your move.`);
+    expect(statusText(game)).toContain(squareName(reply, 8));
     expect(game.score()).toEqual({ human: 3, agent: 3 });
   });
 
@@ -35,7 +37,7 @@ describe("Game", () => {
     expect(game.turn()).toBe("human");
     expect(game.mustPass()).toBe(true);
     expect(game.humanSquares()).toEqual([]);
-    expect(statusText(game)).toBe("You have no legal moves: you must pass.");
+    expect(statusText(game)).not.toBe(YOUR_MOVE);
     game.play(E.passAction(4));
     expect(game.turn()).toBe("agent");
     expect(game.last).toEqual({ by: "human", action: 16, flipped: [] });
@@ -47,7 +49,7 @@ describe("Game", () => {
     expect(game.turn()).toBe("agent");
     game.play(E.passAction(4));
     expect(game.turn()).toBe("human");
-    expect(statusText(game)).toBe("The agent has no legal moves and passes. Your move.");
+    expect(statusText(game)).not.toBe(YOUR_MOVE);
   });
 
   it("treats a single legal square as an ordinary turn", () => {
@@ -55,18 +57,24 @@ describe("Game", () => {
     game.state = E.fromString("OOOX\nOOOX\nOOOO\n.XXX", true); // only square 12
     expect(game.mustPass()).toBe(false);
     expect(game.humanSquares()).toEqual([12]);
-    expect(statusText(game)).toBe("Your move.");
+    expect(statusText(game)).toBe(YOUR_MOVE);
   });
 
   it("reports the result", () => {
     const game = new Game(4, true);
     game.state = E.fromString("XXXX\nXXXX\nXXXX\nXXXO", true);
     expect(game.turn()).toBe("over");
-    expect(statusText(game)).toBe("You win, 15–1.");
+    expect(game.score()).toEqual({ human: 15, agent: 1 });
+    const win = statusText(game);
     game.state = E.fromString("XXXX\nXXXX\nXXXX\nXXXO", false); // the same board with White to move
-    expect(statusText(game)).toBe("The agent wins, 15–1.");
+    expect(game.score()).toEqual({ human: 1, agent: 15 });
+    const loss = statusText(game);
     game.state = E.fromString("XXXO\nXXOO\nXOXX\nOOOO", false);
-    expect(statusText(game)).toBe("It's a draw, 8–8.");
+    expect(game.score()).toEqual({ human: 8, agent: 8 });
+    const draw = statusText(game);
+    // A win, a loss and a draw each read differently, and not just in their numbers.
+    const words = (text: string) => text.replace(/\d+/g, "#");
+    expect(new Set([win, loss, draw, YOUR_MOVE].map(words)).size).toBe(4);
     expect(() => game.play(0)).toThrow("the game is over");
   });
 
