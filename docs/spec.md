@@ -289,6 +289,20 @@ loss = huber(q_sa, y)
 ```
 Replay tuple: `(planes_s, a, r, planes_s', legal_mask_s', done)`. At sample time, apply one random D4 transform consistently to `s`, `a`, `s'`, and the mask.
 
+**Why augment at sample time instead of storing 8 copies** *(the reasoning, written down Dec 1; the design is unchanged since Nov 23)*. The augmentation uses all 8 symmetries of the square: 4 rotations, each with or without a mirror. `replay.sample` picks one at random for each sampled transition.
+- **The net sees the same data either way.** A uniform transition followed by a uniform symmetry has exactly the distribution of a uniform draw from a buffer holding all 8 copies.
+  - Each transition is drawn about 16 times while it's in the buffer: a gradient step samples 256 every 16 new transitions (`batch_size` / `transitions_per_grad_step`).
+  - With a fresh symmetry per draw, that's about 7 of its 8 versions on average (8 · (1 − (7/8)¹⁶) ≈ 7.1).
+  - Stored copies would each be drawn about twice: the same total.
+- **Copies would cost memory or shrink the buffer's history 8×.**
+  - At the same capacity, the 6×6 buffer would remember the last ~5k games instead of ~40k. The buffer's history is part of the research question: it already acts as a mild opponent pool (D1), so shrinking it would change what naive vs pool compares.
+  - At the same history, the 8×8 buffer would grow from 2.8 GB to ~22 GB per run, with four runs sharing the laptop.
+- **Batches stay independent.** Stored copies can put several versions of one transition into the same batch, which carries less information per gradient step.
+- **Why 8 and not just the 4 rotations.** The rules are unchanged by mirror images too, so all 8 versions of a position have the same value under them.
+  - The standard start is itself symmetric under only 4 of the 8: the identity, the 180° rotation and the two diagonal mirrors. A 90° rotation or an edge mirror turns it into the start with the colours swapped, the position you'd get if White moved first.
+  - So half the augmented positions may lie off the set real games reach. That data is still exact, since the rules are the same; the cost is some of the net's capacity. In exchange, the net learns to treat the board symmetrically.
+  - *Not done:* averaging the net's Q over the 8 transforms at play time (test-time augmentation). It would make the agents exactly symmetric, at 8× the inference cost.
+
 **Target unit tests.**
 - N: (1) a terminal winning move gives y = +1 for the mover; (2) across a forced-pass state, the sign flips twice correctly; (3) no NaNs when `s'` is terminal.
 - A: (4) the opponent's reply ends the game → `r` is from the learner's perspective; (5) the opponent has no move → the learner moves again and `s'` is correct; (6) the learner has no move → the environment auto-passes.
@@ -971,7 +985,7 @@ Conventions:
      - **Why it could help:** it's targeted data, the positions people steer the agent into and self-play never visits, not just more data.
      - **Storage:** store move lists, not transitions; SQLite is enough. The nightly job replays each game through the engine, which also validates it.
      - **Training:** give visitor games a fixed share of each batch, or self-play's volume drowns them. It suits N, whose targets don't depend on who moved. It needs a continue-from-checkpoint training mode.
-     - **Deploying:** only behind an eval gate, against the current agent, positional and the Lievaart engine.
+     - **Deploying:** only behind an eval gate, against the current agent, positional and the Lievaart engine. *(Dec 1: Lievaart was taken out of the gate. It stays a held-out test, measured once at the end, §5.6.)*
      - **Hosting:** an endpoint on the server, with CORS for the demo's domain, and a note on the About page that games are recorded.
      - **Compute:** ~2–3.5 h per agent per night on one CPU core (laptop numbers), so measure on the server first.
 6. **About:** a three-sentence summary, the MDP, and links to the code and report.
@@ -1166,7 +1180,117 @@ A game goes only if the visitor moved, and again only if it has moves the last s
 4. Set the repo variable `gh variable set GAMES_URL --body https://othello-api.johnnygoodlad.dev/games`, then push, or rerun `deploy-demo`. The build reads it, so until it's set the site records nothing and shows no notice. Unsetting it and redeploying turns recording off.
 5. Play one game on the live site and look for it: `docker logs othello-web` on the server, or `make visitor-games SERVER=oracle`, which copies every game to `data/cache/visitor_games.jsonl`, out of git.
 
-**Later, not now:** turn games into transitions (replay each one with `engine.py`), a continue-from-checkpoint training mode, and the eval gate (§5.1's idea note).
+**Later, not now:** turn games into transitions (replay each one with `engine.py`), a continue-from-checkpoint training mode, and the eval gate (§5.1's idea note). The plan for all three is below.
+
+#### Fine-tuning on visitor games *(planned Dec 1; nothing built)*
+
+**Decided (the user, Dec 1):**
+- **Fine-tune copies.** The exported agents (A: `e6-8x8/env-pool/seed0`, N: `e6-8x8/negamax-naive/seed1`) and their checkpoints are the results of pure self-play and never change. Fine-tuned copies start from the final `.pt` checkpoints. The site gets a toggle between the initial version and the latest fine-tuned one.
+- **No filtering.** Every stored game and every move in it is used: abandoned games, games against any training stage, and moves made with the ranks showing. A hinted move is close to the snapshot playing itself, so it counts as self-play data.
+- **No reweighting and no de-duplication.** Visitor transitions are sampled uniformly, so how often a position occurs is its weight. Repeated openings count as often as they're played.
+- **Both agents learn from the same visitor games.** Each builds its own transitions from them, as `selfplay.cut_transitions` does: N goes from a position to the next one, and A from a position to its next decision after the reply. Each run samples on its own. Exact pairing of draws would add nothing, since each visitor transition is drawn ~20 times a night either way (below). A loses one transition per game abandoned right after the agent's move, because there's no reply to complete it.
+- **A learns the visitors as part of its environment, on purpose.** A is off-policy only in its own moves; the reply is part of its dynamics. So A learns how positions turn out against the mix of opponents in its data, self-play copies plus visitors. That's the goal: an A that expects a variety of players. *Expect a trade-off:* visitors blunder, so A's estimates (already optimistic, §5.3) may rise further, and A may come to prefer lines that only work against weak replies. It could get better against people and worse against its snapshot. N doesn't have this: its target assumes best play from the next position whoever moved, so visitor games only add positions.
+- **The `hints` flag is kept for analysis, not for filtering.** It marks a visitor's move made while the ranks were showing for that position. Showing the ranks and then hiding them before moving isn't flagged, and nor is a click before the ranks appear. So it means "visible at the move", not "seen".
+- **A control per target.** A copy fine-tuned on self-play only, over the same nights and hours. More self-play alone may beat the snapshot: the 8×8 A runs were still gaining head to head until ~800k of 1M games (§4.8 E3). So the visitor effect is the visitor copy's result minus the control's.
+
+**The nightly run, as the user plans it:**
+1. One command on the laptop at night (under `caffeinate -i`, in `tmux`) trains for 5–6 h, with as many games as fit.
+2. It then runs the evals, saves the checkpoint, and promotes it to the site's "latest" if it passes the gate.
+3. The next night continues from the latest checkpoint.
+
+Each copy keeps a separate visitor buffer beside its own replay buffer. A batch draws each transition from the visitor buffer with probability p, and from its own buffer otherwise. The four copies run together on the GPU: A-visitor, A-control, N-visitor and N-control. Only the visitor copies are published.
+
+**Also decided (Dec 1: the user agreed to each recommendation below):**
+- **Compute per night.** Four 8×8 runs sharing the GPU ran at ~23k games an hour each (E8: 4 × 1M in 43.6 h). So ~5 h of training is ~115k games per copy, ~12% of the original budget, every night. Save ~30 min for evals. Measure the first night.
+- **The visitor buffer: keep every game, and rebuild it each night from the database.**
+  - The games are stored permanently, and each night starts with `make visitor-games`, so a buffer file never needs to persist.
+  - An 8×8 game gives ~60 transitions (both sides, D2). A few hundred to a few thousand games is under ~200k transitions, ~100 MB as uint8.
+  - A capacity of 1M transitions (~16k games, ~470 MB) won't fill during this project. If it ever does, evict the oldest games.
+  - Hold out ~10% of games, chosen by a hash of the game id so the split is the same every night, for evaluation only.
+- **p: the no-reweighting rule sets it.** p = V / (V + O), where V is the visitor buffer's size and O the own buffer's (6M), makes every transition in either buffer equally likely. That is exactly uniform sampling over both buffers.
+  - With 500 games (V ≈ 30k), p ≈ 0.5%. A night samples ~110M transitions (~430k steps of 256), so each visitor transition is drawn ~18 times a night, about what a self-play transition gets in its whole life (~16).
+  - Visitor transitions never leave the buffer, so the draws add up over nights (~360 over 20 nights). Expect a small effect.
+  - A larger fixed p is a deliberate choice to overweight visitors. At p = 0.05 each visitor transition is drawn ~180 times a night, and a net memorizes at that rate. If p goes up, watch the loss on the held-out visitor games.
+- **What "continue" needs: save the full training state each night.** A checkpoint holds the weights and run metadata only: no Adam state, no replay buffer, no rng state (`nets.save_checkpoint`).
+  - **Saved each night:** weights, Adam, the 6M own buffer (~2.8 GB), the rng state and the game count. That's ~11 GB for four copies, keeping only the latest night's; the laptop has 684 GB free (Dec 1).
+  - **Kept for good:** each night's weights checkpoint, ~0.6 MB each, so every night stays playable and comparable.
+  - **Night 1** has no saved state. It starts from the snapshot's weights with a fresh Adam and a warm-up of self-play without gradient steps, until the own buffer holds ~1M transitions. Training on a near-empty buffer would overfit its first few games.
+  - *The alternative, warming up every night, was set aside.* The own buffer turns over about once a night anyway (~6.9M new transitions against 6M capacity), so it would work, but it costs time each night and isn't an exact continuation.
+  - ε stays at `eps_end` (0.1), and lr at 3e-4. The A copy keeps pool sampling (it's env-pool), with its new nightly checkpoints joining the pool.
+- **Train on, publish on a pass.** Continue from the latest checkpoint whether or not it passed, as AlphaZero did with no gate. Promote to the site only on a pass, the way AlphaGo Zero gated the net that generated its data. A single noisy eval then can't stall training. Roll back only if the copy falls clearly behind its snapshot for several nights.
+- **The gate, for the visitor copy against the currently published version** (the initial snapshot on night 1):
+  - ≥ 0.55 head to head over 400 bank games, both colours (SE ≈ 0.025, so 2 SE);
+  - no drop beyond noise against positional (the numbers are in the next list);
+  - the two start-position games logged, but not gated on (one deterministic game per colour).
+  - Also log, every night, for all four copies: the score against the initial snapshot, and the held-out visitor metrics (next list).
+- **The Lievaart engine stays a held-out test** *(the user, Dec 1)*.
+  - **Never trained on:** no Lievaart game goes into any buffer.
+  - **Never used for a decision:** not the gate, not the rollback, and not tuning p. Selecting on a benchmark biases it even with no gradient: publishing only versions that beat Lievaart would inflate the published version's Lievaart score with lucky noise, as picking models on a test set turns it into a validation set.
+  - **Measured after every night, never acted on** *(revised Dec 1 by the user; it was "once, at the end")*. Each copy plays level 3 (hewgill's Hard) over 200 bank games plus the 2 start-position games: exactly E9's main-result setting, so each night's numbers compare directly with the snapshots' E9 scores. That's ~3 min a copy on the CPU.
+  - **What keeps it honest:** no rule reads it, and the user doesn't tune anything on it either. The number to report is the last night's, or a night fixed in advance, never the best night's: the best of many nights is selection again.
+  - Positional stays in the gate. It was never held out: it's been the eval metric throughout training.
+- **Version every published model; never overwrite one.** Records name the ONNX file that played (`model`), so a file like `models/n/latest.onnx` whose contents change would make stored games ambiguous. Publish `models/n/ft-<date>.onnx`, with the manifest pointing "latest" at it.
+  - Publishing is a commit and push, which auto-deploys. Keep it a morning step at first, unless the user decides to let the laptop push at night.
+- **Seeds.** The original training's random stream can't be picked up where it ended, because checkpoints don't save the rng state. Re-running a 1M-game run from its seed (~18–22 h alone) would reproduce it, but continuation doesn't need it: fine-tuning is a new experiment.
+  - Give each night a new seed (e.g. the night's number), recorded in the run's metadata.
+  - Give a visitor copy and its control the same seed each night. That pairs night 1's randomness; after that their weights differ anyway.
+- **One pair per target is a single sample.** Seed-to-seed spread in E2 was ~0.5–1 point, about the size of the effects expected here. So one visitor/control pair can show a large effect, like how often the agent still picks the losing moves in held-out wipeout games, but not a 1-point head-to-head difference. Treat it as exploratory. Two seeds per arm (8 runs) would halve each copy's games per night.
+
+**Decided Dec 1 (the user accepted these proposed defaults):**
+1. **The gate's "no drop beyond noise", in numbers.** Against positional, the copy's score over 400 bank games is at most 2 SE of the difference below the published version's, on the same openings. At ~0.9 with 400 games each, that's ≈ 0.04. *(Lievaart was in the proposal and was taken out: it's a held-out test, above.)*
+2. **The rollback rule.** If the visitor copy scores below 0.45 against its initial snapshot (400 bank games) three nights running, restart it from its last published checkpoint. Keep the failed nights' checkpoints for analysis.
+3. **The held-out visitor metrics,** logged every night for all four copies:
+   - each copy's TD loss on the held-out transitions, under its own target;
+   - the repeat rate: in held-out games the agent lost, the share of the agent's moves the copy would still choose. Falling means it learned to avoid those lines;
+   - once a fine-tuned version is live, its results against visitors, read from the records (`model` names the version).
+4. **When to build it: after the report is submitted (Dec 17),** so it doesn't compete with the report and deck days (Dec 7–15).
+   - Nothing is lost by waiting: every game is already stored and will all be used.
+   - The GPU is free before then, but the time to build isn't.
+   - By Dec 17 there will be two weeks of games from the busiest stretch.
+5. **The nightly Lievaart measure** uses E9's match harness (`scripts/engine_match.py`, planned Dec 2–5), so E9 comes before night 1.
+
+**Decided Dec 1 (the user):**
+- **The site offers two versions of each agent:** the initial one (today's, never changed) and the latest fine-tuned one. No older fine-tuned versions.
+  - Only the visitor copies are ever published.
+  - A superseded `ft-<date>.onnx` can leave `web/public/`, since git history keeps it. A name is never reused, so the records stay unambiguous.
+- **One command to remember, run from `othello-rl` on the laptop:** `make nightly`.
+  - **It detaches itself:** it starts its own `tmux` session (`nightly`) under `caffeinate -i` and returns. So closing the terminal, or pressing Ctrl-C in it, can't stop the night.
+  - **Its schedule:** 5 h of training (`HOURS=` to change it), then the evals, ~30 min.
+  - **The morning:** `make morning` prints last night's report. `make publish` exports a version that passed the gate and runs the web tests; the user then commits and pushes.
+- **No set end date.** The nightly runs go on as long as the user wants.
+  - **Moving to the server later** (weekly or monthly windows, fully automated) is a possible next step, maybe never.
+  - **The server is a tight fit:** 2 ARM cores, no GPU, ~11 GB RAM, and it hosts the web platform. A 6×6 gradient step there is ~39× slower than the laptop GPU (§4.8), and 8×8 is likely no better. So a whole week there is at most ~230k games for one copy, using both cores and starving the sites. That's about two laptop nights for one copy, or half a night each for four.
+  - **Memory rules out the current setup:** four 2.8 GB buffers don't fit beside Postgres and the sites. On the server it would be the visitor copies only, or smaller buffers.
+  - **Worth checking first:** Oracle's Always Free tier allows up to 4 OCPUs and 24 GB on Ampere A1, so resizing the instance could double both.
+  - **Keep the command movable:** `make nightly` takes the hours and the device as settings, so the same command could run there.
+
+**Fallbacks, proposed Dec 1 (for the user to accept):**
+1. **Pre-flight checks, before anything starts.** The command refuses to start, with a clear message, if:
+   - the laptop isn't on AC power (`pmset -g batt`);
+   - there's less than 20 GB of free disk;
+   - a night is already running (a lock file).
+   If the server can't be reached for `make visitor-games`, the night uses the last pulled copy and says so in the report. Games only accumulate, so the next pull catches up.
+2. **Atomic nights.** Each night writes its state to a new folder and marks it complete only at the very end.
+   - A night cut short by sleep, a crash or a power cut leaves the previous night's state untouched, and the next `make nightly` starts from the last complete night.
+   - At most one night is lost, and the saved state is never half-written. The interrupted night's checkpoints are kept, flagged, and never used.
+3. **Each copy fails alone.** If one copy's loss goes non-finite or its process dies, that copy stops and keeps its last complete state. The others carry on, and the morning report flags it. A visitor copy and its control are compared only up to the last night both completed.
+4. **Watching collection.** The morning report shows how many visitor games arrived since the last pull, and the collector's health check. So a dead collector shows up the next morning, not weeks later.
+5. **Safe publishing.**
+   - `make publish` writes a new versioned file and runs the web tests, including model parity on the new ONNX, before anything is committed.
+   - The initial version is always on the site.
+   - Reverting means pointing the manifest back at the previous file.
+6. **Code changes between nights.** Each night records the commit and whether the tree was dirty, as every run does. The report warns when the code changed since the previous night; a change hits both arms alike, but it should be visible.
+
+**Still open:**
+- **The fallbacks above,** until the user accepts them.
+- **The site text (the user's):** About text for the fine-tuned version, and a check that the recording notice still fits.
+- **To settle while building:** the run layout (e.g. `runs/ft-8x8/<a|n>-<visitor|control>/night-<k>/`).
+
+**How wipeout games teach (the user's question, Dec 1).**
+- **The reward is only win/draw/loss,** so a 29–0 loss is simply a loss. What makes wipeouts useful is that they end early, with an exact −1, in lines where the agent thought it was fine.
+- **N learns from both sides of each visitor game:** the visitor's finishing moves get values near +1, and through bootstrapping, the agent's earlier moves that led there drop toward −1.
+- **The same learning makes the agent avoid the line.** So self-play won't walk back into those positions, and the agent won't generate many wipeout transitions of its own. A few may come from ε exploration.
+- **So the knowledge lives in the visitor buffer, which is why it never evicts.** If those games left the buffer, nothing would keep reminding the agent why it avoids the line. A rare line it never revisits could be forgotten: this project's own forgetting question (H2, D1), one level up.
 
 ---
 
