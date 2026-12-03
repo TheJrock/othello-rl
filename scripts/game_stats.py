@@ -1,0 +1,137 @@
+"""Visitors' games on the demo, by setting: how many were abandoned, won, lost and drawn.
+
+    make game-stats                       # pulls the latest games from the server first (read-only)
+    python scripts/game_stats.py          # the last pulled copy, data/cache/visitor_games.jsonl
+
+Wins, losses and draws are the visitor's, out of finished games; an abandoned game is one the visitor
+left (a new game, or the page closed). The settings a game records are the agent, its version (the
+Original's training stage, or Learning), the visitor's colour, and whether the move hints ("Show the
+moves … would pick") were on for any of the visitor's moves. "Show legal moves" isn't recorded.
+Play API games (site "api/<name>") are counted apart, per key.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from collections.abc import Callable, Iterable
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+GAMES_FILE = ROOT / "data" / "cache" / "visitor_games.jsonl"
+MANIFEST = ROOT / "web" / "public" / "data" / "manifest.json"
+STAGES = {
+    "untrained": "Untrained",
+    "early": "Early",
+    "mid": "Midway",
+    "final": "Final",
+    "learning": "Learning",
+}
+ORDER = list(STAGES)
+
+
+def load(path: Path) -> list[tuple[str, dict[str, Any]]]:
+    if not path.exists():
+        return []
+    rows = (json.loads(line) for line in path.read_text().splitlines() if line.strip())
+    return [(r.get("received_at", ""), r["record"]) for r in rows]
+
+
+def outcome(rec: dict[str, Any]) -> str:
+    """From the visitor's side: abandoned, won, lost or drawn."""
+    if rec["end"] != "finished":
+        return "abandoned"
+    you, agent = rec["score"]["human"], rec["score"]["agent"]
+    return "won" if you > agent else "lost" if you < agent else "drawn"
+
+
+def agent_names(manifest: Path = MANIFEST) -> dict[str, str]:
+    try:
+        return {a["id"]: a["label"] for a in json.loads(manifest.read_text())["agents"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def _pct(c: Counter, k: str, of: int) -> str:
+    return f"{c[k]} ({c[k] / of:.0%})" if of else f"{c[k]}"
+
+
+def table(title: str, groups: dict[str, Counter]) -> list[str]:
+    """One row per setting: games, abandoned (share of all), then won/lost/drawn (shares of finished)."""
+    lines = [
+        title,
+        f"  {'':<22} {'games':>5} {'abandoned':>13} {'finished':>8}   {'won':>11} {'lost':>11} {'drawn':>6}",
+    ]
+    for name, c in groups.items():
+        n = sum(c.values())
+        done = n - c["abandoned"]
+
+        lines.append(
+            f"  {name:<22} {n:>5} {_pct(c, 'abandoned', n):>13} {done:>8}   {_pct(c, 'won', done):>11} "
+            f"{_pct(c, 'lost', done):>11} {c['drawn']:>6}"
+        )
+    return [*lines, ""]
+
+
+def group(
+    records: Iterable[dict[str, Any]], key: Callable[[dict[str, Any]], str], order: list[str] | None = None
+):
+    groups: dict[str, Counter] = {}
+    for rec in records:
+        groups.setdefault(key(rec), Counter())[outcome(rec)] += 1
+    names = sorted(groups, key=lambda k: (order.index(k) if order and k in order else len(order or []), k))
+    return {k: groups[k] for k in names}
+
+
+def report(rows: list[tuple[str, dict[str, Any]]], names: dict[str, str] | None = None) -> list[str]:
+    names = names or {}
+    site = [rec for _, rec in rows if not rec["site"].startswith("api/")]
+    api = [rec for _, rec in rows if rec["site"].startswith("api/")]
+    if not site and not api:
+        return ["No games yet."]
+    agent = lambda r: names.get(r["agent"], r["agent"])
+    stage = lambda r: STAGES.get(r["snapshot"], r["snapshot"])
+    out = [f"Visitors' games on the site: {len(site)} (and {len(api)} from the play API)", ""]
+    if site:
+        stage_order = [f"{a} {STAGES[s]}" for a in sorted(set(map(agent, site))) for s in ORDER]
+        out += table("All", {"all games": Counter(map(outcome, site))})
+        out += table("By agent", group(site, agent))
+        out += table(
+            "By version", group(site, lambda r: "Learning" if r["snapshot"] == "learning" else "Original")
+        )
+        out += table("By agent and stage", group(site, lambda r: f"{agent(r)} {stage(r)}", stage_order))
+        out += table("By the visitor's colour", group(site, lambda r: f"visitor as {r['human']}"))
+        out += table("By the move hints", group(site, lambda r: "hints on" if r["hints"] else "hints off"))
+        trained = [r for r in site if r["snapshot"] in ("final", "learning")]
+        out += table(
+            "Against the trained agents (Final or Learning), by colour and hints",
+            group(trained, lambda r: f"as {r['human']}, hints {'on' if r['hints'] else 'off'}"),
+        )
+        days = Counter()
+        for received, rec in rows:
+            if not rec["site"].startswith("api/") and received:
+                days[datetime.fromisoformat(received).astimezone().date().isoformat()] += 1
+        out += ["Games a day (local time): " + ", ".join(f"{d} {n}" for d, n in sorted(days.items())), ""]
+        moves = sorted(len(r["moves"]) for r in site if r["end"] != "finished")
+        if moves:
+            out += [
+                f"Abandoned games stopped after {moves[len(moves) // 2]} moves (median; a full game is ~60)",
+                "",
+            ]
+    if api:
+        out += table("Play API, by key and agent", group(api, lambda r: f"{r['site'][4:]} vs {agent(r)}"))
+    return out
+
+
+def main(argv: list[str] | None = None) -> None:
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--file", type=Path, default=GAMES_FILE)
+    args = p.parse_args(argv)
+    print("\n".join(report(load(args.file), agent_names())).rstrip())
+
+
+if __name__ == "__main__":
+    main()

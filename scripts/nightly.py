@@ -91,6 +91,25 @@ def take_lock(root: Path) -> tuple[bool, str]:
 # --- visitor games ------------------------------------------------------------------------------
 
 
+PULLED = "pulled_ids.json"  # in the fine-tuning root: the game ids the last night's pull saw
+
+
+def previous_ids(root: Path, games_file: Path, copies: list[str]) -> set[str]:
+    """The games the previous night already had, so the report's "new" means new since that night,
+    however often the games are pulled in between (make game-stats, make visitor-games). It's the ids
+    the last night's pull saw, saved in root; before that file existed, the games received before the
+    newest night started."""
+    path = root / PULLED
+    if path.exists():
+        return set(json.loads(path.read_text()))
+    starts = [datetime.fromisoformat(m["started"]) for c in copies if (m := last_meta(root, c))]
+    if not starts or not games_file.exists():
+        return set()
+    started = max(starts)
+    rows = (json.loads(line) for line in games_file.read_text().splitlines() if line.strip())
+    return {r["record"]["id"] for r in rows if datetime.fromisoformat(r["received_at"]) < started}
+
+
 def game_ids(path: Path, api_only: bool = False) -> set[str]:
     """The stored games' ids; with api_only, just the play API's (site "api/<name>", collector/play.py)."""
     if not path.exists():
@@ -176,7 +195,7 @@ def run(args: argparse.Namespace) -> int:
             write_report(root, stamp, [f"Not started: {p}." for p in problems], {}, {}, args)
             return 1
 
-        before = game_ids(args.games_file)
+        before = previous_ids(root, args.games_file, args.copies)
         if args.skip_pull:
             notes.append("visitor games: pull skipped (--skip-pull); using the last pulled file")
         else:
@@ -185,9 +204,10 @@ def run(args: argparse.Namespace) -> int:
                 f"visitor games: pulled {msg}" if ok else f"visitor games: {msg}; using the last pulled file"
             )
         after = game_ids(args.games_file)
+        (root / PULLED).write_text(json.dumps(sorted(after)) + "\n")
         api = game_ids(args.games_file, api_only=True)
         notes.append(
-            f"visitor games: {len(after)} stored, {len(after - before)} new since the last pull "
+            f"visitor games: {len(after)} stored, {len(after - before)} new since the last night "
             f"(of those, {len(api)} and {len(api & (after - before))} from the play API)"
         )
         notes.append(f"collector health: {collector_health()}")
@@ -328,9 +348,13 @@ def visitor_results(path: Path) -> list[str]:
 
 
 def _play():
-    """collector/play.py, for its summaries (it isn't part of the training package)."""
+    """collector/play.py, for its summaries (it isn't part of the training package). Registered in
+    sys.modules before it runs: its dataclasses look their module up there."""
+    if "collector_play" in sys.modules:
+        return sys.modules["collector_play"]
     spec = importlib.util.spec_from_file_location("collector_play", ROOT_DIR / "collector" / "play.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules["collector_play"] = module
     spec.loader.exec_module(module)
     return module
 
@@ -394,7 +418,7 @@ def write_report(
     if results := visitor_results(args.games_file):
         lines += ["## Visitors against the fine-tuned versions", *results, ""]
     if api := play_api_summary(args.games_file, new_ids or set()):
-        lines += ["## Play API (games since the last pull)", *api, ""]
+        lines += ["## Play API (games since the last night)", *api, ""]
     path.write_text("\n".join(lines))
     (reports / "latest.txt").write_text(path.name)
     print("\n".join(lines))

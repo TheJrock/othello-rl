@@ -432,6 +432,26 @@ def test_the_report_summarises_play_api_games_by_key_and_day(tmp_path):
     assert nightly.play_api_summary(path, set()) == []  # nothing new since the last pull
 
 
+def test_new_games_are_new_since_the_last_night_however_often_they_are_pulled(tmp_path):
+    nightly = _nightly()
+    root, games = tmp_path / "ft", tmp_path / "g.jsonl"
+    night = root / "a-visitor" / "nights" / "0001"
+    night.mkdir(parents=True)
+    (night / "meta.json").write_text(json.dumps({"started": "2026-12-02T05:00:00+00:00", "night": 1}))
+    rows = [
+        {"received_at": "2026-12-02T04:00:00+00:00", "record": {**_record(4, 1)}},  # before night 1
+        {"received_at": "2026-12-02T09:00:00+00:00", "record": {**_record(4, 2)}},  # after it started
+    ]
+    games.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    old_id, new_id = rows[0]["record"]["id"], rows[1]["record"]["id"]
+    # No saved ids yet: what the newest night had when it started.
+    assert nightly.previous_ids(root, games, ["a-visitor"]) == {old_id}
+    # Once a night has saved what its pull saw, that's the answer, whatever is pulled later.
+    (root / nightly.PULLED).write_text(json.dumps([old_id, new_id]))
+    assert nightly.previous_ids(root, games, ["a-visitor"]) == {old_id, new_id}
+    assert nightly.previous_ids(tmp_path / "none", games, ["a-visitor"]) == set()  # no night yet
+
+
 def test_visitor_results_counts_fine_tuned_versions_only(tmp_path):
     nightly = _nightly()
     win = {**_record(4, 1), "model": "models/n/ft-2026-12-20.onnx", "score": {"human": 3, "agent": 13}}

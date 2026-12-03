@@ -1405,6 +1405,17 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Published (simulated by rewriting the manifest in flight):** August's Learning loads the published net, captions "Dec 5", and records `snapshot_games` 1.4M. Nash, with nothing published, keeps his own caption.
   - **"I'm a Nerd":** it scrolls to the section; all 6 figures load; the six numbers in its text are filled from the manifest; no fact note shows as text; no horizontal scroll at 360 px.
 
+**Built Dec 2: `make game-stats`** *(the user asked for visitors' games by setting; visit counts were offered and declined)*.
+- **What it shows:** `scripts/game_stats.py` pulls the latest games (read-only), then counts each game as abandoned, won, lost or drawn from the visitor's side. Shares of abandoned are out of all games; shares of won, lost and drawn are out of finished games. The counts are by agent, version, agent and stage, visitor's colour, and move hints, plus colour × hints against the trained agents, games a day, and the median length of an abandoned game. Play-API games are counted apart, per key.
+- **Not recorded:** "Show legal moves", so the stats can't split by it. Adding it would mean changing the record format and redeploying the collector.
+- **First run (65 site games, Dec 1–2):**
+  - 14% abandoned, at a median of 14 moves in;
+  - visitors won 16 of 56 finished games (29%), with no draws;
+  - with the move hints they won 6 of 12, without them 10 of 44;
+  - Nash got 62 of the 65 games.
+- **Report fix found on the way:** the morning report's "new since the last pull" compared against the shared local copy of the games, so any pull in between (`make game-stats`, `make visitor-games`) made the next report undercount, and could drop play-API games from its section. Each night now saves the ids its pull saw (`runs/ft-8x8/pulled_ids.json`) and counts new games from those. Before that file exists, it falls back to the games received before the newest night started, which reproduces night 1's 27 exactly. The wording is now "since the last night". Tested.
+- **A second bug, also fixed:** the report's summary helper loaded `collector/play.py` without registering it in `sys.modules`, so its dataclasses failed. The test had passed only when another test file loaded it first. In use, the report would have crashed once it had a play-API game. 429 Python tests pass.
+
 **Built Dec 2: the play API** *(the user's request: his boss's Claude-written move-suggester beat Nash and he offered to run it continually)*. It lets a program play the agents over HTTP, and its finished games go into the same `games` table as visitors', for the nightly fine-tuning. It's built into the collector's container: `collector/play.py` holds the logic, `collector/app.py` the routes and SQL, and `collector/PLAY_API.md` is the players' guide.
 - **The server chooses every game**, since two deterministic players would replay one game forever (the user's requirements):
   - **Each opening from both sides:** each day (UTC) a key gets the next 50 openings of a fixed bank and plays each once as Black and once as White (`PLAY_OPENINGS_PER_DAY`).

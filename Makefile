@@ -15,7 +15,7 @@ HOURS ?= 5
 NIGHT_SERVER ?= oracle
 CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly morning publish play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match lievaart-check figures report demo web-figures web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match lievaart-check figures report demo web-figures web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -120,6 +120,10 @@ nightly:  ## fine-tune the demo's agents overnight (spec §5.6): starts detached
 	@echo "Night started: $(HOURS) h of training, then ~30 min of evals. You can close this terminal."
 	@echo "  watch it:  tmux attach -t nightly   (leave with Ctrl-b then d; Ctrl-C in there would stop the night)"
 	@echo "  tomorrow:  make morning"
+
+game-stats:  ## visitors' games by setting (agent, version/stage, colour, hints): abandoned, won, lost, drawn; pulls the latest games first
+	@$(PY) scripts/nightly.py pull --server $(NIGHT_SERVER)
+	@$(PY) scripts/game_stats.py
 
 morning:  ## print the latest nightly fine-tuning report (spec §5.6)
 	@$(PY) scripts/nightly.py report
