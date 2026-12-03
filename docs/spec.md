@@ -1405,8 +1405,19 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Published (simulated by rewriting the manifest in flight):** August's Learning loads the published net, captions "Dec 5", and records `snapshot_games` 1.4M. Nash, with nothing published, keeps his own caption.
   - **"I'm a Nerd":** it scrolls to the section; all 6 figures load; the six numbers in its text are filled from the manifest; no fact note shows as text; no horizontal scroll at 360 px.
 
+**Dec 2: the morning report as tables** *(the user's request, "like game-stats")*. `make morning` prints fixed-width tables:
+- **Training:** night, time, games, in all, gradient steps, and visitor transitions, games and share p.
+- **Evaluation:** vs the original, vs positional, vs Lievaart L3 with Wilson 95%, and Lievaart's start games as W-D-L.
+- **Gate:** the visitor copies' head to head against the bar, and positional against the floor, with a list of publish candidates.
+- **Held-out visitor games:** TD residual and repeat rate.
+- **Visitors against the fine-tuned versions:** per model and source.
+- **Play API:** day, key, agent, openings played, won, lost and drawn, the two games from the start, and the model.
+
+Failures (with the log's tail) and per-copy notes come after the tables. Each night now saves the report's data (`reports/<name>.json`: notes, exit codes, which night of each copy, games file, new game ids), and `make morning` renders it fresh, so format changes reach old reports too. Night 1's report predates that and is rebuilt from its notes (`doc_from_markdown`). The `.md` is still written, as a plain-text copy. Tests check table cells against the night's files, not wording. 431 Python tests pass.
+
 **Built Dec 2: `make game-stats`** *(the user asked for visitors' games by setting; visit counts were offered and declined)*.
 - **What it shows:** `scripts/game_stats.py` pulls the latest games (read-only), then counts each game as abandoned, won, lost or drawn from the visitor's side. Shares of abandoned are out of all games; shares of won, lost and drawn are out of finished games. The counts are by agent, version, agent and stage, visitor's colour, and move hints, plus colour × hints against the trained agents, games a day, and the median length of an abandoned game. Play-API games are counted apart, per key.
+- **How finished games ended** *(added Dec 2)*: by agent and stage, each finished game is board full, a wipeout either way (one side has no discs), or blocked (squares empty but neither side can move), with each kind's median length. **First look: visitors wiped out Nash's Final in 11 of 54 finished games, at a median of ~17 moves**, and that's most of their wins. It's the weakness the Dec 1 wipeout discussion predicted: self-play rarely produces early wipeouts. None so far against Learning (4 games). Six Final games ended blocked, at 63 discs with one square nobody could play.
 - **Not recorded:** "Show legal moves", so the stats can't split by it. Adding it would mean changing the record format and redeploying the collector.
 - **First run (65 site games, Dec 1–2):**
   - 14% abandoned, at a median of 14 moves in;

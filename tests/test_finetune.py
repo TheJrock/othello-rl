@@ -5,7 +5,9 @@ recovering from a night cut short), and scripts/nightly.py's checks and report."
 from __future__ import annotations
 
 import argparse
+import contextlib
 import importlib.util
+import io
 import json
 import re
 import sys
@@ -380,6 +382,13 @@ def test_rollback_rule(tmp_path):
     assert not nightly.rollback_due(tmp_path, "x-visitor")
 
 
+def _row(text: str, title: str, label: str) -> list[str]:
+    """The cells of a report table's row (columns are 3+ spaces apart)."""
+    section = text.split(title, 1)[1].split("\n\n", 1)[0]
+    line = next(x for x in section.splitlines() if x.strip().startswith(label))
+    return [c.strip() for c in re.split(r"\s{3,}", line.strip())]
+
+
 def test_report(setup, tmp_path):
     nightly = _nightly()
     _night(setup, "a-visitor")
@@ -401,11 +410,43 @@ def test_report(setup, tmp_path):
         args,
     )
     text = path.read_text()
-    assert "## a-visitor: August, with visitor games" in text and "gate:" in text
-    assert "## n-control: Nash, self-play only (control)" in text and "FAILED (exit 1)" in text
-    assert "collector health: ok" in text
+    meta = json.loads((root / "a-visitor" / "nights" / "0001" / "meta.json").read_text())
+    ev = json.loads((root / "a-visitor" / "nights" / "0001" / "eval.json").read_text())
+    train = _row(text, "Training", "August + visitors")
+    assert train[1] == "1" and train[3] == f"{meta['training']['games']:,}"
+    assert _row(text, "Training", "Nash control")[6] == "–"  # no visitor data for a control
+    assert _row(text, "Evaluation", "August + visitors")[1].startswith(f"{ev['vs_initial']['score']:.3f}")
+    gate = _row(text, "Gate", "August + visitors")
+    assert gate[1] == f"{ev['gate']['h2h']:.3f}" and gate[-1] in ("PASSED", "not passed")
+    assert "Nash control" not in text.split("Gate", 1)[1].split("\n\n", 1)[0]  # controls have no gate
+    assert "FAILED: Nash + visitors (exit 1)" in text and "collector health: ok" in text
+    # make morning renders the same report from the saved data.
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        nightly.report(argparse.Namespace(root=root))
+    assert out.getvalue() == text
     assert nightly.write_report(root, "2026-12-20", [], {}, {}, args).name == "2026-12-20-2.md"
     assert (root / "reports" / "latest.txt").read_text() == "2026-12-20-2.md"
+
+
+def test_reports_from_before_tables_are_rendered_from_their_notes(setup):
+    nightly = _nightly()
+    _night(setup, "a-visitor")
+    root = setup[0] / "ft"
+    old = root / "reports" / "2026-12-01.md"
+    old.parent.mkdir(parents=True)
+    old.write_text(
+        "# Night of 2026-12-01\n\n5.0 h of training per copy on mps.\n\n- visitor games: pulled 27 games\n"
+        "- collector health: ok\n\n## a-visitor: August, with visitor games\n- night 1: trained ...\n"
+        "\n## n-visitor: Nash, with visitor games\nFAILED (exit 2); its last complete state is kept.\n"
+    )
+    doc = nightly.doc_from_markdown(old)
+    assert doc["notes"] == ["visitor games: pulled 27 games", "collector health: ok"]
+    assert doc["codes"] == {"a-visitor": 0, "n-visitor": 2} and doc["hours"] == "5.0"
+    text = nightly.render(root, doc)
+    assert (
+        _row(text, "Training", "August + visitors")[1] == "1" and "FAILED: Nash + visitors (exit 2)" in text
+    )
 
 
 def test_the_report_summarises_play_api_games_by_key_and_day(tmp_path):
@@ -426,10 +467,10 @@ def test_the_report_summarises_play_api_games_by_key_and_day(tmp_path):
     path = tmp_path / "g.jsonl"
     path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     ids = {r["record"]["id"] for r in rows}
-    (line,) = nightly.play_api_summary(path, ids)
-    assert line.startswith("- 2026-12-03, boss:") and "won 1 of 2" in line and "1 lost" in line
-    assert "9-7 as Black" in line and "8-8 as White" in line
-    assert nightly.play_api_summary(path, set()) == []  # nothing new since the last pull
+    (row,) = nightly.play_api_summary(path, ids)
+    # day, key, agent, openings, won, lost, drawn, from the start as Black, as White, model
+    assert row[:9] == ["2026-12-03", "boss", "Nash", "2", "1", "1", "0", "win 9-7", "draw 8-8"]
+    assert nightly.play_api_summary(path, set()) == []  # nothing new since the last night
 
 
 def test_new_games_are_new_since_the_last_night_however_often_they_are_pulled(tmp_path):
@@ -459,11 +500,9 @@ def test_visitor_results_counts_fine_tuned_versions_only(tmp_path):
     bot = {**win, "site": "api/boss"}  # a play API game is tallied apart from people's
     path = tmp_path / "g.jsonl"
     path.write_text("".join(json.dumps({"record": r}) + "\n" for r in (win, loss, _record(4, 3), bot)))
-    lines = nightly.visitor_results(path)
-    assert len(lines) == 2  # the original's game (no ft- model) isn't counted
-    site = next(line for line in lines if "api/" not in line)
-    api = next(line for line in lines if "api/boss" in line)
-    assert "models/n/ft-2026-12-20.onnx" in site and re.search(
-        r"agent won 1\b.*visitor won 1\b.*\b0 drawn", site
-    )
-    assert re.search(r"agent won 1\b.*visitor won 0\b", api)
+    rows = nightly.visitor_results(path)
+    # [model, source, games, visitor won, agent won, drawn]; the original's game (no ft- model) isn't counted
+    assert rows == [
+        ["models/n/ft-2026-12-20.onnx", "api/boss", "1", "0", "1", "0"],
+        ["models/n/ft-2026-12-20.onnx", "the site", "2", "1", "1", "0"],
+    ]

@@ -20,6 +20,7 @@ import importlib.util
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -259,11 +260,12 @@ def run(args: argparse.Namespace) -> int:
 # --- the report ---------------------------------------------------------------------------------
 
 
-def _score(m: dict[str, Any] | None) -> str:
+def _ci(m: dict[str, Any] | None) -> str:
+    """A score with its 95% interval, e.g. "0.444 [0.40, 0.49]"."""
     if not m:
         return "–"
     lo, hi = m["ci"]
-    return f"{m['score']:.3f} [{lo:.2f}, {hi:.2f}] ({m['games']} games)"
+    return f"{m['score']:.3f} [{lo:.2f}, {hi:.2f}]"
 
 
 def _hms(seconds: float) -> str:
@@ -271,66 +273,42 @@ def _hms(seconds: float) -> str:
     return f"{m // 60}h {m % 60:02d}m"
 
 
-def copy_section(root: Path, copy: str, code: int | None, log: Path | None) -> list[str]:
+def copy_label(copy: str) -> str:
+    """ "August + visitors" for a-visitor, "Nash control" for n-control."""
     agent, arm = copy.split("-")
-    title = f"## {copy}: {LABELS.get(agent, agent)}, {'with visitor games' if arm == 'visitor' else 'self-play only (control)'}"
+    return f"{LABELS.get(agent, agent)} {'+ visitors' if arm == 'visitor' else 'control'}"
+
+
+def table(title: str, header: list[str], rows: list[list[str]], note: str = "") -> list[str]:
+    """Fixed-width columns, sized to fit (like make game-stats): the first left-aligned, the rest right."""
+    if not rows:
+        return []
+    widths = [max(len(str(r[i])) for r in [header, *rows]) for i in range(len(header))]
+
+    def line(cells: list[str]) -> str:
+        first, *rest = (str(c) for c in cells)
+        return "  " + f"{first:<{widths[0]}}" + "".join(f"   {c:>{w}}" for c, w in zip(rest, widths[1:]))
+
+    return [title, line(header), *map(line, rows), *([f"  ({note})"] if note else []), ""]
+
+
+def night_data(
+    root: Path, copy: str, night: str | None
+) -> tuple[Path, dict[str, Any], dict[str, Any]] | None:
+    """The copy's night (by name, or its latest): its folder, meta.json and eval.json."""
     nights = finetune.night_dirs(root / copy)
-    if code not in (0, None) or not nights:
-        lines = [title, f"FAILED (exit {code}); its last complete state is kept. Last lines of {log}:", "```"]
-        if log and log.exists():
-            lines += log.read_text().splitlines()[-15:]
-        return [*lines, "```"]
-    d = nights[-1]
-    meta = json.loads((d / "meta.json").read_text())
-    ev = json.loads((d / "eval.json").read_text())
-    t = meta["training"]
-    lines = [
-        title,
-        f"- night {meta['night']}: trained {_hms(t['seconds'])}, {t['games']:,} games "
-        f"({meta['total_games']:,} in all), {t['grad_steps']:,} gradient steps"
-        + ("" if t["warm"] else " (still warming up the buffer: no gradient steps yet)"),
-    ]
-    if arm == "visitor":
-        lines.append(
-            f"- visitor data: {meta['visitor_transitions']:,} transitions from {meta['visitor_games']['train']} games "
-            f"({meta['visitor_games']['holdout']} held out); mean share p = {t['visitor_share_mean']:.2%}, "
-            f"{t['visitor_rows']:,} visitor rows drawn"
-        )
-    lines += [
-        f"- vs the initial {LABELS.get(agent, agent)}: {_score(ev['vs_initial'])}",
-        f"- vs positional: {_score(ev['vs_positional'])}",
-    ]
-    if lv := ev.get("lievaart"):
-        lines.append(
-            f"- vs Lievaart level {lv['level']} (measured, never used for a decision): {_score(lv['bank'])}; "
-            f"from the start {lv['start']['wins']}W {lv['start']['draws']}D {lv['start']['losses']}L"
-        )
-    if ho := ev.get("holdout"):
-        resid = "–" if ho["residual"] is None else f"{ho['residual']:.4f}"
-        rate = (
-            "–"
-            if ho["repeat_rate"] is None
-            else f"{ho['repeat_rate']:.1%} of {ho['lost_games_positions']} moves"
-        )
-        lines.append(f"- held-out visitor games ({ho['games']}): TD residual {resid}; repeat rate {rate}")
-    if g := ev.get("gate"):
-        verdict = "PASSED" if g["passed"] else "not passed"
-        lines.append(
-            f"- gate: {verdict}: head to head vs the published version {g['h2h']:.3f} (bar {g['h2h_bar']}); "
-            f"positional {g['positional']:.3f} vs {g['positional_published']:.3f} (floor {g['positional_floor']:.3f})"
-        )
-        if g["passed"]:
-            lines.append(f"  a publish candidate: {d / 'ckpt.pt'}")
-    for n in meta.get("notes", []):
-        lines.append(f"- note: {n}")
-    return lines
+    d = next((x for x in nights if x.name == night), None) if night else (nights[-1] if nights else None)
+    if d is None:
+        return None
+    return d, json.loads((d / "meta.json").read_text()), json.loads((d / "eval.json").read_text())
 
 
-def visitor_results(path: Path) -> list[str]:
-    """Visitors' finished games against fine-tuned versions (records whose model is an ft- file)."""
+def visitor_results(path: Path) -> list[list[str]]:
+    """Visitors' finished games against fine-tuned versions (models in ft- files), so far: one row per
+    model and source (the site, or a play API key), from the visitor's side."""
     if not path.exists():
         return []
-    tally: dict[str, Counter] = {}
+    tally: dict[tuple[str, str], Counter] = {}
     for line in path.read_text().splitlines():
         if not line.strip():
             continue
@@ -340,10 +318,10 @@ def visitor_results(path: Path) -> list[str]:
         s = r["score"]
         result = "agent" if s["agent"] > s["human"] else "visitor" if s["human"] > s["agent"] else "draw"
         source = r["site"] if r["site"].startswith("api/") else "the site"
-        tally.setdefault(f"{r['model']} ({source})", Counter())[result] += 1
+        tally.setdefault((r["model"], source), Counter())[result] += 1
     return [
-        f"- {m}: the agent won {c['agent']}, the visitor won {c['visitor']}, {c['draw']} drawn"
-        for m, c in sorted(tally.items())
+        [model, source, str(sum(c.values())), str(c["visitor"]), str(c["agent"]), str(c["draw"])]
+        for (model, source), c in sorted(tally.items())
     ]
 
 
@@ -359,9 +337,10 @@ def _play():
     return module
 
 
-def play_api_summary(path: Path, new_ids: set[str]) -> list[str]:
-    """The play API's finished games new since the last pull, summarised per key and day (UTC, when
-    each game finished): random openings won, lost and drawn, and the two games from the start."""
+def play_api_summary(path: Path, new_ids: set[str]) -> list[list[str]]:
+    """The play API's finished games new since the last night, per day (UTC, when each finished), key
+    and agent: random openings played, won, lost and drawn by the program, and its two games from the
+    start (its discs first)."""
     if not path.exists() or not new_ids:
         return []
     groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
@@ -372,7 +351,7 @@ def play_api_summary(path: Path, new_ids: set[str]) -> list[str]:
         r = row["record"]
         if r["id"] not in new_ids or not r["site"].startswith("api/") or r["end"] != "finished":
             continue
-        groups.setdefault((r["site"][len("api/") :], str(row.get("received_at", ""))[:10]), []).append(
+        groups.setdefault((str(row.get("received_at", ""))[:10], r["site"][len("api/") :]), []).append(
             {
                 "agent": r["agent"],
                 "opening": r.get("opening", 0),
@@ -385,13 +364,152 @@ def play_api_summary(path: Path, new_ids: set[str]) -> list[str]:
     if not groups:
         return []
     play = _play()
-    lines = []
-    for (name, day), games in sorted(groups.items()):
+
+    def start(g: dict[str, Any] | None) -> str:
+        return f"{g['result']} {g['score']}" if g else "–"
+
+    rows = []
+    for (day, name), games in sorted(groups.items()):
         for a in play.summarize(games, LABELS).values():
-            lines.append(
-                f"- {day}, {name}: {play.summary_text(a, who=name)} Model: {', '.join(a['models'])}."
+            o, s = a["openings"], a["from_the_start"]
+            rows.append([day, name, a["name"], str(o["played"]), str(o["won"]), str(o["lost"]), str(o["drawn"]),
+                         start(s["as_black"]), start(s["as_white"]), ", ".join(a["models"])])  # fmt: skip
+    return rows
+
+
+def render(root: Path, doc: dict[str, Any]) -> str:
+    """The morning report, from what the night saved (write_report) and its copies' meta and eval files."""
+    lines = [f"Night of {doc['stamp']}: {doc['hours']} h of training per copy on {doc['device']}", ""]
+    lines += [f"  {n}" for n in doc["notes"]] + [""]
+    done: dict[str, tuple[Path, dict[str, Any], dict[str, Any]]] = {}
+    failed = []
+    for copy in doc["copies"]:
+        if copy not in doc["codes"]:
+            continue
+        data = night_data(root, copy, doc.get("nights", {}).get(copy))
+        if doc["codes"][copy] == 0 and data:
+            done[copy] = data
+        else:
+            failed.append(copy)
+
+    train_rows, eval_rows, gate_rows, holdout_rows, candidates, copy_notes = [], [], [], [], [], []
+    for copy, (d, meta, ev) in done.items():
+        t, label = meta["training"], copy_label(copy)
+        visitor = copy.endswith("-visitor")
+        train_rows.append([
+            label, str(meta["night"]), _hms(t["seconds"]) + ("" if t["warm"] else " *"), f"{t['games']:,}",
+            f"{meta['total_games']:,}", f"{t['grad_steps']:,}",
+            f"{meta['visitor_transitions']:,}" if visitor else "–",
+            f"{meta['visitor_games']['train']} (+{meta['visitor_games']['holdout']})" if visitor else "–",
+            f"{t['visitor_share_mean']:.2%}" if visitor else "–",
+        ])  # fmt: skip
+        lv = ev.get("lievaart")
+        eval_rows.append([
+            label, _ci(ev.get("vs_initial")), _ci(ev.get("vs_positional")), _ci(lv["bank"]) if lv else "–",
+            f"{lv['start']['wins']}-{lv['start']['draws']}-{lv['start']['losses']}" if lv else "–",
+        ])  # fmt: skip
+        if g := ev.get("gate"):
+            gate_rows.append([
+                label, f"{g['h2h']:.3f}", f"{g['h2h_bar']}", f"{g['positional']:.3f}",
+                f"{g['positional_published']:.3f}", f"{g['positional_floor']:.3f}",
+                "PASSED" if g["passed"] else "not passed",
+            ])  # fmt: skip
+            if g["passed"]:
+                candidates.append(f"  {label}: {d / 'ckpt.pt'}")
+        if ho := ev.get("holdout"):
+            rate = (
+                "–"
+                if ho["repeat_rate"] is None
+                else f"{ho['repeat_rate']:.1%} of {ho['lost_games_positions']}"
             )
-    return lines
+            resid = "–" if ho["residual"] is None else f"{ho['residual']:.4f}"
+            holdout_rows.append([label, str(ho["games"]), resid, rate])
+        copy_notes += [f"  {label}: {n}" for n in meta.get("notes", [])]
+
+    games = next((ev["vs_initial"]["games"] for _, _, ev in done.values() if ev.get("vs_initial")), "?")
+    lv_level = next((ev["lievaart"]["level"] for _, _, ev in done.values() if ev.get("lievaart")), 3)
+    lines += table(
+        "Training",
+        [
+            "",
+            "night",
+            "trained",
+            "games",
+            "in all",
+            "grad steps",
+            "visitor transitions",
+            "visitor games",
+            "share p",
+        ],
+        train_rows,
+        "visitor games: for training (+ held out); share p: the visitor share of each batch, on average"
+        + (
+            "; * still filling the buffer: no gradient steps yet"
+            if any("*" in r[2] for r in train_rows)
+            else ""
+        ),
+    )
+    lines += table(
+        "Evaluation",
+        [
+            "",
+            "vs the original",
+            "vs positional",
+            f"vs Lievaart L{lv_level}",
+            "Lievaart from the start (W-D-L)",
+        ],
+        eval_rows,
+        f"score [95% interval], {games} games each; Lievaart 200 games, measured and never used for a decision",
+    )
+    lines += table(
+        "Gate: goes live if it scores at least the bar against the published version, and isn't clearly worse"
+        " against positional",
+        ["", "head to head", "bar", "vs positional", "published's", "floor", "result"],
+        gate_rows,
+    )
+    if candidates:
+        lines += ["Publish candidates (make publish puts them on the site):", *candidates, ""]
+    lines += table(
+        "Held-out visitor games",
+        ["", "games", "TD residual", "repeat rate"],
+        holdout_rows,
+        "repeat rate: how often the copy still plays its moves from held-out games it lost",
+    )
+    for copy in failed:
+        log = doc.get("logs", {}).get(copy)
+        lines += [f"FAILED: {copy_label(copy)} (exit {doc['codes'][copy]}); its last complete state is kept."]
+        if log and Path(log).exists():
+            lines += [
+                f"  last lines of {log}:",
+                *(f"    {x}" for x in Path(log).read_text().splitlines()[-15:]),
+            ]
+        lines.append("")
+    if copy_notes:
+        lines += ["Notes", *copy_notes, ""]
+    games_file = Path(doc.get("games_file", GAMES_FILE))
+    lines += table(
+        "Visitors against the fine-tuned versions (so far)",
+        ["model", "source", "games", "visitor won", "agent won", "drawn"],
+        visitor_results(games_file),
+    )
+    lines += table(
+        "Play API (games since the last night)",
+        [
+            "day",
+            "key",
+            "agent",
+            "openings",
+            "won",
+            "lost",
+            "drawn",
+            "from start as Black",
+            "as White",
+            "model",
+        ],
+        play_api_summary(games_file, set(doc.get("new_ids", []))),
+        "the program's results; scores are its discs first",
+    )
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def write_report(
@@ -403,6 +521,8 @@ def write_report(
     args: argparse.Namespace,
     new_ids: set[str] | None = None,
 ) -> Path:
+    """Save the night's report data (reports/<name>.json, which `make morning` renders) and the report
+    as text (reports/<name>.md), and print it."""
     reports = root / "reports"
     reports.mkdir(exist_ok=True)
     path = reports / f"{stamp}.md"
@@ -410,19 +530,57 @@ def write_report(
     while path.exists():
         path = reports / f"{stamp}-{k}.md"
         k += 1
-    lines = [f"# Night of {stamp}", "", f"{args.hours} h of training per copy on {args.device}.", ""]
-    lines += [f"- {n}" for n in notes] + [""]
-    for copy in args.copies:
-        if copy in codes:
-            lines += [*copy_section(root, copy, codes[copy], logs.get(copy)), ""]
-    if results := visitor_results(args.games_file):
-        lines += ["## Visitors against the fine-tuned versions", *results, ""]
-    if api := play_api_summary(args.games_file, new_ids or set()):
-        lines += ["## Play API (games since the last night)", *api, ""]
-    path.write_text("\n".join(lines))
+    nights = {}
+    for copy, code in codes.items():
+        if code == 0 and (data := night_data(root, copy, None)):
+            nights[copy] = data[0].name
+    doc = {
+        "stamp": stamp,
+        "hours": args.hours,
+        "device": args.device,
+        "notes": notes,
+        "copies": list(args.copies),
+        "codes": codes,
+        "nights": nights,
+        "logs": {c: str(p) for c, p in logs.items()},
+        "games_file": str(args.games_file),
+        "new_ids": sorted(new_ids or ()),
+    }
+    path.with_suffix(".json").write_text(json.dumps(doc, indent=1) + "\n")
+    text = render(root, doc)
+    path.write_text(text)
     (reports / "latest.txt").write_text(path.name)
-    print("\n".join(lines))
+    print(text)
     return path
+
+
+def doc_from_markdown(path: Path) -> dict[str, Any]:
+    """The report data, recovered from a report written before reports saved their data (night 1): its
+    stamp, hours, device and notes, and which copies failed. Each copy's numbers come from its night."""
+    text = path.read_text().splitlines()
+    stamp = text[0].removeprefix("# Night of ").strip()
+    m = re.match(r"([\d.]+) h of training per copy on (\S+?)\.?$", text[2]) if len(text) > 2 else None
+    hours, device = (m.group(1), m.group(2)) if m else ("?", "?")
+    notes, copies, codes, current = [], [], {}, None
+    for line in text[3:]:
+        if line.startswith("## "):
+            name = line[3:].split(":")[0]
+            current = name if name in finetune.COPIES else None
+            if current:
+                copies.append(current)
+                codes[current] = 0
+        elif current is None and line.startswith("- ") and not copies:
+            notes.append(line[2:])
+        elif current and (f := re.search(r"FAILED \(exit (-?\d+)\)", line)):
+            codes[current] = int(f.group(1))
+    return {
+        "stamp": stamp,
+        "hours": hours,
+        "device": device,
+        "notes": notes,
+        "copies": copies,
+        "codes": codes,
+    }
 
 
 def report(args: argparse.Namespace) -> int:
@@ -432,7 +590,9 @@ def report(args: argparse.Namespace) -> int:
         print("No nights yet: start one with `make nightly`.")
         return 1
     path = reports / latest.read_text().strip()
-    print(path.read_text())
+    data = path.with_suffix(".json")
+    doc = json.loads(data.read_text()) if data.exists() else doc_from_markdown(path)
+    print(render(args.root, doc), end="")
     lock = args.root / "nightly.lock"
     if lock.exists() and pid_alive(int(lock.read_text().strip() or 0)):
         print("\n(A night is running right now: `tmux attach -t nightly` to watch it.)")

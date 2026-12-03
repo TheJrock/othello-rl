@@ -50,3 +50,15 @@ def test_play_api_games_are_kept_apart():
     assert site_rows and site_rows[0].split()[2] == "1"  # the site's table counts only the site's game
     assert "boss vs Nash" in text
     assert stats.report([]) == ["No games yet."]
+
+
+def test_endings_tell_wipeouts_from_blocked_boards():
+    assert stats.ending(_rec(you=29, it=0)) == "visitor wiped out the agent"
+    assert stats.ending(_rec(you=0, it=40)) == "agent wiped out the visitor"
+    assert stats.ending(_rec(you=40, it=24)) == "board full"
+    assert stats.ending(_rec(you=12, it=51)) == "blocked"  # 63 discs: a square neither side could play
+    assert stats.ending(_rec(end="abandoned", you=20, it=0)) is None  # left, not wiped out
+    rows = [_rec(you=29, it=0), _rec(you=15, it=0), _rec(you=40, it=24), _rec(end="abandoned")]
+    text = "\n".join(stats.endings_table("t", rows, lambda r: "Nash Final"))
+    row = next(line for line in text.splitlines() if "Nash Final" in line)
+    assert row.split()[2] == "3"  # finished games only

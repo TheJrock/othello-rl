@@ -1,4 +1,5 @@
-"""Visitors' games on the demo, by setting: how many were abandoned, won, lost and drawn.
+"""Visitors' games on the demo, by setting: how many were abandoned, won, lost and drawn, and how
+the finished ones ended (the board full, a wipeout, or blocked with squares still empty).
 
     make game-stats                       # pulls the latest games from the server first (read-only)
     python scripts/game_stats.py          # the last pulled copy, data/cache/visitor_games.jsonl
@@ -46,6 +47,48 @@ def outcome(rec: dict[str, Any]) -> str:
         return "abandoned"
     you, agent = rec["score"]["human"], rec["score"]["agent"]
     return "won" if you > agent else "lost" if you < agent else "drawn"
+
+
+ENDINGS = ("board full", "blocked", "visitor wiped out the agent", "agent wiped out the visitor")
+
+
+def ending(rec: dict[str, Any]) -> str | None:
+    """How a finished game ended: the board full; one side wiped out (no discs left); or blocked, with
+    squares still empty but neither side able to move. None for an abandoned game."""
+    if rec["end"] != "finished":
+        return None
+    you, agent = rec["score"]["human"], rec["score"]["agent"]
+    if agent == 0:
+        return "visitor wiped out the agent"
+    if you == 0:
+        return "agent wiped out the visitor"
+    return "board full" if you + agent == rec.get("n", 8) ** 2 else "blocked"
+
+
+def endings_table(
+    title: str,
+    records: Iterable[dict[str, Any]],
+    key: Callable[[dict[str, Any]], str],
+    order: list[str] | None = None,
+) -> list[str]:
+    """Finished games per setting, by how they ended, with each kind's median length in moves."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for rec in records:
+        if ending(rec):
+            groups.setdefault(key(rec), []).append(rec)
+    head = "".join(f"{e:>{max(len(e), 12) + 2}}" for e in ENDINGS)
+    lines = [title, f"  {'':<22} {'finished':>8}{head}"]
+    for name in sorted(
+        groups, key=lambda k: (order.index(k) if order and k in order else len(order or []), k)
+    ):
+        recs = groups[name]
+        cells = []
+        for e in ENDINGS:
+            lengths = sorted(len(r["moves"]) for r in recs if ending(r) == e)
+            cell = f"{len(lengths)} (~{lengths[len(lengths) // 2]} mv)" if lengths else "0"
+            cells.append(f"{cell:>{max(len(e), 12) + 2}}")
+        lines.append(f"  {name:<22} {len(recs):>8}" + "".join(cells))
+    return [*lines, "  (~N mv: the median length of those games, in moves including passes)", ""]
 
 
 def agent_names(manifest: Path = MANIFEST) -> dict[str, str]:
@@ -103,6 +146,12 @@ def report(rows: list[tuple[str, dict[str, Any]]], names: dict[str, str] | None 
             "By version", group(site, lambda r: "Learning" if r["snapshot"] == "learning" else "Original")
         )
         out += table("By agent and stage", group(site, lambda r: f"{agent(r)} {stage(r)}", stage_order))
+        out += endings_table(
+            "How finished games ended, by agent and stage",
+            site,
+            lambda r: f"{agent(r)} {stage(r)}",
+            stage_order,
+        )
         out += table("By the visitor's colour", group(site, lambda r: f"visitor as {r['human']}"))
         out += table("By the move hints", group(site, lambda r: "hints on" if r["hints"] else "hints off"))
         trained = [r for r in site if r["snapshot"] in ("final", "learning")]
@@ -118,7 +167,7 @@ def report(rows: list[tuple[str, dict[str, Any]]], names: dict[str, str] | None 
         moves = sorted(len(r["moves"]) for r in site if r["end"] != "finished")
         if moves:
             out += [
-                f"Abandoned games stopped after {moves[len(moves) // 2]} moves (median; a full game is ~60)",
+                f"Abandoned games stopped after {moves[len(moves) // 2]} moves (median; a game that fills the board takes ~60, a wipeout can take 10)",
                 "",
             ]
     if api:
