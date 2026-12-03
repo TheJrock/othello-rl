@@ -4,5 +4,7 @@
 !collector/requirements.txt
 !collector/app.py
 !collector/games.py
+!collector/play.py
+!collector/play_openings_8x8.json
 !src/othello_rl/__init__.py
 !src/othello_rl/engine.py

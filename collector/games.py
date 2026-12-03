@@ -16,6 +16,12 @@ A record is what the demo sends when a visitor's game ends or is abandoned (web/
     end             "finished" (the game is over) or "abandoned" (new game, or the page closed)
     score           disc counts at the end: {"human": ..., "agent": ...}
 
+Games from the play API (play.py) are the same records, with `human` the program's colour, site
+"api/<key name>", and one more field:
+
+    opening         how many of the first moves were a random opening the server chose (not either
+                    player's choice); training skips them as actions
+
 The check is strict: unknown keys, an illegal move, or a score that doesn't match the replay reject
 the whole record. So only real games against the demo's agents get stored.
 """
@@ -51,7 +57,9 @@ FIELDS = frozenset(
         "score",
     ]
 )
+OPTIONAL_FIELDS = frozenset(["opening"])  # play API games only
 _NAME = re.compile(r"[a-z0-9][a-z0-9_.\-/]{0,79}")  # agent, run, snapshot, model, site
+API_SITE = "api/"  # the site of a play API game: the server played the agent's side itself
 
 
 class Invalid(ValueError):
@@ -91,14 +99,19 @@ def disc_counts(s: engine.State) -> tuple[int, int]:
     return (mine, theirs) if s.black_to_move else (theirs, mine)
 
 
-def check_record(record: object) -> dict:
-    """Return the record if it's a well-formed, legal game with at least one move by the visitor;
-    otherwise raise Invalid."""
+def check_record(record: object, api: bool = False) -> dict:
+    """Return the record if it's a well-formed, legal game with at least one move by the visitor
+    after any random opening; otherwise raise Invalid. Only the play API's own records (api=True) may
+    carry an "api/" site or an opening: from the demo they're refused, so that tag always means the
+    server played the agent's moves."""
     if not isinstance(record, dict):
         raise Invalid("not a JSON object")
-    if record.keys() != FIELDS:
-        missing, extra = sorted(FIELDS - record.keys()), sorted(record.keys() - FIELDS)
+    allowed = FIELDS | OPTIONAL_FIELDS if api else FIELDS
+    if not FIELDS <= record.keys() or not record.keys() <= allowed:
+        missing, extra = sorted(FIELDS - record.keys()), sorted(record.keys() - allowed)
         raise Invalid(f"fields: missing {missing}, unexpected {extra}")
+    if not api and isinstance(record["site"], str) and record["site"].startswith(API_SITE):
+        raise Invalid("site: 'api/' is for the play API's own games")
     if record["v"] != RECORD_VERSION or isinstance(record["v"], bool):
         raise Invalid(f"v: expected {RECORD_VERSION}")
     _uuid(record["id"], "id")
@@ -123,6 +136,7 @@ def check_record(record: object) -> dict:
     pass_action = engine.pass_action(n)
     moves = _ints(record["moves"], "moves", 0, pass_action, 2 * (n * n - 4))
     hints = _ints(record["hints"], "hints", 0, len(moves) - 1, len(moves))
+    opening = _int(record.get("opening", 0), "opening", 0, len(moves))
     if hints != sorted(set(hints)):
         raise Invalid("hints: not strictly increasing")
 
@@ -134,7 +148,7 @@ def check_record(record: object) -> dict:
             raise Invalid(f"moves[{i}]: the game was already over")
         if not engine.legal_mask(s)[a]:
             raise Invalid(f"moves[{i}]: {a} is illegal")
-        if s.black_to_move == human_is_black:
+        if s.black_to_move == human_is_black and i >= opening:
             human_moves.add(i)
         s, _, _ = engine.step(s, a)
     if not human_moves:

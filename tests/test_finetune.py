@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -407,12 +408,42 @@ def test_report(setup, tmp_path):
     assert (root / "reports" / "latest.txt").read_text() == "2026-12-20-2.md"
 
 
+def test_the_report_summarises_play_api_games_by_key_and_day(tmp_path):
+    nightly = _nightly()
+
+    def api(seed, opening, bot_black, human, agent, day="2026-12-03"):
+        r = {
+            **_record(4, seed),
+            "site": "api/boss",
+            "opening": opening,
+            "human": "black" if bot_black else "white",
+        }
+        r["score"] = {"human": human, "agent": agent}
+        return {"received_at": f"{day}T05:00:00+00:00", "record": r}
+
+    rows = [api(1, 4, True, 10, 6), api(2, 4, False, 3, 13), api(3, 0, True, 9, 7), api(4, 0, False, 8, 8)]
+    rows.append({"received_at": "2026-12-03T05:00:00+00:00", "record": _record(4, 5)})  # a visitor's game
+    path = tmp_path / "g.jsonl"
+    path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+    ids = {r["record"]["id"] for r in rows}
+    (line,) = nightly.play_api_summary(path, ids)
+    assert line.startswith("- 2026-12-03, boss:") and "won 1 of 2" in line and "1 lost" in line
+    assert "9-7 as Black" in line and "8-8 as White" in line
+    assert nightly.play_api_summary(path, set()) == []  # nothing new since the last pull
+
+
 def test_visitor_results_counts_fine_tuned_versions_only(tmp_path):
     nightly = _nightly()
     win = {**_record(4, 1), "model": "models/n/ft-2026-12-20.onnx", "score": {"human": 3, "agent": 13}}
     loss = {**_record(4, 2), "model": "models/n/ft-2026-12-20.onnx", "score": {"human": 10, "agent": 6}}
+    bot = {**win, "site": "api/boss"}  # a play API game is tallied apart from people's
     path = tmp_path / "g.jsonl"
-    path.write_text("".join(json.dumps({"record": r}) + "\n" for r in (win, loss, _record(4, 3))))
-    assert nightly.visitor_results(path) == [
-        "- models/n/ft-2026-12-20.onnx: the agent won 1, the visitor won 1, 0 drawn"
-    ]
+    path.write_text("".join(json.dumps({"record": r}) + "\n" for r in (win, loss, _record(4, 3), bot)))
+    lines = nightly.visitor_results(path)
+    assert len(lines) == 2  # the original's game (no ft- model) isn't counted
+    site = next(line for line in lines if "api/" not in line)
+    api = next(line for line in lines if "api/boss" in line)
+    assert "models/n/ft-2026-12-20.onnx" in site and re.search(
+        r"agent won 1\b.*visitor won 1\b.*\b0 drawn", site
+    )
+    assert re.search(r"agent won 1\b.*visitor won 0\b", api)

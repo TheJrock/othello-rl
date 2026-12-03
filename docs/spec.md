@@ -1393,6 +1393,63 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Published (simulated by rewriting the manifest in flight):** August's Learning loads the published net, captions "Dec 5", and records `snapshot_games` 1.4M. Nash, with nothing published, keeps his own caption.
   - **"I'm a Nerd":** it scrolls to the section; all 6 figures load; the six numbers in its text are filled from the manifest; no fact note shows as text; no horizontal scroll at 360 px.
 
+**Built Dec 2: the play API** *(the user's request: his boss's Claude-written move-suggester beat Nash and he offered to run it continually)*. It lets a program play the agents over HTTP, and its finished games go into the same `games` table as visitors', for the nightly fine-tuning. It's built into the collector's container: `collector/play.py` holds the logic, `collector/app.py` the routes and SQL, and `collector/PLAY_API.md` is the players' guide.
+- **The server chooses every game**, since two deterministic players would replay one game forever (the user's requirements):
+  - **Each opening from both sides:** each day (UTC) a key gets the next 50 openings of a fixed bank and plays each once as Black and once as White (`PLAY_OPENINGS_PER_DAY`).
+  - **Plus two games from the standard start** *(added Dec 2, the user's request)*: one from each side, played first so they happen even on a short day. They show how the agents do in their own openings. That makes **102 games a day per key and agent**.
+    - They repeat while neither player changes, so the visitor data gets two near-identical games a day, about 2% of the API's games. Kept under the no-de-duplication rule; the user can ask for repeats to be skipped.
+    - Their records have `opening` 0, so every move counts for training.
+  - **The bank** (`collector/play_openings_8x8.json`, from `scripts/make_play_openings.py`): every 6-ply position, merged under the 8 symmetries, minus anything symmetric to the 200 gate openings (whose first 100 are every experiment's bank and E9's). That leaves 1,582 openings, about a month before they repeat. Each is turned by a symmetry that keeps the start fixed, so all four first moves appear.
+  - **Why exclude the gate openings:** training on games from them would leak into the gate and the evaluations.
+- **The opponent is the latest version:** the agent's Learning version, whichever net the live site's manifest names (`make publish` + push). It's fetched from the site and checked again every 10 minutes, with no redeploy. Moves follow the site's rule: greedy on Q, and the only legal move when there's one.
+- **Training skips the random opening moves.** Records carry `opening` = 6, and `visitor.py` takes no transitions from those plies; the positions they reach still count. Records are tagged `site: "api/<key name>"`. `games.check_record` refuses both the field and the tag on the demo's `POST /games`, so the tag always means the server played the agent's side. The morning report counts play-API games separately and tallies their results apart.
+- **Limits:** keys are per player, and the server holds only their SHA-256 hashes (see "Keys from the laptop" below). Other limits:
+  - 4 games in progress per key and agent;
+  - a game with no move for an hour is abandoned and its slot reopens (abandoned API games aren't stored);
+  - 3,600 requests an hour per key.
+
+  Starts for one key are serialized with a Postgres advisory lock, after the end-to-end test caught a race: five simultaneous starts gave four 201s and a 503 instead of a 429.
+- **Tests:** `tests/test_play_api.py` (15) covers:
+  - squares, and the bank being exactly the generator's output: legal, distinct up to symmetry, no gate openings, all four first moves;
+  - the schedule (both colours each; no repeat within the bank's length);
+  - the net's Q matching the web fixture, and its moves;
+  - the manifest following a publish, with the cache and the site-down fallback;
+  - game flow, records passing `check_record(api=True)` and refused without it;
+  - the opening skip in training, for both targets, and keys.
+
+  `tests/test_finetune.py` covers the report's separate tally. All 415 Python tests pass.
+- **End to end, in Docker** (the real image and Postgres 18, the demo's files served as the site, 3 openings a day), 23 checks passed:
+  - 401 without or with a wrong key;
+  - five simultaneous starts give four games and a 429, and 8 at once give 4 and 4 in all 10 trials;
+  - illegal and garbled moves get 400 with the legal moves; a move after the end gets 409;
+  - an abandoned game's slot is replayed;
+  - a 7th game gives a 429 with `resets_at`, and the day's 6 slots are 3 openings × both colours;
+  - 6 records are stored with `api/` and `opening` 6, and **all 168 of Nash's moves equal the site's net's**;
+  - the nightly pull format loads into training; the demo's route still works and refuses a faked API record.
+
+  With a manifest naming another net (a simulated publish), all 28 of the agent's moves came from it, against 12 of 28 for the original. The container used 55 MB of its 256 MB.
+- **Deploying (the user's):** `git pull` and rebuild (`docker compose up -d --build`). Caddy already routes the whole subdomain, so nothing else changes. Then `make play-key NAME=…` from the laptop.
+- **Keys from the laptop** *(Dec 2, the user's choice after weighing self-serve keys)*.
+  - **Why not self-serve:** a form that emails keys automatically was considered and rejected for now. Free keys would defeat the per-key daily limit (one person, many keys). Strangers' bots could swamp, or deliberately poison, the visitor data. And the server sends no email. Requests are expected to be a handful.
+  - **Keys live in the database** instead: a `play_keys` table of SHA-256 hashes, created by the collector at startup, with a partial unique index so a name can be reissued after a revoke and keep its `api/<name>` tag. The `PLAY_KEYS` env setting is gone.
+  - **The commands** (`scripts/play_keys.py`): `make play-key NAME=…` makes a key on the laptop, prints it once with the guide link, and inserts only the hash over ssh, the same route as the nightly pull. It works at once, with no restart. `make play-keys` lists keys with each one's games in all and today; `make revoke-key NAME=…` turns a key off at once.
+  - **Checked end to end** in Docker against the real image:
+    - errors explained for "the collector isn't deployed yet", a duplicate name and a bad name;
+    - the raw key is never in the database;
+    - the key works at once, the listing counts its games, a revoked key gets 401 at once, and the name can be reissued with the daily quota carried over (it's per name).
+
+    The run caught two bugs, both fixed: psql's "UPDATE 0" line read as a row, so revoking twice claimed success (now `psql -q`); and the listing's "today" counted the previous key's games.
+  - **On the site** *(Dec 2)*: a last "I'm a Nerd" topic, "Play with your own program". It has two portfolio-style buttons: "Email me for a key", a mailto to contact@johnnygoodlad.dev with a subject and a prompt asking what they'll play with, and "Read the API guide", linking `collector/PLAY_API.md` on GitHub, which works once pushed. The menu picks the topic up from its heading.
+- **Summaries** *(added Dec 2, the user's request)*.
+  - **What it says:** the random openings won, lost and drawn, and the two games from the start with scores, per agent and day. It comes in four forms: `play.summarize` / `summary_text`, plus a one-line `text`.
+  - **For the player:** in `GET /play/today`, as `day_summary` with the day's last game, as `summary` in the "today's games are done" 429, and for any day at `GET /play/summary?day=…`.
+  - **For the user:** a "Play API (games since the last pull)" section in the morning report, per key and UTC day, built from the pulled records (no new server access).
+  - **Storage:** `play_games` now stores each game's final disc counts for it. The table was changed before its first deploy, so there's no migration.
+  - **Checked:** in Docker, 28 end-to-end checks passed, with the schedule now 2 + 3 × 2 = 8 games a day at the test setting. They covered the start games first, the summary in all four places, the report line, and all 228 of Nash's moves matching the site's net. 425 Python tests pass.
+- **Open:**
+  - whether the boss's script is a local engine or calls Claude per move (he's asking);
+  - whether bot games should stay in the visitor data. They're tagged, so they can be separated later.
+
 **Still open:**
 - **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
   - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;

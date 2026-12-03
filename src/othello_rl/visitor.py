@@ -8,6 +8,10 @@ Decided for fine-tuning (spec §5.6): every legal game and every move in it is u
 no reweighting and no de-duplication. Both agents learn from the same games, each cutting its own
 transitions with its own target. About 10% of games are held out for evaluation, chosen by a hash of
 the game id, so the split never changes from night to night.
+
+Games from the play API (collector/play.py, site "api/<name>") start with `opening` random plies the
+server chose. Those aren't either player's decisions, so they give no transitions; the positions they
+lead to still do, as the start of the players' first real moves.
 """
 
 from __future__ import annotations
@@ -39,6 +43,8 @@ class VisitorGame:
     traj: Trajectory  # every ply, both sides; `final` is terminal only if `finished`
     finished: bool
     received_at: str
+    opening: int = 0  # random plies at the start (play API games), not anyone's move
+    site: str = ""  # the demo's commit, or "api/<name>" for a play API game
 
     @property
     def holdout(self) -> bool:
@@ -76,6 +82,8 @@ def replay_record(record: dict[str, Any], received_at: str = "") -> VisitorGame:
         traj=Trajectory(plies, s),
         finished=finished,
         received_at=received_at,
+        opening=int(record.get("opening", 0)),
+        site=record.get("site", ""),
     )
 
 
@@ -112,9 +120,25 @@ def cut_visitor_transitions(game: VisitorGame, black: bool, mode: str) -> list[T
       env      it needs the mover's next decision after the reply. If the game stopped before the
                reply (the other side is to move), or the mover can only pass, that decision is
                unknown and the transition is dropped. Otherwise it bootstraps from the final position.
+    A play API game's random opening moves give no transitions (the module docstring says why).
     """
     if mode not in TARGET_MODES:
         raise ValueError(f"unknown target mode {mode!r}; expected one of {TARGET_MODES}")
+    return _cut(game, black, mode)[_opening_moves(game, black, mode) :]
+
+
+def _opening_moves(game: VisitorGame, black: bool, mode: str) -> int:
+    """How many of the side's transitions come from the random opening: its plies among the first
+    `opening`, counted as cut_transitions counts them (one per ply; env leaves out passes)."""
+    pass_a = pass_action(game.traj.final.n)
+    return sum(
+        1
+        for ply in game.traj.plies[: game.opening]
+        if ply.state.black_to_move == black and (mode == "negamax" or ply.action != pass_a)
+    )
+
+
+def _cut(game: VisitorGame, black: bool, mode: str) -> list[Transition]:
     if game.finished:
         return cut_transitions(game.traj, black, mode)
     traj = game.traj
@@ -180,7 +204,7 @@ def agent_positions_in_lost_games(games: Sequence[VisitorGame], agent: str) -> l
     for g in games:
         if g.agent != agent or g.snapshot in EARLY_STAGES or not g.agent_lost():
             continue
-        for ply in g.traj.plies:
+        for ply in g.traj.plies[g.opening :]:  # the random opening wasn't the agent's choice
             agent_to_move = ply.state.black_to_move != g.human_black
             if agent_to_move and legal_mask(ply.state).sum() >= 2:
                 out.append((ply.state, ply.action))

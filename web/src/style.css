@@ -271,6 +271,15 @@ a {
   width: 100%;
 }
 
+/* An icon before a button's label, as on the portfolio's "Email Me". */
+.btn-icon {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.5rem;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
 /* The portfolio's large section buttons ("More about me", "My Projects"). */
 .btn-xl {
   padding: 1.25rem 2.5rem;

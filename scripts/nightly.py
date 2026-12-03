@@ -16,6 +16,7 @@ fails stops alone; the others carry on, and the report says so.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import platform
@@ -90,10 +91,12 @@ def take_lock(root: Path) -> tuple[bool, str]:
 # --- visitor games ------------------------------------------------------------------------------
 
 
-def game_ids(path: Path) -> set[str]:
+def game_ids(path: Path, api_only: bool = False) -> set[str]:
+    """The stored games' ids; with api_only, just the play API's (site "api/<name>", collector/play.py)."""
     if not path.exists():
         return set()
-    return {json.loads(line)["record"]["id"] for line in path.read_text().splitlines() if line.strip()}
+    records = (json.loads(line)["record"] for line in path.read_text().splitlines() if line.strip())
+    return {r["id"] for r in records if not api_only or r["site"].startswith("api/")}
 
 
 def pull(server: str, path: Path = GAMES_FILE) -> tuple[bool, str]:
@@ -182,7 +185,11 @@ def run(args: argparse.Namespace) -> int:
                 f"visitor games: pulled {msg}" if ok else f"visitor games: {msg}; using the last pulled file"
             )
         after = game_ids(args.games_file)
-        notes.append(f"visitor games: {len(after)} stored, {len(after - before)} new since the last pull")
+        api = game_ids(args.games_file, api_only=True)
+        notes.append(
+            f"visitor games: {len(after)} stored, {len(after - before)} new since the last pull "
+            f"(of those, {len(api)} and {len(api & (after - before))} from the play API)"
+        )
         notes.append(f"collector health: {collector_health()}")
 
         git = rundir.git_info()
@@ -221,7 +228,9 @@ def run(args: argparse.Namespace) -> int:
                 )
             print(f"started {copy} (log: {log})", flush=True)
         codes = {copy: p.wait() for copy, (p, _) in procs.items()}
-        write_report(root, stamp, notes, codes, {c: log for c, (_, log) in procs.items()}, args)
+        write_report(
+            root, stamp, notes, codes, {c: log for c, (_, log) in procs.items()}, args, after - before
+        )
         return 0 if all(c == 0 for c in codes.values()) else 2
     finally:
         (root / "nightly.lock").unlink(missing_ok=True)
@@ -310,11 +319,55 @@ def visitor_results(path: Path) -> list[str]:
             continue
         s = r["score"]
         result = "agent" if s["agent"] > s["human"] else "visitor" if s["human"] > s["agent"] else "draw"
-        tally.setdefault(r["model"], Counter())[result] += 1
+        source = r["site"] if r["site"].startswith("api/") else "the site"
+        tally.setdefault(f"{r['model']} ({source})", Counter())[result] += 1
     return [
         f"- {m}: the agent won {c['agent']}, the visitor won {c['visitor']}, {c['draw']} drawn"
         for m, c in sorted(tally.items())
     ]
+
+
+def _play():
+    """collector/play.py, for its summaries (it isn't part of the training package)."""
+    spec = importlib.util.spec_from_file_location("collector_play", ROOT_DIR / "collector" / "play.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def play_api_summary(path: Path, new_ids: set[str]) -> list[str]:
+    """The play API's finished games new since the last pull, summarised per key and day (UTC, when
+    each game finished): random openings won, lost and drawn, and the two games from the start."""
+    if not path.exists() or not new_ids:
+        return []
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for line in path.read_text().splitlines():
+        if not line.strip():
+            continue
+        row = json.loads(line)
+        r = row["record"]
+        if r["id"] not in new_ids or not r["site"].startswith("api/") or r["end"] != "finished":
+            continue
+        groups.setdefault((r["site"][len("api/") :], str(row.get("received_at", ""))[:10]), []).append(
+            {
+                "agent": r["agent"],
+                "opening": r.get("opening", 0),
+                "bot_black": r["human"] == "black",
+                "you": r["score"]["human"],
+                "agent_score": r["score"]["agent"],
+                "model": r["model"],
+            }
+        )
+    if not groups:
+        return []
+    play = _play()
+    lines = []
+    for (name, day), games in sorted(groups.items()):
+        for a in play.summarize(games, LABELS).values():
+            lines.append(
+                f"- {day}, {name}: {play.summary_text(a, who=name)} Model: {', '.join(a['models'])}."
+            )
+    return lines
 
 
 def write_report(
@@ -324,6 +377,7 @@ def write_report(
     codes: dict[str, int],
     logs: dict[str, Path],
     args: argparse.Namespace,
+    new_ids: set[str] | None = None,
 ) -> Path:
     reports = root / "reports"
     reports.mkdir(exist_ok=True)
@@ -339,6 +393,8 @@ def write_report(
             lines += [*copy_section(root, copy, codes[copy], logs.get(copy)), ""]
     if results := visitor_results(args.games_file):
         lines += ["## Visitors against the fine-tuned versions", *results, ""]
+    if api := play_api_summary(args.games_file, new_ids or set()):
+        lines += ["## Play API (games since the last pull)", *api, ""]
     path.write_text("\n".join(lines))
     (reports / "latest.txt").write_text(path.name)
     print("\n".join(lines))
