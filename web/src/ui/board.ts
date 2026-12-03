@@ -20,6 +20,11 @@ export interface BoardOptions {
   /** Animate this move: the placed disc pops in, the flipped ones turn over. Pass it only on the
    * render right after the move, so later renders don't replay it. */
   animate?: { placed: number; flipped: number[] };
+  /** A move being previewed (move preview on): its disc and the discs it would flip are drawn in the
+   * visitor's colour, each marked with a gold ring, and its square stays clickable, to play it. */
+  preview?: { placed: number; flipped: number[] };
+  /** A click on a legal square. The click event is marked handled (defaultPrevented), so a page-level
+   * listener can tell it from a click anywhere else, which clears a preview. */
   onMove?: (action: number) => void;
   /** A click on an empty square that isn't a legal move (only when `showLegal` is false). */
   onIllegal?: (action: number) => void;
@@ -79,6 +84,7 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
   const clickable = new Set(opts.clickable);
   const hideLegal = opts.showLegal === false && clickable.size > 0; // every empty square is open
   const flipped = new Set(opts.animate?.flipped ?? []);
+  const previewFlips = new Set(opts.preview?.flipped ?? []);
   const sideToMove = s.blackToMove ? "black" : "white";
   const other = s.blackToMove ? "white" : "black";
 
@@ -89,11 +95,36 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
     const cy = y + CELL / 2;
     const cell = el("g", { class: "cell" }, svg);
     const v = s.cells[a];
-    if (v !== 0) {
+    if (v !== 0 && previewFlips.has(a)) {
+      // A disc the previewed move would flip: shown turned, and marked.
+      const color = opts.humanColor;
+      el("circle", { class: `disc ${color} previewed`, cx, cy, r: 40, fill: `url(#disc-${color})` }, cell);
+      el("circle", { class: "flip-mark", cx, cy, r: 44 }, cell);
+    } else if (v !== 0) {
       const color = v === 1 ? sideToMove : other;
       const anim = opts.animate?.placed === a ? " placed" : flipped.has(a) ? " flipped" : "";
       el("circle", { class: `disc ${color}${anim}`, cx, cy, r: 40, fill: `url(#disc-${color})` }, cell);
       if (opts.lastMove === a) el("circle", { class: "last", cx, cy, r: 8 }, cell);
+    } else if (opts.preview?.placed === a && clickable.has(a)) {
+      // The previewed move: its disc, marked; a second click (or Enter) plays it.
+      const color = opts.humanColor;
+      cell.classList.add("open", "previewing");
+      el("circle", { class: `disc ${color} previewed`, cx, cy, r: 40, fill: `url(#disc-${color})` }, cell);
+      el("circle", { class: "preview-mark", cx, cy, r: 44 }, cell);
+      const hit = el("rect", { class: "hit", x, y, width: CELL, height: CELL }, cell);
+      cell.setAttribute("role", "button");
+      cell.setAttribute("tabindex", "0");
+      cell.setAttribute("aria-label", `Play ${squareName(a, n)} (previewed: click again to play it)`);
+      hit.addEventListener("click", (e) => {
+        e.preventDefault();
+        opts.onMove?.(a);
+      });
+      cell.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          opts.onMove?.(a);
+        }
+      });
     } else if (clickable.has(a) || hideLegal) {
       const legal = clickable.has(a);
       cell.classList.add("open");
@@ -119,7 +150,10 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
       cell.setAttribute("tabindex", "0");
       cell.setAttribute("aria-label", label);
       const choose = () => (legal ? opts.onMove?.(a) : opts.onIllegal?.(a));
-      hit.addEventListener("click", choose);
+      hit.addEventListener("click", (e) => {
+        if (legal) e.preventDefault(); // handled: a page-level listener leaves the preview alone
+        choose();
+      });
       cell.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

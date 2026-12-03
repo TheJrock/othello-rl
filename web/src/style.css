@@ -585,6 +585,27 @@ legend {
   fill: transparent;
 }
 
+/* Move preview: the previewed disc (dashed ring) and the discs it would flip (solid ring). */
+.board .disc.previewed {
+  opacity: 0.88;
+}
+
+.board .preview-mark,
+.board .flip-mark {
+  fill: none;
+  stroke: var(--jg-gold-light);
+  pointer-events: none;
+}
+
+.board .preview-mark {
+  stroke-width: 5;
+  stroke-dasharray: 10 7;
+}
+
+.board .flip-mark {
+  stroke-width: 3;
+}
+
 /* The "moves it would pick" overlay: 1 in gold, 2 and 3 in white, and a gold ring around the one
    move the agent would play (only one, even when several share rank 1). The dark outline keeps the
    numbers readable over the hover preview of a white disc. */

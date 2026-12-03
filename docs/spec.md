@@ -977,6 +977,12 @@ Conventions:
 ### 5.1 What visitors can do
 
 1. **Play the agent** on a 6×6 board, or on 8×8 if the 8×8 agent qualifies (§5.3). Pick a color and pick an opponent snapshot: *Untrained → Early → Midway → Final*.
+   - **Move preview** *(Dec 3, requested by visitors; off by default)*. A "Move preview" toggle sits under "Legal moves". With it on:
+     - **First click:** a legal square shows the board after that move, with the new disc marked by a dashed gold ring and the discs it would flip in the visitor's colour, each with a solid ring. The status line says how many it flips. Nothing is played, and nothing is recorded.
+     - **Second click** on the same square (or Enter) plays it. Another legal square moves the preview there.
+     - **Anything else clears it:** a click anywhere else on the page, Escape, an illegal square, or turning the option off. A legal square marks its click handled (`defaultPrevented`), and one page-level listener clears the preview on any other click.
+     - **Code:** `web/src/preview.ts` (`clickLegal`), `previewText` in `labels.ts`, and the `preview` option of `renderBoard`.
+     - **Checked:** in headless Chrome, 14 checks passed, covering the default single click, preview, switching, each way of clearing, playing on the second click, keyboard, hidden legal moves, and no horizontal scroll at 360 px. Plus 3 unit tests; 44 web tests pass.
    - **Legal moves can be hidden** *(Dec 1)*. A toggle, on by default, dots the squares the visitor can play. Turned off, every empty square looks and responds the same, and an illegal tap says why it can't be played, so a player who knows the game finds their own moves. Details in §5.2's notes.
    - **Passes are never automatic for the visitor.** With no legal square, the board says so ("No legal moves: you must pass") and the visitor presses a Pass button themselves, so it's clear the pass was forced. When the agent has to pass, the board says so too ("The agent has no legal moves and passes"). A turn with a single legal square is an ordinary turn: the visitor taps it. (The Python game runner auto-plays forced passes, but it only runs bot-vs-bot games for training and evaluation; this rule is for the play view.)
 2. **See what it's thinking.** A toggle ("Show the moves it would pick") numbers the visitor's legal squares by how the agent ranks them from the visitor's side: 1 is the move it would play in their place, then 2 and 3. Moves less than 0.02 apart in Q share a rank, and the rest keep the plain legal-move dot. A gold ring marks the one move the agent would actually play (its greedy choice), so when several moves share rank 1, only that one is ringed and the others just show a 1. *(Nov 29: ranks replaced the win probability `(Q+1)/2`, because Q isn't a win chance (§5.3). Dec 1: the ring moved from every rank-1 move to the single pick, at the user's request.)*
@@ -1485,6 +1491,7 @@ Failures (with the log's tail) and per-copy notes come after the tables. Each ni
   - whether bot games should stay in the visitor data. They're tagged, so they can be separated later.
 
 **Still open:**
+- **Record a night's code state at its start** *(noted Dec 3, the user; do it after night 2 finishes, since editing Python mid-night is unsafe)*. `finetune.run_night` calls `rundir.git_info()` when it writes `meta.json` at the end of the night. A commit or an uncommitted edit made during the night (even a site-only one) is then recorded as the night's code. Capture it when the night starts (`run_night` before training, or `nightly.py run`, which already reads it for the report's code note) and store that.
 - **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
   - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;
   - the ids `a` and `n` are in every stored game record, so renaming them would split the data.

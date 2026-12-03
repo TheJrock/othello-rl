@@ -57,3 +57,9 @@ export function versionCaption(a: AgentInfo, version: Version): string {
   }
   return `${a.label} keeps training overnight, including visitors' games. Updated ${shortDate(l.updated)}, when a new version beat the one before it. This version scores ${pct(l.score_vs_original)} against the Original.`;
 }
+
+/** The status line while a move is previewed, e.g. "Previewing d3: it flips 1 disc. Click d3 again
+ * to play it, or anywhere else to cancel." */
+export function previewText(square: string, flips: number): string {
+  return `Previewing ${square}: it flips ${flips} disc${flips === 1 ? "" : "s"}. Click ${square} again to play it, or anywhere else to cancel.`;
+}

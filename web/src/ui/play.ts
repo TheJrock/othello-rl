@@ -1,10 +1,11 @@
 import { type Agent, greedy, loadAgent, rankMoves } from "../agent";
-import { passAction } from "../engine";
+import { flips, passAction } from "../engine";
 import { Game, type Move, squareName, statusText } from "../game";
-import { agentCaption, overlayText, pct, versionCaption } from "../labels";
+import { agentCaption, overlayText, pct, previewText, versionCaption } from "../labels";
 import { buildRecord, type Recording, rememberSaving, savingAllowed, sendRecord, uuid, worthSending } from "../record";
 import type { AgentInfo, Manifest, Snapshot } from "../types";
 import { finalSnapshot, learningSnapshot, type Version } from "../versions";
+import { clickLegal } from "../preview";
 import { renderBoard } from "./board";
 
 const AGENT_DELAY_MS = 400; // spec §5.2: the agent "thinks" at least this long, so its move is visible
@@ -87,6 +88,11 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
           <label class="toggle"><input type="checkbox" data-action="legal" checked><span>Show legal moves</span></label>
         </fieldset>
         <fieldset>
+          <legend>Move preview</legend>
+          <label class="toggle"><input type="checkbox" data-action="preview"><span>Confirm moves</span></label>
+          <p class="caption">One click to check the move, a second to play it.</p>
+        </fieldset>
+        <fieldset>
           <legend data-text="overlay-legend">${overlayText(info).legend}</legend>
           <label class="toggle"><input type="checkbox" data-action="overlay"><span data-text="overlay-label">${overlayText(info).label}</span></label>
           <p class="caption" data-text="overlay-caption">${overlayText(info).caption}</p>
@@ -107,6 +113,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const againBtn = q<HTMLButtonElement>('[data-action="again"]');
   const overlayBox = q<HTMLInputElement>('[data-action="overlay"]');
   const legalBox = q<HTMLInputElement>('[data-action="legal"]');
+  const previewBox = q<HTMLInputElement>('[data-action="preview"]');
   const saveBox = q<HTMLInputElement>('[data-action="save"]');
   const ladderEl = q<HTMLElement>('[data-group="snapshot"]');
   const agentCaptionEl = q<HTMLElement>('[data-caption="agent"]');
@@ -126,6 +133,9 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   let error: string | null = null;
   let notice: string | null = null; // "You can't play d3…", until the visitor's next move
   let overlay: { state: Game["state"]; ranks: Map<number, number>; pick: number } | null = null;
+  // The move being previewed (move preview on), for the position it was made in.
+  let preview: { state: Game["state"]; action: number; flipped: number[] } | null = null;
+  const previewed = () => (previewBox.checked && preview?.state === game.state ? preview : null);
 
   // The current game's record: who it's against is fixed when the game starts, because changing
   // the agent or stage updates `info`/`snapshot` before the old game is reported.
@@ -158,6 +168,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   function render(move?: Move): void {
     const humanColor = game.humanIsBlack ? "black" : "white";
     const shown = overlayBox.checked && overlay?.state === game.state ? overlay : undefined;
+    const pv = previewed();
     renderBoard(boardEl, game.state, {
       clickable: thinking || error ? [] : game.humanSquares(),
       humanColor,
@@ -166,7 +177,8 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       showLegal: legalBox.checked,
       lastMove: game.last && game.last.action !== passAction(n) ? game.last.action : undefined,
       animate: move && move.action !== passAction(n) ? { placed: move.action, flipped: move.flipped } : undefined,
-      onMove: humanMove,
+      preview: pv && !thinking ? { placed: pv.action, flipped: pv.flipped } : undefined,
+      onMove: humanClick,
       onIllegal: illegalMove,
     });
     const score = game.score();
@@ -178,7 +190,8 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
       el.classList.toggle("to-move", game.turn() === side);
       el.querySelector(".who")!.textContent = `${side === "human" ? "You" : info.label} (${color})`;
     }
-    statusEl.textContent = error ?? notice ?? (loading && game.turn() === "agent" ? `Loading ${info.label}…` : statusText(game, thinking, info.label));
+    const previewing = pv && !thinking ? previewText(squareName(pv.action, n), pv.flipped.length) : null;
+    statusEl.textContent = error ?? notice ?? previewing ?? (loading && game.turn() === "agent" ? `Loading ${info.label}…` : statusText(game, thinking, info.label));
     passBtn.hidden = !!error || thinking || !game.mustPass();
     againBtn.hidden = game.turn() !== "over";
     agentCaptionEl.textContent = agentCaption(info);
@@ -236,10 +249,30 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     }
   }
 
+  /** A click on a legal square: play it, or (move preview on) preview it first. */
+  function humanClick(action: number): void {
+    if (thinking || game.turn() !== "human") return;
+    if (clickLegal(previewBox.checked, previewed()?.action ?? null, action) === "play") {
+      humanMove(action);
+      return;
+    }
+    preview = { state: game.state, action, flipped: flips(game.state, action) };
+    notice = null;
+    render();
+  }
+
+  function clearPreview(): void {
+    if (preview) {
+      preview = null;
+      render();
+    }
+  }
+
   function humanMove(action: number): void {
     if (thinking || game.turn() !== "human") return;
     const hinted = overlayBox.checked && overlay?.state === game.state; // the ranks were showing
     notice = null;
+    preview = null;
     const move = game.play(action);
     if (hinted) played.hints.add(game.history.length - 1);
     render(move);
@@ -251,6 +284,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
    * nothing (an empty square is illegal exactly when it would flip no discs). */
   function illegalMove(action: number): void {
     if (thinking || game.turn() !== "human") return;
+    preview = null;
     notice = `You can't play ${squareName(action, n)}: it wouldn't flip any discs.`;
     render();
   }
@@ -261,7 +295,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     generation++;
     thinking = loading = false;
     error = notice = null;
-    overlay = null;
+    overlay = preview = null;
     const color = q<HTMLInputElement>('input[name="color"]:checked').value;
     game = new Game(n, color === "black");
     render();
@@ -280,6 +314,17 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   legalBox.addEventListener("change", () => {
     notice = null;
     render();
+  });
+  previewBox.addEventListener("change", () => {
+    preview = null;
+    render();
+  });
+  // A click anywhere but a legal square (which marks its click handled) clears the preview; so does Escape.
+  document.addEventListener("click", (e) => {
+    if (!e.defaultPrevented) clearPreview();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") clearPreview();
   });
   saveBox.addEventListener("change", () => rememberSaving(saveBox.checked));
   // A phone may never fire pagehide for a tab that's switched away from and later discarded, but it
