@@ -840,6 +840,18 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **Build:** ~2 h for the port and the parity check, ~1 h for the harness and tests.
   - **Play:** a depth-3 engine move in Python should take ~0.05–0.2 s, so 200 games is ~10 min. The main result is ~30 min, and the 8-run comparison ~80 min, or ~20 min with 4 processes. *(Measured Nov 30: ~0.02 s a move at level 3, so 200 games take ~2–3 min including the nets. The main result is ~15 min and the 8-run comparison ~20 min, in one process.)*
 - **For the deck and report:** a line such as "the N agent scores X% against a 1987 search engine at level 3 (4 plies); A scores Y%". The 8-run table answers whether that's the target or the pick.
+- ***Main result, run Dec 2*** *(the user needed a baseline figure for an email to prospective employers; run exactly as planned above)*. `scripts/engine_match.py` (`make engine-match`) → `tables/e6-8x8/engine_match.{txt,json}`. It took 1.5 min in 6 processes; each row is 200 bank games, Wilson 95%:
+
+  | | Level 1 (Easy) | Level 2 (Medium) | Level 3 (Hard) | From the start, level 3 (agent first) |
+  |---|---|---|---|---|
+  | **N** (negamax-naive/seed1) | 0.838 [0.780, 0.882], 165-5-30 | 0.830 [0.772, 0.876], 164-4-32 | **0.665 [0.597, 0.727], 130-6-64** | won 55-9 as Black, 55-9 as White |
+  | **A** (env-pool/seed0) | 0.858 [0.802, 0.899], 171-1-28 | 0.830 [0.772, 0.876], 163-6-31 | **0.630 [0.561, 0.694], 123-6-71** | won 38-26 as Black, lost 9-55 as White |
+
+  - **The port reproduces hewgill:** N as Black from the start wins 55-9, exactly the user's game against hewgill.com's Hard (deterministic on both sides).
+  - **Both drop at level 3:** they score ~0.83–0.86 at levels 1–2, then ~0.63–0.67 at level 3.
+  - **A vs N here isn't a target comparison:** their level-3 intervals overlap, and each is the best of four runs. That's the 8-run row's job.
+  - **Still to run, as planned:** the exploratory 8-run comparison at level 3, the original C program from the start at levels 1–6, and the "if time" levels 4–5.
+  - **Earlier Lievaart numbers,** from the smoke test and night 1, were on fine-tuned copies, not these finals.
 
 **Compute:** On Tue Nov 24, measure games/s and gradient steps/s on your laptop and server, then fix the 6×6 game budget so one run takes ≤ 6 h. ~~Run as many seeds in parallel on the server as it has cores for (`tmux`), and `rsync` `runs/` back.~~ *Revised Nov 24: the server is too small (below), so every 6×6/8×8 run goes on the laptop GPU, four at a time (`JOBS=4`; `DEVICE` defaults to `mps` on macOS). Keep the laptop plugged in and awake: run sweeps under `caffeinate -i`, inside `tmux` so closing the terminal doesn't kill them, with the lid open. Watch them with `make watch` (Nov 25): one bar per run, games out of its fixed budget, the latest score vs positional (accuracy on 4×4) and vs the previous checkpoint, an ETA, and flags for stalled or failed runs. Bars move at eval points.* **Fallback:** if the 12 E2 runs can't finish by Thu Dec 3, run 3 seeds for the A pair and 2 seeds for the N pair (10 runs).
 

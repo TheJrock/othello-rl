@@ -1,0 +1,164 @@
+[
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 1,
+  "hewgill": "easy",
+  "bank": {
+   "games": 200,
+   "wins": 171,
+   "draws": 1,
+   "losses": 28,
+   "score": 0.8575,
+   "ci95": [
+    0.8023037319191787,
+    0.899221373849222
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "loss",
+    "score": "27-37"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "4-43"
+   }
+  },
+  "seconds": 4.0
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 2,
+  "hewgill": "medium",
+  "bank": {
+   "games": 200,
+   "wins": 163,
+   "draws": 6,
+   "losses": 31,
+   "score": 0.83,
+   "ci95": [
+    0.7718399896049648,
+    0.8757216464889435
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "33-31"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "22-42"
+   }
+  },
+  "seconds": 21.1
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 3,
+  "hewgill": "hard",
+  "bank": {
+   "games": 200,
+   "wins": 123,
+   "draws": 6,
+   "losses": 71,
+   "score": 0.63,
+   "ci95": [
+    0.5612250134987606,
+    0.6938750249624759
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "38-26"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "9-55"
+   }
+  },
+  "seconds": 88.7
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 1,
+  "hewgill": "easy",
+  "bank": {
+   "games": 200,
+   "wins": 165,
+   "draws": 5,
+   "losses": 30,
+   "score": 0.8375,
+   "ci95": [
+    0.7800975302335894,
+    0.8821814157715441
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "49-15"
+   },
+   "as_white": {
+    "result": "win",
+    "score": "42-22"
+   }
+  },
+  "seconds": 3.8
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 2,
+  "hewgill": "medium",
+  "bank": {
+   "games": 200,
+   "wins": 164,
+   "draws": 4,
+   "losses": 32,
+   "score": 0.83,
+   "ci95": [
+    0.7718399896049648,
+    0.8757216464889435
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "47-17"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "31-33"
+   }
+  },
+  "seconds": 20.0
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 3,
+  "hewgill": "hard",
+  "bank": {
+   "games": 200,
+   "wins": 130,
+   "draws": 6,
+   "losses": 64,
+   "score": 0.665,
+   "ci95": [
+    0.5970206277343806,
+    0.7267601903125736
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "55-9"
+   },
+   "as_white": {
+    "result": "win",
+    "score": "55-9"
+   }
+  },
+  "seconds": 86.7
+ }
+]
