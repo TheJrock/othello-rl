@@ -449,3 +449,33 @@ def test_regret_figure_with_a_blank_grid(regret_runs, tmp_path, monkeypatch):
     monkeypatch.setattr(analyze, "GRID_MIN_POSITIONS", 10**6)  # every cell too sparse to show
     analyze.fig_regret("t", root, tmp_path)
     assert (tmp_path / "f7_regret.pdf").exists()
+
+
+def _perfect_play_json(path):
+    """A small tables/<exp>/perfect_play.json: two seeds of each condition, three checkpoints each."""
+    rng = np.random.default_rng(0)
+    runs = {}
+    for cond in ("env-naive", "env-pool", "negamax-naive", "negamax-pool"):
+        for seed in ("seed0", "seed1"):
+            positions = [{"move": m, "max_q": float(rng.uniform(-1, 1))} for m in range(1, 61)]
+            curve = [{"games": g, "matches": int(rng.integers(10, 30))} for g in (0, 500_000, 1_000_000)]
+            runs[f"{cond}/{seed}"] = {"curve": curve, "final": {"positions": positions}}
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "perfect_play.json").write_text(json.dumps({"runs": runs, "random_baseline": {"matches": 11.6}}))
+
+
+def test_perfect_play_figures(tmp_path):
+    tables, figs = tmp_path / "tables", tmp_path / "figs"
+    figs.mkdir()
+    with pytest.raises(analyze.Skip):  # before `make perfect-play`
+        analyze.fig_perfect_line(tables, figs)
+    _perfect_play_json(tables)
+    analyze.fig_perfect_line(tables, figs)
+    analyze.fig_perfect_agreement(tables, figs)
+    for name in ("f11_perfect_line", "f12_perfect_agreement"):
+        assert (figs / f"{name}.pdf").stat().st_size > 1000
+    logs = analyze._by_condition(
+        json.loads((tables / "perfect_play.json").read_text()), lambda run: run["curve"]
+    )
+    assert sorted(logs) == [("env", "naive"), ("env", "pool"), ("negamax", "naive"), ("negamax", "pool")]
+    assert all(len(seeds) == 2 for seeds in logs.values())

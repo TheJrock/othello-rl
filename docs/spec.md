@@ -533,6 +533,8 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E8 | *(Planned Nov 27; launched Nov 28 after E6, ahead of E2+ by the user's choice)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Launched Nov 28 09:37** (`caffeinate -i make sweep-8x8-negamax`): all four `meta.json` at 6b040df, clean. **Finished Nov 30** after 43 h 34 m, with 0 failed. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27; questions confirmed by the user and test details fixed Nov 28, before launch; the user confirmed the test details the same day, before any N result was looked at):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
 | E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30; harness and run to go.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
+| E10 | *(Dec 4, the user's request, after a classmate asked how the agents do against perfect play; exploratory)* The agents against Takizawa's weak solution of 8×8 Othello (perfect play draws). See the E10 notes below. *(Built Dec 4: `make perfect-play` → `tables/e6-8x8/perfect_play.{txt,json}`; F11 and F12 from `make figures EXPS=e6-8x8`.)* | every checkpoint of the 8 runs on the line; the site's 4 stages of August and Nash; the 8 finals in playouts | CPU only, ~90 s at 6 jobs (~30 s of it solving the line's last 18 positions) |
+| E11 | *(Planned Dec 4, the user's request; nothing built, by the user's instruction)* Matches against **Edax**, a strong open-source Othello engine: from the start and from the opening bank, over a ladder of Edax levels. Later, and separately, for personal exploration: Edax games as training data. See the E11 plan below. | the 8 finals (the site's two first) | CPU; minutes per level once built (Edax is C and fast; our nets are the bottleneck) |
 
 *E8 plan (Nov 27; pre-registered before launch. The user confirmed the questions on Nov 28, and the test details below were fixed the same day, before launch. The user confirmed those too, the same day, before any N result had been looked at.)* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
 - **The test, for both questions.** An exact permutation test over the 70 ways to split the 8 runs 4/4.
@@ -853,6 +855,75 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **Still to run, as planned:** the exploratory 8-run comparison at level 3, the original C program from the start at levels 1–6, and the "if time" levels 4–5.
   - **Earlier Lievaart numbers,** from the smoke test and night 1, were on fine-tuned copies, not these finals.
 
+*E10 notes (Dec 4; exploratory, nothing fixed in advance).* **Source:** Takizawa, "Othello is Solved", arXiv 2310.19387v3 (Jan 2024).
+- **The result:** 8×8 Othello is weakly solved, and perfect play from the start is a draw. *Weakly* means the value of the start position is known, along with a strategy that secures it for either side. It doesn't cover every position, or punishing an opponent's mistakes. That would be *strongly* solved, which 8×8 is not.
+- **How it was done:** a modified Edax evaluated ~3M positions with 50 empties, picked 2,587, and solved ~1.5 billion positions with 36 empties exactly (~1.5×10¹⁸ positions searched).
+- **Caveats the paper states:** it's a preprint; the proof relies on Edax being correct; hardware errors "cannot be entirely ruled out"; the authors call it "just above the criteria for weakly solving".
+- **The paper's optimal game (its Fig. 1):** `F5D6C3D3 C4F4F6F3 E6E7D7C5 B6D8C6C7 D2B5A5A6 A7G5E3B4 C8G6G4C2 E8D1F7E2 G3H4F1E1 F2G1B1F8 G8B3H3B2 H5B7A3A4 A1A2C1H2 H1G2B8A8 G7H8H7H6`. Our engine plays all 60 moves as legal and ends 32-32. Our coordinates are the same as the paper's.
+- **Independent check:** our exact solver (`solver.solve_wld`) finds the line's positions at 12, 14, 16 and 18 empties to be draws, and solves every move of the last 18 positions. Times on the laptop: 0.1 s at 12 empties, - **The code (Dec 4).**
+  - `src/othello_rl/perfect_play.py`: the line, exact values for every legal move (`move_values`), a perfect player, and `playout`, which plays an agent against it and grades each of the agent's moves exactly.
+  - **The perfect player plays for the result, not the margin.** Among the moves that keep the best result it takes the lowest square. So a playout's disc count is one perfect game's, not the largest win a perfect opponent could force.
+  - `tests/test_perfect_play.py`: 9 tests. Seven planted bugs were each caught, among them the second side's value not negated, the perfect player picking its worst move, and the line read one move off.
+  - `scripts/perfect_play.py` (`make perfect-play`): every checkpoint of the 8 runs on the line, the site's stages, the 8 finals' playouts → `tables/e6-8x8/perfect_play.{txt,json}`. Figures F11 and F12 (§4.9) are drawn from the JSON.
+- **The line analysis.** At each of the line's 60 positions, each agent, as the side to move, gives its greedy move and its Q-values. Every position on the line is a draw, so the true value is 0 throughout. Each position is judged on its own, as if the line had been played up to it; the agents don't play a game here.
+  - **Agents:** every checkpoint of the 8 runs (F12's curves), the site's four stages of August (env-pool/seed0) and Nash (negamax-naive/seed1), and all 8 finals.
+  - **A move counts as the line's move** when it is that move under a symmetry of the position. That only matters at move 1, where the four openings are equivalent.
+- **Agreement with the line (of 60):**
+  - **Finals:** 21–30. August 21, Nash 26.
+  - **Baselines:** a random legal move would match ~11.6 on average, and the untrained nets match 15–16.
+  - **By phase (moves 1–20 / 21–40 / 41–60):** the finals match 5–12 / 3–9 / 11–15, against random's 3.5 / 2.0 / 6.1.
+  - **Top 3:** the line's move is in the finals' top three ranks 39–46 times.
+  - **Stages:** the untrained, early and midway stages match 13–17, a little above random. Only the finals move clearly above it.
+  - **Over training (F12):** about 15 at the start, about 20 by 200k games, then a slow climb to 25–30 by 1M. N-naive sits a few matches above the others from ~400k to ~900k; by 1M the four conditions are within a few matches of each other.
+  - **First departure from the line:** move 2 or 3 for every final. August plays f5 f4 (the line has d6). Nash keeps d6 but plays c5 at move 3 (the line has c3). Whether those openings also draw is unknown: our solver can't reach that far, and the paper's opening data isn't used here.
+- **The exact endgame (moves 43–60, 18 empties down to 1).**
+  - **The endgame is sharp:** 16 of the 18 positions have exactly one move that keeps the draw (at 3 of them, moves 57, 59 and 60, it's the only legal move). Moves 43 and 55 have two.
+  - **The finals keep the draw on 10–13 of the 18,** against 6.3 for a random move. August 12, Nash 10.
+  - **Every final's first losing move is at move 43 or 44:** that's 18 or 17 empties, the first positions checked. Most play a4 at move 43, where only h3 and one other move draw.
+- **Value along the line (F11), the clearest result.**
+  - **The negamax (N) finals put it at about a draw:** mean max Q −0.07 to +0.11. Nash itself is +0.02, against a true value of 0.
+  - **The env (A) finals think the side to move is winning:** mean max Q +0.50 to +0.55 (about +0.7 over moves 1–20), whichever side that is.
+  - **This is the targets' difference in one picture:** N's target is the minimax value, and perfect play makes that a draw. A's target is a best response to the opponents it trained against, and those opponents make mistakes, so A expects to win from either side.
+  - It fits the round robins and the calibration results; a candidate for the talk and the report.
+  - **A side-to-move bias (F11's sawtooth):** in moves 21–45, every one of the 8 finals rates White's positions above Black's, by 0.19–0.23 for A and 0.28–0.43 for N. All of them are draws, so it's a bias, not information. One guess is parity (White moves last when nobody passes); that's untested.
+- **Playouts against perfect play (the 8 finals).** From the line's positions at 12–18 empties, each a draw, the final plays one side and the perfect player the other, both ways round: 112 games.
+  - **The finals lose almost all of them:** 102 lost, 10 held the draw, none won.
+  - **Every hold starts at 12 empties with the final to move:** 5 of the 8 finals hold there. From 13 or more empties to move, every final loses. August (env-pool/seed0) and Nash (negamax-naive/seed1) lose every playout, as does negamax-naive/seed0.
+  - **The losses are mostly close:** a median of 6 discs (quartiles 2–16). 28 are 31-33, the narrowest loss there is, and 24 are by 20 or more (worst 16-48).
+  - **Each of the agent's moves:** 84% of those with a choice keep the game's value. But one slip is enough, and 63 of the 102 losses start with the agent's first choice.
+  - **The "perfect player moves first" row is the other row shifted by one empty, in all 48 cases:** from the line, the perfect player plays the line's move (it's the only drawing move at 16 of the 18 positions), which reaches the line's next position with the agent to move. So the two rows aren't independent evidence; the talk needs only the agent-to-move row.
+- **What it says for the talk:** the agents play the endgame much better than chance but not perfectly, and against a perfect opponent from 13–18 empties of a drawn position, every final loses, mostly by a few discs. N's value estimates are close to right on a perfectly played game; A's are not.
+- **Still open:** full games against Edax (E11, below; not built).
+
+ GPL, so not committed.
+
+*E11 plan (Dec 4; the user's request, after a family member asked about Edax. "Don't build anything yet, just add these to the plan.").*
+- **Edax:** Richard Delorme's open-source engine, one of the strongest Othello programs. It searches the mid-game with a strong evaluation and solves endgames exactly, and Takizawa's proof was run on a modified version of it. It's GPL-3.0, so like Lievaart's C original it's downloaded at a pinned version into `data/cache/edax/` (gitignored), checked against a SHA-256, and built locally (`scripts/edax.py`, like `scripts/lievaart_c.py`). Only our wrapper is committed.
+- **To check when building:**
+  - that it builds on the Apple-silicon laptop;
+  - which interface to drive it through (its command line or a protocol mode such as NBoard);
+  - its evaluation-weights download;
+  - the settings that make it deterministic: opening book off, one thread, a fixed level rather than a time limit;
+  - what each level means: mid-game depth, and from how many empties it solves exactly.
+- **The wrapper:** an `EdaxPlayer(level)` implementing `Player`, so the existing match code (`evaluate.play_match`) runs it like any opponent.
+- **Matches (the user: "see how my agents do from the beginning and with random rollouts"):**
+  1. **From the start:** one game per colour per level, deterministic, as in E9's start games.
+  2. **From random openings:** the 100-opening bank (`data/openings_8x8.json`), each with both colours, so 200 games per agent per level, with Wilson intervals, as in E9's main result. *(Assumed that "random rollouts" means random openings like the other matches; confirm with the user before building.)*
+  3. **A ladder of levels,** from a 1–2 ply search up to where the agents stop scoring, to show where they sit against a known-strong engine. Lievaart's L3, which the agents score ~0.63–0.66 against, gives a reference point.
+- **Agents:** the 8 finals, with the site's two first. The Learning versions could be added once one is published.
+- **Why it's worth having next to E9 and E10:**
+  - Lievaart (E9) is a small, weak engine. E10 grades against perfect play, but only along one line and in the last 18 moves.
+  - Edax plays whole games, close to perfectly, from any opening. It's the closest practical "against perfect play from the start".
+  - It's also much like the boss's search script, but stronger: deep search plus an exact endgame.
+- **Later, separately: Edax games as training data** *(the user, Dec 4: "that can come later though for personal exploration")*.
+  - **The worry is fair.** An agent trained on Edax's games, against Edax or imitating its moves, is then tested in-distribution by Edax matches. A better score could mean it learned Edax's lines and that level's blind spots, not that it got stronger in general. It's the same reason Lievaart was kept out of the visitor gate (§5.6).
+  - **Mitigations, if it's done:**
+    - Keep yardsticks that no training touches: E10's exact measures (graded against the solver and Takizawa's line, not an opponent's style), Lievaart, the positional player, visitors, and the boss's script if he agrees.
+    - Test against Edax only at levels and from openings that training didn't use. For example, train from half of a new opening bank and test from the other half.
+    - Keep a control copy trained without Edax data, as the nightly fine-tuning does for visitor data.
+    - Run it as its own copy, not in the visitor fine-tuning: Edax data there would confound visitor vs control.
+  - **Not for the report or the talk:** it starts after Dec 16, if at all.
+
 **Compute:** On Tue Nov 24, measure games/s and gradient steps/s on your laptop and server, then fix the 6×6 game budget so one run takes ≤ 6 h. ~~Run as many seeds in parallel on the server as it has cores for (`tmux`), and `rsync` `runs/` back.~~ *Revised Nov 24: the server is too small (below), so every 6×6/8×8 run goes on the laptop GPU, four at a time (`JOBS=4`; `DEVICE` defaults to `mps` on macOS). Keep the laptop plugged in and awake: run sweeps under `caffeinate -i`, inside `tmux` so closing the terminal doesn't kill them, with the lid open. Watch them with `make watch` (Nov 25): one bar per run, games out of its fixed budget, the latest score vs positional (accuracy on 4×4) and vs the previous checkpoint, an ETA, and flags for stalled or failed runs. Bars move at eval points.* **Fallback:** if the 12 E2 runs can't finish by Thu Dec 3, run 3 seeds for the A pair and 2 seeds for the N pair (10 runs).
 
 Measured Nov 19 on the laptop (M1 Pro): one Double-DQN gradient step at batch 256, with the §4.5 network. Steps per game and per-run times were recomputed Nov 23 for both sides' transitions (D2), which doubles both.
@@ -909,6 +980,8 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 | T1 | Summary table: §4.7 numbers, mean ± std across seeds, with the (pool − naive) gap per target type (H4). *(Nov 27: plus a "From start" column, below)* | slides, report |
 | F9 | *(Could, E6)* 8×8: score vs positional and self-play score, A-naive vs A-pool, two seeds each (F2/F3 layout, same code) | report; slides if done by Dec 6 |
 | F10 | *(Could, E7)* 4×4 accuracy vs games (F1 layout), old vs new settings, per condition with seed bands. Does faster value propagation help every condition equally, or does it change the naive-vs-pool gap? | report (discussion or appendix) |
+| F11 | *(E10, Dec 4)* Each 8×8 final's value estimate (max Q for the side to move) at each move of Takizawa's perfect line, F1 layout (env \| negamax panels, naive vs pool, seed bands). The truth is 0, a draw, everywhere: N's finals sit near 0, A's well above. The y ticks name loss, draw and win, so the dotted line at 0 has no label. The midgame sawtooth is the side-to-move bias (E10 notes). `figures/e6-8x8/f11_perfect_line.pdf` | slides, report (user's call) |
+| F12 | *(E10, Dec 4)* Moves matching the perfect line (of 60) against training games, every checkpoint of the 8 runs, F1 layout, with the random-move baseline as the reference line. `figures/e6-8x8/f12_perfect_agreement.pdf` | slides, report (user's call) |
 
 *Implemented Nov 24 (`scripts/analyze.py`, `make figures`; `EXPS=...` picks experiments): F1, F2 (+ `f2_scores_appendix.pdf` with random and greedy), F3, F5, T1.* *F4 implemented Nov 27* (from `make crossplay`'s files; [skip] until they exist). *F7 and F8 implemented Nov 28* (from `make regret`'s files, [skip] until they exist; the layouts were chosen by the user from proposals):
   - **F7** (`f7_regret.pdf`, one per experiment; the report's main text uses 6×6):
@@ -1551,6 +1624,15 @@ Failures (with the log's tail) and per-copy notes come after the tables. Each ni
   - **Why it wins:** the agents choose each move from their Q-values with no search, so from a close position with ~12 empties the exact solve finds the win.
   - **Stored in `third_party/private/`, gitignored:** private engines and scripts players send go there (`.gitignore`). It has no license, and the repo is public, so it stays out until its author agrees to publishing.
   - **If he agrees, the Lievaart pattern:** a port with attribution in `src/othello_rl/` as a `Player`, and the original left out of git.
+- **Tried against the original Nash** *(Dec 4, the boss asked the user to try it)*. One game from each side at the script's defaults (5 s a move, an exact solve at ≤12 empties) against the source run's final checkpoint (`g1000000.pt`, the site's Final), greedy. Both games were run twice. The harness was a scratch script, not committed.
+  - **The script won all four:** 59-5 and 44-20 as Black, 47-17 both times as White. Each game took ~2 minutes.
+  - **Not deterministic:** it has no randomness, but it searches for a fixed time, not to a fixed depth. As Black, the two runs split at move 7: the script reached depth 9 instead of 8 in its 5 s and chose d2 instead of c2. As White, both runs reached the same depths at every move, so the games were identical. Nash's greedy play is the same every time, so all the variation comes from the script. A fixed depth would make it repeatable.
+  - **Won by the search, then the solve:**
+    - It searched 6–12 moves ahead in the mid-game.
+    - The exact solve started around move 49 and already saw a forced win, by 20–52 discs.
+    - In the second Black game it was behind 19-33 on discs at move 48, with Nash holding two corners, and still won 44-20. Mid-game disc counts don't show who's winning; the search does.
+  - **Even a shallow search won once:** a quick check at 0.05 s a move (about depth 6, exact solve only at ≤6 empties) beat Nash 57-7 as White and lost 29-35 as Black.
+  - **How this fits the other results:** Nash scores ~0.66 against Lievaart L3, which searches 4 plies with a cruder evaluation. This script searches deeper, evaluates better and solves endgames exactly, so it's a much stronger opponent than anything in the evals.
 - **A possible later measure, not planned** *(Dec 4, the user asked)*. A match against this script is literally how a visitor beat the agents, so it would be a fair test. Four things to settle first:
   1. **Thinking time:** it thinks for a set time, so its depth depends on the machine. A match would fix the depth instead.
   2. **Speed:** it's pure Python. A few seconds a move is roughly 2–3 minutes a game, so hours for a 200-game match.
@@ -1743,6 +1825,10 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
 - [x] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics. **Done Nov 30**, with E8's tests: §4.8 E8 results.)*
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3)~~ *(all done Nov 30, §5.2)*. Still open: teaching positions.)*
+
+- [x] **E10** *(added Dec 4, built and run Dec 4)*: the agents against perfect play (§4.8 E10 notes). `make perfect-play` (~90 s), then `make figures EXPS=e6-8x8` for F11 and F12. Results written up in §4.8.
+- [ ] **E10 on a slide / in the report:** the user's call; the slide cutoff is Dec 12.
+- [ ] **E11 (Edax):** planned Dec 4, not built (§4.8 E11 plan). Build only when the user says so.
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call. Pulled forward Nov 30: Pages, DNS and HTTPS were already set up, and auto-deploy is on, so the next push deploys it. The portfolio link is still to do, §5.5.)*

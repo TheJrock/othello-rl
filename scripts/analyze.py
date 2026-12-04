@@ -149,6 +149,8 @@ def _reference_line(ax: plt.Axes, y: float, label: str, left: bool = False) -> N
     (which rise above chance and hover above an even score) leave room. `left` puts the label under
     the left end instead, for curves that start far from the line and end on it."""
     ax.axhline(y, color=MUTED, linewidth=1.0, linestyle=(0, (1, 1.5)), zorder=1)
+    if not label:
+        return
     ax.annotate(
         label,
         (0.0 if left else 1.0, y),
@@ -203,8 +205,12 @@ def two_panel(
     ylim: tuple[float, float] | None = None,
     xlabel: str = "training games",
     reference_left: bool = False,
+    thousands: bool = True,
+    yticks: Sequence[tuple[float, str]] | None = None,
 ) -> None:
-    """The F1/F2/F5 layout: env | negamax panels, naive vs pool, seed bands, shared y axis."""
+    """The F1/F2/F5 layout: env | negamax panels, naive vs pool, seed bands, shared y axis.
+    `thousands` labels the x axis in k (training games); turn it off for other x values. `yticks`
+    sets the y ticks and their labels, e.g. to name what a value means."""
     if not any(curve(runs, key)[0].size for runs in logs.values()):
         raise Skip(f"no runs have {key!r} yet")
     with plt.rc_context(STYLE):
@@ -216,10 +222,13 @@ def two_panel(
                 _reference_line(ax, *reference, left=reference_left)
             ax.set_title(TARGET_TITLES[target], loc="left", color=INK)
             ax.set_xlabel(xlabel)
-            _thousands(ax)
+            if thousands:
+                _thousands(ax)
         axes[0].set_ylabel(ylabel)
         if ylim:
             axes[0].set_ylim(*ylim)
+        if yticks:
+            axes[0].set_yticks([y for y, _ in yticks], [label for _, label in yticks])
         _legend(fig, axes, in_title_row=True)
         _save(fig, out)
         plt.close(fig)
@@ -997,6 +1006,61 @@ def table_summary(
     print("\n".join("       " + line for line in lines))
 
 
+# --- E10: against perfect play (scripts/perfect_play.py -> tables/<exp>/perfect_play.json) -------------
+
+
+def load_perfect_play(tables: Path) -> dict[str, Any]:
+    path = tables / "perfect_play.json"
+    if not path.exists():
+        raise Skip(f"no {path} yet (make perfect-play)")
+    return json.loads(path.read_text())
+
+
+def _by_condition(data: dict[str, Any], rows_of: Callable[[dict[str, Any]], list[dict[str, Any]]]) -> Logs:
+    """perfect_play.json's runs ("env-pool/seed0") grouped by condition, as log-like rows for curve()."""
+    logs: Logs = defaultdict(list)
+    for name, run in sorted(data["runs"].items()):
+        target, sampling = name.split("/")[0].split("-")
+        logs[(target, sampling)].append(rows_of(run))
+    return dict(logs)
+
+
+def fig_perfect_line(tables: Path, out: Path) -> None:
+    """F11: each final's value estimate (max Q for the side to move) along Takizawa's optimal line,
+    where every position is a draw, so the truth is 0 throughout. The ticks name the values, so the
+    dotted line at 0 needs no label (one would sit on the curves, which cross it everywhere)."""
+    data = load_perfect_play(tables)
+    logs = _by_condition(
+        data, lambda run: [{"games": r["move"], "max_q": r["max_q"]} for r in run["final"]["positions"]]
+    )
+    two_panel(
+        logs,
+        "max_q",
+        "value estimate (max Q)",
+        out / "f11_perfect_line.pdf",
+        reference=(0.0, ""),
+        ylim=(-1.0, 1.0),
+        xlabel="move on Takizawa's perfect line",
+        thousands=False,
+        yticks=[(-1.0, "loss −1"), (-0.5, ""), (0.0, "draw 0"), (0.5, ""), (1.0, "win +1")],
+    )
+
+
+def fig_perfect_agreement(tables: Path, out: Path) -> None:
+    """F12: how many of the line's 60 moves each checkpoint picks (a mirror image counts), over
+    training, against a random legal move's expected count."""
+    data = load_perfect_play(tables)
+    logs = _by_condition(data, lambda run: run["curve"])
+    two_panel(
+        logs,
+        "matches",
+        "matches the line (of 60)",
+        out / "f12_perfect_agreement.pdf",
+        reference=(data["random_baseline"]["matches"], "random legal move"),
+        ylim=(0, 60),
+    )
+
+
 def _try(name: str, fn: Callable[..., None], *args: Any) -> None:
     try:
         fn(*args)
@@ -1045,6 +1109,9 @@ def main(argv: list[str] | None = None) -> None:
             _try("F2 scores", fig_scores_6x6, logs, fig_dir)
         if board == 6:
             _try("F5 endgame accuracy", fig_endgame_6x6, logs, fig_dir)
+        if board == 8:
+            _try("F11 value along the perfect line", fig_perfect_line, args.tables / exp, fig_dir)
+            _try("F12 agreement with perfect play", fig_perfect_agreement, args.tables / exp, fig_dir)
 
 
 if __name__ == "__main__":

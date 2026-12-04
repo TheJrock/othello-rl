@@ -1,0 +1,61 @@
+E10: the agents against perfect play. Source: Takizawa, "Othello is Solved", arXiv 2310.19387v3 (2024), Fig. 1.
+Every position on the line is a draw (true value 0). Agents are greedy; each position is judged on its own.
+
+Agreement with the line (of 60; a mirror image of the line's move counts), its top 3, and the exact endgame (moves 43-60: does the agent's move keep the draw, of 18)
+
+                             matches  1-20 21-40 41-60  top 3 keeps draw   first departure, first losing move
+random legal move               11.6   3.5   2.0   6.1   26.7        6.3
+
+The site's stages:
+August untrained (0)              16     3     3    10     30         10
+August early (40,000)             16     2     4    10     31         10
+August mid (140,000)              15     3     3     9     33          8
+August final (1,000,000)          21     5     3    13     39         12
+Nash untrained (0)                15     4     3     8     29          7
+Nash early (20,000)               13     1     3     9     32          8
+Nash mid (100,000)                17     3     4    10     36          9
+Nash final (1,000,000)            26     7     8    11     42         10
+
+Every run's final (1M games):
+env-naive/seed0                   29     8     7    14     45         12   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+env-naive/seed1                   27     5     7    15     42         13   move 2 (f4 for d6), move 44 (h5 for b2, 17 empties)
+env-pool/seed0                    21     5     3    13     39         12   move 2 (f4 for d6), move 44 (h5 for b2, 17 empties)
+env-pool/seed1                    30     7     9    14     43         12   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+negamax-naive/seed0               29    10     6    13     45         11   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+negamax-naive/seed1               26     7     8    11     42         10   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+negamax-pool/seed0                30    12     4    14     46         13   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+negamax-pool/seed1                26     7     5    14     43         12   move 3 (c5 for c3), move 43 (a4 for h3, 18 empties)
+
+Value estimate along the line, finals: mean max Q for the side to move (the truth is 0, a draw)
+
+                                all   1-20  21-40  41-60
+env-naive/seed0               +0.50  +0.69  +0.55  +0.27
+env-naive/seed1               +0.54  +0.71  +0.53  +0.38
+env-pool/seed0                +0.55  +0.71  +0.59  +0.36
+env-pool/seed1                +0.54  +0.75  +0.59  +0.27
+negamax-naive/seed0           +0.11  +0.08  +0.11  +0.13
+negamax-naive/seed1           +0.02  -0.01  +0.02  +0.06
+negamax-pool/seed0            -0.07  -0.07  -0.05  -0.10
+negamax-pool/seed1            +0.10  +0.00  +0.06  +0.24
+
+Playouts against perfect play from the line (a draw at every start): the final plays one side, the exact solver the other. D = held the draw, L = lost (agent's discs-perfect's). Column = empties at the start.
+
+                             side        12      13      14      15      16      17      18   held
+env-naive/seed0              moves        D  L27-37  L30-34  L17-47  L31-33  L31-33  L28-36   1/7
+                             second  L27-37       D  L27-37  L30-34  L17-47  L31-33  L31-33   1/7
+env-naive/seed1              moves        D  L19-45  L31-33  L24-40  L31-33  L29-35  L31-33   1/7
+                             second  L19-45       D  L19-45  L31-33  L24-40  L31-33  L29-35   1/7
+env-pool/seed0               moves   L30-34  L19-45  L31-33  L31-33  L31-33  L30-34  L31-33   0/7
+                             second  L19-45  L30-34  L19-45  L31-33  L31-33  L31-33  L30-34   0/7
+env-pool/seed1               moves        D  L28-36  L31-33  L30-34  L31-33  L26-38  L25-39   1/7
+                             second  L28-36       D  L28-36  L31-33  L30-34  L31-33  L26-38   1/7
+negamax-naive/seed0          moves   L30-34  L16-48  L29-35  L31-33  L29-35  L29-35  L22-42   0/7
+                             second  L16-48  L30-34  L16-48  L29-35  L31-33  L29-35  L29-35   0/7
+negamax-naive/seed1          moves   L21-43  L19-45  L24-40  L17-47  L24-40  L31-33  L25-39   0/7
+                             second  L19-45  L21-43  L19-45  L24-40  L17-47  L24-40  L31-33   0/7
+negamax-pool/seed0           moves        D  L29-35  L31-33  L24-40  L31-33  L29-35  L30-34   1/7
+                             second  L29-35       D  L29-35  L31-33  L24-40  L31-33  L29-35   1/7
+negamax-pool/seed1           moves        D  L19-45  L30-34  L19-45  L30-34  L29-35  L25-39   1/7
+                             second  L19-45       D  L19-45  L30-34  L19-45  L30-34  L29-35   1/7
+
+(side: 'moves' = the agent is the side to move at the start; 'second' = the perfect player moves first.)
