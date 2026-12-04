@@ -162,9 +162,10 @@ def last_meta(root: Path, copy: str) -> dict[str, Any] | None:
 
 
 def rollback_due(root: Path, copy: str) -> bool:
-    """The rollback rule (spec §5.6): a visitor copy below ROLLBACK_SCORE against its initial
-    snapshot for ROLLBACK_NIGHTS complete nights running. Only nights since the last restart count,
-    so one rollback can't trigger the next."""
+    """The rollback rule (spec §5.6): a visitor copy below ROLLBACK_SCORE against the published
+    version (the gate's head to head; the initial snapshot until something is published) for
+    ROLLBACK_NIGHTS complete nights running. Each night is scored against what was live that night.
+    Only nights since the last restart count, so one rollback can't trigger the next."""
     nights = finetune.night_dirs(root / copy)
     restarts = [
         i for i, d in enumerate(nights) if json.loads((d / "meta.json").read_text()).get("restarted_from")
@@ -173,10 +174,42 @@ def rollback_due(root: Path, copy: str) -> bool:
     if len(window) < finetune.ROLLBACK_NIGHTS:
         return False
     scores = [
-        json.loads((d / "eval.json").read_text())["vs_initial"]["score"]
+        json.loads((d / "eval.json").read_text())["vs_published"]["score"]
         for d in window[-finetune.ROLLBACK_NIGHTS :]
     ]
     return all(s < finetune.ROLLBACK_SCORE for s in scores)
+
+
+def restarts(root: Path, copies: list[str]) -> dict[str, Path]:
+    """Tonight's rollbacks: each copy that restarts, and from which checkpoint. A visitor copy that
+    meets the rule restarts from the published version (the original until a publish). Its control
+    restarts with it, from the control checkpoint saved with that version (the original until a
+    publish), so the pair start level again and differ only in visitor data from there. A control
+    runs in step with its visitor copy, so it follows only when both run tonight."""
+    out: dict[str, Path] = {}
+    for copy in copies:
+        if not (copy.endswith("-visitor") and rollback_due(root, copy)):
+            continue
+        agent = copy.split("-")[0]
+        initial = rundir.list_checkpoints(finetune.copy_info(root, copy).source)[-1][1]
+        out[copy] = finetune.published_checkpoint(root, agent, initial)
+        if f"{agent}-control" in copies:
+            out[f"{agent}-control"] = finetune.published_control_checkpoint(root, agent, initial)
+    return out
+
+
+def code_changed(start: dict[str, Any], end: dict[str, Any]) -> str | None:
+    """A note for the report when the code changed while the copies trained. Each night's meta.json
+    records the code as it was when the night started, so the report says what came after."""
+    began = str(start["commit"])[:7]
+    if end["commit"] != start["commit"]:
+        return (
+            f"code: a commit was made during the night (now {str(end['commit'])[:7]}); "
+            f"the copies started on {began}, which their meta.json records"
+        )
+    if end["dirty"] and not start["dirty"]:
+        return f"code: uncommitted changes were made during the night; the copies started on {began}, clean"
+    return None
 
 
 def run(args: argparse.Namespace) -> int:
@@ -206,10 +239,10 @@ def run(args: argparse.Namespace) -> int:
             )
         after = game_ids(args.games_file)
         (root / PULLED).write_text(json.dumps(sorted(after)) + "\n")
-        api = game_ids(args.games_file, api_only=True)
+        api, new = game_ids(args.games_file, api_only=True), after - before
         notes.append(
-            f"visitor games: {len(after)} stored, {len(after - before)} new since the last night "
-            f"(of those, {len(api)} and {len(api & (after - before))} from the play API)"
+            f"visitor games: {len(after)} stored, {len(new)} new since the last night "
+            f"(play API games among them: {len(api)} stored, {len(api & new)} new)"
         )
         notes.append(f"collector health: {collector_health()}")
 
@@ -225,6 +258,7 @@ def run(args: argparse.Namespace) -> int:
         logs = root / "logs"
         logs.mkdir(exist_ok=True)
         procs: dict[str, tuple[subprocess.Popen, Path]] = {}
+        restarting = restarts(root, args.copies)
         for copy in args.copies:
             cmd = [
                 sys.executable, "-m", "othello_rl.finetune", "--copy", copy, "--hours", str(args.hours),
@@ -233,13 +267,12 @@ def run(args: argparse.Namespace) -> int:
             ]  # fmt: skip
             if args.no_lievaart:
                 cmd.append("--no-lievaart")
-            if copy.endswith("-visitor") and rollback_due(root, copy):
-                agent = copy.split("-")[0]
-                info = finetune.copy_info(root, copy)
-                initial = rundir.list_checkpoints(info.source)[-1][1]
-                restart = finetune.published_checkpoint(root, agent, initial)
+            if (restart := restarting.get(copy)) is not None:
                 cmd += ["--restart-from", str(restart)]
-                notes.append(f"{copy}: rollback rule met; restarting from {restart}")
+                why = (
+                    "rollback rule met" if copy.endswith("-visitor") else "rolling back with its visitor copy"
+                )
+                notes.append(f"{copy}: {why}; restarting from {restart}")
             log = logs / f"{stamp}-{copy}.log"
             env = {**os.environ, "PYTHONPATH": str(ROOT_DIR / "src")}
             with log.open("w") as out:  # the child keeps its own handle
@@ -249,9 +282,9 @@ def run(args: argparse.Namespace) -> int:
                 )
             print(f"started {copy} (log: {log})", flush=True)
         codes = {copy: p.wait() for copy, (p, _) in procs.items()}
-        write_report(
-            root, stamp, notes, codes, {c: log for c, (_, log) in procs.items()}, args, after - before
-        )
+        if note := code_changed(git, rundir.git_info()):
+            notes.append(note)
+        write_report(root, stamp, notes, codes, {c: log for c, (_, log) in procs.items()}, args, new)
         return 0 if all(c == 0 for c in codes.values()) else 2
     finally:
         (root / "nightly.lock").unlink(missing_ok=True)

@@ -318,6 +318,32 @@ def test_control_has_no_visitor_data_and_no_gate(setup):
     )  # held-out metrics for all copies
 
 
+def test_meta_records_the_code_the_night_started_with(setup, monkeypatch):
+    """A commit made while the copy trains isn't the night's code."""
+    repo = {"commit": "start", "dirty": False}
+    monkeypatch.setattr(rundir, "git_info", lambda: dict(repo))
+    train_night = finetune.train_night
+
+    def train_then_commit(*args, **kwargs):
+        out = train_night(*args, **kwargs)
+        repo.update(commit="later", dirty=True)
+        return out
+
+    monkeypatch.setattr(finetune, "train_night", train_then_commit)
+    meta = json.loads((_night(setup, "n-control") / "meta.json").read_text())
+    assert (meta["commit"], meta["dirty"]) == ("start", False)
+
+
+def test_the_report_notes_code_that_changed_during_the_night():
+    code_changed = _nightly().code_changed
+    start = {"commit": "6dd6c6a0", "dirty": False}
+    assert code_changed(start, start) is None
+    note = code_changed(start, {"commit": "93386aa0", "dirty": False})
+    assert "6dd6c6a" in note and "93386aa" in note  # what the copies ran, and what's there now
+    assert code_changed(start, {**start, "dirty": True})  # an uncommitted edit made mid-night
+    assert code_changed({**start, "dirty": True}, {**start, "dirty": True}) is None  # dirty from the start
+
+
 def test_restart_from_starts_afresh(setup):
     _night(setup, "n-visitor")
     source = setup[1] / "demo" / "negamax-naive" / "seed2"
@@ -364,11 +390,16 @@ def test_lock(tmp_path):
     assert not taken and "already running" in note
 
 
-def _fake_nights(copy_dir: Path, scores, restarted=()):
+def _fake_nights(copy_dir: Path, scores, restarted=(), vs_initial=None):
+    """Nights scoring `scores` against the published version, and `vs_initial` against the initial
+    snapshot (by default the same: nothing published)."""
     for i, s in enumerate(scores, start=1):
         d = copy_dir / "nights" / f"{i:04d}"
         d.mkdir(parents=True)
-        (d / "eval.json").write_text(json.dumps({"vs_initial": {"score": s}}))
+        initial = s if vs_initial is None else vs_initial[i - 1]
+        (d / "eval.json").write_text(
+            json.dumps({"vs_initial": {"score": initial}, "vs_published": {"score": s}})
+        )
         (d / "meta.json").write_text(json.dumps({"restarted_from": "x" if i in restarted else None}))
 
 
@@ -380,6 +411,48 @@ def test_rollback_rule(tmp_path):
     assert not nightly.rollback_due(tmp_path, "a-visitor")
     _fake_nights(tmp_path / "x-visitor", [0.40, 0.40, 0.40, 0.40], restarted=(3,))  # only nights 3-4 count
     assert not nightly.rollback_due(tmp_path, "x-visitor")
+
+
+def test_rollback_is_measured_against_the_published_version(tmp_path):
+    """After a publish, a copy that has lost the published version's gains rolls back even though it
+    still beats the original; one that trails only the original doesn't."""
+    nightly = _nightly()
+    _fake_nights(tmp_path / "n-visitor", [0.44, 0.40, 0.43], vs_initial=[0.56, 0.52, 0.55])
+    assert nightly.rollback_due(tmp_path, "n-visitor")
+    _fake_nights(tmp_path / "a-visitor", [0.50, 0.52, 0.48], vs_initial=[0.44, 0.40, 0.43])
+    assert not nightly.rollback_due(tmp_path, "a-visitor")
+
+
+def test_a_control_rolls_back_with_its_visitor_copy_to_the_matching_checkpoint(tmp_path):
+    nightly = _nightly()
+    root = tmp_path / "ft"
+    source = _fake_source(tmp_path / "runs", "env", "pool", 1)
+    initial = rundir.list_checkpoints(source)[-1][1]
+    _fake_nights(root / "a-visitor", [0.44, 0.40, 0.43])  # due
+    _fake_nights(root / "a-control", [0.60, 0.60, 0.60])  # its own scores never matter
+    for copy in ("a-visitor", "a-control"):
+        (root / copy / "copy.json").write_text(
+            json.dumps({"name": copy, "agent": "a", "arm": copy[2:], "source": str(source)})
+        )
+    both = ["a-visitor", "a-control"]
+
+    # Nothing published: both go back to the original, level again.
+    assert nightly.restarts(root, both) == {"a-visitor": initial, "a-control": initial}
+    # After a publish: the visitor copy to the published version, its control to the control's
+    # checkpoint saved with it.
+    published = {"checkpoint": "ft/a-visitor/nights/0001/ckpt.pt"}
+    published["control_checkpoint"] = "ft/a-control/nights/0001/ckpt.pt"
+    (root / finetune.PUBLISHED_FILE).write_text(json.dumps({"a": published}))
+    assert nightly.restarts(root, both) == {
+        "a-visitor": Path(published["checkpoint"]),
+        "a-control": Path(published["control_checkpoint"]),
+    }
+    # A control runs in step with its visitor copy: it doesn't roll back on a night its visitor copy
+    # doesn't run, and nothing rolls back when the visitor copy isn't due.
+    assert set(nightly.restarts(root, ["a-control"])) == set()
+    assert set(nightly.restarts(root, ["a-visitor"])) == {"a-visitor"}
+    _fake_nights(root / "n-visitor", [0.50, 0.50, 0.50])
+    assert nightly.restarts(root, ["n-visitor", "n-control"]) == {}
 
 
 def _row(text: str, title: str, label: str) -> list[str]:

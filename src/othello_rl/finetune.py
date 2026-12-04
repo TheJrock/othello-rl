@@ -64,7 +64,7 @@ GATE_OPENINGS = 200  # the gate's bank: the first 200 of the 6-ply 8×8 bank, i.
 GATE_SCORE = 0.55  # head to head against the published version (AlphaGo Zero's bar)
 GATE_SE = 2.0  # positional may fall at most this many SE of the difference
 LIEVAART_LEVEL = 3  # hewgill's Hard; measured every night, never used for a decision
-ROLLBACK_SCORE = 0.45  # vs the initial snapshot ...
+ROLLBACK_SCORE = 0.45  # vs the published version (the initial snapshot until a publish) ...
 ROLLBACK_NIGHTS = 3  # ... this many complete nights running
 
 
@@ -494,6 +494,18 @@ def published_checkpoint(root: Path, agent: str, initial_ckpt: Path) -> Path:
     return initial_ckpt
 
 
+def published_control_checkpoint(root: Path, agent: str, initial_ckpt: Path) -> Path:
+    """The control's counterpart of the published version, where the control restarts when its visitor
+    copy rolls back: the control checkpoint `make publish` saved with that version, or the initial
+    snapshot if nothing has been published (spec §5.6, the rollback rule)."""
+    path = root / PUBLISHED_FILE
+    if path.exists():
+        entry = json.loads(path.read_text()).get(agent)
+        if entry and entry.get("control_checkpoint"):
+            return Path(entry["control_checkpoint"])
+    return initial_ckpt
+
+
 def run_night(
     name: str,
     hours: float,
@@ -511,6 +523,7 @@ def run_night(
 ) -> Path:
     """Train one copy for `hours`, evaluate it, and save the night atomically. Returns the night's
     directory. `restart_from` starts afresh from that checkpoint (the rollback rule, spec §5.6)."""
+    code = rundir.git_info()  # the code this night runs: read now, as a commit made mid-night isn't it
     root = Path(root)
     info = copy_info(root, name, manifest, runs_root)
     copy_dir = root / name
@@ -590,7 +603,7 @@ def run_night(
         "visitor_transitions": len(data.train),
         "restarted_from": str(restart_from) if restart_from is not None else None,
         "notes": notes,
-        **rundir.git_info(),
+        **code,
     }
     (night_dir / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     cfg.save(night_dir / "config.yaml")

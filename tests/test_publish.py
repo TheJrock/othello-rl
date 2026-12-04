@@ -184,3 +184,30 @@ def test_an_export_that_disagrees_with_torch_is_refused(site, monkeypatch):
     assert not list((web / "public" / "models" / "a").glob("ft-*"))
     assert "learning" not in _manifest(web)["a"]  # nothing written
     assert not (root / finetune.PUBLISHED_FILE).exists()
+
+
+def _control_nights(site, *numbers: int) -> None:
+    root = site[0]
+    for number in numbers:
+        d = root / "a-control" / "nights" / f"{number:04d}"
+        d.mkdir(parents=True)
+        (d / "ckpt.pt").write_bytes(b"control")
+
+
+def test_a_publish_saves_the_controls_matching_checkpoint_for_a_rollback(site):
+    root, web, _, initial = site
+    control = root / "a-control" / "nights"
+    # No control night yet: a rollback would take the control to the original.
+    _night(site, 1, passed=True, against=initial)
+    publish.run(root, web)
+    assert finetune.published_control_checkpoint(root, "a", initial) == initial
+    # The control's checkpoint after the same night, even when it has run further since.
+    _control_nights(site, 1, 2, 3)
+    _night(site, 2, passed=True, against=root / "a-visitor" / "nights" / "0001" / "ckpt.pt")
+    publish.run(root, web)
+    assert finetune.published_control_checkpoint(root, "a", initial) == control / "0002" / "ckpt.pt"
+    # A control that hasn't completed that night yet: its newest before it.
+    _night(site, 5, passed=True, against=root / "a-visitor" / "nights" / "0002" / "ckpt.pt")
+    lines = publish.run(root, web)
+    assert finetune.published_control_checkpoint(root, "a", initial) == control / "0003" / "ckpt.pt"
+    assert any("night 3" in line and "night 5" in line for line in lines)  # says it's behind

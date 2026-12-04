@@ -1245,7 +1245,7 @@ A game goes only if the visitor moved, and again only if it has moves the last s
 - **Both agents learn from the same visitor games.** Each builds its own transitions from them, as `selfplay.cut_transitions` does: N goes from a position to the next one, and A from a position to its next decision after the reply. Each run samples on its own. Exact pairing of draws would add nothing, since each visitor transition is drawn ~20 times a night either way (below). A loses one transition per game abandoned right after the agent's move, because there's no reply to complete it.
 - **A learns the visitors as part of its environment, on purpose.** A is off-policy only in its own moves; the reply is part of its dynamics. So A learns how positions turn out against the mix of opponents in its data, self-play copies plus visitors. That's the goal: an A that expects a variety of players. *Expect a trade-off:* visitors blunder, so A's estimates (already optimistic, §5.3) may rise further, and A may come to prefer lines that only work against weak replies. It could get better against people and worse against its snapshot. N doesn't have this: its target assumes best play from the next position whoever moved, so visitor games only add positions.
 - **The `hints` flag is kept for analysis, not for filtering.** It marks a visitor's move made while the ranks were showing for that position. Showing the ranks and then hiding them before moving isn't flagged, and nor is a click before the ranks appear. So it means "visible at the move", not "seen".
-- **A control per target.** A copy fine-tuned on self-play only, over the same nights and hours. More self-play alone may beat the snapshot: the 8×8 A runs were still gaining head to head until ~800k of 1M games (§4.8 E3). So the visitor effect is the visitor copy's result minus the control's.
+- **A control per target.** A copy fine-tuned on self-play only, over the same nights and hours. More self-play alone may beat the snapshot: the 8×8 A runs were still gaining head to head until ~800k of 1M games (§4.8 E3). So the visitor effect is the visitor copy's result minus the control's. *(Dec 3, the user's decision: the control rolls back with its visitor copy, to its own counterpart of the visitor copy's restart point, so the pair stays matched. See the rollback rule.)*
 
 **The nightly run, as the user plans it:**
 1. One command on the laptop at night (under `caffeinate -i`, in `tmux`) trains for 5–6 h, with as many games as fit.
@@ -1292,7 +1292,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 
 **Decided Dec 1 (the user accepted these proposed defaults):**
 1. **The gate's "no drop beyond noise", in numbers.** Against positional, the copy's score over 400 bank games is at most 2 SE of the difference below the published version's, on the same openings. At ~0.9 with 400 games each, that's ≈ 0.04. *(Lievaart was in the proposal and was taken out: it's a held-out test, above.)*
-2. **The rollback rule.** If the visitor copy scores below 0.45 against its initial snapshot (400 bank games) three nights running, restart it from its last published checkpoint. Keep the failed nights' checkpoints for analysis.
+2. **The rollback rule.** If the visitor copy scores below 0.45 against ~~its initial snapshot~~ **the published version** (400 bank games) three nights running, restart it from its last published checkpoint. Keep the failed nights' checkpoints for analysis. *(Changed Dec 3, the user's decision, before anything was published: the score is the gate's head to head, against what's live that night, not the initial snapshot. Until a first publish the two are the same match. Against the initial, a copy that lost a published version's gains but still beat the original would never roll back.)* *(Added Dec 3, the user's decision: **the control rolls back with it.** If the visitor copy goes back to the original, so does the control. If it goes back to a published version, the control goes back to its own checkpoint from the same night, which `make publish` saves in `published.json` with that version. Both restart level, with a fresh Adam and an empty buffer, and differ only in visitor data from there. Without this, after a rollback the pair would differ in weights, training length, optimizer and buffer too, and visitor copy minus control would stop meaning anything.)*
 3. **The held-out visitor metrics,** logged every night for all four copies:
    - each copy's TD loss on the held-out transitions, under its own target;
    - the repeat rate: in held-out games the agent lost, the share of the agent's moves the copy would still choose. Falling means it learned to avoid those lines;
@@ -1363,7 +1363,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **How the decisions map to the code:**
   - **Copies:** a-visitor, a-control, n-visitor and n-control, from the manifest's runs: env-pool/seed0 and negamax-naive/seed1.
   - **Each night's config** is the source run's, with seed = the night's number, ε fixed at `eps_end`, and 1 torch thread per copy.
-  - **Night 1, or a rollback,** loads the snapshot's weights, starts a fresh Adam, and warms up: rounds without gradient steps until the own buffer holds 1M transitions (the warm-up's own transitions never trigger steps).
+  - **Night 1, or a rollback,** loads the snapshot's weights (a rollback: the published version's), starts a fresh Adam, and warms up: rounds without gradient steps until the own buffer holds 1M transitions (the warm-up's own transitions never trigger steps).
   - **Later nights** load `state/`.
   - **August's pool** is the source run's 51 checkpoints, plus each complete night's.
   - **The visitor share:** each batch row comes from the visitor buffer with probability p = V/(V+O), recomputed at every step. Controls get p = 0.
@@ -1390,6 +1390,22 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Visitor data:** 27 games pulled, 24 for training and 3 held out, ~1,000 transitions per target. That's a visitor share of p ≈ 0.03%, as expected this early.
 - **Neither gate passed:** August's visitor copy scored 0.444 head to head against the original and Nash's 0.522, against a bar of 0.55. Both cleared the positional floor. So Learning is still the originals.
 - **August's visitor copy is below the rollback line** (0.444 < 0.45 against the initial). That's one night of the three in a row that a rollback needs. Its control scored 0.555, so one night's noise is likely (400 games: SE ≈ 0.025).
+
+**Night 2 (Dec 2–3, 5 h on `mps`).**
+- **Neither gate passed:** head to head 0.505 (August) and 0.514 (Nash) against the 0.55 bar, with both above the positional floor. Learning is still the originals.
+- **August's dip was noise:** its visitor copy went from 0.444 to 0.505 against the original, so the rollback streak ends at one night.
+- **No copy is moving:**
+  - against the original, all four are 0.505–0.526;
+  - against positional, 0.882–0.899;
+  - against Lievaart L3, 0.618–0.685, compared with E9's originals at 0.630 (August) and 0.665 (Nash).
+  - Every one of these is within noise. After 1M games in the original runs plus ~250k over two nights at the same settings, the copies sit at the originals' level.
+- **Visitor copies match their controls.** Visitor data grew ~4.6×: 4,653 and 4,839 transitions from 104 training games (+13 held out). But p only rose to 0.08% against the 6M-transition own buffer. At ~90 new games a day, p reaches 1% in about two weeks. The controls edge ahead on 5 of 6 measures, all within the intervals.
+- **Held out:**
+  - Residuals can't be compared with night 1, since the held-out set grew from 3 games to 13. Within night 2, the visitor copies are no better than the controls (August 0.0121 vs 0.0099, Nash 0.0069 vs 0.0070).
+  - Repeat rate's first data is 66 Nash moves from held-out games he lost. The visitor copy still plays 80.3% of them and the control 72.7%. The original would play all of them, so the copies have drifted on a fifth to a quarter of those moves without changing strength. With so few games behind it, this is rough.
+- **Throughput:** 112k–115k games per copy against night 1's 136k–140k. Most of the gap is night 1's warm-up (cheap games with no gradient steps), which a saved buffer skips. In steady state all four copies were ~7% slower (6.2 vs 6.7 games/s, the same steps per game), which points to other work on the laptop rather than training.
+- **Visitor games are nearly all Nash's:** 130 of the 145 pulled by the morning. There were no play API games yet.
+- **The code-state split showed up:** the report gave 6dd6c6a, read at the start, while each `meta.json` gave 93386aa, a web-only commit made at 02:00 mid-night. Fixed Dec 3 (see "Built Dec 3: the night's code" below).
 
 **Built Dec 2: `make publish` and the site's Learning version.**
 - **`make publish`** (`src/othello_rl/publish.py`). For each agent, it takes the newest night of its visitor copy whose gate passed **against the version the site serves now**: eval.json's `published` must be the live checkpoint. A night that passed against an older version never met what's live, so it doesn't count. That night is then:
@@ -1490,11 +1506,32 @@ Failures (with the log's tail) and per-copy notes come after the tables. Each ni
   - whether the boss's script is a local engine or calls Claude per move (he's asking);
   - whether bot games should stay in the visitor data. They're tagged, so they can be separated later.
 
+**Built Dec 3: the night's code** *(the user noted it Dec 3, to be done once night 2 finished)*.
+- **The bug:** `finetune.run_night` read `rundir.git_info()` when it wrote `meta.json` at the night's end, so a commit or edit made mid-night, even a web-only one, was recorded as the night's code. Night 2 showed this (see above).
+- **The fix:**
+  - `run_night` now reads the code state first thing and stores that in `meta.json`.
+  - `nightly.py run` reads it again once the copies finish. If a commit or an uncommitted edit came in meanwhile, the report gets a "code:" note with both commits (`code_changed`).
+- **The report's play API wording:** "(of those, 0 and 0 from the play API)" now reads "(play API games among them: 0 stored, 0 new)". Night 2's saved report keeps its old line.
+- **The rollback rule now compares against the published version** *(the user's decision, the same day)*. `rollback_due` reads each night's `vs_published` (the gate's head to head) in place of `vs_initial`. Nothing has been published, so the two are the same match on nights 1–2 and no past decision changes. A new test gives the nights different scores against each version, so it can tell which one the rule reads. It fails under the old rule.
+- **The control rolls back with its visitor copy** *(the user's decision, the same day)*.
+  - **On publish:** `make publish` saves the control's counterpart in `published.json` as `control_checkpoint`. That's the control's checkpoint after the same night, so the same number of nights and the same seeds (`publish.matching_control`). If the control hasn't completed that night, it's the newest night before it, and the publish output says so. If the control has no night at all, it's the original. Every night's `ckpt.pt` is already kept (637 KB each on 8×8), so nothing is copied.
+  - **On a rollback:** `nightly.restarts` decides who restarts. The visitor copy restarts from the published version, and its control from `finetune.published_control_checkpoint`. Until a first publish, both restart from the original. The control follows only when both copies run that night, so running a subset can't roll it back twice. The report notes "rolling back with its visitor copy".
+  - **Tests:** the pair's restart points with nothing published and after a publish; a control running without its visitor copy; a visitor copy that isn't due; and publish saving the same-night control even when the control has run further, or the newest before it when it's behind. Three planted bugs were all caught: the control never following, the control restarting from the visitor's checkpoint, and publish saving the control's newest night.
+- **Kept as is (the user's call, the same day):** the visitor copies train on every visitor game, whoever the visitor played. That includes games against a published version, which is the copy's own earlier self. Q-learning is off-policy, so any game's transitions are valid targets. The repeat rate also stays as is. After a publish it will count games where the visitor copy's own earlier snapshot made the moves. The visitor copy descends from that snapshot, so it tends to repeat those moves more than the control does. Read its repeat rate with that in mind, or split by the record's `model` when writing it up.
+- **Tests:** a commit landing while a copy trains leaves `meta.json` at the start's commit. This test fails on the old code. `code_changed` notes a new commit and a newly dirty tree, and stays quiet otherwise. 436 Python tests pass, and ruff is clean.
+
 **Still open:**
-- **Record a night's code state at its start** *(noted Dec 3, the user; do it after night 2 finishes, since editing Python mid-night is unsafe)*. `finetune.run_night` calls `rundir.git_info()` when it writes `meta.json` at the end of the night. A commit or an uncommitted edit made during the night (even a site-only one) is then recorded as the night's code. Capture it when the night starts (`run_night` before training, or `nightly.py run`, which already reads it for the report's code note) and store that.
 - **The site text (the user's, later):** About text for the fine-tuned version, and a check that the recording notice still fits. The agents' new display names, **August** (A) and **Nash** (N), have been on the site since Dec 1, along with the labelling plan for the fine-tuned versions (§5.1 item 4). Change the labels, not the ids:
   - the labels are `AGENT_LABELS` in `src/othello_rl/export.py` and the About text in `web/index.html`;
   - the ids `a` and `n` are in every stored game record, so renaming them would split the data.
+  - *(Dec 3, the user asked whether "August" reads as male.)* It mostly does in the US. SSA 2025: #81 for boys (3,958), about #962 for girls (268), roughly 94% boys. The name also comes from Antoine Augustin Cournot. The site's "she" carries the cue. **Augusta**, the traditional feminine form, would keep the Cournot nod. It would only change the display label and site text, not the id. The user's call; no change made.
+- **A possible later change to the held-out test: test first, then train** *(Dec 3, offered; the user kept the 10% hold-out "for now" and asked for this to be noted as an option)*.
+  - **Today:** 1 game in 10 is held out, by id hash, for good. The set grows as games arrive, and every night all copies are measured on all of it. That costs training about 10% of the losses: 5 of 40 on Dec 3.
+  - **The option:** at the start of each night, before training, score the copies' current weights (last night's) on the games that arrived since the last night. The copies have never seen those games. Then train on everything. Each game is a test game exactly once and then training data, so no loss is withheld.
+  - **Its gains:** training gets every game. The repeat rate, pooled over nights, rests on every loss to the trained agents (38 by Dec 3) instead of the ~10% held out. Past nights can be scored after the fact, because every night's checkpoint is kept and the later games are unseen by it.
+  - **Its costs:** a one-night lag, since the report scores last night's weights. Each night's test games also differ, so results are read pooled across nights.
+  - **One condition:** the repeat rate would count only games the original's weights played. After a publish, the Learning version could be exactly last night's weights, and its repeat rate on its own games would be a trivial 100%.
+  - **Switching:** drop `is_holdout` from training, add a pre-training scoring step in `nightly.py` or `run_night`, and record which nights scored which games.
 
 **How wipeout games teach (the user's question, Dec 1).**
 - **The reward is only win/draw/loss,** so a 29–0 loss is simply a loss. What makes wipeouts useful is that they end early, with an exact −1, in lines where the agent thought it was fine.

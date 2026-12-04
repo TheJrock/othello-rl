@@ -6,7 +6,9 @@ version:
   - its checkpoint is exported to web/public/models/<agent>/ft-<night>.onnx and checked against torch,
     and the agent's older ft- files are removed (the site keeps only the original and the latest);
   - the manifest's `learning` entry for the agent points at it (web/src/types.ts: Learning);
-  - runs/ft-8x8/published.json records it, so the next night's gate is against this version.
+  - runs/ft-8x8/published.json records it, so the next night's gate is against this version, along
+    with the control's checkpoint after the same night: if the visitor copy later rolls back to this
+    version, the control rolls back to that, so the pair restart level (the rollback rule).
 
 A night that passed against an older version doesn't count: it was never compared with what's live.
 An agent with nothing new keeps what it has, and one that has never passed gets `learning: null`
@@ -46,6 +48,14 @@ def _write(path: Path, obj: Any) -> None:
 
 def visitor_copy(root: Path, agent: str) -> Path:
     return root / f"{agent}-visitor"
+
+
+def matching_control(root: Path, agent: str, night: int) -> Path | None:
+    """The control's counterpart of the visitor copy's night: its checkpoint after the same number of
+    nights (so the same seeds), or its newest before that if it hasn't completed that night. None if
+    it has no night yet; a rollback then takes it to the initial snapshot."""
+    nights = [d for d in finetune.night_dirs(root / f"{agent}-control") if int(d.name) <= night]
+    return nights[-1] / "ckpt.pt" if nights else None
 
 
 def published(root: Path) -> dict[str, Any]:
@@ -150,8 +160,10 @@ def run(root: Path = finetune.ROOT, web: Path = WEB) -> list[str]:
             export_checked(night / "ckpt.pt", rundir.load_run_config(night), public / model)
             entry = learning_entry(night, model, agent["games"])
             gate = _read(night / "eval.json")["gate"]
+            control = matching_control(root, ident, number)
             record[ident] = {
                 "checkpoint": str(night / "ckpt.pt"),
+                "control_checkpoint": str(control) if control else None,
                 "entry": entry,
                 "published_at": datetime.now(UTC).isoformat(timespec="seconds"),
             }
@@ -159,6 +171,18 @@ def run(root: Path = finetune.ROOT, web: Path = WEB) -> list[str]:
                 f"{label}: published night {number} as {model} ({gate['h2h']:.3f} head to head against the "
                 f"version it replaces; {entry['score_vs_positional']:.3f} vs positional)"
             )
+            if control is None:
+                lines.append(
+                    f"  {ident}-control has no night yet; on a rollback it restarts from the original"
+                )
+            else:
+                behind = (
+                    "" if int(control.parent.name) == number else f" (it hasn't completed night {number})"
+                )
+                lines.append(
+                    f"  saved {ident}-control's night {int(control.parent.name)} as its counterpart, "
+                    f"for a rollback{behind}"
+                )
         elif ident in record:
             entry = record[ident]["entry"]
             ckpt = Path(record[ident]["checkpoint"])
