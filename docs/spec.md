@@ -1045,6 +1045,7 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
     - **A grid panel:** mean max held-out regret per (empties × disc differential) cell, pooled over every run, because the conditions' grids look alike. Cells with fewer than 5 positions are blank.
     - **Bins:** 1 empty square × 2 discs on 4×4, 2 × 4 on 6×6. The disc differential has the parity of the disc count, so 1-wide bins would leave every other column empty.
     - **Colours:** the palette's sequential blue.
+    - **Ticks** *(Dec 4)*: the colour bar has round ticks, every 0.25 up to a maximum of 1 and every 0.5 above it, and the grid's x axis has a tick every 5 discs on 4×4 and every 10 on 6×6.
   - **F8** (`f8_true_vs_checkpoint_regret.pdf`, 4×4): of the positions where the final agent loses a result π\* keeps, the share that k references drawn at random also find, against k on a log axis. Curves for self-history and held-out checkpoints (mean and min–max band over all 20 runs), and one point for the 3 heuristics.
     - **Exact:** `regret.recovery` computes the expectation over the draws in closed form, so the curves have no sampling noise. If m of n references find a position, k of them all miss it with probability C(n−m, k)/C(n, k).
   - **Tests:** 12 of 12 planted bugs were caught. `regret.regret_grid` now takes the files' empties and disc-differential arrays, not States, and also returns the counts.
@@ -1867,7 +1868,12 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] **Confirm the Dec 16 slot and its length** *(added Dec 1)*. §8 assumes ~15 minutes.
 - [x] **E9:** start the harness (`scripts/engine_match.py`, §4.8 E9 plan). Settle decision #2 first: whether to include the 8-run comparison at level 3. *(Harness built Dec 2 for the main result. Decision #2 settled Dec 4 by the user: include it, and the "if time" levels 4–5 as well, after the first report.)*
 - [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
-- [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week. Dec 1: all of them by Sat Dec 5, ahead of the report draft.)*
+- [x] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week. Dec 1: all of them by Sat Dec 5, ahead of the report draft.)* *(Done Dec 4.)*
+  - **Redrawn with the current code** (`make figures EXPS=e1-4x4`; the PDFs dated from Nov 28). Each was checked against its §4.9 row. Their numbers are unchanged: F8, `f4_finals` and the T1 values came out the same.
+  - **Two fixes, which apply to every board:**
+    - **F7's heatmap** had two x ticks and colour-bar ticks like 0.375 and 0.875. It now has a tick every 5 discs on 4×4 and every 10 on 6×6, and round colour-bar ticks (0, 0.25, 0.5, 0.75 on 4×4; 0, 0.5, 1, 1.5 on 6×6). The 6×6 F7 was redrawn too.
+    - **T1's notes** said "5 seed(s)"; they now say "5 seeds". All three boards' T1 tables were redrawn, with that word the only change.
+  - **The site isn't affected:** its F1 SVG already matched the current code. Only the F7 SVGs differ, and the site doesn't show F7. `make web-figures` would refresh them.
 
 **Thu Dec 3** — ~~**Presentation** *(moved up from Dec 10, Nov 30)*~~ *(moved to Wed Dec 16, Dec 1)*
 - [ ] ~~Present. Note the questions you get, for the report's discussion section.~~ *(Moved to Dec 16.)*

@@ -31,7 +31,7 @@ matplotlib.use("Agg")  # files only, no window
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.lines import Line2D
-from matplotlib.ticker import FuncFormatter
+from matplotlib.ticker import FuncFormatter, MultipleLocator
 
 from othello_rl import regret, rundir
 from othello_rl.evaluate import FINAL_POINTS, block_means, summarize_run
@@ -711,7 +711,11 @@ def fig_regret(exp: str, root: Path, out: Path) -> None:
         ax.set_title("where (held-out, all runs)", loc="left", color=INK)
         ax.set_xlabel("disc differential")
         ax.set_ylabel("empty squares")
-        bar = right.colorbar(image, ax=ax, fraction=0.08, pad=0.03, aspect=15, ticks=[0, vmax / 2, vmax])
+        ax.xaxis.set_major_locator(MultipleLocator(5 if board <= 4 else 10))  # the default gave two ticks
+        step = 0.25 if vmax <= 1 else 0.5  # round ticks; vmax is a multiple of 0.25
+        ticks = np.arange(0, vmax + 1e-9, step)
+        bar = right.colorbar(image, ax=ax, fraction=0.08, pad=0.03, aspect=15, ticks=ticks)
+        bar.ax.yaxis.set_major_formatter(FuncFormatter(lambda y, _: f"{y:g}"))
         bar.outline.set_visible(False)
         bar.ax.tick_params(length=0, labelsize=6.5)
         bar.set_label("mean max regret", fontsize=7, color=INK_2)
@@ -975,7 +979,8 @@ def table_summary(
     out.mkdir(parents=True, exist_ok=True)
 
     key_tex = key.replace("_", r"\_")
-    head = rf"Metric: \texttt{{{key_tex}}}; {'/'.join(map(str, seeds))} seed(s) per condition. {cut_note}"
+    seed_word = "seed" if seeds == [1] else "seeds"
+    head = rf"Metric: \texttt{{{key_tex}}}; {'/'.join(map(str, seeds))} {seed_word} per condition. {cut_note}"
     tail = r"Condition rows: mean $\pm$ std over seeds. Gap rows: difference of means $\pm$ standard error."
     main_notes = (
         f"{head}Final: mean of the last {FINAL_POINTS} eval points. Spearman $\\rho$: self-play score vs the "
