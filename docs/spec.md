@@ -1415,6 +1415,34 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Visitor games are nearly all Nash's:** 130 of the 145 pulled by the morning. There were no play API games yet.
 - **The code-state split showed up:** the report gave 6dd6c6a, read at the start, while each `meta.json` gave 93386aa, a web-only commit made at 02:00 mid-night. Fixed Dec 3 (see "Built Dec 3: the night's code" below).
 
+**Night 3 (Dec 3–4, 5 h on `mps`).** *(The user asked whether they were "getting too excited about the scores".)*
+- **Neither gate passed:** head to head 0.532 (August) and 0.534 (Nash) against the 0.55 bar, with both above the positional floor. Learning is still the originals.
+- **Against the original, all four copies scored 0.512–0.534.** Each interval holds 0.5 and 0.55. Pooled over the four (1,600 games): 0.528, roughly [0.50, 0.55].
+  - **Likely real, but small:** three nights of self-play (~360k more games on top of 1M) have probably made the copies slightly stronger than the originals.
+  - **Not from visitors:** the controls are at the same level. Nash + visitors 0.534 vs its control 0.532; August + visitors 0.532 vs its control 0.512.
+- **August + visitors over three nights:** 0.444 → 0.505 → 0.532. Its control went the other way (0.555 → 0.517 → 0.512), and night-to-night moves are about one interval. So this is noise around ~0.52, not a climb.
+- **Other measures are flat:**
+  - against positional, 0.876–0.911;
+  - against Lievaart L3, 0.618–0.660, close to E9's originals (0.630 and 0.665).
+- **Chances tonight:** if a copy's true score is ~0.53, a 400-game match reaches 0.55 about 1 time in 5 (SE ≈ 0.025). With two visitor copies, that's roughly a 1-in-3 chance that one passes.
+  - A pass would be partly luck, and the published version would really be ~0.53, not 0.55.
+  - That's still no worse than the original, and the positional floor guards against a step back.
+  - Since the controls match, it would mostly show extra self-play, not learning from visitors.
+- **From the start against the original (first night of this measure):**
+  - **Nash:** both copies lost all four games (visitor copy 16-48 and 18-46, control 6-58 and 21-43).
+  - **August:** the visitor copy won as Black (33-31) and lost as White (14-50); the control won both.
+  - These are one deterministic game per colour, so only a run of nights means anything. Still, Nash's copies haven't yet found an opening line that beats the original's.
+- **Visitor data:** 214 games pulled, 97 of them new. That's 8,753 (August) and 9,106 (Nash) transitions from 189 training games (+25 held out). p roughly doubled, to 0.15%. There were no play API games.
+- **Held out (25 games):**
+  - **TD residual:** August 0.0100 vs its control's 0.0102; Nash 0.0079 vs 0.0050, so Nash's visitor copy fits the unseen games no better.
+  - **Repeat rate on 93 Nash moves from lost games:** the visitor copy plays 75.3% of them and the control 78.5%. Night 2 had the opposite order (80.3% vs 72.7%).
+  - The test set grows each night and its moves cluster in a few games, so neither measure separates the copies yet.
+- **What would be a real signal:**
+  - a visitor copy clearly ahead of its control on several nights, rather than both drifting together; or
+  - the visitor copy's repeat rate settling below the control's.
+- **Code:** 67aa236 at both the start and the end, so no mid-night change. The report's "changed since the last night" covers four commits since night 2: the rollback rule (c5d12dc), the start games (a4ab098), undo (21a920b) and the UI fixes (67aa236). None changes training. The server's `git pull` doesn't touch the laptop's run. All four copies exited 0.
+- **Throughput:** 108k–112k games and 405k–427k gradient steps per copy, about the same as night 2.
+
 **Built Dec 2: `make publish` and the site's Learning version.**
 - **`make publish`** (`src/othello_rl/publish.py`). For each agent, it takes the newest night of its visitor copy whose gate passed **against the version the site serves now**: eval.json's `published` must be the live checkpoint. A night that passed against an older version never met what's live, so it doesn't count. That night is then:
   - exported to `web/public/models/<a|n>/ft-<night>.onnx`, named by night rather than by date, since nights are unique and ordered and the date is in the manifest;
@@ -1511,8 +1539,24 @@ Failures (with the log's tail) and per-copy notes come after the tables. Each ni
   - **Storage:** `play_games` now stores each game's final disc counts for it. The table was changed before its first deploy, so there's no migration.
   - **Checked:** in Docker, 28 end-to-end checks passed, with the schedule now 2 + 3 × 2 = 8 games a day at the test setting. They covered the start games first, the summary in all four places, the report line, and all 228 of Nash's moves matching the site's net. 425 Python tests pass.
 - **Open:**
-  - whether the boss's script is a local engine or calls Claude per move (he's asking);
+  - ~~whether the boss's script is a local engine or calls Claude per move (he's asking)~~ *Answered Dec 4, below;*
   - whether bot games should stay in the visitor data. They're tagged, so they can be separated later.
+- **How the boss beat Nash** *(Dec 4, from him)*:
+  - **How the game went:** he played with a Claude session, sending a screenshot and then move coordinates. Partway in, the session said a search script would be easier for the rest of the game, and with it he won.
+  - **The script he sent:** a pure-Python, local engine with no network and no dependencies.
+    - **Mid-game:** iterative-deepening alpha-beta for a set time (5 s a move by default), with a hand-written evaluation: corner/edge weights, mobility and frontier discs.
+    - **Endgame:** an exact solve once 12 or fewer squares are empty.
+    - **Use:** it doesn't play the site. The user types both sides' moves, and it ranks the side to move's options. It starts from the standard position, a move list (`--moves`), or any board (`--board` with `--turn`).
+    - **Coordinates and start position:** the same as the site's, so the site's move names go straight in.
+  - **Why it wins:** the agents choose each move from their Q-values with no search, so from a close position with ~12 empties the exact solve finds the win.
+  - **Stored in `third_party/private/`, gitignored:** private engines and scripts players send go there (`.gitignore`). It has no license, and the repo is public, so it stays out until its author agrees to publishing.
+  - **If he agrees, the Lievaart pattern:** a port with attribution in `src/othello_rl/` as a `Player`, and the original left out of git.
+- **A possible later measure, not planned** *(Dec 4, the user asked)*. A match against this script is literally how a visitor beat the agents, so it would be a fair test. Four things to settle first:
+  1. **Thinking time:** it thinks for a set time, so its depth depends on the machine. A match would fix the depth instead.
+  2. **Speed:** it's pure Python. A few seconds a move is roughly 2–3 minutes a game, so hours for a 200-game match.
+  3. **What to report:** the exact endgame decides most close games. Report results with and without it, or at a few depths.
+  4. **Results must be reproducible,** so a measure in the report needs the code committed, with the author's permission.
+  - E9 (Lievaart) already covers a classic search engine and isn't finished, so this would come after it, if at all.
 
 **Built Dec 3: the night's code** *(the user noted it Dec 3, to be done once night 2 finished)*.
 - **The bug:** `finetune.run_night` read `rundir.git_info()` when it wrote `meta.json` at the night's end, so a commit or edit made mid-night, even a web-only one, was recorded as the night's code. Night 2 showed this (see above).

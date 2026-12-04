@@ -33,6 +33,10 @@ report/*.synctex.gz
 # Course materials and papers stay out of the public repo
 docs/private/
 
+# Engines and scripts players send privately: not ours to publish until their authors agree. One we
+# may publish gets a port with attribution in src/othello_rl/, as Lievaart's engine did (spec §4.8, E9).
+third_party/private/
+
 # The collector's secrets live only on the server (collector/.env.example is the template)
 collector/.env
 
