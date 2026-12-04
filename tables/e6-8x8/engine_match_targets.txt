@@ -1,0 +1,14 @@
+E9 target comparison (exploratory): every 8x8 final vs Lievaart level 3, 200 bank games each (100 openings x both colours),
+score with Wilson 95% interval; plus the two games from the standard start (agent's discs first).
+
+agent                           level        score         95% CI      W-D-L   from the start
+env-naive/seed0                 3 (hard)     0.550 [0.481, 0.617]   108-4-88   loss 15-49 as black, win 34-30 as white
+env-naive/seed1                 3 (hard)     0.645 [0.577, 0.708]   126-6-68   draw 32-32 as black, loss 23-41 as white
+env-pool/seed0 (site)           3 (hard)     0.630 [0.561, 0.694]   123-6-71   win 38-26 as black, loss 9-55 as white
+env-pool/seed1                  3 (hard)     0.632 [0.564, 0.696]   123-7-70   loss 15-49 as black, win 46-18 as white
+negamax-naive/seed0             3 (hard)     0.665 [0.597, 0.727]   131-4-65   loss 0-28 as black, win 58-6 as white
+negamax-naive/seed1 (site)      3 (hard)     0.665 [0.597, 0.727]   130-6-64   win 55-9 as black, win 55-9 as white
+negamax-pool/seed0              3 (hard)     0.642 [0.574, 0.706]   127-3-70   win 45-19 as black, win 47-17 as white
+negamax-pool/seed1              3 (hard)     0.740 [0.675, 0.796]   147-2-51   win 48-16 as black, loss 18-45 as white
+
+N mean 0.678, A mean 0.614: N - A = +0.064. Permutation test (one-sided, N higher): 2 of 70 splits at least as extreme, p = 0.029.

@@ -1,0 +1,110 @@
+[
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 4,
+  "hewgill": null,
+  "bank": {
+   "games": 100,
+   "wins": 40,
+   "draws": 3,
+   "losses": 57,
+   "score": 0.415,
+   "ci95": [
+    0.3233220790538851,
+    0.5129670382170352
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "43-21"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "16-48"
+   }
+  },
+  "seconds": 246.4
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 5,
+  "hewgill": null,
+  "bank": {
+   "games": 100,
+   "wins": 33,
+   "draws": 3,
+   "losses": 64,
+   "score": 0.345,
+   "ci95": [
+    0.259122063792304,
+    0.4423463265252566
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "loss",
+    "score": "29-35"
+   },
+   "as_white": {
+    "result": "win",
+    "score": "38-26"
+   }
+  },
+  "seconds": 978.4
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 4,
+  "hewgill": null,
+  "bank": {
+   "games": 100,
+   "wins": 51,
+   "draws": 5,
+   "losses": 44,
+   "score": 0.535,
+   "ci95": [
+    0.43776217894932407,
+    0.6296481845273557
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "win",
+    "score": "40-24"
+   },
+   "as_white": {
+    "result": "win",
+    "score": "36-28"
+   }
+  },
+  "seconds": 242.8
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 5,
+  "hewgill": null,
+  "bank": {
+   "games": 100,
+   "wins": 36,
+   "draws": 1,
+   "losses": 63,
+   "score": 0.365,
+   "ci95": [
+    0.27726127077581886,
+    0.4627273272427016
+   ]
+  },
+  "start": {
+   "as_black": {
+    "result": "loss",
+    "score": "23-41"
+   },
+   "as_white": {
+    "result": "loss",
+    "score": "24-39"
+   }
+  },
+  "seconds": 1016.4
+ }
+]

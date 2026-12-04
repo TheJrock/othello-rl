@@ -1,0 +1,17 @@
+E9, the original program: the demo's finals as Black vs Lievaart's compiled lievaart2.c, from the standard
+start, one game per level. The original deepens by 2 a move once fewer than 15 squares are empty (up to 10,
+or 11 from an odd level); before that, every one of its moves matched the port's (checked). Agent's discs first.
+
+agent                           level   result       deepened from  to   checked
+August (A: env-pool/seed0)          1   loss 22-42      13 empties  11        23
+August (A: env-pool/seed0)          2   loss 24-40      13 empties  10        23
+August (A: env-pool/seed0)          3   win 47-17       13 empties  11        23
+August (A: env-pool/seed0)          4   win 34-30       13 empties  10        23
+August (A: env-pool/seed0)          5   loss 24-40      13 empties  11        23
+August (A: env-pool/seed0)          6   win 49-15       13 empties  10        23
+Nash (N: negamax-naive/seed1)       1   win 52-12       13 empties  11        23
+Nash (N: negamax-naive/seed1)       2   win 40-24       13 empties  10        23
+Nash (N: negamax-naive/seed1)       3   win 55-9        14 empties  11        25
+Nash (N: negamax-naive/seed1)       4   win 36-28       13 empties  10        23
+Nash (N: negamax-naive/seed1)       5   loss 19-45      13 empties  11        23
+Nash (N: negamax-naive/seed1)       6   loss 6-58       13 empties  10        23

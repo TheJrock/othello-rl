@@ -1,0 +1,134 @@
+[
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 1,
+  "result": "loss",
+  "score": "22-42",
+  "deepened_at_empties": 13,
+  "final_level": 11,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 g5 e7 e3 f3 d3 c3 f7 d7 d2 c2 g3 d1 d6 f8 g6 c4 c5 h5 b4 b3 c6 e2 f2 a4 h4 h6 h7 h2 g4 f1 c8 d8 a3 a2 e1 c1 c7 a5 b5 a6 e8 b8 b7 g8 g2 h1 g1 h3 g7 a8 a7 b6 a1 h8 b1 b2",
+  "seconds": 0.0
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 2,
+  "result": "loss",
+  "score": "24-40",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 f4 e3 d6 f3 g4 d3 e2 h3 h5 g3 f2 g5 h4 h6 d2 c4 c3 e6 f6 g6 b4 c2 c1 b5 c5 a4 b3 b6 c6 d7 a3 a2 d8 f7 a5 a6 e7 e8 c7 c8 g8 h2 g7 g2 h1 d1 e1 b2 f8 h8 h7 f1 a1 g1 b1 pass a7 b7 a8 b8",
+  "seconds": 0.1
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 3,
+  "result": "win",
+  "score": "47-17",
+  "deepened_at_empties": 13,
+  "final_level": 11,
+  "checked_against_port": 23,
+  "moves": "f5 d6 c5 f4 e3 d3 f3 g4 e6 f7 g5 e2 h3 b4 d2 f2 d1 f1 c2 h4 g3 c1 e1 h2 c4 b5 f6 c3 e7 e8 d7 c6 c8 d8 c7 b8 b6 h5 g8 g6 a3 a4 a5 b3 a2 a7 b2 b7 a6 a1 b1 g1 h1 g7 h6 h7 g2 pass h8 pass f8 pass a8",
+  "seconds": 0.6
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 4,
+  "result": "win",
+  "score": "34-30",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 d6 c5 f4 e3 d3 f3 f2 c4 c3 e2 e1 d2 d1 e6 e7 f8 b4 f6 b6 b5 a6 a3 a4 b3 c6 c7 c2 c1 b1 b2 e8 d8 a1 a2 c8 f7 g8 a5 d7 b7 g4 g3 h4 g5 h6 h5 g2 h3 h2 h1 g7 g6 h7 h8 a8 f1 g1 b8 a7",
+  "seconds": 2.9
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 5,
+  "result": "loss",
+  "score": "24-40",
+  "deepened_at_empties": 13,
+  "final_level": 11,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 g5 c6 f3 e7 d3 e3 c4 d2 e2 e1 c5 b6 c3 b5 c2 d6 b4 g6 d7 d8 f7 h5 g4 h3 h4 h6 g7 a3 c1 d1 f1 g3 f2 h8 h7 g8 a4 a5 b3 a2 c7 f8 e8 c8 a7 g2 b7 a6 a1 b1 g1 b2 b8 h1 h2 a8",
+  "seconds": 15.7
+ },
+ {
+  "agent": "August (A: env-pool/seed0)",
+  "level": 6,
+  "result": "win",
+  "score": "49-15",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 g5 c6 f3 g6 g4 h5 e3 d3 c4 d2 g3 c3 d6 b4 e2 c5 c1 f1 d1 e1 g1 f2 f7 h3 h4 f8 e7 h6 c2 e8 d7 c8 b3 c7 a4 a2 a3 a5 b5 b1 a1 b2 a6 b6 a7 g2 h7 g7 h8 g8 h2 h1 d8 b7 b8 a8",
+  "seconds": 36.4
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 1,
+  "result": "win",
+  "score": "52-12",
+  "deepened_at_empties": 13,
+  "final_level": 11,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 e3 c5 g5 f3 g4 h5 g3 e2 d6 e7 h4 h3 h6 g6 h2 g2 c7 b8 d7 f7 d8 e8 c3 c6 c8 d3 a8 b3 h7 g7 c4 b6 h1 f2 b7 b5 f8 h8 g8 g1 f1 e1 a7 b4 d2 d1 a6 a5 c2 c1 b1 pass a2 a3 a4 pass b2 a1",
+  "seconds": 0.0
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 2,
+  "result": "win",
+  "score": "40-24",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 f4 e3 d6 f3 g4 d3 e2 f1 d1 h3 h5 g3 f2 g5 h6 g6 h4 h7 d2 c2 c3 c1 e1 e6 e7 h2 b3 c4 b4 b5 c5 c6 a5 f6 c7 d7 d8 b6 a7 a6 a4 a8 b7 b8 c8 f7 f8 e8 b2 g8 g2 h1 g1 a3 a2 g7 h8 b1 a1",
+  "seconds": 0.1
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 3,
+  "result": "win",
+  "score": "55-9",
+  "deepened_at_empties": 14,
+  "final_level": 11,
+  "checked_against_port": 25,
+  "moves": "f5 d6 c5 f4 e3 d3 e6 g6 c4 b5 c3 c2 c6 d7 b6 b4 d2 f3 a4 a5 a6 c1 c7 b3 e8 c8 e2 d1 a3 a2 a1 b2 b1 a7 a8 pass b7 pass e1 pass f1 pass f2 pass g5 g3 g4 h4 f6 h6 b8 g2 d8 e7 f8 pass f7 g7 h8 g8 h7 pass h5 h3 h2 h1 g1",
+  "seconds": 0.4
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 4,
+  "result": "win",
+  "score": "36-28",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 d6 c5 f4 e3 d3 e6 f3 c4 e7 d7 d8 c6 c7 f8 e8 f6 g8 c3 b4 b5 g4 f7 a5 b3 a2 a3 a4 b6 d2 g5 h5 c2 c1 g3 h3 h4 h6 f2 g6 b8 a6 b7 f1 g2 e2 g1 a8 a7 h1 h2 c8 g7 h8 h7 pass a1 pass b1 b2 d1 e1",
+  "seconds": 2.6
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 5,
+  "result": "loss",
+  "score": "19-45",
+  "deepened_at_empties": 13,
+  "final_level": 11,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 e3 d6 g4 h4 c5 c3 g5 f3 d3 d2 e2 e1 f2 c4 c1 c2 g3 h3 f7 h5 b4 f1 g6 b3 h6 h7 e7 e8 f8 g8 g2 c6 b5 d8 d7 a6 a4 d1 g1 c8 a3 b2 a2 a1 b1 h2 g7 h1 c7 a5 b6 a7 b7 a8 b8 h8",
+  "seconds": 5.7
+ },
+ {
+  "agent": "Nash (N: negamax-naive/seed1)",
+  "level": 6,
+  "result": "loss",
+  "score": "6-58",
+  "deepened_at_empties": 13,
+  "final_level": 10,
+  "checked_against_port": 23,
+  "moves": "f5 f6 e6 f4 e3 c5 g5 f3 g4 d3 g6 h4 h3 h2 f2 g3 d2 d7 c3 d6 e7 c4 c8 e8 d8 b8 b4 b5 c6 f1 f7 f8 a4 h7 h6 h5 g7 b6 c7 h8 a5 g8 g2 e2 e1 h1 g1 b3 c2 d1 pass c1 b2 a1 b1 a2 b7 a3 pass a6 a7 a8",
+  "seconds": 71.3
+ }
+]

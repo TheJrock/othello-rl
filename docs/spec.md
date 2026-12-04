@@ -532,7 +532,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E6 | *(Could)* 8×8 A pair: A-naive vs A-pool on the frozen code (`make sweep-8x8`) | 2 × 2 seeds; A-naive seed 0 is P8 | 1M games (gate 2 passed Nov 25). Started Nov 26 20:37 when E2 finished (same chain): 3 new runs sharing the GPU. 44–60% done after 17 h, so ~1½ days in all. **Done Nov 28 08:48:** 28.8–36.2 h per run, all four at 1M games |
 | E8 | *(Planned Nov 27; launched Nov 28 after E6, ahead of E2+ by the user's choice)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Launched Nov 28 09:37** (`caffeinate -i make sweep-8x8-negamax`): all four `meta.json` at 6b040df, clean. **Finished Nov 30** after 43 h 34 m, with 0 failed. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27; questions confirmed by the user and test details fixed Nov 28, before launch; the user confirmed the test details the same day, before any N result was looked at):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
-| E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30; harness and run to go.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
+| E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30. Main result run Dec 2; the 8-run comparison, the original program and the "if time" levels 4–5 run Dec 4. Complete.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
 | E10 | *(Dec 4, the user's request, after a classmate asked how the agents do against perfect play; exploratory)* The agents against Takizawa's weak solution of 8×8 Othello (perfect play draws). See the E10 notes below. *(Built Dec 4: `make perfect-play` → `tables/e6-8x8/perfect_play.{txt,json}`; F11 and F12 from `make figures EXPS=e6-8x8`.)* | every checkpoint of the 8 runs on the line; the site's 4 stages of August and Nash; the 8 finals in playouts | CPU only, ~90 s at 6 jobs (~30 s of it solving the line's last 18 positions) |
 | E11 | *(Planned Dec 4, the user's request; nothing built, by the user's instruction)* Matches against **Edax**, a strong open-source Othello engine: from the start and from the opening bank, over a ladder of Edax levels. Later, and separately, for personal exploration: Edax games as training data. See the E11 plan below. | the 8 finals (the site's two first) | CPU; minutes per level once built (Edax is C and fast; our nets are the bottleneck) |
 
@@ -787,7 +787,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
        - **Move generation uses our bitboard engine**, not the program's 10×10 board, for speed. The legal moves, their order and the positions they lead to are the same, so only the search and evaluation are ported. `_search` follows the C function `S()` statement by statement.
        - **The quirks are kept.** The last two levels search with a full window and return a beta cutoff's value without the mobility bonus. A pass is searched with the window unchanged. A draw is −8000. A node stops at 8003.
        - **The file's header** gives the attribution (Lievaart; IOCCC 1987 Grand Prize; © 1987–2024 Landon Curt Noll, from the entry page) and links to the source and the license. It lists the changes: Python, bitboard move generation, no deepening, no game loop. It says CC BY-SA 4.0 covers that file only.
-       - **Speed** (Python, laptop CPU, from the parity check): ~0.02 s a move at level 3, ~0.06–0.1 s at levels 4–5, ~2 s at level 6.
+       - **Speed** (Python, laptop CPU, from the parity check): ~0.02 s a move at level 3, ~0.06–0.1 s at levels 4–5, ~2 s at level 6. *(Corrected Dec 4: level 5 is slower than that. The parity check's own table gives ~0.26 s a move at level 5, and the levels 4–5 run took ~2.5 s a game at level 4 and ~10 s at level 5, about 0.08 and 0.3 s a move.)*
   2. **Compile the original** `lievaart2.c` into `data/cache/lievaart/`, which is gitignored and downloaded by the script, not committed. On macOS: `cc -std=gnu89 -w`, matching IOCCC's own Makefile (`-std=gnu89`).
      - ***Done Nov 30:*** `scripts/lievaart_c.py` (`make lievaart-check`).
        - It downloads `lievaart2.c` from the IOCCC's GitHub repo and checks a pinned SHA-256, the same file as the IOCCC's own copy.
@@ -853,6 +853,62 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **Both drop at level 3:** they score ~0.83–0.86 at levels 1–2, then ~0.63–0.67 at level 3.
   - **A vs N here isn't a target comparison:** their level-3 intervals overlap, and each is the best of four runs. That's the 8-run row's job.
   - **Still to run, as planned:** the exploratory 8-run comparison at level 3, the original C program from the start at levels 1–6, and the "if time" levels 4–5.
+- ***Details fixed Dec 4, before running the rest*** *(the user: do the 8-run comparison and the original program now, levels 4–5 after)*:
+  - **The 8-run comparison** uses the main result's code unchanged: 200 bank games per final against level 3, plus the two games from the standard start. The demo's two finals are played again rather than copied. Everything is deterministic, so their rows must reproduce Dec 2's exactly, which checks the harness.
+  - **The test:** the statistic is the mean bank score of the 4 N finals minus that of the 4 A finals. The test is one-sided with N predicted higher, the direction E8 tested, over all 70 4/4 splits. It's exploratory, so no pass bar: report the statistic, how many splits are at least as extreme, and p. With 70 splits the smallest possible p is 1/70 ≈ 0.014.
+  - **The original program:** each demo final plays Black against the compiled C program at levels 1–6, with the C program's endgame deepening. That's one game per level, 12 games. Record the result, the disc count and the moves. Until fewer than 15 squares are empty, the C program plays exactly as the port at the same level. So at each of White's moves before then, the harness also asks the port, and stops with an error if the move or value differs. That's `make lievaart-check`'s comparison on these 12 games.
+- ***The 8-run comparison, run Dec 4*** (`make engine-match-targets` → `tables/e6-8x8/engine_match_targets.{txt,json}`, 94 s on 8 processes). Each final played 200 bank games against level 3 (Hard), Wilson 95%; then the two games from the standard start:
+
+  | Run | Score | 95% CI | W-D-L | From the start: as Black, as White |
+  |---|---|---|---|---|
+  | env-naive/seed0 | 0.550 | [0.481, 0.617] | 108-4-88 | lost 15-49, won 34-30 |
+  | env-naive/seed1 | 0.645 | [0.577, 0.708] | 126-6-68 | drew 32-32, lost 23-41 |
+  | env-pool/seed0 (August) | 0.630 | [0.561, 0.694] | 123-6-71 | won 38-26, lost 9-55 |
+  | env-pool/seed1 | 0.632 | [0.564, 0.696] | 123-7-70 | lost 15-49, won 46-18 |
+  | negamax-naive/seed0 | 0.665 | [0.597, 0.727] | 131-4-65 | lost 0-28 (wiped out), won 58-6 |
+  | negamax-naive/seed1 (Nash) | 0.665 | [0.597, 0.727] | 130-6-64 | won 55-9, won 55-9 |
+  | negamax-pool/seed0 | 0.642 | [0.574, 0.706] | 127-3-70 | won 45-19, won 47-17 |
+  | negamax-pool/seed1 | 0.740 | [0.675, 0.796] | 147-2-51 | won 48-16, lost 18-45 |
+
+  - **The harness reproduces Dec 2:** August's and Nash's rows match the main result exactly, the bank games and both games from the start.
+  - **N scores higher:** the N finals' mean is 0.678 and the A finals' 0.614, so N − A = +0.064. Only 2 of the 70 splits are at least as extreme (the other swaps env-naive/seed1 with negamax-pool/seed0), so one-sided p = 0.029.
+  - **How to read it:** this is exploratory, fixed before running but after E8, so it supports E8's direction rather than adding a new confirmed result. With 4 runs a side the smallest possible p is 0.014. The spread within each target is large: A from 0.550 to 0.645, N from 0.642 to 0.740. Every N final scores at least as well as every A final except env-naive/seed1, which edges negamax-pool/seed0 by 0.003.
+  - **The demo pair understates the gap:** August and Nash differ by 0.035, about half the 8-run gap. Both sit mid-pack in their target. The 8-run gap comes from the ends: negamax-pool/seed1's 0.740 at the top and env-naive/seed0's 0.550 at the bottom.
+  - **The games from the standard start are single deterministic games,** one per colour, so they're anecdotes, not a measure. Across the 16: N won 6 of 8, A won 3 and drew 1. One is a wipeout: negamax-naive/seed0 as Black lost every disc, 0-28.
+- ***The original program, run Dec 4*** (`make engine-match-original` → `tables/e6-8x8/engine_match_original.{txt,json}`, 73 s). The demo's finals as Black against the compiled `lievaart2.c` from the standard start, one game per level, with the program's endgame deepening:
+
+  | Level | 1 | 2 | 3 | 4 | 5 | 6 |
+  |---|---|---|---|---|---|---|
+  | **August** (A) | lost 22-42 | lost 24-40 | won 47-17 | won 34-30 | lost 24-40 | won 49-15 |
+  | **Nash** (N) | won 52-12 | won 40-24 | won 55-9 | won 36-28 | lost 19-45 | lost 6-58 |
+
+  - **The port check passed:** in all 12 games, every one of the original's moves and values before it deepened matched the port's, 23–25 moves a game. Deepening started at 13 empties, or 14 after an earlier pass, and reached level 10 or 11.
+  - **Nash wins at levels 1–4 and loses at 5 and 6. August wins only 3 of the 6, at levels 3, 4 and 6.** The levels aren't a ladder here: each is one deterministic game, and a different level makes a different game, so August beating level 6 but losing to level 1 is one game each, not a trend.
+  - **The deepening changes endings.** Replayed move by move at levels 1–3, each game is the same as against the port (hewgill's version) until the original starts deepening, at 13 or 14 empties. After that:
+    - **one result changed:** August's level-2 win (33-31) became a loss (24-40);
+    - **the other five kept their result, with different scores.** August lost at level 1 by more (27-37 to 22-42). Nash's level-3 game was move for move the same (55-9). August's level-3 win grew from 38-26 to 47-17: the deeper search isn't exact, and here it did worse.
+  - **For the talk:** "against the original 1987 program, with its endgame search, Nash as Black beats levels 1–4 and loses at 5–6", with the caveat that each is a single game. The bank results above are the measure.
+- ***Levels 4–5, run Dec 4*** (the plan's "if time" row; `make engine-match-deeper` → `tables/e6-8x8/engine_match_deeper.{txt,json}`, 17 min on 4 processes). August and Nash played the port at levels 4 and 5 (5 and 6 plies). Each played the bank's first 50 openings with each colour, 100 games, Wilson 95%. The bank was sampled in that order, so its first 50 are a random half. Level 3 is from the 8-run comparison (all 100 openings, 200 games):
+
+  | | Level 3 (Hard, 4 plies) | Level 4 (5 plies) | Level 5 (6 plies) |
+  |---|---|---|---|
+  | **August** (A) | 0.630 [0.561, 0.694] | 0.415 [0.323, 0.513], 40-3-57 | 0.345 [0.259, 0.442], 33-3-64 |
+  | **Nash** (N) | 0.665 [0.597, 0.727] | 0.535 [0.438, 0.630], 51-5-44 | 0.365 [0.277, 0.463], 36-1-63 |
+
+  - **Where each starts to lose:**
+    - **Nash** breaks about even with level 4 (0.535; the interval spans 0.5) and loses to level 5 (the interval is all below 0.5).
+    - **August** is already behind at level 4 (0.415; the interval only just reaches 0.513) and clearly loses at level 5.
+  - **Each ply costs a lot:** August drops 0.215 from level 3 to 4, then 0.07. Nash drops 0.13, then 0.17.
+  - **Nash's lead over August shrinks with depth:** about 0.035 at level 3, 0.12 at level 4, 0.02 at level 5. These are single runs with overlapping intervals at every level, so it's not a target comparison; the 8-run row is.
+  - **From the standard start:**
+    - **Nash** won both games at level 4 and lost both at level 5, the same pattern as against the original program.
+    - **August** split both levels: at level 4 it won as Black and lost as White; at level 5 it lost as Black and won as White.
+  - **For the talk:** "Nash beats a 4-ply search two games in three, breaks about even with 5 plies, and loses nearly two in three to 6 plies."
+- **Correction (Dec 4): games from the standard start are deterministic only up to exact ties.**
+  - **Where the ties are:** near the end of a won game, Nash's Q-value can saturate at exactly 1.0 for more than one move. It's a 2-way tie at 2 empties in the level-1 game and a 3-way tie at 3 empties in the level-3 game; August has none in these games.
+  - **What decides them:** the tie-break draws from the job's random generator, so it depends on what that generator was used for first. Nash's level-1 game as Black ended 49-15 in the main result, which played it after the 200 bank games, and 50-14 when replayed alone.
+  - **What it changes:** the disc count of a game already won. Not the result, and no move before the last few. Rerunning a script reproduces its games exactly, since each job seeds its own generator (Dec 4's rerun matched Dec 2's).
+  - So the Dec 2 note above that the games are "fully deterministic" holds for the engine, and for the agents up to these ties.
   - **Earlier Lievaart numbers,** from the smoke test and night 1, were on fine-tuned copies, not these finals.
 
 *E10 notes (Dec 4; exploratory, nothing fixed in advance).* **Source:** Takizawa, "Othello is Solved", arXiv 2310.19387v3 (Jan 2024).
@@ -1790,7 +1846,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] **8×8 gate 2** (§4.8): go/no-go on E6. If go, set E6's budget (≤ 1M) from P8's curve and rescale likewise. *(Passed Nov 25. E6 runs **1M games**, P8's config unchanged, because P8's score vs greedy was still falling at 1M, the dynamic the pool run should be compared on. **2 seeds per condition.** A-naive seed 0 is P8 itself: same config, seed and training code (the training modules are unchanged since P8's commit 4d458d1). Since runs are deterministic per seed, rerunning it would reproduce P8. `make sweep-8x8` copies P8 into `runs/e6-8x8/env-naive/seed0` and trains the other three.)*
 - [x] 6×6 endgame solver + 500-position test set, cached. Then set `endgame_set: data/endgame6.jsonl` in `configs/6x6.yaml` again (before E2), and backfill the pilots' endgame accuracy from their checkpoints. *(Done Nov 24, §4.4, and `endgame_set` restored. Pilots backfilled Nov 25 with `scripts/backfill.py` into each run's `backfill.jsonl`, §4.1. A test shows the backfill reproduces training's logged values exactly. On the pilots' real checkpoints, CPU and GPU agree on 163 of 164, and the other differs by one position.)*
 
-- [ ] **E9:** the engine match (§4.8 E9 plan). Port and parity check, harness, run, write-up. *(Planned Nov 30; to run later Nov 30 or after. Port and parity check done Nov 30: `src/othello_rl/lievaart.py`, `make lievaart-check`. Harness, run and write-up to go, after the Dec 3 talk: E9 isn't needed for it. Dec 1: now Dec 2–5, which leaves room before the Dec 12 slide cutoff.)*
+- [x] **E9:** the engine match (§4.8 E9 plan). Port and parity check, harness, run, write-up. *(Done Dec 4: every part of the plan is run and written up in §4.8.)* *(Planned Nov 30; to run later Nov 30 or after. Port and parity check done Nov 30: `src/othello_rl/lievaart.py`, `make lievaart-check`. Harness, run and write-up to go, after the Dec 3 talk: E9 isn't needed for it. Dec 1: now Dec 2–5, which leaves room before the Dec 12 slide cutoff.)*
 
 **Tue Dec 1** (~4 h) — **M2: experiment code freeze**
 - [ ] ~~**Draft the deck** from the rewritten §8 outline *(moved up from Dec 7, Nov 30)*.~~ *(Moved to Thu Dec 10, Dec 1. The notes below go with it.)*
@@ -1809,20 +1865,20 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] ~~**Decide how the demo appears:** live from the laptop (`make web-dev`), the deployed site if it's up by then, or the backup video.~~ *(Moved to Dec 15, Dec 1.)*
 - [ ] ~~**Record the 60–90 s backup video** *(moved up from Dec 5)*.~~ *(Moved to Dec 12, Dec 1.)*
 - [ ] **Confirm the Dec 16 slot and its length** *(added Dec 1)*. §8 assumes ~15 minutes.
-- [ ] **E9:** start the harness (`scripts/engine_match.py`, §4.8 E9 plan). Settle decision #2 first: whether to include the 8-run comparison at level 3.
+- [x] **E9:** start the harness (`scripts/engine_match.py`, §4.8 E9 plan). Settle decision #2 first: whether to include the 8-run comparison at level 3. *(Harness built Dec 2 for the main result. Decision #2 settled Dec 4 by the user: include it, and the "if time" levels 4–5 as well, after the first report.)*
 - [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
 - [ ] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week. Dec 1: all of them by Sat Dec 5, ahead of the report draft.)*
 
 **Thu Dec 3** — ~~**Presentation** *(moved up from Dec 10, Nov 30)*~~ *(moved to Wed Dec 16, Dec 1)*
 - [ ] ~~Present. Note the questions you get, for the report's discussion section.~~ *(Moved to Dec 16.)*
-- [ ] **E9:** run the matches and write up the results in §4.8 *(Dec 3–5, Dec 1)*.
+- [x] **E9:** run the matches and write up the results in §4.8 *(Dec 3–5, Dec 1)*. *(Done Dec 4: the main result (Dec 2), the 8-run comparison, the original program and levels 4–5, all in §4.8.)*
 - [x] Web: scaffold Vite + TS, port the engine, engine parity test passing. *(Nov 28, §5.4)*
 - [x] `export.py`: ONNX + Q fixtures; model parity passing (use pilot checkpoints for now). *(Nov 28, from E6's A-naive seed 0, which is P8. `web/public/` holds that export until the Dec 4 pick, §5.3.)*
 - [x] Play view: board, color choice, snapshot picker, pass handling (the visitor presses Pass themselves; agent passes are announced, §5.1), game over, Q overlay. Take the board size from `manifest.json` so 8×8 needs no UI changes. *(Nov 28, styled after johnnygoodlad.dev, §5.2. Nov 29: the overlay shows ranks, not win chances, §5.1.)*
 - [x] **Cut rule:** if play isn't working by tonight, "Watch it learn" moves to Dec 11–16 and the talk uses a static F3. *(Not needed: play has worked since Nov 28.)*
 
 **Fri Dec 4** (~4–5 h)
-- [ ] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5.)*
+- [x] E2 done: 6×6 F2, F4, F5, T1; run E5 on 6×6 → F7. *(Nov 27: F2, F5 and T1 drawn from the finished runs. F4 drawn Nov 27 too, with the start-position row; T1 split in two the same day. F7 drawn Nov 28 from E5. Checked Dec 4: all 20 runs reached 400k games and have `regret.npz`; the 8 figures in `figures/e2-6x6/` and the 3 T1 tables in `tables/e2-6x6/` exist and are committed.)*
 - [x] If E6 finished: F9 (the F2/F3 code pointed at `e6-8x8`), plus E6's round robins. *(Nov 28: F9 waits for E8, so it doesn't show E8's partial curves. Then it's `make figures EXPS=e6-8x8`, after `make crossplay` and `make e8-tests`; see the E8 plan's mechanics. **Done Nov 30**, with E8's tests: §4.8 E8 results.)*
 - [ ] Pick the demo board size (6×6 or 8×8), snapshots, and teaching positions (§5.3); export final ONNX + `manifest/curves/heatmaps.json`. *(Nov 28: 8×8 passes the size rule already, at 0.88–0.90 vs positional. Nov 29: snapshot bars raised, the overlay shows ranks, and the demo gets an A/N picker with each target's strongest run, §5.1, §5.3. After E8's tests (Nov 30: the rule picks env-pool/seed0 and negamax-naive/seed1, §4.8 E8 results): ~~pick the two runs, rerun the tie check (`scripts/rank_ties.py`, then delete it), export both, build the picker, and rewrite the About text from the 8×8 calibration (§5.3)~~ *(all done Nov 30, §5.2)*. Still open: teaching positions.)*
 

@@ -1,0 +1,230 @@
+{
+ "level": 3,
+ "rows": [
+  {
+   "agent": "env-naive/seed0",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 108,
+    "draws": 4,
+    "losses": 88,
+    "score": 0.55,
+    "ci95": [
+     0.48075488574571107,
+     0.6173605136624569
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "loss",
+     "score": "15-49"
+    },
+    "as_white": {
+     "result": "win",
+     "score": "34-30"
+    }
+   },
+   "seconds": 91.6
+  },
+  {
+   "agent": "env-naive/seed1",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 6,
+    "losses": 68,
+    "score": 0.645,
+    "ci95": [
+     0.5765198448160798,
+     0.7080148134676072
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "draw",
+     "score": "32-32"
+    },
+    "as_white": {
+     "result": "loss",
+     "score": "23-41"
+    }
+   },
+   "seconds": 89.8
+  },
+  {
+   "agent": "env-pool/seed0",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 6,
+    "losses": 71,
+    "score": 0.63,
+    "ci95": [
+     0.5612250134987606,
+     0.6938750249624759
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "win",
+     "score": "38-26"
+    },
+    "as_white": {
+     "result": "loss",
+     "score": "9-55"
+    }
+   },
+   "seconds": 88.7
+  },
+  {
+   "agent": "env-pool/seed1",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 7,
+    "losses": 70,
+    "score": 0.6325,
+    "ci95": [
+     0.5637694400490431,
+     0.6962363683826019
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "loss",
+     "score": "15-49"
+    },
+    "as_white": {
+     "result": "win",
+     "score": "46-18"
+    }
+   },
+   "seconds": 93.0
+  },
+  {
+   "agent": "negamax-naive/seed0",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 4,
+    "losses": 65,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "loss",
+     "score": "0-28"
+    },
+    "as_white": {
+     "result": "win",
+     "score": "58-6"
+    }
+   },
+   "seconds": 87.8
+  },
+  {
+   "agent": "negamax-naive/seed1",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 6,
+    "losses": 64,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "win",
+     "score": "55-9"
+    },
+    "as_white": {
+     "result": "win",
+     "score": "55-9"
+    }
+   },
+   "seconds": 86.6
+  },
+  {
+   "agent": "negamax-pool/seed0",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 3,
+    "losses": 70,
+    "score": 0.6425,
+    "ci95": [
+     0.5739659667096312,
+     0.7056629216036473
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "win",
+     "score": "45-19"
+    },
+    "as_white": {
+     "result": "win",
+     "score": "47-17"
+    }
+   },
+   "seconds": 86.4
+  },
+  {
+   "agent": "negamax-pool/seed1",
+   "level": 3,
+   "hewgill": "hard",
+   "bank": {
+    "games": 200,
+    "wins": 147,
+    "draws": 2,
+    "losses": 51,
+    "score": 0.74,
+    "ci95": [
+     0.6750912860870691,
+     0.795862631072137
+    ]
+   },
+   "start": {
+    "as_black": {
+     "result": "win",
+     "score": "48-16"
+    },
+    "as_white": {
+     "result": "loss",
+     "score": "18-45"
+    }
+   },
+   "seconds": 87.9
+  }
+ ],
+ "test": {
+  "statistic": "mean bank score of the N finals minus the A finals",
+  "n_mean": 0.6781250000000001,
+  "a_mean": 0.614375,
+  "gap": 0.06375000000000008,
+  "count": 2,
+  "splits": 70,
+  "p": 0.02857142857142857
+ }
+}

@@ -15,7 +15,7 @@ HOURS ?= 5
 NIGHT_SERVER ?= oracle
 CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match perfect-play lievaart-check figures report demo web-figures web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match engine-match-targets engine-match-original engine-match-deeper perfect-play lievaart-check figures report demo web-figures web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -169,6 +169,15 @@ calibration:  ## value-estimate calibration of every final net (CPU, spec §5.3)
 
 engine-match:  ## E9's main result: the demo's finals vs Lievaart levels 1-3 (CPU, ~2 min) -> tables/e6-8x8/engine_match.{txt,json}
 	$(PY) scripts/engine_match.py --jobs $(JOBS)
+
+engine-match-targets:  ## E9, exploratory: all 8 finals vs Lievaart level 3, N vs A permutation test (CPU) -> tables/e6-8x8/engine_match_targets.{txt,json}
+	$(PY) scripts/engine_match.py --part targets --jobs $(JOBS)
+
+engine-match-original:  ## E9: the demo's finals as Black vs the compiled 1987 program, levels 1-6 (needs make lievaart-check) -> tables/e6-8x8/engine_match_original.{txt,json}
+	$(PY) scripts/engine_match.py --part original --jobs $(JOBS)
+
+engine-match-deeper:  ## E9's 'if time' row: the demo's finals vs Lievaart levels 4-5, first 50 openings (CPU, ~17 min at JOBS=4: level 5 is the slow one) -> tables/e6-8x8/engine_match_deeper.{txt,json}
+	$(PY) scripts/engine_match.py --part deeper --jobs $(JOBS)
 
 perfect-play:  ## E10: the 8x8 agents against perfect play (Takizawa's optimal line, playouts from 12-18 empties; CPU) -> tables/e6-8x8/perfect_play.{txt,json}
 	$(PY) scripts/perfect_play.py --jobs $(JOBS)

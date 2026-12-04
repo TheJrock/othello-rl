@@ -1,0 +1,8 @@
+E9, levels 4-5 (the plan's 'if time' row): the demo's finals vs Lievaart (1987), 100 bank games each (the first 50 openings x both colours),
+score with Wilson 95% interval; plus the two games from the standard start (agent's discs first).
+
+agent                           level        score         95% CI      W-D-L   from the start
+August (A: env-pool/seed0)      4            0.415 [0.323, 0.513]    40-3-57   win 43-21 as black, loss 16-48 as white
+August (A: env-pool/seed0)      5            0.345 [0.259, 0.442]    33-3-64   loss 29-35 as black, win 38-26 as white
+Nash (N: negamax-naive/seed1)   4            0.535 [0.438, 0.630]    51-5-44   win 40-24 as black, win 36-28 as white
+Nash (N: negamax-naive/seed1)   5            0.365 [0.277, 0.463]    36-1-63   loss 23-41 as black, loss 24-39 as white
