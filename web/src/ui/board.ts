@@ -23,8 +23,8 @@ export interface BoardOptions {
   /** A move being previewed (move preview on): its disc and the discs it would flip are drawn in the
    * visitor's colour, each marked with a gold ring, and its square stays clickable, to play it. */
   preview?: { placed: number; flipped: number[] };
-  /** A click on a legal square. The click event is marked handled (defaultPrevented), so a page-level
-   * listener can tell it from a click anywhere else, which clears a preview. */
+  /** A click on a legal square. Every square that takes a click has the class `open` (with legal
+   * moves hidden, every empty square), so a page-level listener can tell it from a click anywhere else. */
   onMove?: (action: number) => void;
   /** A click on an empty square that isn't a legal move (only when `showLegal` is false). */
   onIllegal?: (action: number) => void;
@@ -115,10 +115,7 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
       cell.setAttribute("role", "button");
       cell.setAttribute("tabindex", "0");
       cell.setAttribute("aria-label", `Play ${squareName(a, n)} (previewed: click again to play it)`);
-      hit.addEventListener("click", (e) => {
-        e.preventDefault();
-        opts.onMove?.(a);
-      });
+      hit.addEventListener("click", () => opts.onMove?.(a));
       cell.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -150,10 +147,7 @@ export function renderBoard(container: HTMLElement, s: State, opts: BoardOptions
       cell.setAttribute("tabindex", "0");
       cell.setAttribute("aria-label", label);
       const choose = () => (legal ? opts.onMove?.(a) : opts.onIllegal?.(a));
-      hit.addEventListener("click", (e) => {
-        if (legal) e.preventDefault(); // handled: a page-level listener leaves the preview alone
-        choose();
-      });
+      hit.addEventListener("click", choose);
       cell.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();

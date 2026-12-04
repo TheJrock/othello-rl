@@ -54,11 +54,13 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
           <span class="score" data-side="agent"><span class="chip"></span><span class="who">Agent</span><b>2</b></span>
         </div>
         <div class="board-wrap"></div>
-        <p class="status" role="status" aria-live="polite"></p>
-        <div class="status-actions">
-          <button type="button" class="btn btn-light" data-action="undo" hidden>Undo</button>
-          <button type="button" class="btn btn-primary" data-action="pass" hidden>Pass</button>
-          <button type="button" class="btn btn-primary" data-action="again" hidden>Play again</button>
+        <div class="play-turn">
+          <p class="status" role="status" aria-live="polite"></p>
+          <div class="status-actions">
+            <button type="button" class="btn btn-light" data-action="undo" hidden>Undo</button>
+            <button type="button" class="btn btn-primary" data-action="pass" hidden>Pass</button>
+            <button type="button" class="btn btn-primary" data-action="again" hidden>Play again</button>
+          </div>
         </div>
       </div>
       <aside class="play-controls card">
@@ -118,6 +120,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     </div>`;
 
   const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel)!;
+  const gameEl = q<HTMLElement>(".play-board");
   const boardEl = q<HTMLElement>(".board-wrap");
   const statusEl = q<HTMLElement>(".status");
   const passBtn = q<HTMLButtonElement>('[data-action="pass"]');
@@ -143,7 +146,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   let thinking = false;
   let loading = false;
   let error: string | null = null;
-  let notice: string | null = null; // "You can't play d3…", until the visitor's next move
+  let notice: string | null = null; // "You can't play d3…", until the visitor taps elsewhere or moves
   let overlay: { state: Game["state"]; ranks: Map<number, number>; pick: number } | null = null;
   // The move being previewed (move preview on), for the position it was made in.
   let preview: { state: Game["state"]; action: number; flipped: number[] } | null = null;
@@ -283,9 +286,11 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     render();
   }
 
-  function clearPreview(): void {
-    if (preview) {
+  /** Cancel a move preview, and clear an illegal-move notice, so the status line is back to the game. */
+  function dismiss(): void {
+    if (preview || notice) {
       preview = null;
+      notice = null;
       render();
     }
   }
@@ -340,10 +345,20 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     else void refreshOverlay();
   }
 
+  /** The New game button is at the bottom of the controls, which can leave the board off-screen
+   * (above them on a phone, or scrolled past on a short laptop): bring it back, so the new game shows. */
+  function showGame(): void {
+    const { top } = gameEl.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight) gameEl.scrollIntoView({ block: "start" });
+  }
+
   passBtn.addEventListener("click", () => humanMove(passAction(n)));
   undoBtn.addEventListener("click", undoMove);
   againBtn.addEventListener("click", newGame);
-  q('[data-action="new"]').addEventListener("click", newGame);
+  q('[data-action="new"]').addEventListener("click", () => {
+    newGame();
+    showGame();
+  });
   overlayBox.addEventListener("change", () => {
     render();
     void refreshOverlay();
@@ -356,12 +371,16 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     preview = null;
     render();
   });
-  // A click anywhere but a legal square (which marks its click handled) clears the preview; so does Escape.
-  document.addEventListener("click", (e) => {
-    if (!e.defaultPrevented) clearPreview();
+  // A click or tap anywhere but a square that takes one (a legal move, or with legal moves hidden any
+  // empty square, which answers for itself) cancels a preview and clears an illegal-move notice; so
+  // does Escape. pointerup, not click: iPhones send no click to the page for a tap on something that
+  // isn't clickable (the background, the status line), and a scroll ends in pointercancel instead, so
+  // scrolling clears nothing.
+  document.addEventListener("pointerup", (e) => {
+    if (!(e.target instanceof Element && e.target.closest(".board .open"))) dismiss();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") clearPreview();
+    if (e.key === "Escape") dismiss();
   });
   saveBox.addEventListener("change", () => rememberSaving(saveBox.checked));
   // A phone may never fire pagehide for a tab that's switched away from and later discarded, but it

@@ -216,6 +216,17 @@ a {
   box-shadow: var(--focus-ring);
 }
 
+/* On a phone, quick repeated taps (Undo, a previewed move's second tap, the toggles) stay taps rather
+   than a double-tap zoom. Pinch zoom still works. */
+.play,
+button,
+.btn,
+.scroll-to-top,
+.sidebar-nav,
+.menu-backdrop {
+  touch-action: manipulation;
+}
+
 /* `hidden` must win over any display rule (buttons, the agent fieldset, About text for an agent
    that wasn't exported). */
 [hidden] {
@@ -314,6 +325,7 @@ a {
 .play-board {
   width: 100%;
   max-width: 560px;
+  scroll-margin-top: 1rem; /* New game scrolls back to it (ui/play.ts) */
 }
 
 .board-wrap {
@@ -379,6 +391,53 @@ a {
   justify-content: center;
   gap: 0.75rem;
   min-height: 2.6rem; /* reserved, so the Pass button appearing doesn't shift the page */
+}
+
+/* Wide screens: the status line and its buttons move to a column at the board's left, level with its
+   top and aligned to it, so they're on screen with the board on a laptop (under it, they're below the
+   fold on a 1366x768 or 1440x900 screen). The three columns use the container's side padding to fit. */
+@media (min-width: 1200px) {
+  .play {
+    grid-template-columns: auto 300px;
+    gap: 2.5rem;
+    margin: 0 -3rem;
+  }
+
+  .play-board {
+    display: grid;
+    grid-template-columns: 12rem 560px;
+    grid-template-areas:
+      ". score"
+      "turn board";
+    column-gap: 2rem;
+    width: auto;
+    max-width: none;
+  }
+
+  .scorebar {
+    grid-area: score;
+  }
+
+  .board-wrap {
+    grid-area: board;
+  }
+
+  .play-turn {
+    grid-area: turn;
+  }
+
+  .play-turn .status {
+    /* Three lines: the agent's move, an illegal-move notice and "you must pass" all fit, so the buttons
+       under it stay put as it changes (Undo tapped several times in a row). */
+    min-height: 4.5em;
+    margin: 0 0 0.75rem;
+    text-align: right;
+  }
+
+  .play-turn .status-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
 }
 
 /* The card (portfolio: .project-card), on the light section a shade lighter than its background */
@@ -783,6 +842,21 @@ legend {
 .menu-toggle {
   top: 15px;
   z-index: 999;
+  transition: opacity 0.2s, visibility 0s;
+}
+
+/* Stepped aside while it's over the game (ui/nav.ts). */
+.menu-toggle.aside {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0s linear 0.2s;
+}
+
+/* Under the open menu, over everything else: a click outside the menu closes it (ui/nav.ts). */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 997;
 }
 
 .menu-toggle .icon-close,
@@ -861,7 +935,7 @@ legend {
 
 .scroll-to-top {
   bottom: 15px;
-  z-index: 997;
+  z-index: 996;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s, visibility 0s linear 0.2s;
@@ -885,6 +959,8 @@ legend {
 @media (prefers-reduced-motion: reduce) {
   #sidebar-wrapper,
   #sidebar-wrapper.active,
+  .menu-toggle,
+  .menu-toggle.aside,
   .scroll-to-top,
   .scroll-to-top.visible {
     transition: none;
