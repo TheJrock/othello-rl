@@ -40,7 +40,10 @@ def _record(**changes) -> dict:
 def _abandoned_after(k: int) -> dict:
     """The fixture's game cut off after k moves, with the score at that point."""
     record = _record(
-        moves=FIXTURE["moves"][:k], hints=[h for h in FIXTURE["hints"] if h < k], end="abandoned"
+        moves=FIXTURE["moves"][:k],
+        hints=[h for h in FIXTURE["hints"] if h < k],
+        legal_hidden=[h for h in FIXTURE["legal_hidden"] if h < k],
+        end="abandoned",
     )
     s = engine.initial(8)
     for a in record["moves"]:
@@ -54,6 +57,11 @@ def test_the_demos_record_is_accepted():
     assert FIXTURE["moves"].count(engine.pass_action(8)) == 1
     assert games.check_record(copy.deepcopy(FIXTURE)) == FIXTURE
     assert len(json.dumps(FIXTURE)) < games.MAX_BYTES // 8
+
+
+def test_records_from_before_undos_and_hidden_legal_moves_are_accepted():
+    old = {k: v for k, v in FIXTURE.items() if k not in ("legal_hidden", "undos")}
+    assert games.check_record(copy.deepcopy(old)) == old
 
 
 def test_abandoned_games_are_accepted():
@@ -80,12 +88,20 @@ def test_abandoned_games_are_accepted():
         (_record(score={"human": 29}), "^score:"),
         (_record(moves=[19, "18"]), "^moves\\[1\\]:"),
         (_record(moves=[19] * 121), "^moves: not a list"),
-        (_record(moves=[19, 19], hints=[]), "moves\\[1\\]: 19 is illegal"),  # d3 is taken
+        (_record(moves=[19, 19], hints=[], legal_hidden=[]), "moves\\[1\\]: 19 is illegal"),  # d3 is taken
         (_record(moves=[*FIXTURE["moves"], 64]), "already over"),
         (_record(moves=[65]), "^moves\\[0\\]:"),
         (_record(hints=[7, 1]), "strictly increasing"),
         (_record(hints=[0]), "didn't make"),  # move 0 is Black's, the agent's
         (_record(hints=[61]), "^hints\\[0\\]:"),
+        (_record(legal_hidden=[5, 3]), "legal_hidden: not strictly increasing"),
+        (_record(legal_hidden=[0]), "legal_hidden: includes a move the visitor didn't make"),
+        (_record(legal_hidden=[61]), "^legal_hidden\\[0\\]:"),
+        (_record(legal_hidden=3), "^legal_hidden: not a list"),
+        (_record(undos=-1), "^undos:"),
+        (_record(undos="2"), "^undos:"),
+        (_record(undos=True), "^undos:"),
+        (_record(opening=0), "unexpected \\['opening'\\]"),  # the play API's field
         (_record(end="abandoned"), "doesn't match the replay"),
         (_record(score={"human": 35, "agent": 29}), "doesn't match the replay"),
     ],

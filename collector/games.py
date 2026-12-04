@@ -13,8 +13,14 @@ A record is what the demo sends when a visitor's game ends or is abandoned (web/
     human           "black" or "white"
     moves           every action in order, both sides; a pass is n*n
     hints           indices into `moves` of the visitor's moves made while the ranks overlay showed
+    legal_hidden    indices into `moves` of the visitor's discs placed with "Show legal moves" off
+    undos           how many times the visitor took back a move (the moves hold the line they kept)
     end             "finished" (the game is over) or "abandoned" (new game, or the page closed)
     score           disc counts at the end: {"human": ..., "agent": ...}
+
+`legal_hidden` and `undos` came with the Dec 3 demo; older records don't have them (not recorded,
+rather than none). A game the visitor took moves back in is sent again with the line they kept, so a
+later copy can be shorter: app.py keeps the copy with the most undos, then the most moves.
 
 Games from the play API (play.py) are the same records, with `human` the program's colour, site
 "api/<key name>", and one more field:
@@ -57,7 +63,9 @@ FIELDS = frozenset(
         "score",
     ]
 )
-OPTIONAL_FIELDS = frozenset(["opening"])  # play API games only
+OPTIONAL_FIELDS = frozenset(["legal_hidden", "undos"])  # absent from records before Dec 3
+API_FIELDS = frozenset(["opening"])  # play API games only
+MAX_UNDOS = 100_000
 _NAME = re.compile(r"[a-z0-9][a-z0-9_.\-/]{0,79}")  # agent, run, snapshot, model, site
 API_SITE = "api/"  # the site of a play API game: the server played the agent's side itself
 
@@ -106,7 +114,7 @@ def check_record(record: object, api: bool = False) -> dict:
     server played the agent's moves."""
     if not isinstance(record, dict):
         raise Invalid("not a JSON object")
-    allowed = FIELDS | OPTIONAL_FIELDS if api else FIELDS
+    allowed = FIELDS | OPTIONAL_FIELDS | (API_FIELDS if api else frozenset())
     if not FIELDS <= record.keys() or not record.keys() <= allowed:
         missing, extra = sorted(FIELDS - record.keys()), sorted(record.keys() - allowed)
         raise Invalid(f"fields: missing {missing}, unexpected {extra}")
@@ -136,9 +144,12 @@ def check_record(record: object, api: bool = False) -> dict:
     pass_action = engine.pass_action(n)
     moves = _ints(record["moves"], "moves", 0, pass_action, 2 * (n * n - 4))
     hints = _ints(record["hints"], "hints", 0, len(moves) - 1, len(moves))
+    legal_hidden = _ints(record.get("legal_hidden", []), "legal_hidden", 0, len(moves) - 1, len(moves))
+    _int(record.get("undos", 0), "undos", 0, MAX_UNDOS)
     opening = _int(record.get("opening", 0), "opening", 0, len(moves))
-    if hints != sorted(set(hints)):
-        raise Invalid("hints: not strictly increasing")
+    for field, marks in (("hints", hints), ("legal_hidden", legal_hidden)):
+        if marks != sorted(set(marks)):
+            raise Invalid(f"{field}: not strictly increasing")
 
     human_is_black = record["human"] == "black"
     human_moves = set()
@@ -153,8 +164,9 @@ def check_record(record: object, api: bool = False) -> dict:
         s, _, _ = engine.step(s, a)
     if not human_moves:
         raise Invalid("moves: the visitor never moved")
-    if not set(hints) <= human_moves:
-        raise Invalid("hints: includes a move the visitor didn't make")
+    for field, marks in (("hints", hints), ("legal_hidden", legal_hidden)):
+        if not set(marks) <= human_moves:
+            raise Invalid(f"{field}: includes a move the visitor didn't make")
     if (record["end"] == "finished") != engine.is_terminal(s):
         raise Invalid(f"end: '{record['end']}' doesn't match the replay")
     black, white = disc_counts(s)

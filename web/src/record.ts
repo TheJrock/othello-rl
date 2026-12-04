@@ -4,7 +4,8 @@
  * replays each one before storing it.
  *
  * What's sent: the moves, which agent and training stage played, the visitor's colour, which of
- * their moves were made with the ranks showing, and the result. No cookies, and the two ids are
+ * their moves were made with the ranks showing or with legal moves hidden, how many times they took
+ * back a move, and the result. No cookies, and the two ids are
  * random: one per game, one per page load. Nothing is sent unless the site was built with
  * VITE_GAMES_URL and the visitor leaves "Save my games" on.
  */
@@ -29,6 +30,8 @@ export interface GameRecord {
   human: "black" | "white";
   moves: number[];
   hints: number[];
+  legal_hidden: number[];
+  undos: number;
   end: "finished" | "abandoned";
   score: { human: number; agent: number };
 }
@@ -45,6 +48,8 @@ export interface RecordContext {
   agent: AgentInfo;
   snapshot: Snapshot;
   hints: Iterable<number>; // indices into game.history
+  legalHidden: Iterable<number>; // indices into game.history: the visitor's moves with legal moves hidden
+  undos: number; // take-backs so far
 }
 
 export function buildRecord(game: Game, ctx: RecordContext): GameRecord {
@@ -62,9 +67,33 @@ export function buildRecord(game: Game, ctx: RecordContext): GameRecord {
     human: game.humanIsBlack ? "black" : "white",
     moves: game.history.map((m) => m.action),
     hints: [...ctx.hints].sort((a, b) => a - b),
+    legal_hidden: [...ctx.legalHidden].sort((a, b) => a - b),
+    undos: ctx.undos,
     end: game.turn() === "over" ? "finished" : "abandoned",
     score: game.score(),
   };
+}
+
+/** What a take-back changes in the game's record: the marks on the removed moves go (a later move
+ * takes their place in the history), and the count goes up. `length`: the history after it. */
+export function recordUndo(
+  played: { hints: Set<number>; legalHidden: Set<number>; undos: number },
+  length: number,
+): void {
+  for (const marks of [played.hints, played.legalHidden]) {
+    for (const i of [...marks]) if (i >= length) marks.delete(i);
+  }
+  played.undos++;
+}
+
+/**
+ * Where a game's sends stand. A game can be sent more than once with the same id (the tab hidden
+ * mid-game, then finished), and the collector keeps the copy with the most undos, then the most
+ * moves. Both only grow over a game (a take-back shortens the moves but adds an undo), so the copy
+ * kept is always the latest. A send is needed only when this has changed since the last one.
+ */
+export function sendKey(game: Game, undos: number): string {
+  return `${undos}:${game.history.length}`;
 }
 
 /** Worth sending: the visitor made at least one move. */

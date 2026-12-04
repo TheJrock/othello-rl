@@ -67,12 +67,15 @@ CREATE TABLE IF NOT EXISTS games (
     record      jsonb NOT NULL
 )
 """
-# The demo can send a game more than once as it grows (the tab hidden mid-game, then finished), with
-# the same id. Keep the copy with the most moves, and only from the page session that started it.
+# The demo can send a game more than once (the tab hidden mid-game, then finished), with the same id.
+# Keep the latest copy, and only from the page session that started it. Moves only grow, except that
+# a take-back shortens them and adds an undo, so the latest copy is the one with the most undos, then
+# the most moves (games.py). Records from before undos have none.
 UPSERT = """
 INSERT INTO games AS g (id, record) VALUES (%s, %s)
 ON CONFLICT (id) DO UPDATE SET record = EXCLUDED.record, received_at = now()
-WHERE jsonb_array_length(EXCLUDED.record->'moves') > jsonb_array_length(g.record->'moves')
+WHERE (COALESCE((EXCLUDED.record->>'undos')::int, 0), jsonb_array_length(EXCLUDED.record->'moves'))
+    > (COALESCE((g.record->>'undos')::int, 0), jsonb_array_length(g.record->'moves'))
   AND EXCLUDED.record->>'session' = g.record->>'session'
 RETURNING (xmax = 0) AS inserted
 """

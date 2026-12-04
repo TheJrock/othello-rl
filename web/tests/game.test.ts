@@ -103,6 +103,68 @@ describe("Game", () => {
   });
 });
 
+// A random 4×4 game where Black is forced to pass at moves 10 and 12.
+const PASSING = [1, 8, 15, 11, 13, 2, 0, 12, 7, 3, 16, 4, 16, 14];
+
+function replayed(n: number, humanIsBlack: boolean, moves: number[]): Game {
+  const game = new Game(n, humanIsBlack);
+  for (const a of moves) game.play(a);
+  return game;
+}
+
+describe("undo", () => {
+  it("takes back the visitor's disc and the agent's reply", () => {
+    const game = replayed(8, true, [19, 18]); // d3, then the agent's c3
+    expect(game.canUndo()).toBe(true);
+    expect(game.undo()).toBe(2);
+    expect(game.history).toEqual([]);
+    expect(game.state).toEqual(new Game(8, true).state);
+    expect(game.last).toBeNull();
+    expect(game.turn()).toBe("human");
+  });
+
+  it("works while the agent is still to reply", () => {
+    const game = replayed(8, true, [19]);
+    expect(game.turn()).toBe("agent");
+    expect(game.undo()).toBe(1);
+    expect(game.turn()).toBe("human");
+  });
+
+  it("goes back one disc at a time to the visitor's first, then has nothing to take back", () => {
+    const game = replayed(8, false, [19, 18, 17, 20, 21]); // the agent opens; the visitor is White
+    expect(game.undo()).toBe(2);
+    expect(game.history.map((m) => m.action)).toEqual([19, 18, 17]);
+    expect(game.undo()).toBe(2);
+    expect(game.history.map((m) => m.action)).toEqual([19]); // the agent's opening move stays
+    expect(game.turn()).toBe("human");
+    expect(game.canUndo()).toBe(false);
+    expect(() => game.undo()).toThrow("nothing to take back");
+  });
+
+  it("skips the visitor's own forced pass, back to their last disc", () => {
+    const game = replayed(4, true, PASSING.slice(0, 12)); // Black (the visitor) passed at move 10
+    expect(game.mustPass()).toBe(true);
+    expect(game.undo()).toBe(4); // their disc at move 8, the agent's reply, their pass, the agent's move
+    expect(game.history.length).toBe(8);
+    expect(game.humanSquares()).toContain(PASSING[8]);
+  });
+
+  it("takes back the agent's pass along with the visitor's disc before it", () => {
+    const game = replayed(4, false, PASSING.slice(0, 11)); // Black (the agent) just passed
+    expect(game.turn()).toBe("human");
+    expect(game.undo()).toBe(2);
+    expect(game.state).toEqual(replayed(4, false, PASSING.slice(0, 9)).state);
+    expect(game.last?.action).toBe(PASSING[8]);
+  });
+
+  it("is over once the game is", () => {
+    const game = replayed(4, false, PASSING);
+    expect(game.turn()).toBe("over");
+    expect(game.canUndo()).toBe(false);
+    expect(() => game.undo()).toThrow("nothing to take back");
+  });
+});
+
 describe("squareName", () => {
   it("uses column letters and row numbers from the top", () => {
     expect([squareName(0, 8), squareName(19, 8), squareName(63, 8), squareName(5, 6)]).toEqual(["a1", "d3", "h8", "f1"]);

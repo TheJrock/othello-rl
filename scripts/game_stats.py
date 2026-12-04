@@ -6,9 +6,11 @@ the finished ones ended (the board full, a wipeout, or blocked with squares stil
 
 Wins, losses and draws are the visitor's, out of finished games; an abandoned game is one the visitor
 left (a new game, or the page closed). The settings a game records are the agent, its version (the
-Original's training stage, or Learning), the visitor's colour, and whether the move hints ("Show the
-moves … would pick") were on for any of the visitor's moves. "Show legal moves" isn't recorded.
-Play API games (site "api/<name>") are counted apart, per key.
+Original's training stage, or Learning), the visitor's colour, whether the move hints ("Show the
+moves … would pick") were on for any of the visitor's moves, and, since Dec 3, whether "Show legal
+moves" was off for any of their moves and whether they took any move back (undo). Games from before
+Dec 3 have neither, and count as "not recorded". Play API games (site "api/<name>") are counted
+apart, per key.
 """
 
 from __future__ import annotations
@@ -129,6 +131,21 @@ def group(
     return {k: groups[k] for k in names}
 
 
+NOT_RECORDED = "not recorded"  # games from before Dec 3
+
+
+def legal_moves(rec: dict[str, Any]) -> str:
+    if "legal_hidden" not in rec:
+        return NOT_RECORDED
+    return "legal moves hidden" if rec["legal_hidden"] else "legal moves shown"
+
+
+def take_backs(rec: dict[str, Any]) -> str:
+    if "undos" not in rec:
+        return NOT_RECORDED
+    return "took moves back" if rec["undos"] else "no take-backs"
+
+
 def report(rows: list[tuple[str, dict[str, Any]]], names: dict[str, str] | None = None) -> list[str]:
     names = names or {}
     site = [rec for _, rec in rows if not rec["site"].startswith("api/")]
@@ -154,6 +171,14 @@ def report(rows: list[tuple[str, dict[str, Any]]], names: dict[str, str] | None 
         )
         out += table("By the visitor's colour", group(site, lambda r: f"visitor as {r['human']}"))
         out += table("By the move hints", group(site, lambda r: "hints on" if r["hints"] else "hints off"))
+        out += table(
+            'By "Show legal moves" (hidden: off for any of the visitor\'s moves; not recorded before Dec 3)',
+            group(site, legal_moves, ["legal moves shown", "legal moves hidden", NOT_RECORDED]),
+        )
+        out += table(
+            "By take-backs (undo; not recorded before Dec 3)",
+            group(site, take_backs, ["no take-backs", "took moves back", NOT_RECORDED]),
+        )
         trained = [r for r in site if r["snapshot"] in ("final", "learning")]
         out += table(
             "Against the trained agents (Final or Learning), by colour and hints",

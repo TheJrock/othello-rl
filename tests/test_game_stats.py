@@ -62,3 +62,18 @@ def test_endings_tell_wipeouts_from_blocked_boards():
     text = "\n".join(stats.endings_table("t", rows, lambda r: "Nash Final"))
     row = next(line for line in text.splitlines() if "Nash Final" in line)
     assert row.split()[2] == "3"  # finished games only
+
+
+def test_take_backs_and_hidden_legal_moves_split_from_games_that_never_recorded_them():
+    old = _rec()  # from before Dec 3: neither field
+    shown = {**_rec(), "legal_hidden": [], "undos": 0}
+    hidden_and_undone = {**_rec(you=10, it=54), "legal_hidden": [5], "undos": 3}
+    recs = [old, shown, hidden_and_undone]
+    by_legal = stats.group(recs, stats.legal_moves)
+    by_undo = stats.group(recs, stats.take_backs)
+    for groups in (by_legal, by_undo):
+        assert sorted(sum(c.values()) for c in groups.values()) == [1, 1, 1]  # three apart, none merged
+    assert by_legal[stats.legal_moves(hidden_and_undone)] == Counter(lost=1)
+    assert by_undo[stats.take_backs(hidden_and_undone)] == Counter(lost=1)
+    assert stats.legal_moves(old) == stats.take_backs(old) == stats.NOT_RECORDED
+    assert stats.legal_moves(shown) != stats.NOT_RECORDED != stats.take_backs(shown)

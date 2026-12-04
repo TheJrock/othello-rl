@@ -2,7 +2,17 @@ import { type Agent, greedy, loadAgent, rankMoves } from "../agent";
 import { flips, passAction } from "../engine";
 import { Game, type Move, squareName, statusText } from "../game";
 import { agentCaption, overlayText, pct, previewText, versionCaption } from "../labels";
-import { buildRecord, type Recording, rememberSaving, savingAllowed, sendRecord, uuid, worthSending } from "../record";
+import {
+  buildRecord,
+  type Recording,
+  recordUndo,
+  rememberSaving,
+  savingAllowed,
+  sendKey,
+  sendRecord,
+  uuid,
+  worthSending,
+} from "../record";
 import type { AgentInfo, Manifest, Snapshot } from "../types";
 import { finalSnapshot, learningSnapshot, type Version } from "../versions";
 import { clickLegal } from "../preview";
@@ -46,6 +56,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
         <div class="board-wrap"></div>
         <p class="status" role="status" aria-live="polite"></p>
         <div class="status-actions">
+          <button type="button" class="btn btn-light" data-action="undo" hidden>Undo</button>
           <button type="button" class="btn btn-primary" data-action="pass" hidden>Pass</button>
           <button type="button" class="btn btn-primary" data-action="again" hidden>Play again</button>
         </div>
@@ -110,6 +121,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const boardEl = q<HTMLElement>(".board-wrap");
   const statusEl = q<HTMLElement>(".status");
   const passBtn = q<HTMLButtonElement>('[data-action="pass"]');
+  const undoBtn = q<HTMLButtonElement>('[data-action="undo"]');
   const againBtn = q<HTMLButtonElement>('[data-action="again"]');
   const overlayBox = q<HTMLInputElement>('[data-action="overlay"]');
   const legalBox = q<HTMLInputElement>('[data-action="legal"]');
@@ -127,7 +139,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   const stageField = q<HTMLElement>('[data-group="stage-field"]');
 
   let game = new Game(n, true);
-  let generation = 0; // bumped by every new game, so a stale agent reply is dropped
+  let generation = 0; // bumped by every new game and every undo, so a stale agent reply is dropped
   let thinking = false;
   let loading = false;
   let error: string | null = null;
@@ -140,17 +152,26 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   // The current game's record: who it's against is fixed when the game starts, because changing
   // the agent or stage updates `info`/`snapshot` before the old game is reported.
   const session = uuid();
-  const freshRecord = () => ({ id: uuid(), agent: info, snapshot, hints: new Set<number>(), sentMoves: 0 });
+  const freshRecord = () => ({
+    id: uuid(),
+    agent: info,
+    snapshot,
+    hints: new Set<number>(),
+    legalHidden: new Set<number>(),
+    undos: 0,
+    sent: "", // sendKey at the last send
+  });
   let played = freshRecord();
 
   /**
-   * Send the current game if the visitor has moved in it, saving is on, and it has moves the last
-   * send didn't. A game can go more than once (the tab hidden mid-game, then finished): it keeps its
-   * id, and the collector keeps the copy with the most moves.
+   * Send the current game if the visitor has moved in it, saving is on, and it has changed since the
+   * last send (moves played or taken back). A game can go more than once (the tab hidden mid-game,
+   * then finished): it keeps its id, and the collector keeps the latest copy (record.ts, sendKey).
    */
   function report(): void {
-    if (!recording || !saveBox.checked || !worthSending(game) || game.history.length === played.sentMoves) return;
-    played.sentMoves = game.history.length;
+    const key = sendKey(game, played.undos);
+    if (!recording || !saveBox.checked || !worthSending(game) || key === played.sent) return;
+    played.sent = key;
     sendRecord(recording.url, buildRecord(game, { ...played, session, site: recording.site }));
   }
 
@@ -193,6 +214,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     const previewing = pv && !thinking ? previewText(squareName(pv.action, n), pv.flipped.length) : null;
     statusEl.textContent = error ?? notice ?? previewing ?? (loading && game.turn() === "agent" ? `Loading ${info.label}…` : statusText(game, thinking, info.label));
     passBtn.hidden = !!error || thinking || !game.mustPass();
+    undoBtn.hidden = !!error || !game.canUndo(); // also while the agent thinks: its reply is dropped
     againBtn.hidden = game.turn() !== "over";
     agentCaptionEl.textContent = agentCaption(info);
     const overlayWords = overlayText(info); // in the selected agent's name and pronoun
@@ -275,6 +297,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     preview = null;
     const move = game.play(action);
     if (hinted) played.hints.add(game.history.length - 1);
+    if (!legalBox.checked && action !== passAction(n)) played.legalHidden.add(game.history.length - 1);
     render(move);
     if (game.turn() === "agent") void agentTurn();
     else if (game.turn() === "over") report();
@@ -287,6 +310,19 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
     preview = null;
     notice = `You can't play ${squareName(action, n)}: it wouldn't flip any discs.`;
     render();
+  }
+
+  /** Take back the visitor's last disc (and the agent's reply, if it came), so it's their turn again. */
+  function undoMove(): void {
+    if (error || !game.canUndo()) return;
+    generation++; // the agent's reply, if it's still coming, is dropped
+    thinking = loading = false;
+    game.undo();
+    recordUndo(played, game.history.length);
+    notice = null;
+    overlay = preview = null;
+    render();
+    void refreshOverlay();
   }
 
   function newGame(): void {
@@ -305,6 +341,7 @@ export function mountPlayView(root: HTMLElement, manifest: Manifest, baseUrl: st
   }
 
   passBtn.addEventListener("click", () => humanMove(passAction(n)));
+  undoBtn.addEventListener("click", undoMove);
   againBtn.addEventListener("click", newGame);
   q('[data-action="new"]').addEventListener("click", newGame);
   overlayBox.addEventListener("change", () => {
