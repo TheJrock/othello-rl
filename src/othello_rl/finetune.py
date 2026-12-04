@@ -437,7 +437,8 @@ def evaluate_night(
     lievaart: bool = True,
 ) -> dict[str, Any]:
     """The night's evals (spec §5.6). Everything is logged for all four copies; only visitor copies
-    get a gate decision. Lievaart is measured, never used for a decision."""
+    get a gate decision. Lievaart and the start games against the published version are measured,
+    never used for a decision."""
     device = cfg.device
     me = NetPlayer(net.eval(), epsilon=0.0, device=device, name=info.name)
     initial_net = nets.load_net(initial_ckpt, cfg).to(device)
@@ -446,10 +447,10 @@ def evaluate_night(
     out: dict[str, Any] = {"openings": len(bank)}
     out["vs_initial"] = match(me, NetPlayer(initial_net, device=device), bank, rng)
     out["vs_positional"] = match(me, positional, bank, rng)
+    same = Path(published_ckpt).resolve() == Path(initial_ckpt).resolve()
+    published_net = initial_net if same else nets.load_net(published_ckpt, cfg).to(device)
+    pub = NetPlayer(published_net, device=device)
     if info.arm == "visitor":
-        same = Path(published_ckpt).resolve() == Path(initial_ckpt).resolve()
-        published_net = initial_net if same else nets.load_net(published_ckpt, cfg).to(device)
-        pub = NetPlayer(published_net, device=device)
         out["published"] = str(published_ckpt)
         out["vs_published"] = out["vs_initial"] if same else match(me, pub, bank, rng)
         out["published_vs_positional"] = match(pub, positional, bank, rng)
@@ -468,6 +469,13 @@ def evaluate_night(
             "bank": match(me, engine_player, evaluate.load_states(cfg.openings), rng),
             "start": match(me, engine_player, [initial(cfg.board)], rng),
         }
+    # Every copy, visitor or control, from the standard start against what's live: its own openings,
+    # which the bank's random first plies skip. Measured, never used for a decision. Played after the
+    # other matches so it leaves their random draws (exact-tie breaks) as they were.
+    out["start_vs_published"] = {
+        "published": str(published_ckpt),
+        **evaluate.start_games(me, pub, cfg.board, rng),
+    }
     if data is not None:
         positions = agent_positions_in_lost_games(data.holdout_games, info.agent)
         out["holdout"] = {

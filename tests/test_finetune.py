@@ -21,6 +21,7 @@ import torch
 from othello_rl import evaluate, finetune, nets, rundir, visitor
 from othello_rl.config import Config
 from othello_rl.engine import initial, is_terminal, legal_mask, legal_moves, pass_action, step
+from othello_rl.players import NetPlayer
 from othello_rl.replay import ReplayBuffer
 from othello_rl.selfplay import cut_transitions
 
@@ -316,6 +317,42 @@ def test_control_has_no_visitor_data_and_no_gate(setup):
     assert (
         "gate" not in ev and "vs_published" not in ev and "holdout" in ev
     )  # held-out metrics for all copies
+    # The start games against the published version are for every copy, controls included.
+    assert set(ev["start_vs_published"]) == {"published", "as_black", "as_white"}
+
+
+def test_start_games_are_one_greedy_game_per_colour_from_the_start():
+    cfg = Config(board=4, channels=4, layers=1)
+    torch.manual_seed(3)
+    p = NetPlayer(nets.build_net(cfg), epsilon=0.0)
+    games = evaluate.start_games(p, p, 4, np.random.default_rng(0))
+    b, w = games["as_black"], games["as_white"]
+    # The same deterministic net on both sides plays one game twice: the two records mirror each other.
+    assert b["score"] == "-".join(reversed(w["score"].split("-")))
+    assert {b["result"], w["result"]} in ({"win", "loss"}, {"draw"})
+    mine, theirs = map(int, b["score"].split("-"))
+    assert b["result"] == ("win" if mine > theirs else "loss" if mine < theirs else "draw")
+
+
+def test_start_games_leave_the_other_evals_as_they_were(setup, monkeypatch):
+    """They're played last, so the other matches' random draws (tie breaks) are what they were."""
+    d = _night(setup, "a-visitor")
+    info = finetune.copy_info(setup[0] / "ft", "a-visitor")
+    cfg = rundir.load_run_config(d)
+    initial_ckpt = rundir.list_checkpoints(info.source)[-1][1]
+    data = visitor.VisitorData.load(setup[3], cfg.board, cfg.target)
+
+    def evals() -> dict:
+        net = nets.load_net(d / "ckpt.pt", cfg)
+        rng = np.random.default_rng(0)
+        out = finetune.evaluate_night(
+            net, cfg, info, initial_ckpt, initial_ckpt, data, rng, openings=4, lievaart=False
+        )
+        return {k: v for k, v in out.items() if k != "start_vs_published"}
+
+    with_start = evals()
+    monkeypatch.setattr(finetune.evaluate, "start_games", lambda *args: {})
+    assert evals() == with_start
 
 
 def test_meta_records_the_code_the_night_started_with(setup, monkeypatch):
@@ -489,6 +526,10 @@ def test_report(setup, tmp_path):
     assert train[1] == "1" and train[3] == f"{meta['training']['games']:,}"
     assert _row(text, "Training", "Nash control")[6] == "–"  # no visitor data for a control
     assert _row(text, "Evaluation", "August + visitors")[1].startswith(f"{ev['vs_initial']['score']:.3f}")
+    for label, copy in (("August + visitors", "a-visitor"), ("Nash control", "n-control")):
+        sp = json.loads((root / copy / "nights" / "0001" / "eval.json").read_text())["start_vs_published"]
+        cells = _row(text, "From the start", label)[1:]
+        assert cells == [f"{sp[c]['result']} {sp[c]['score']}" for c in ("as_black", "as_white")]
     gate = _row(text, "Gate", "August + visitors")
     assert gate[1] == f"{ev['gate']['h2h']:.3f}" and gate[-1] in ("PASSED", "not passed")
     assert "Nash control" not in text.split("Gate", 1)[1].split("\n\n", 1)[0]  # controls have no gate

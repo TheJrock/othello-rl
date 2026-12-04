@@ -426,6 +426,7 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             failed.append(copy)
 
     train_rows, eval_rows, gate_rows, holdout_rows, candidates, copy_notes = [], [], [], [], [], []
+    start_rows = []
     for copy, (d, meta, ev) in done.items():
         t, label = meta["training"], copy_label(copy)
         visitor = copy.endswith("-visitor")
@@ -441,6 +442,10 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             label, _ci(ev.get("vs_initial")), _ci(ev.get("vs_positional")), _ci(lv["bank"]) if lv else "–",
             f"{lv['start']['wins']}-{lv['start']['draws']}-{lv['start']['losses']}" if lv else "–",
         ])  # fmt: skip
+        if sp := ev.get("start_vs_published"):
+            start_rows.append(
+                [label, *(f"{sp[c]['result']} {sp[c]['score']}" for c in ("as_black", "as_white"))]
+            )
         if g := ev.get("gate"):
             gate_rows.append([
                 label, f"{g['h2h']:.3f}", f"{g['h2h_bar']}", f"{g['positional']:.3f}",
@@ -493,6 +498,13 @@ def render(root: Path, doc: dict[str, Any]) -> str:
         ],
         eval_rows,
         f"score [95% interval], {games} games each; Lievaart 200 games, measured and never used for a decision",
+    )
+    lines += table(
+        "From the start against the published version (the original until a publish)",
+        ["", "as Black", "as White"],
+        start_rows,
+        "one greedy game per colour, so the agents' own openings; the copy's discs first; measured, never"
+        " used for a decision",
     )
     lines += table(
         "Gate: goes live if it scores at least the bar against the published version, and isn't clearly worse"

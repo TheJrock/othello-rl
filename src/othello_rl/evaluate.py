@@ -147,6 +147,21 @@ def play_match(p1: Player, p2: Player, openings: Sequence[State], rng: np.random
     return MatchStats(wins=results.count(1), draws=results.count(0), losses=results.count(-1))
 
 
+def start_games(p1: Player, p2: Player, n: int, rng: np.random.Generator) -> dict[str, dict[str, str]]:
+    """The two games from the standard start, p1 as Black then as White: each one's result for p1 and
+    its disc count, p1's first ("win 36-28"). Greedy players make them deterministic (bar exact ties),
+    so they show the players' own openings, which the opening bank's random first plies skip."""
+    out = {}
+    for p1_black in (True, False):
+        (t,) = play_games([p1 if p1_black else p2], [p2 if p1_black else p1], [initial(n)], rng)
+        mover, other = t.final.me.bit_count(), t.final.opp.bit_count()
+        black, white = (mover, other) if t.final.black_to_move else (other, mover)
+        mine, theirs = (black, white) if p1_black else (white, black)
+        result = {1: "win", 0: "draw", -1: "loss"}[t.outcome_for(p1_black)]
+        out["as_black" if p1_black else "as_white"] = {"result": result, "score": f"{mine}-{theirs}"}
+    return out
+
+
 def solver_values(table: solver.Table, positions: Sequence[State]) -> np.ndarray:
     """(P, n*n + 1) matrix of solver.child_values: the exact value of every legal move, NaN for
     illegal ones. Computed once per run (EvalContext) instead of at every eval point."""
