@@ -448,7 +448,8 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             )
         if g := ev.get("gate"):
             gate_rows.append([
-                label, f"{g['h2h']:.3f}", f"{g['h2h_bar']}", f"{g['positional']:.3f}",
+                label, f"{g['h2h']:.3f}", "–" if g.get("confirm") is None else f"{g['confirm']:.3f}",
+                f"{g['h2h_bar']}", f"{g['positional']:.3f}",
                 f"{g['positional_published']:.3f}", f"{g['positional_floor']:.3f}",
                 "PASSED" if g["passed"] else "not passed",
             ])  # fmt: skip
@@ -507,10 +508,12 @@ def render(root: Path, doc: dict[str, Any]) -> str:
         " used for a decision",
     )
     lines += table(
-        "Gate: goes live if it scores at least the bar against the published version, and isn't clearly worse"
-        " against positional",
-        ["", "head to head", "bar", "vs positional", "published's", "floor", "result"],
+        "Gate: goes live if it scores at least the bar against the published version twice, and isn't clearly"
+        " worse against positional",
+        ["", "head to head", "second check", "bar", "vs positional", "published's", "floor", "result"],
         gate_rows,
+        "second check: the same match on as many openings, 8 plies in, that no game from the gate's openings"
+        " reaches; played only if the first passes",
     )
     if candidates:
         lines += ["Publish candidates (make publish puts them on the site):", *candidates, ""]

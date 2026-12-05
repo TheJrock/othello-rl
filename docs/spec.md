@@ -1418,6 +1418,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Train on, publish on a pass.** Continue from the latest checkpoint whether or not it passed, as AlphaZero did with no gate. Promote to the site only on a pass, the way AlphaGo Zero gated the net that generated its data. A single noisy eval then can't stall training. Roll back only if the copy falls clearly behind its snapshot for several nights.
 - **The gate, for the visitor copy against the currently published version** (the initial snapshot on night 1):
   - ≥ 0.55 head to head over 400 bank games, both colours (SE ≈ 0.025, so 2 SE);
+  - *(added Dec 5, the user's decision, before any copy had passed)* **and ≥ 0.55 again in a second check** on the same night, played only if the first passes: the same match on 200 different openings (§5.6, "Built Dec 5: the gate's second check");
   - no drop beyond noise against positional (the numbers are in the next list);
   - the two start-position games logged, but not gated on (one deterministic game per colour).
   - Also log, every night, for all four copies: the score against the initial snapshot, and the held-out visitor metrics (next list).
@@ -1516,6 +1517,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - against the initial snapshot;
   - against positional;
   - for visitor copies, against the published version and the published version against positional, which feeds the gate (≥ 0.55; positional floor at 2 SE of the difference);
+  - *(added Dec 5)* for a visitor copy that passes that, **the gate's second check:** 400 more games against the published version, on `finetune.confirm_bank`. Played after Lievaart, so the matches above draw what they always did;
   - Lievaart level 3, in E9's setting (measured only);
   - *(added Dec 3)* **every copy, controls included, from the standard start against the published version:** two greedy games, one per colour (measured only; see the Dec 3 entry);
   - **the held-out visitor games:** the Bellman residual (Huber TD error, the net as its own target, no D4 transform) and the repeat rate. The repeat rate only uses games against the final snapshot or a fine-tuned version, not the demo's early stages, at moves with at least two legal actions.
@@ -1555,7 +1557,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 **Night 3 (Dec 3–4, 5 h on `mps`).** *(The user asked whether they were "getting too excited about the scores".)*
 - **Neither gate passed:** head to head 0.532 (August) and 0.534 (Nash) against the 0.55 bar, with both above the positional floor. Learning is still the originals.
 - **Against the original, all four copies scored 0.512–0.534.** Each interval holds 0.5 and 0.55. Pooled over the four (1,600 games): 0.528, roughly [0.50, 0.55].
-  - **Likely real, but small:** three nights of self-play (~360k more games on top of 1M) have probably made the copies slightly stronger than the originals.
+  - **Likely real, but small:** three nights of self-play (~360k more games on top of 1M) have probably made the copies slightly stronger than the originals. *(Correction, Dec 5: night 4 pooled 0.486, so this didn't hold. Over four nights the copies average ~0.51 against the originals, with no gain beyond noise. See night 4.)*
   - **Not from visitors:** the controls are at the same level. Nash + visitors 0.534 vs its control 0.532; August + visitors 0.532 vs its control 0.512.
 - **August + visitors over three nights:** 0.444 → 0.505 → 0.532. Its control went the other way (0.555 → 0.517 → 0.512), and night-to-night moves are about one interval. So this is noise around ~0.52, not a climb.
 - **Other measures are flat:**
@@ -1579,6 +1581,44 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - the visitor copy's repeat rate settling below the control's.
 - **Code:** 67aa236 at both the start and the end, so no mid-night change. The report's "changed since the last night" covers four commits since night 2: the rollback rule (c5d12dc), the start games (a4ab098), undo (21a920b) and the UI fixes (67aa236). None changes training. The server's `git pull` doesn't touch the laptop's run. All four copies exited 0.
 - **Throughput:** 108k–112k games and 405k–427k gradient steps per copy, about the same as night 2.
+
+**Night 4 (Dec 5, 00:17–05:19, 5 h on `mps`).**
+- **Neither gate passed:** head to head 0.495 (August) and 0.454 (Nash) against the 0.55 bar, with both above the positional floor. Learning is still the originals.
+- **Night 3's uptick didn't hold:** against the original, all four copies scored 0.454–0.497. Pooled over the four: 0.486, roughly [0.46, 0.51].
+  - Head to head by night (nights 1 → 4):
+
+    | Copy | 1 | 2 | 3 | 4 |
+    |---|---|---|---|---|
+    | August + visitors | 0.444 | 0.505 | 0.533 | 0.495 |
+    | August control | 0.555 | 0.518 | 0.513 | 0.498 |
+    | Nash + visitors | 0.523 | 0.514 | 0.534 | 0.454 |
+    | Nash control | 0.533 | 0.526 | 0.533 | 0.496 |
+    | Pooled | 0.514 | 0.516 | 0.528 | 0.486 |
+
+  - **So ~465k–478k more games of self-play haven't made the copies measurably stronger than the originals.** Night 3's "likely real" was one good night.
+- **Nash + visitors is the lowest any copy has been since night 1** (0.454 [0.41, 0.50]), 0.04 below its control. That's about one standard error of the difference, so not a visitor effect yet. It's just above the 0.45 rollback line, so there's no streak.
+- **Other measures are flat:**
+  - against positional, 0.861–0.917. August control's 0.861 is the lowest of any copy so far and below the floor a visitor copy would need (0.865). Controls aren't gated, so nothing follows from it; one to watch.
+  - against Lievaart L3, 0.595–0.670, the same range as before.
+- **Visitor copy vs control is mixed:** the visitor copies lead on positional and Lievaart, and the controls lead head to head. Every gap is inside the intervals.
+- **From the start against the original:** both visitor copies won both games (August 43-21 and 46-18, Nash 35-29 and 39-25). The August control lost both (15-49, 26-38), and the Nash control split (won 49-15, lost 25-39). On night 3 both Nash copies lost all four, so this flipped completely in one night. These are single deterministic games, as noted before.
+- **Visitor data:** 248 stored, 34 new since night 3 (night 3 had 97 new). That's 10,324 (August) and 10,765 (Nash) transitions from 220 training games (+28 held out), and p ≈ 0.17–0.18%. Still no play API games.
+- **Held out (28 games):**
+  - **TD residual:** August 0.0122 vs its control's 0.0127; Nash 0.0077 vs 0.0059. Nash's visitor copy fits the held-out games worse than its control for the second night running (0.0079 vs 0.0050 on night 3). The held-out set mostly carries over from night to night, so the two nights aren't independent.
+  - **Repeat rate on 100 Nash moves from lost games:** the visitor copy plays 79.0% and the control 76.0%. That's flipped every night (80.3/72.7, 75.3/78.5, 79.0/76.0), so there's no signal.
+- **Code:** 4dc44ef (a spec-only commit, made a minute before the start). Nothing changed training. All four copies exited 0.
+- **Throughput:** 107k–113k games and 403k–425k gradient steps per copy, the same as night 3. The visitor copies ran slightly fewer games than their controls (107.5k vs 113.4k for August, 109.1k vs 111.6k for Nash).
+
+**Built Dec 5: the gate's second check** *(the user's decision, after night 4; nothing had passed yet)*.
+- **Why:** over four nights the copies averaged ~0.51 against the originals. At that level, one 400-game match comes out at 0.55 or higher ~5% of the time (SE ≈ 0.025), so with two visitor copies a night, a lucky publish by Dec 16 was about 2 in 3. A higher bar would cut that but block real gains too: at 0.58, a copy truly at 0.55 passes 12% of nights. Passing 0.55 twice cuts a ~0.51 copy to ~0.3% a night (~6% by Dec 16), and a copy truly at 0.55 still passes 25% of nights. These figures treat games as independent coin flips and ignore the 2–3% draws.
+- **The rule:** the first check is unchanged (≥ 0.55 head to head on the gate's 400 games, and the positional floor). If it passes, the copy plays the published version again the same night, 400 games on `confirm_bank` (200 openings, both colours), and goes live only if that also scores ≥ 0.55. The positional floor is checked once, on the gate's openings.
+- **The openings** (`finetune.confirm_bank`): positions after 8 random plies with no pass, distinct up to the board's 8 symmetries, seeded, so the same 200 every night (as the gate's are).
+  - **Why 8 plies, not 6:** the play API's openings (`collector/play_openings_8x8.json`, 1,582) are every 6-ply position not symmetric to a gate opening, so any new 6-ply bank would be play API openings, whose games go into visitor training. A 6-ply position has 10 discs and these have 12, so none can be a gate, E9 or play API opening, and the collector doesn't change.
+  - **No shared games either:** a position, or its mirror image, that any game from a gate opening can reach is skipped (8,680 classes, passes included), so no gate game passes through a second-check opening and the second check never replays part of the first.
+- **Tried on night 4's visitor copies** (against the original, on CPU, ~4 s for 400 games, so it adds nothing to a night): Nash + visitors 0.519 [0.47, 0.57] on the new openings vs 0.454 on the gate's, and August + visitors 0.501 vs 0.495. Nash's 0.065 gap is the same copy against the same opponent, with only the openings different. That's about 2 SE, the kind of swing the second check is there to catch.
+- **The report and `make publish`:** the gate table has a "second check" column ("–" when it isn't played). `make publish` takes a night only if both checks passed. A night from before Dec 5 has no second check, so it doesn't count. That changes nothing in practice, since none passed.
+- **Tests:** 7 new or changed (`tests/test_finetune.py`, `tests/test_publish.py`). They cover the decision, the bank's guarantees checked by brute force over exact states and the play API file, passes, the night's wiring (only after a first pass, against the live version, on the new bank), the other evals left as they were, the report cell, and `make publish`. Planted bugs, one at a time: all 9 were caught. They were a 6-ply bank, gate-reachable positions kept, mirror images within the bank, passes not followed, the decision ignoring the second check, the second check against the initial version or on the gate's own openings, `make publish` trusting a one-check pass, and the report hiding the score. (The report one first got through, because the test night never passes its first check; a test with a second-check score was added.)
+- **The site's About text** still says a version replaces Learning "if it scores at least 55% … over 400 games". That's the user's wording to update.
 
 **Built Dec 2: `make publish` and the site's Learning version.**
 - **`make publish`** (`src/othello_rl/publish.py`). For each agent, it takes the newest night of its visitor copy whose gate passed **against the version the site serves now**: eval.json's `published` must be the live checkpoint. A night that passed against an older version never met what's live, so it doesn't count. That night is then:

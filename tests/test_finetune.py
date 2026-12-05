@@ -175,10 +175,77 @@ def test_visitor_share_and_mixed_batches():
 
 def test_gate_decision():
     g = finetune.gate_decision(0.56, 0.90, 0.90, 400)
-    assert g["passed"] and g["positional_floor"] == pytest.approx(0.90 - 2 * np.sqrt(2 * 0.09 / 400))
-    assert not finetune.gate_decision(0.549, 0.95, 0.90, 400)["passed"]  # not enough head to head
-    assert not finetune.gate_decision(0.60, 0.85, 0.90, 400)["passed"]  # positional fell too far
-    assert finetune.gate_decision(0.60, 0.87, 0.90, 400)["passed"]  # within 2 SE (≈ 0.042)
+    assert g["first_passed"] and g["positional_floor"] == pytest.approx(0.90 - 2 * np.sqrt(2 * 0.09 / 400))
+    assert not g["passed"] and g["confirm"] is None  # the first check alone isn't enough
+    assert finetune.gate_decision(0.56, 0.90, 0.90, 400, confirm=0.55)["passed"]
+    assert not finetune.gate_decision(0.56, 0.90, 0.90, 400, confirm=0.549)["passed"]  # second check short
+    assert not finetune.gate_decision(0.549, 0.95, 0.90, 400, confirm=0.6)["first_passed"]  # head to head
+    assert not finetune.gate_decision(0.549, 0.95, 0.90, 400, confirm=0.6)["passed"]
+    assert not finetune.gate_decision(0.60, 0.85, 0.90, 400, confirm=0.6)["passed"]  # positional fell too far
+    assert finetune.gate_decision(0.60, 0.87, 0.90, 400, confirm=0.6)["passed"]  # within 2 SE (≈ 0.042)
+
+
+def _images(s) -> set:
+    """A position and its 8 symmetric images, as exact states."""
+    from othello_rl.engine import transform_state
+
+    return {transform_state(s, k) for k in range(8)}
+
+
+def test_the_second_checks_openings_share_nothing_with_the_gates():
+    """No second-check opening is a gate opening, a play API opening, or (even mirrored) a position two
+    plies on from a gate opening, which every 12-disc position a gate game reaches is. Checked by brute
+    force over exact states, not with the module's own symmetry key."""
+    bank, gate = finetune.confirm_bank(8), finetune.gate_bank(8)
+    assert len(bank) == 200 and finetune.confirm_bank(8) == bank  # the same every night
+    assert all((s.me | s.opp).bit_count() == 12 and not is_terminal(s) for s in bank)
+    images = [_images(s) for s in bank]
+    assert all(not (a & b) for i, a in enumerate(images) for b in images[:i])  # distinct up to symmetry
+    every_image = set().union(*images)
+    assert not every_image & set(gate)
+    two_on = {
+        step(s1, int(b))[0]
+        for s in gate
+        for a in np.flatnonzero(legal_mask(s))
+        for s1 in [step(s, int(a))[0]]
+        for b in np.flatnonzero(legal_mask(s1))
+    }
+    assert not every_image & two_on
+    play = json.loads((ROOT / "collector" / "play_openings_8x8.json").read_text())["openings"]
+    play_states = set()
+    for seq in play:
+        s = initial(8)
+        for name in seq:
+            s = step(s, "abcdefgh".index(name[0]) + 8 * (int(name[1]) - 1))[0]
+        play_states.add(s)
+    assert not every_image & play_states
+
+
+def test_reachable_keys_follow_passes():
+    """A position two moves on through a pass in between (move, pass, move) counts too."""
+
+    def moves(x) -> list[int]:  # placements only, no pass
+        return [int(a) for a in np.flatnonzero(legal_mask(x)[: x.n * x.n])]
+
+    rng = np.random.default_rng(0)
+    found = None
+    for _ in range(2000):  # random 4×4 games until a move leaves the opponent only a pass
+        s = initial(4)
+        while not is_terminal(s) and found is None:
+            for a in moves(s):
+                t = step(s, a)[0]
+                if not is_terminal(t) and not moves(t):
+                    found = (s, a, t)
+                    break
+            s = step(s, int(rng.choice(np.flatnonzero(legal_mask(s)))))[0]
+        if found:
+            break
+    s, a, t = found
+    discs = (s.me | s.opp).bit_count() + 2
+    keys = finetune.reachable_keys([s], discs)
+    after_pass = step(t, pass_action(4))[0]
+    through_pass = {finetune.symmetry_key(step(after_pass, b)[0]) for b in moves(after_pass)}
+    assert through_pass and through_pass <= keys
 
 
 def test_gate_bank_extends_the_standard_bank():
@@ -353,6 +420,65 @@ def test_start_games_leave_the_other_evals_as_they_were(setup, monkeypatch):
     with_start = evals()
     monkeypatch.setattr(finetune.evaluate, "start_games", lambda *args: {})
     assert evals() == with_start
+
+
+def _eval_setup(setup):
+    d = _night(setup, "a-visitor")
+    info = finetune.copy_info(setup[0] / "ft", "a-visitor")
+    cfg = rundir.load_run_config(d)
+    return d, info, cfg, rundir.list_checkpoints(info.source)[-1][1]
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "passed"), [(0.5, None, False), (0.6, 0.56, True), (0.6, 0.54, False)]
+)
+def test_the_second_check_runs_only_after_the_first_passes(setup, monkeypatch, first, second, passed):
+    """It's played against the live version, on confirm_bank, and decides with the first."""
+    d, info, cfg, initial_ckpt = _eval_setup(setup)
+    published = d / "ckpt.pt"  # a version other than the initial one is live
+    confirm = finetune.confirm_bank(cfg.board, 4, 4)
+    on_confirm = []
+
+    def fake_match(p1, p2, openings, rng):
+        if list(openings) == confirm:
+            on_confirm.append(p2)
+            score = second
+        else:  # head to head `first`, positional 0.9 for both
+            score = first if isinstance(p2, NetPlayer) else 0.9
+        return {"score": score, "games": 2 * len(openings), "wins": 0, "draws": 0, "losses": 0, "ci": [0, 1]}
+
+    monkeypatch.setattr(finetune, "match", fake_match)
+    net = nets.load_net(d / "ckpt.pt", cfg)
+    out = finetune.evaluate_night(
+        net, cfg, info, initial_ckpt, published, None, np.random.default_rng(0), openings=4, lievaart=False
+    )
+    assert out["gate"]["passed"] is passed and out["gate"]["first_passed"] is (first >= 0.55)
+    if first < 0.55:
+        assert not on_confirm and "confirm" not in out and out["gate"]["confirm"] is None
+        return
+    assert len(on_confirm) == 1 and out["confirm"]["openings"] == 4 and out["gate"]["confirm"] == second
+    live = nets.load_net(published, cfg).state_dict()
+    assert all(torch.equal(v, live[k]) for k, v in on_confirm[0].net.state_dict().items())
+
+
+def test_the_second_check_leaves_the_other_evals_as_they_were(setup, monkeypatch):
+    """It's played after the gate's matches and Lievaart, so their random draws are what they were."""
+    d, info, cfg, initial_ckpt = _eval_setup(setup)
+    data = visitor.VisitorData.load(setup[3], cfg.board, cfg.target)
+
+    def evals(bar: float) -> dict:
+        monkeypatch.setattr(finetune, "GATE_SCORE", bar)
+        monkeypatch.setattr(finetune, "GATE_SE", 100.0)  # the positional floor never decides here
+        net = nets.load_net(d / "ckpt.pt", cfg)
+        return finetune.evaluate_night(
+            net, cfg, info, initial_ckpt, initial_ckpt, data, np.random.default_rng(0), openings=4,
+            lievaart=False,
+        )  # fmt: skip
+
+    with_second, without = evals(0.0), evals(2.0)
+    assert "confirm" in with_second and "confirm" not in without
+    for key in ("vs_initial", "vs_positional", "vs_published", "published_vs_positional", "holdout"):
+        assert with_second[key] == without[key]
 
 
 def test_meta_records_the_code_the_night_started_with(setup, monkeypatch):
@@ -532,6 +658,7 @@ def test_report(setup, tmp_path):
         assert cells == [f"{sp[c]['result']} {sp[c]['score']}" for c in ("as_black", "as_white")]
     gate = _row(text, "Gate", "August + visitors")
     assert gate[1] == f"{ev['gate']['h2h']:.3f}" and gate[-1] in ("PASSED", "not passed")
+    assert gate[2] == ("–" if ev["gate"]["confirm"] is None else f"{ev['gate']['confirm']:.3f}")
     assert "Nash control" not in text.split("Gate", 1)[1].split("\n\n", 1)[0]  # controls have no gate
     assert "FAILED: Nash + visitors (exit 1)" in text and "collector health: ok" in text
     # make morning renders the same report from the saved data.
@@ -541,6 +668,19 @@ def test_report(setup, tmp_path):
     assert out.getvalue() == text
     assert nightly.write_report(root, "2026-12-20", [], {}, {}, args).name == "2026-12-20-2.md"
     assert (root / "reports" / "latest.txt").read_text() == "2026-12-20-2.md"
+
+
+def test_report_shows_the_second_check(setup):
+    nightly = _nightly()
+    d = _night(setup, "a-visitor")
+    ev = json.loads((d / "eval.json").read_text())
+    ev["gate"].update(first_passed=True, confirm=0.5612, passed=True)
+    (d / "eval.json").write_text(json.dumps(ev))
+    root = setup[0] / "ft"
+    args = argparse.Namespace(hours=5.0, device="mps", copies=["a-visitor"], games_file=setup[3], root=root)
+    text = nightly.write_report(root, "2026-12-20", [], {"a-visitor": 0}, {}, args).read_text()
+    gate = _row(text, "Gate", "August + visitors")
+    assert gate[2] == "0.561" and gate[-1] == "PASSED"
 
 
 def test_reports_from_before_tables_are_rendered_from_their_notes(setup):

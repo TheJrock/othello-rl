@@ -59,8 +59,11 @@ def site(tmp_path):
     return root, web, source, initial
 
 
-def _night(site, number: int, *, passed: bool, against: Path, h2h: float = 0.6) -> Path:
-    """A complete night of a-visitor whose gate (passed or not) was against the checkpoint `against`."""
+def _night(
+    site, number: int, *, passed: bool, against: Path, h2h: float = 0.6, confirm: float | None = None
+) -> Path:
+    """A complete night of a-visitor whose gate (passed or not) was against the checkpoint `against`.
+    A night that passed has a second check (0.57 unless given); one that didn't, none unless given."""
     root, _, source, _ = site
     d = root / "a-visitor" / "nights" / f"{number:04d}"
     d.mkdir(parents=True)
@@ -69,7 +72,12 @@ def _night(site, number: int, *, passed: bool, against: Path, h2h: float = 0.6) 
     nets.save_checkpoint(d / "ckpt.pt", nets.build_net(cfg))
     shutil.copy(source / "config.yaml", d / "config.yaml")
     (d / "meta.json").write_text(json.dumps({"night": number, "ended": ENDED, "total_games": 1000 * number}))
-    gate = {"passed": passed, "h2h": h2h, "h2h_bar": 0.55, "positional": 0.9, "positional_floor": 0.85}
+    if confirm is None and passed:
+        confirm = 0.57
+    gate = {
+        "passed": passed, "h2h": h2h, "confirm": confirm, "h2h_bar": 0.55, "positional": 0.9,
+        "positional_floor": 0.85,
+    }  # fmt: skip
     ev = {
         "published": str(against),
         "vs_initial": {"score": 0.58},
@@ -130,6 +138,20 @@ def test_publishes_the_newest_night_that_passed_against_the_live_version(site):
     assert Path(record["a"]["checkpoint"]) == two / "ckpt.pt"
     # The next night's gate is against it.
     assert finetune.published_checkpoint(root, "a", initial) == two / "ckpt.pt"
+
+
+def test_only_a_night_that_passed_both_checks_is_published(site):
+    root, web, _, initial = site
+    _night(site, 1, passed=True, against=initial)
+    _night(site, 2, passed=True, against=initial, confirm=0.54)  # second check under the bar
+    old = _night(site, 3, passed=True, against=initial)
+    gate_file = old / "eval.json"
+    ev = json.loads(gate_file.read_text())
+    del ev["gate"]["confirm"]  # a one-check night, from before Dec 5
+    gate_file.write_text(json.dumps(ev))
+    lines = publish.run(root, web)
+    assert _manifest(web)["a"]["learning"]["night"] == 1
+    assert any("published night 1" in line and "0.570" in line for line in lines)  # both scores shown
 
 
 def test_a_night_that_passed_against_an_older_version_does_not_count(site):

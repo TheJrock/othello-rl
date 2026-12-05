@@ -1,8 +1,8 @@
 """Put the nightly fine-tuned versions on the demo as its "Learning" agents (spec §5.6): `make publish`.
 
-For each agent on the site, the newest night of its visitor copy that passed the gate against the
-version the site serves now (eval.json's `gate.passed` and `published`) becomes the agent's Learning
-version:
+For each agent on the site, the newest night of its visitor copy that passed the gate's two checks
+against the version the site serves now (eval.json's `gate` and `published`) becomes the agent's
+Learning version:
   - its checkpoint is exported to web/public/models/<agent>/ft-<night>.onnx and checked against torch,
     and the agent's older ft- files are removed (the site keeps only the original and the latest);
   - the manifest's `learning` entry for the agent points at it (web/src/types.ts: Learning);
@@ -74,13 +74,17 @@ def live_checkpoint(root: Path, agent: str) -> Path | None:
 
 
 def candidate(root: Path, agent: str) -> Path | None:
-    """The newest night of the agent's visitor copy whose gate passed against the live version."""
+    """The newest night of the agent's visitor copy whose gate passed, both checks, against the live
+    version."""
     live = live_checkpoint(root, agent)
     if live is None:
         return None
     for night in reversed(finetune.night_dirs(visitor_copy(root, agent))):
         ev = _read(night / "eval.json")
-        if (ev.get("gate") or {}).get("passed") and Path(ev["published"]).resolve() == live.resolve():
+        gate = ev.get("gate") or {}
+        # A night from before the second check (Dec 5) has no `confirm`, so it doesn't count.
+        both = gate.get("passed") and gate.get("confirm") is not None and gate["confirm"] >= gate["h2h_bar"]
+        if both and Path(ev["published"]).resolve() == live.resolve():
             return night
     return None
 
@@ -94,9 +98,10 @@ def last_gate(root: Path, agent: str) -> str:
     if not gate:
         return f"night {int(nights[-1].name)} has no gate result"
     verdict = "passed against an older version" if gate["passed"] else "didn't pass"
+    second = "" if gate.get("confirm") is None else f", second check {gate['confirm']:.3f}"
     return (
-        f"night {int(nights[-1].name)} {verdict} ({gate['h2h']:.3f} head to head, bar {gate['h2h_bar']}; "
-        f"positional {gate['positional']:.3f}, floor {gate['positional_floor']:.3f})"
+        f"night {int(nights[-1].name)} {verdict} ({gate['h2h']:.3f} head to head{second}, bar "
+        f"{gate['h2h_bar']}; positional {gate['positional']:.3f}, floor {gate['positional_floor']:.3f})"
     )
 
 
@@ -168,7 +173,8 @@ def run(root: Path = finetune.ROOT, web: Path = WEB) -> list[str]:
                 "published_at": datetime.now(UTC).isoformat(timespec="seconds"),
             }
             lines.append(
-                f"{label}: published night {number} as {model} ({gate['h2h']:.3f} head to head against the "
+                f"{label}: published night {number} as {model} ({gate['h2h']:.3f} and {gate['confirm']:.3f} head"
+                f" to head against the "
                 f"version it replaces; {entry['score_vs_positional']:.3f} vs positional)"
             )
             if control is None:

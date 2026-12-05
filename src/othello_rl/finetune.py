@@ -45,7 +45,7 @@ from torch import nn
 
 from . import evaluate, nets, pool, rundir, selfplay, targets, train
 from .config import Config
-from .engine import initial, legal_mask
+from .engine import State, initial, is_terminal, legal_mask, step, transform_state
 from .players import NetPlayer, PositionalPlayer
 from .replay import Batch, ReplayBuffer
 from .visitor import GAMES_FILE, VisitorData, agent_positions_in_lost_games
@@ -61,7 +61,10 @@ WARMUP_TRANSITIONS = 1_000_000  # own-buffer fill before the first gradient step
 VISITOR_CAPACITY = 1_000_000  # transitions; the visitor buffer never evicts during this project
 LOG_EVERY = 20_000  # games between training log rows (the source runs' eval_every on 8×8)
 GATE_OPENINGS = 200  # the gate's bank: the first 200 of the 6-ply 8×8 bank, i.e. 400 games
-GATE_SCORE = 0.55  # head to head against the published version (AlphaGo Zero's bar)
+GATE_PLIES = 6  # its openings' random plies: 4 + 6 discs
+GATE_SCORE = 0.55  # head to head against the published version (AlphaGo Zero's bar), in both checks
+CONFIRM_PLIES = 8  # the second check's openings: 4 + 8 discs, so no position is in both banks
+CONFIRM_SEED = 1
 GATE_SE = 2.0  # positional may fall at most this many SE of the difference
 LIEVAART_LEVEL = 3  # hewgill's Hard; measured every night, never used for a decision
 ROLLBACK_SCORE = 0.45  # vs the published version (the initial snapshot until a publish) ...
@@ -353,7 +356,64 @@ def train_night(
 def gate_bank(n: int, openings: int = GATE_OPENINGS) -> list:
     """The gate's openings: the first `openings` of the same seeded 6-ply bank as data/openings_8x8.json
     (opening_bank appends in a fixed order, so its first 100 are exactly that file)."""
-    return evaluate.opening_bank(n, plies=6, count=openings, seed=0)
+    return evaluate.opening_bank(n, plies=GATE_PLIES, count=openings, seed=0)
+
+
+def symmetry_key(s: State) -> tuple[int, int, bool]:
+    """The same key for a position and its images under the board's 8 symmetries."""
+    me, opp = min((t.me, t.opp) for t in (transform_state(s, k) for k in range(8)))
+    return me, opp, s.black_to_move
+
+
+def _discs(s: State) -> int:
+    return (s.me | s.opp).bit_count()
+
+
+def reachable_keys(starts: Sequence[State], discs: int) -> set[tuple[int, int, bool]]:
+    """symmetry_key of every position with `discs` discs that a game from one of `starts` can reach.
+    Each move adds one disc and a pass none, so this is every line of play up to that count."""
+    keys: set[tuple[int, int, bool]] = set()
+    frontier = list(starts)
+    while frontier:
+        s = frontier.pop()
+        for a in np.flatnonzero(legal_mask(s)):
+            t = step(s, int(a))[0]
+            if _discs(t) == discs:
+                keys.add(symmetry_key(t))
+            elif _discs(t) < discs:  # after a pass
+                frontier.append(t)
+    return keys
+
+
+def confirm_bank(n: int, openings: int = GATE_OPENINGS, gate_openings: int = GATE_OPENINGS) -> list[State]:
+    """The gate's second check's openings (spec §5.6): `openings` positions after CONFIRM_PLIES random
+    plies with no pass among them, distinct up to the board's symmetries. Seeded: the same every night.
+
+    None can be a gate opening, any experiment's or E9's (data/openings_8x8.json is the gate's first
+    100), or a play API opening: those have 4 + 6 discs and these 4 + 8. And none is, even as a mirror
+    image, a position a game from a gate opening can reach, so no gate game passes through one and the
+    second check never replays part of the first."""
+    discs = 4 + CONFIRM_PLIES
+    near = reachable_keys(gate_bank(n, gate_openings), discs)
+    rng = np.random.default_rng(CONFIRM_SEED)
+    bank: list[State] = []
+    seen: set[tuple[int, int, bool]] = set()
+    max_tries = 100 * openings
+    for _ in range(max_tries):
+        s = initial(n)
+        for _ in range(CONFIRM_PLIES):
+            legal = np.flatnonzero(legal_mask(s))
+            if legal.size == 0:  # the game ended
+                break
+            s = step(s, int(rng.choice(legal)))[0]
+        else:
+            key = symmetry_key(s)
+            if _discs(s) == discs and not is_terminal(s) and key not in near and key not in seen:
+                seen.add(key)
+                bank.append(s)
+                if len(bank) == openings:
+                    return bank
+    raise ValueError(f"found only {len(bank)} of {openings} second-check openings in {max_tries} tries")
 
 
 def match(p1: Any, p2: Any, openings: Sequence, rng: np.random.Generator) -> dict[str, Any]:
@@ -368,14 +428,21 @@ def match(p1: Any, p2: Any, openings: Sequence, rng: np.random.Generator) -> dic
     }
 
 
-def gate_decision(h2h: float, pos_copy: float, pos_published: float, games: int) -> dict[str, Any]:
-    """Pass if the copy scores ≥ GATE_SCORE head to head against the published version, and its score
-    against positional is no more than GATE_SE SE of the difference below the published version's."""
+def gate_decision(
+    h2h: float, pos_copy: float, pos_published: float, games: int, confirm: float | None = None
+) -> dict[str, Any]:
+    """Two checks against the published version (spec §5.6). The first: the copy scores ≥ GATE_SCORE
+    head to head on the gate's bank, and against positional no more than GATE_SE SE of the
+    difference below the published version's. The second, played only if the first passes:
+    ≥ GATE_SCORE head to head again, on confirm_bank (`confirm`). It passes only if both do."""
     se = math.sqrt((pos_copy * (1 - pos_copy) + pos_published * (1 - pos_published)) / games)
     floor = pos_published - GATE_SE * se
+    first = h2h >= GATE_SCORE and pos_copy >= floor
     return {
-        "passed": h2h >= GATE_SCORE and pos_copy >= floor,
+        "passed": first and confirm is not None and confirm >= GATE_SCORE,
+        "first_passed": first,
         "h2h": h2h,
+        "confirm": confirm,
         "h2h_bar": GATE_SCORE,
         "positional": pos_copy,
         "positional_published": pos_published,
@@ -437,8 +504,8 @@ def evaluate_night(
     lievaart: bool = True,
 ) -> dict[str, Any]:
     """The night's evals (spec §5.6). Everything is logged for all four copies; only visitor copies
-    get a gate decision. Lievaart and the start games against the published version are measured,
-    never used for a decision."""
+    get a gate decision, and play its second check if the first passes. Lievaart and the start games
+    against the published version are measured, never used for a decision."""
     device = cfg.device
     me = NetPlayer(net.eval(), epsilon=0.0, device=device, name=info.name)
     initial_net = nets.load_net(initial_ckpt, cfg).to(device)
@@ -469,6 +536,18 @@ def evaluate_night(
             "bank": match(me, engine_player, evaluate.load_states(cfg.openings), rng),
             "start": match(me, engine_player, [initial(cfg.board)], rng),
         }
+    # The gate's second check, only if the first passed: the same match on openings no gate game
+    # reaches. After the matches above, so they draw what they always did.
+    if info.arm == "visitor" and out["gate"]["first_passed"]:
+        bank2 = confirm_bank(cfg.board, openings, openings)
+        out["confirm"] = {"openings": len(bank2), "plies": CONFIRM_PLIES, **match(me, pub, bank2, rng)}
+        out["gate"] = gate_decision(
+            out["vs_published"]["score"],
+            out["vs_positional"]["score"],
+            out["published_vs_positional"]["score"],
+            out["vs_positional"]["games"],
+            confirm=out["confirm"]["score"],
+        )
     # Every copy, visitor or control, from the standard start against what's live: its own openings,
     # which the bank's random first plies skip. Measured, never used for a decision. Played after the
     # other matches so it leaves their random draws (exact-tie breaks) as they were.
@@ -634,7 +713,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("--warmup", type=int, default=WARMUP_TRANSITIONS)
     parser.add_argument("--restart-from", type=Path, default=None)
     parser.add_argument(
-        "--openings", type=int, default=GATE_OPENINGS, help="gate bank size (400 games at 200)"
+        "--openings",
+        type=int,
+        default=GATE_OPENINGS,
+        help="gate bank size (400 games at 200); the second check uses as many",
     )
     parser.add_argument("--no-lievaart", action="store_true")
     parser.add_argument("--torch-threads", type=int, default=1)
