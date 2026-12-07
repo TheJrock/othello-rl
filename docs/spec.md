@@ -1609,6 +1609,31 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Code:** 4dc44ef (a spec-only commit, made a minute before the start). Nothing changed training. All four copies exited 0.
 - **Throughput:** 107k–113k games and 403k–425k gradient steps per copy, the same as night 3. The visitor copies ran slightly fewer games than their controls (107.5k vs 113.4k for August, 109.1k vs 111.6k for Nash).
 
+**Night 5 (Dec 5–6, 22:06–03:08, 5 h on `mps`; the first night with the second check).**
+- **The second check stopped a lucky pass.** Nash + visitors scored 0.578 [0.53, 0.62] on the gate's openings, the highest any copy has scored, and cleared the positional floor (0.881 vs 0.859). On the second check's openings it scored 0.514 [0.46, 0.56] (200-11-189), so it didn't go live. Under the old one-check rule it would have been published. 0.514 is about the ~0.51 level the copies have shown all along.
+- **August + visitors:** 0.525 head to head, so it failed the first check and played no second.
+- **Against the original, all four:** 0.492–0.578, pooled 0.532. Nash + visitors 0.578 vs its control 0.534; August + visitors 0.525 vs its control 0.492.
+- **Other measures:**
+  - against positional, 0.853–0.906. **August control is below the 0.865 floor for the second night running** (0.861, then 0.853). Controls aren't gated; still one to watch.
+  - against Lievaart L3, 0.635–0.695, the same range as before.
+- **From the start against the original:** Nash + visitors won both again (39-25, 42-22); August + visitors lost both (18-46, 30-34). The August control won both, and the Nash control split.
+- **Visitor data: 1 new game** (249 stored). No game has reached the collector since Dec 5 14:21 UTC, though the user played that day (see "Dec 6: no games since Dec 5" below).
+- **Held out (28 games):** TD residual August 0.0126 vs control 0.0123, Nash 0.0069 vs 0.0063; repeat rate on 100 Nash moves, 80.0% vs 78.0%.
+- **Code:** 8c1fe71 (the second check, and the About text's "two 400-game matches"). All four copies exited 0. Throughput is the same as before.
+
+**Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
+- **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
+- **Checked and fine:**
+  - the live site is the 8c1fe71 build with the collector's URL, and "Let the agents learn from my games" is on by default;
+  - in headless Chrome, two moves on the live site and a page hide produced one beacon to `https://othello-api.johnnygoodlad.dev/games`, caught in the page and never sent. The collector's own `check_record` accepts the record;
+  - the collector answers `/health` "ok", allows the site's origin (preflight), and rejects an empty record with a 400. That 400, at ~20:12 UTC Dec 6, is the only test request that reached it; nothing was stored;
+  - the rate limit is 300 games an hour per address, far above anything a visitor plays.
+- **The collector's log settles where they were lost** (the user ran `docker logs --since 2026-12-05T14:00:00 othello-web` on Dec 6). It has two lines: the last stored game (14:21 UTC Dec 5) and the test 400 above. No POST arrived in between, not even a rejected one, so no browser sent a game in those 30 hours. Nothing failed on the server.
+- **The site's code didn't change:** between 67aa236, which recorded all 249 games, and 8c1fe71, the only change under `web/` is the About paragraph's text. And the live build does send (the headless check above).
+- **So the cause is in the browser where the user played,** not the site or the collector. Candidates: a local preview (`npm run dev` has no collector URL, so it records nothing and hides "Your games"); saving turned off in that browser (remembered per browser); or a content blocker stopping beacons to `othello-api`. No other visitors in 30 hours fits a weekend after the Dec 1–4 sharing (40 games on Dec 4).
+- **The test (the user's):** on the device they played on, open the live site, check that "Your games" is there and ticked, play a few moves, switch tabs, then run `docker logs --since 5m othello-web` on the server. A "stored" line means that browser records.
+- **Result (Dec 6, 22:30 UTC):** the user's test game was stored (8 moves, abandoned, Nash Final as Black), so the live site, the collector and that browser all work. Dec 5's missing games were most likely played on a local preview or with saving off. That test game is ordinary visitor data and trains tonight.
+
 **Built Dec 5: the gate's second check** *(the user's decision, after night 4; nothing had passed yet)*.
 - **Why:** over four nights the copies averaged ~0.51 against the originals. At that level, one 400-game match comes out at 0.55 or higher ~5% of the time (SE ≈ 0.025), so with two visitor copies a night, a lucky publish by Dec 16 was about 2 in 3. A higher bar would cut that but block real gains too: at 0.58, a copy truly at 0.55 passes 12% of nights. Passing 0.55 twice cuts a ~0.51 copy to ~0.3% a night (~6% by Dec 16), and a copy truly at 0.55 still passes 25% of nights. These figures treat games as independent coin flips and ignore the 2–3% draws.
 - **The rule:** the first check is unchanged (≥ 0.55 head to head on the gate's 400 games, and the positional floor). If it passes, the copy plays the published version again the same night, 400 games on `confirm_bank` (200 openings, both colours), and goes live only if that also scores ≥ 0.55. The positional floor is checked once, on the gate's openings.
