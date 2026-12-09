@@ -1632,6 +1632,30 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Held out (29 games):** TD residual August 0.0114 vs control 0.0122, Nash 0.0078 vs 0.0064; repeat rate on 100 Nash moves, 76.0% vs 79.0%.
 - **Code:** 130ef55 (a spec-only commit). All four copies exited 0; throughput is the same as before.
 
+**Night 7 (Dec 8, 02:35–07:37, 5 h on `mps`).**
+- **Neither visitor copy passed the first check** (August + visitors 0.501, Nash + visitors 0.532), so no second check was played and Learning is still the originals.
+- **August's control scored 0.552 against the original,** above the bar. Controls aren't gated, so nothing follows. It's what one 400-game match does now and then at the copies' ~0.52 level.
+- **Seven nights against the original** (the gate's openings):
+
+  | Copy | 1 | 2 | 3 | 4 | 5 | 6 | 7 | Mean |
+  |---|---|---|---|---|---|---|---|---|
+  | August + visitors | 0.444 | 0.505 | 0.533 | 0.495 | 0.525 | 0.497 | 0.501 | 0.500 |
+  | August control | 0.555 | 0.518 | 0.513 | 0.498 | 0.492 | 0.509 | 0.552 | 0.519 |
+  | Nash + visitors | 0.523 | 0.514 | 0.534 | 0.454 | 0.578 | 0.552 | 0.532 | 0.527 |
+  | Nash control | 0.533 | 0.526 | 0.533 | 0.496 | 0.534 | 0.531 | 0.492 | 0.521 |
+
+  Nash + visitors' second checks: 0.514 (night 5) and 0.509 (night 6).
+  - **All four average 0.517 over seven nights.** After ~790k–815k more games each (about 80% of the original 1M again), the copies are at most slightly stronger than the originals.
+  - **No visitor effect:** visitor copy minus control is +0.007 for Nash and −0.019 for August, both well inside the noise.
+- **Positional:** 0.881–0.922. Nash + visitors' 0.922 is the highest of any copy so far. For scale, the original itself, the same fixed net, scored 0.870–0.917 against positional across the seven nights, so gaps of ~0.03 there are noise.
+- **Lievaart L3:** 0.640–0.685. Nash + visitors (0.672) is behind its control (0.685), so his run of three nights ahead (night 6's note) has ended. He's at or above it on 4 of 7.
+- **From the start against the original:** both controls won both games; August + visitors lost both, and Nash + visitors split.
+- **Visitor data:** 4 new games (260 stored), 230 for training (+30 held out), p ≈ 0.18–0.19%. Still no play API games.
+- **Held out (30 games):**
+  - **TD residual:** August 0.0119 vs control 0.0107; Nash 0.0076 vs 0.0066. **Nash's visitor copy has fit the held-out visitor games worse than its control on six of seven nights** (night 2 tied: 0.0069 vs 0.0070). That's the opposite of what training on visitor games should do. The held-out set mostly carries over and each night continues the last, so the nights aren't independent, but it's consistent. August's pair is mixed.
+  - **Repeat rate on 100 Nash moves:** 73.0% (visitor copy) vs 68.0% (control). Which one is lower has kept changing (nights 2–7), so there's no signal.
+- **Code:** 6e46a24 (spec only: the reward note). All four copies exited 0; throughput is the same as before.
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
