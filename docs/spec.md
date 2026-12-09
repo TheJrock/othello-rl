@@ -1656,6 +1656,42 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Repeat rate on 100 Nash moves:** 73.0% (visitor copy) vs 68.0% (control). Which one is lower has kept changing (nights 2–7), so there's no signal.
 - **Code:** 6e46a24 (spec only: the reward note). All four copies exited 0; throughput is the same as before.
 
+**Night 8 (Dec 8–9, 23:48–04:50, 5 h on `mps`; the first pass).** *(The user: "it looks to me though that August isn't any better than the control".)*
+- **August + visitors passed both checks:** 0.557 on the gate's openings, then 0.565 on the second check (222-8-170). Against positional it scored 0.891, level with the original's 0.892 (floor 0.849). It's the publish candidate (`runs/ft-8x8/a-visitor/nights/0008/ckpt.pt`). Nash + visitors scored 0.541 and didn't pass.
+- **Not published yet:** that's the user's `make publish`, then commit `web/public` and push. Publishing changes what the site and the play API serve and what the next gate plays against. Neither copy's training changes.
+- **The control is as good, so the pass isn't a visitor effect.** August's control scored 0.564 on the gate's openings. The second check was also played offline, Dec 9, outside the nightly (`finetune.match` on `confirm_bank`, the same as the nightly; it reproduced August + visitors' 0.565 exactly):
+
+  | Night 8, offline | Gate openings | Second-check openings |
+  |---|---|---|
+  | August control vs the original | 0.564 (nightly) | 0.551 (214-13-173) |
+  | Nash control vs the original | 0.522 (nightly) | 0.510 (199-10-191) |
+  | August + visitors vs August control | 0.507 (194-18-188) | 0.477 (182-18-200) |
+  | Nash + visitors vs Nash control | 0.490 (192-8-200) | 0.504 (196-11-193) |
+
+  - **Gated, August's control would have passed both checks too.**
+  - **Head to head, each visitor copy is level with its control** (August 0.492 and Nash 0.497 over 800 games each).
+  - **So the gain comes from the extra self-play:** ~900k more games each, about 90% of the original 1M again. That's expected, since visitor games are ~0.18% of each batch, about 1 sample in 550.
+- **Is August really stronger than the original?** Probably, slightly. Over both checks it scored 0.561 in 800 games, ~3.4 SE above 0.5 (about +40 Elo). His control's 0.564 and 0.551 point the same way.
+- **Eight nights against the original** (the gate's openings):
+
+  | Copy | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Mean |
+  |---|---|---|---|---|---|---|---|---|---|
+  | August + visitors | 0.444 | 0.505 | 0.533 | 0.495 | 0.525 | 0.497 | 0.501 | 0.557 | 0.507 |
+  | August control | 0.555 | 0.518 | 0.513 | 0.498 | 0.492 | 0.509 | 0.552 | 0.564 | 0.525 |
+  | Nash + visitors | 0.523 | 0.514 | 0.534 | 0.454 | 0.578 | 0.552 | 0.532 | 0.541 | 0.528 |
+  | Nash control | 0.533 | 0.526 | 0.533 | 0.496 | 0.534 | 0.531 | 0.492 | 0.522 | 0.521 |
+
+  - **All four average 0.520.** Visitor copy minus control: +0.007 for Nash, −0.018 for August.
+  - **August's two copies scored their highest on night 8,** and his control has been above 0.55 two nights running. That fits August slowly improving with more training. One night isn't enough to call it a trend.
+- **Positional:** 0.891–0.917. The original scored 0.873 (Nash) and 0.892 (August) this night.
+- **Lievaart L3:** August + visitors fell to 0.583. That's its lowest since night 1 (0.585), and below its control (0.672) and E9's original August (0.630). With 200 games, ±0.07, so it's within noise. Still, it's the one score where the candidate looks worse than the original, so it's worth watching once it's live. Nash's control reached 0.730, the highest of any copy so far.
+- **From the start against the original:** Nash's control won both games (50-14, 38-25). August + visitors and Nash + visitors each split, and August's control lost both.
+- **Visitor data:** 3 new games (263 stored), 233 for training (+30 held out), p ≈ 0.18–0.19%. Still no play API games.
+- **Held out (30 games):**
+  - **TD residual:** August 0.0109 vs control 0.0124, the visitor copy better this time. Nash 0.0090 vs 0.0060, so **Nash's visitor copy is now worse than its control on seven of eight nights** (night 2 tied).
+  - **Repeat rate on 100 Nash moves:** 74.0% (visitor copy) vs 77.0% (control). Still no signal.
+- **Code:** 103bba3 (spec only). All four copies exited 0.
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
