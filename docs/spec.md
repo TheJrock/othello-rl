@@ -1692,6 +1692,57 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Repeat rate on 100 Nash moves:** 74.0% (visitor copy) vs 77.0% (control). Still no signal.
 - **Code:** 103bba3 (spec only). All four copies exited 0.
 
+**Published Dec 9 (17:57 UTC, e905c6b): August's night 8** is the site's Learning version (`models/a/ft-0008.onnx`), and the next gates are against it. Its control's night 8 is saved as the rollback point. Nash still has nothing published.
+
+**Night 9 (Dec 9–10, 5 h on `mps`; the first gate against a published version).**
+- **Neither visitor copy passed.** August + visitors scored 0.521 against August's night 8 (0.502 against the original). Nash + visitors scored 0.534 against the original.
+- **August + visitors fell from 0.557 to 0.502 against the original.** Two independent 400-game matches differ by ~0.035 SE, so that's ~1.6 SE: within noise.
+- **August's control is above 0.55 against the original for the third night running** (0.552, 0.564, 0.554).
+- **Nine-night means against the original:** August + visitors 0.507, August control 0.528, Nash + visitors 0.529, Nash control 0.522; all four 0.521.
+- **Every copy is now past 1M extra games** (1.00–1.04M), double the original training.
+- **Positional:** 0.886–0.907.
+- **Lievaart L3:** 0.608–0.725. August + visitors is back to 0.632 from night 8's 0.583, so that drop was noise.
+- **Visitors against the published August:** 6 games so far, and the agent won all 6.
+- **Visitor data:** 8 new games (271 stored), 240 for training (+31 held out). Still no play API games.
+- **Held out (31 games):**
+  - **TD residual:** Nash's visitor copy beat its control for the first time (0.0056 vs 0.0102), ending night 8's seven-of-eight pattern. August's pair is level (0.0117 vs 0.0114).
+  - **Repeat rate on 100 Nash moves:** 69.0% (visitor copy) vs 74.0% (control).
+- **Code:** e905c6b (the publish). All four copies exited 0.
+
+**Dec 10: wipeouts in self-play** *(the user: "I want to see if the agents ever experience wipeout victories/losses on their own")*. Scratch scripts, not in the repo.
+- **What's kept:**
+  - **The original training saved no games:** only the log every 20k games (eval scores, ε, buffer size) and a checkpoint every 20k games.
+  - **A nightly copy's replay buffer** (`state/buffer/`) holds the latest night's last ~100k self-play games as transitions. Each night overwrites it.
+  - **A game's final board is in the buffer:** a done transition's s2 is the final position. Under `env` (August), both sides' last transitions are done; under `negamax` (Nash), only the last mover's.
+  - **Whole games can be rebuilt** from August's buffer, because each game's Black transitions are stored together, then its White ones. Each rebuilt game is checked by replaying it in the engine.
+- **The nightly games (night 9's buffers, ε = 0.1):**
+
+  | Copy | Games | Wipeouts |
+  |---|---|---|
+  | August + visitors | 100,116 | 124 (0.12%) |
+  | August control | 100,104 | 102 (0.10%) |
+  | Nash + visitors | 98,374 | 33 (0.03%) |
+  | Nash control | 98,367 | 30 (0.03%) |
+
+  - **The shortest game Othello allows,** 9 moves to 13–0, happens: `e6 f6 g6 d6 c4 c5 c6 c3 b2`.
+  - **So does 64–0 on a full board,** won by White, with Black passing 7 times.
+  - **Margins:** 27–29% of games end within 10 discs and 0.5–0.9% by more than 50. Draws are 2.7–2.8%.
+- **The original training, replayed:** each checkpoint against itself at the training's ε at that point, 10,000 games each. The real games were partly against past versions (August's pool), so these are close but not the same games.
+
+  | Games trained (ε) | 0 (1.0, random) | 40k (0.82) | 100k (0.55) | 200k (0.10) | 500k (0.10) | 1M (0.10) |
+  |---|---|---|---|---|---|---|
+  | August wipeouts | 5 | 4 | 4 | **150** | 0 | 3 |
+  | Nash wipeouts | 5 | 2 | 3 | 0 | 1 | 2 |
+
+  - **Random play wipes out about 1 game in 2,000.** The trained agents stay around that rate or below.
+  - **Lopsided games grow with training:** games won by more than 40 discs go from 1.9% (random) to 5.0% (August) and 8.1% (Nash) at 1M.
+- **August's 200k spike is one missed win:**
+  - At 200k his greedy opening against himself went `e6 f6 g6 d6 c4 c5 c6 e3`. That leaves Black e2, which wipes White out at once (13–0).
+  - His net rated all five legal moves at +0.83 and played f5, going on to lose 6–58. Every one of those wipeouts came from an exploration move landing on e2 (31 of 37 in a 3,000-game sample were that exact game).
+  - By 500k his opening had changed, so the position stopped arising.
+  - **The final net still doesn't know it.** At 1M it ranks e2 last of five at +0.40, for a guaranteed win (500k: fourth, +0.54).
+  - **For the report:** a value net only learns the positions it keeps visiting. A one-move win that self-play stopped reaching never gets its +1. That's an example for §8's limitations, next to the saturated values ("every move is 1").
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
