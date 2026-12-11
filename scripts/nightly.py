@@ -312,6 +312,15 @@ def copy_label(copy: str) -> str:
     return f"{LABELS.get(agent, agent)} {'+ visitors' if arm == 'visitor' else 'control'}"
 
 
+def opponent_label(published: str | None) -> str:
+    """Who a gate played: "night 8" for a published night's checkpoint (…/nights/0008/ckpt.pt), "the
+    original" for anything else (the copy's source checkpoint, the gate's opponent until a publish)."""
+    if not published:
+        return "–"
+    p = Path(published)
+    return f"night {int(p.parent.name)}" if p.parent.parent.name == "nights" else "the original"
+
+
 def table(title: str, header: list[str], rows: list[list[str]], note: str = "") -> list[str]:
     """Fixed-width columns, sized to fit (like make game-stats): the first left-aligned, the rest right."""
     if not rows:
@@ -448,7 +457,8 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             )
         if g := ev.get("gate"):
             gate_rows.append([
-                label, f"{g['h2h']:.3f}", "–" if g.get("confirm") is None else f"{g['confirm']:.3f}",
+                label, opponent_label(ev.get("published")), f"{g['h2h']:.3f}",
+                "–" if g.get("confirm") is None else f"{g['confirm']:.3f}",
                 f"{g['h2h_bar']}", f"{g['positional']:.3f}",
                 f"{g['positional_published']:.3f}", f"{g['positional_floor']:.3f}",
                 "PASSED" if g["passed"] else "not passed",
@@ -510,7 +520,17 @@ def render(root: Path, doc: dict[str, Any]) -> str:
     lines += table(
         "Gate: goes live if it scores at least the bar against the published version twice, and isn't clearly"
         " worse against positional",
-        ["", "head to head", "second check", "bar", "vs positional", "published's", "floor", "result"],
+        [
+            "",
+            "against",
+            "head to head",
+            "second check",
+            "bar",
+            "vs positional",
+            "published's",
+            "floor",
+            "result",
+        ],
         gate_rows,
         "second check: the same match on as many openings, 8 plies in, that no game from the gate's openings"
         " reaches; played only if the first passes",

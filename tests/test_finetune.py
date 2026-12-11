@@ -657,8 +657,9 @@ def test_report(setup, tmp_path):
         cells = _row(text, "From the start", label)[1:]
         assert cells == [f"{sp[c]['result']} {sp[c]['score']}" for c in ("as_black", "as_white")]
     gate = _row(text, "Gate", "August + visitors")
-    assert gate[1] == f"{ev['gate']['h2h']:.3f}" and gate[-1] in ("PASSED", "not passed")
-    assert gate[2] == ("–" if ev["gate"]["confirm"] is None else f"{ev['gate']['confirm']:.3f}")
+    assert gate[1] == "the original"  # nothing published: the gate played the copy's source
+    assert gate[2] == f"{ev['gate']['h2h']:.3f}" and gate[-1] in ("PASSED", "not passed")
+    assert gate[3] == ("–" if ev["gate"]["confirm"] is None else f"{ev['gate']['confirm']:.3f}")
     assert "Nash control" not in text.split("Gate", 1)[1].split("\n\n", 1)[0]  # controls have no gate
     assert "FAILED: Nash + visitors (exit 1)" in text and "collector health: ok" in text
     # make morning renders the same report from the saved data.
@@ -680,7 +681,19 @@ def test_report_shows_the_second_check(setup):
     args = argparse.Namespace(hours=5.0, device="mps", copies=["a-visitor"], games_file=setup[3], root=root)
     text = nightly.write_report(root, "2026-12-20", [], {"a-visitor": 0}, {}, args).read_text()
     gate = _row(text, "Gate", "August + visitors")
-    assert gate[2] == "0.561" and gate[-1] == "PASSED"
+    assert gate[3] == "0.561" and gate[-1] == "PASSED"
+
+
+def test_report_names_a_published_night_as_the_gates_opponent(setup):
+    nightly = _nightly()
+    d = _night(setup, "a-visitor")
+    root = setup[0] / "ft"
+    ev = json.loads((d / "eval.json").read_text())
+    ev["published"] = str(root / "a-visitor" / "nights" / "0008" / "ckpt.pt")
+    (d / "eval.json").write_text(json.dumps(ev))
+    args = argparse.Namespace(hours=5.0, device="mps", copies=["a-visitor"], games_file=setup[3], root=root)
+    text = nightly.write_report(root, "2026-12-20", [], {"a-visitor": 0}, {}, args).read_text()
+    assert _row(text, "Gate", "August + visitors")[1] == "night 8"
 
 
 def test_reports_from_before_tables_are_rendered_from_their_notes(setup):

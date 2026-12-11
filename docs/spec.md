@@ -1671,7 +1671,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Gated, August's control would have passed both checks too.**
   - **Head to head, each visitor copy is level with its control** (August 0.492 and Nash 0.497 over 800 games each).
   - **So the gain comes from the extra self-play:** ~900k more games each, about 90% of the original 1M again. That's expected, since visitor games are ~0.18% of each batch, about 1 sample in 550.
-- **Is August really stronger than the original?** Probably, slightly. Over both checks it scored 0.561 in 800 games, ~3.4 SE above 0.5 (about +40 Elo). His control's 0.564 and 0.551 point the same way.
+- **Is August really stronger than the original?** Probably, slightly. Over both checks it scored 0.561 in 800 games, ~3.4 SE above 0.5 (about +40 Elo). Her control's 0.564 and 0.551 point the same way.
 - **Eight nights against the original** (the gate's openings):
 
   | Copy | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Mean |
@@ -1682,7 +1682,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   | Nash control | 0.533 | 0.526 | 0.533 | 0.496 | 0.534 | 0.531 | 0.492 | 0.522 | 0.521 |
 
   - **All four average 0.520.** Visitor copy minus control: +0.007 for Nash, −0.018 for August.
-  - **August's two copies scored their highest on night 8,** and his control has been above 0.55 two nights running. That fits August slowly improving with more training. One night isn't enough to call it a trend.
+  - **August's two copies scored their highest on night 8,** and her control has been above 0.55 two nights running. That fits August slowly improving with more training. One night isn't enough to call it a trend.
 - **Positional:** 0.891–0.917. The original scored 0.873 (Nash) and 0.892 (August) this night.
 - **Lievaart L3:** August + visitors fell to 0.583. That's its lowest since night 1 (0.585), and below its control (0.672) and E9's original August (0.630). With 200 games, ±0.07, so it's within noise. Still, it's the one score where the candidate looks worse than the original, so it's worth watching once it's live. Nash's control reached 0.730, the highest of any copy so far.
 - **From the start against the original:** Nash's control won both games (50-14, 38-25). August + visitors and Nash + visitors each split, and August's control lost both.
@@ -1737,11 +1737,42 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **Random play wipes out about 1 game in 2,000.** The trained agents stay around that rate or below.
   - **Lopsided games grow with training:** games won by more than 40 discs go from 1.9% (random) to 5.0% (August) and 8.1% (Nash) at 1M.
 - **August's 200k spike is one missed win:**
-  - At 200k his greedy opening against himself went `e6 f6 g6 d6 c4 c5 c6 e3`. That leaves Black e2, which wipes White out at once (13–0).
-  - His net rated all five legal moves at +0.83 and played f5, going on to lose 6–58. Every one of those wipeouts came from an exploration move landing on e2 (31 of 37 in a 3,000-game sample were that exact game).
-  - By 500k his opening had changed, so the position stopped arising.
+  - At 200k her greedy opening against herself went `e6 f6 g6 d6 c4 c5 c6 e3`. That leaves Black e2, which wipes White out at once (13–0).
+  - Her net rated all five legal moves at +0.83 and played f5, going on to lose 6–58. Every one of those wipeouts came from an exploration move landing on e2 (31 of 37 in a 3,000-game sample were that exact game).
+  - By 500k her opening had changed, so the position stopped arising.
   - **The final net still doesn't know it.** At 1M it ranks e2 last of five at +0.40, for a guaranteed win (500k: fourth, +0.54).
   - **For the report:** a value net only learns the positions it keeps visiting. A one-move win that self-play stopped reaching never gets its +1. That's an example for §8's limitations, next to the saturated values ("every move is 1").
+
+**Night 10 (Dec 10–11, 5 h on `mps`).** *(The user: "she already went .585 h2h and I'm worried that is against the original".)*
+- **August's gate was against the published version.** `eval.json` names `a-visitor/nights/0008/ckpt.pt` as `published`, and the 0.585 is that match. Against the original she scored 0.514 (the evaluation table's first column).
+- **Both visitor copies passed the first check and failed the second:**
+
+  | | Opponent | First check | Second check |
+  |---|---|---|---|
+  | August + visitors | August's night 8 | 0.585 | 0.516 |
+  | Nash + visitors | the original | 0.559 | 0.509 |
+
+  Neither published.
+- **The second check so far, every first-check pass:**
+
+  | Night | Copy | First check | Second check | Published |
+  |---|---|---|---|---|
+  | 5 | Nash + visitors | 0.578 | 0.514 | no |
+  | 6 | Nash + visitors | 0.552 | 0.509 | no |
+  | 8 | August + visitors | 0.557 | 0.565 | yes |
+  | 10 | August + visitors | 0.585 | 0.516 | no |
+  | 10 | Nash + visitors | 0.559 | 0.509 | no |
+
+  - **The four that failed all fell to 0.51–0.52 on fresh openings.** That's the copies' usual level, so each first-check score was the lucky high end of one 400-game match. Without the second check, four of these five would have gone live.
+  - **Only night 8 held up.**
+- **A loop on the gate's openings?** August + visitors beat night 8 by 0.585 but the original by only 0.514, while night 8 beat the original 0.557, all on the same openings. Taken at face value that's a loop, but the second check (0.516 against night 8) says the 0.585 was mostly luck.
+- **Against the original:** August + visitors 0.514, August control 0.529, Nash + visitors 0.559, Nash control 0.506.
+- **Positional:** 0.877–0.902.
+- **Lievaart L3:** 0.625–0.723.
+- **From the start against the published version:** August + visitors lost both to night 8, 25-39 and 8-56.
+- **Visitor data:** 1 new game (272 stored). The published August is 7–0 against visitors. Still no play API games.
+- **Held out:** Nash's visitor copy is behind its control again (0.0077 vs 0.0059).
+- **Code:** 67560b6. All four copies exited 0.
 
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
@@ -1766,6 +1797,10 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **The report and `make publish`:** the gate table has a "second check" column ("–" when it isn't played). `make publish` takes a night only if both checks passed. A night from before Dec 5 has no second check, so it doesn't count. That changes nothing in practice, since none passed.
 - **Tests:** 7 new or changed (`tests/test_finetune.py`, `tests/test_publish.py`). They cover the decision, the bank's guarantees checked by brute force over exact states and the play API file, passes, the night's wiring (only after a first pass, against the live version, on the new bank), the other evals left as they were, the report cell, and `make publish`. Planted bugs, one at a time: all 9 were caught. They were a 6-ply bank, gate-reachable positions kept, mirror images within the bank, passes not followed, the decision ignoring the second check, the second check against the initial version or on the gate's own openings, `make publish` trusting a one-check pass, and the report hiding the score. (The report one first got through, because the test night never passes its first check; a test with a second-check score was added.)
 - **The site's About text** still says a version replaces Learning "if it scores at least 55% … over 400 games". That's the user's wording to update.
+
+**Built Dec 11: the gate table names its opponent** *(the user's request, after night 10's 0.585 looked like it might be against the original)*.
+- **An "against" column** before "head to head" in the morning report's gate table: "night 8" when the gate played a published night, "the original" before any publish. It's read from `eval.json`'s `published`, so `make morning` shows it for past nights too.
+- **Tests:** `test_report` checks "the original", and a new test checks "night 8". Three planted bugs were all caught: always "the original", always a night number, and the column ignoring `eval.json`.
 
 **Built Dec 2: `make publish` and the site's Learning version.**
 - **`make publish`** (`src/othello_rl/publish.py`). For each agent, it takes the newest night of its visitor copy whose gate passed **against the version the site serves now**: eval.json's `published` must be the live checkpoint. A night that passed against an older version never met what's live, so it doesn't count. That night is then:
