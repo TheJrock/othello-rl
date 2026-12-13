@@ -1812,6 +1812,24 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **(b) Night 8 is live again.** `web/public` was restored from git (`ft-0008.onnx`, and the manifest's night 8 entry), and the night 11 export was removed. Night 8's record went back in `published.json` (its checkpoint, its control's night 8 for a rollback, and its Dec 9 entry). Night 11 was never pushed, so the site served night 8 throughout. The night 11 record is kept in the session's scratch dir only.
 - **The round-robin's third column above used a first draft of the third set:** seed 2 without excluding the second set's openings, which it shared one of. Excluding it shifts the seeded draw, so the final set (`finetune.third_bank`) differs in 91 openings. On it: night 8 vs the original 0.530, night 11 vs night 8 0.510, night 11 vs the original 0.494 (`tables/ft-8x8/three_sets.txt`).
 
+**Night 12 (Dec 12–13, 23:54–04:56, 5 h on `mps`; the first night under the three-set gate, and Nash's first pass).** *(The user: "Nash passed last night!")*
+- **Nash + visitors passed against the original:**
+  - 0.552 on the gate set, 0.570 on the second, 0.540 on the third: a mean of 0.554 over 1,200 games;
+  - nothing was published for Nash, so the head-to-head and the original are the same match;
+  - positional 0.896, against the original's 0.900 (floor 0.857).
+- **Published by the user Dec 13** (`make publish` at 16:22 UTC, commit `f3d099c`, pushed).
+  - **On the test set, Nash's night 12 scores 0.517** (602–36–562, 95% CI 0.488–0.545). The caption reads "Scores 0.52 against the Original".
+  - His control's night 12 is saved for a rollback.
+- **The winner's curse again:** 0.554 on the sets that chose him, 0.517 on the test set. August's night 8 went 0.551 → 0.507.
+- **Nash's control did as well:** 0.558 on the three sets, 0.529 on the test set. Controls aren't gated, so nothing follows. As with August's night 8, the first pass shows no visitor effect.
+- **August + visitors had her best night against the original,** 0.554, but scored 0.523 against night 8 (0.510, 0.547, 0.512), so she didn't pass.
+- **All four copies had a high night:** 0.537–0.558 against the original, the first night all four are above 0.53. 12-night means against the original: August + visitors 0.522, control 0.520; Nash + visitors 0.523, control 0.525 (`make three-sets`, now with night 12).
+- **From the start against the published version** (the original, for Nash): Nash + visitors lost both, 22-42 and 17-47; his control won both. One greedy game per colour, so one line each, measured and never used to decide.
+- **Positional:** 0.891–0.915. **Lievaart L3:** 0.618–0.700.
+- **Visitor data:** 6 new games (300 stored). August's night 8 is 9–3 against visitors on the site. Still no play API games.
+- **Held out:** Nash's visitor copy is behind its control again (0.0059 vs 0.0055); repeat rate 76% vs 77%.
+- **Code:** 886d837, the three-set gate, test set and rollback on the mean, clean at the start of all four copies.
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**

@@ -17,7 +17,8 @@ August + visitors
       9   0.502    0.535   0.547   0.528    0.535        night 8   0.521    0.490   0.464   0.492        – (2 checks)                –
      10   0.514    0.566   0.516   0.532    0.516        night 8   0.585    0.516   0.539   0.547        – (2 checks)                –
      11   0.509    0.504   0.494   0.502    0.504        night 8   0.550    0.557   0.510   0.539   passed (2 checks)                –
-  all 11 nights against the original: 0.519 (the mean of the nights' means)
+     12   0.551    0.556   0.555   0.554    0.555        night 8   0.510    0.547   0.512   0.523                   –                –
+  all 12 nights against the original: 0.522 (the mean of the nights' means)
 
 August control
   vs the original
@@ -33,7 +34,8 @@ August control
       9   0.554    0.537   0.559   0.550    0.554
      10   0.529    0.522   0.501   0.517    0.522
      11   0.504    0.534   0.490   0.509    0.504
-  all 11 nights against the original: 0.519 (the mean of the nights' means)
+     12   0.557    0.504   0.549   0.537    0.549
+  all 12 nights against the original: 0.520 (the mean of the nights' means)
 
 Nash + visitors
   vs the original                                        vs the gate's opponent
@@ -49,7 +51,8 @@ Nash + visitors
       9   0.534    0.515   0.492   0.514    0.515   the original   0.534    0.515   0.492   0.514   – (2 checks)                –
      10   0.559    0.509   0.554   0.540    0.554   the original   0.559    0.509   0.554   0.540   – (2 checks)                –
      11   0.527    0.525   0.552   0.535    0.527   the original   0.527    0.525   0.552   0.535   – (2 checks)                –
-  all 11 nights against the original: 0.520 (the mean of the nights' means)
+     12   0.552    0.570   0.540   0.554    0.552   the original   0.552    0.570   0.540   0.554         passed           passed
+  all 12 nights against the original: 0.523 (the mean of the nights' means)
 
 Nash control
   vs the original
@@ -65,5 +68,6 @@ Nash control
       9   0.529    0.536   0.566   0.544    0.536
      10   0.506    0.524   0.527   0.519    0.524
      11   0.532    0.489   0.509   0.510    0.509
-  all 11 nights against the original: 0.522 (the mean of the nights' means)
+     12   0.570    0.551   0.554   0.558    0.554
+  all 12 nights against the original: 0.525 (the mean of the nights' means)
 
