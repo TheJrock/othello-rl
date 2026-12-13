@@ -55,7 +55,7 @@ export function versionCaption(a: AgentInfo, version: Version): string {
   if (!l) {
     return `${a.label} keeps training overnight, including visitors' games, and is updated only when a new version beats the current one. No update has passed yet, so for now Learning plays the same as the Original.`;
   }
-  return `${a.label} keeps training overnight, including visitors' games. Updated ${shortDate(l.updated)}, when a new version beat the one before it. This version scores ${pct(l.score_vs_original)} against the Original.`;
+  return `${a.label} keeps training overnight, including visitors' games. Updated ${shortDate(l.updated)}. Scores ${l.score_vs_original.toFixed(2)} against the Original.`;
 }
 
 /** The status line while a move is previewed, e.g. "Previewing d3: it flips 1 disc. Click d3 again

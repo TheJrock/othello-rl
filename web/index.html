@@ -111,9 +111,9 @@
             it finished training for my class project, and it will never change. You can also play it at earlier stages
             of its training to see how it improved. The Learning version started as a copy of the Original and keeps
             training overnight on my laptop, partly on games saved from this page. A new night's version only replaces
-            it if it scores at least 55% against the current Learning version over two 400-game matches. If nothing has
-            passed yet, Learning plays the same as the Original. I left a note under the picker saying when it was last
-            updated.
+            it if it scores at least 55% against both the current Learning version and the Original over 1,200 games.
+            If nothing has passed yet, Learning plays the same as the Original. I left a note under the picker saying
+            when it was last updated.
           </p>
           <p data-recording hidden>
             Games played here are saved to train the Learning version. Only the moves, which agent and stage you played,
@@ -279,8 +279,17 @@
                  Visitors' games are mixed into their batches in proportion to how many there are (p = V/(V+O)), so
                  every stored move is equally likely to be drawn.
                - Alongside each, a copy trains without visitors' games, as a control.
-               - A night's version goes live as "Learning" only if it scores at least 55% over 400 games against the
-                 live version and isn't clearly worse against positional (AlphaGo Zero's gate).
+               - A night's version goes live as "Learning" only if it scores at least 55% against the live version
+                 and against the Original, each over 1,200 games (three sets of 200 openings, played from both
+                 sides), and isn't clearly worse against positional (after AlphaGo Zero's 55% gate). Until Dec 12 it
+                 was two 400-game checks against the live version alone; night 11 passed those yet scored 0.50
+                 against the Original, so the rule changed.
+               - The caption's score against the Original is from a fourth set of 600 openings (1,200 games) that
+                 is played only once a version has passed, so no decision ever saw it. The gate's own scores for a
+                 version it picked run high, since it was picked for doing well on them.
+               - Only night 8 of August has passed the current rule (0.551 against the Original over the gate's
+                 three sets). Over 11 nights the copies with visitors' games and the controls score the same
+                 against the Original (August 0.519 and 0.519, Nash 0.520 and 0.522).
                - Night 1 (Dec 1): neither passed (August 0.444, Nash 0.522), so Learning is still the original.
                - "Original" never changes. -->
            <p>

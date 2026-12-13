@@ -51,6 +51,7 @@ describe("versions", () => {
     for (const c of captions) expect(c).toContain("August"); // names the agent that's selected
     expect(versionCaption({ ...agent(null), label: "Nash" }, "learning")).toContain("Nash");
     expect(captions[2]).toContain(shortDate(published.updated));
+    expect(captions[2]).toContain("0.58"); // the published version's score against the original
     expect(versionCaption(agent(published), "original")).toBe(captions[0]); // the original never changes
   });
 

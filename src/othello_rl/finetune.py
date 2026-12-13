@@ -62,12 +62,19 @@ VISITOR_CAPACITY = 1_000_000  # transitions; the visitor buffer never evicts dur
 LOG_EVERY = 20_000  # games between training log rows (the source runs' eval_every on 8×8)
 GATE_OPENINGS = 200  # the gate's bank: the first 200 of the 6-ply 8×8 bank, i.e. 400 games
 GATE_PLIES = 6  # its openings' random plies: 4 + 6 discs
-GATE_SCORE = 0.55  # head to head against the published version (AlphaGo Zero's bar), in both checks
-CONFIRM_PLIES = 8  # the second check's openings: 4 + 8 discs, so no position is in both banks
-CONFIRM_SEED = 1
+GATE_SCORE = (
+    0.55  # AlphaGo Zero's bar: the mean over GATE_SETS against the published version and the original
+)
+CONFIRM_PLIES = 8  # the second and third sets' openings: 4 + 8 discs, so none is a gate opening
+CONFIRM_SEED = 1  # the second set
+THIRD_SEED = 2  # the third set (added Dec 12)
+GATE_SETS = ("gate", "second", "third")
+TEST_SEED = 3  # the test set (added Dec 12): the site's score against the original, never a decision
 GATE_SE = 2.0  # positional may fall at most this many SE of the difference
 LIEVAART_LEVEL = 3  # hewgill's Hard; measured every night, never used for a decision
-ROLLBACK_SCORE = 0.45  # vs the published version (the initial snapshot until a publish) ...
+ROLLBACK_SCORE = (
+    0.45  # the mean over GATE_SETS vs the published version (the initial snapshot until a publish) ...
+)
 ROLLBACK_NIGHTS = 3  # ... this many complete nights running
 
 
@@ -385,17 +392,25 @@ def reachable_keys(starts: Sequence[State], discs: int) -> set[tuple[int, int, b
     return keys
 
 
-def confirm_bank(n: int, openings: int = GATE_OPENINGS, gate_openings: int = GATE_OPENINGS) -> list[State]:
-    """The gate's second check's openings (spec §5.6): `openings` positions after CONFIRM_PLIES random
-    plies with no pass among them, distinct up to the board's symmetries. Seeded: the same every night.
+def confirm_bank(
+    n: int,
+    openings: int = GATE_OPENINGS,
+    gate_openings: int = GATE_OPENINGS,
+    seed: int | None = None,
+    exclude: frozenset | set = frozenset(),
+) -> list[State]:
+    """The gate's second opening set (spec §5.6): `openings` positions after CONFIRM_PLIES random
+    plies with no pass among them, distinct up to the board's symmetries. Seeded (CONFIRM_SEED unless
+    `seed`): the same every night.
 
     None can be a gate opening, any experiment's or E9's (data/openings_8x8.json is the gate's first
     100), or a play API opening: those have 4 + 6 discs and these 4 + 8. And none is, even as a mirror
-    image, a position a game from a gate opening can reach, so no gate game passes through one and the
-    second check never replays part of the first."""
+    image, a position a game from a gate opening can reach, so no gate game passes through one and this
+    set never replays part of the first. Nor is any in `exclude` (symmetry keys): third_bank's way of
+    keeping clear of this set."""
     discs = 4 + CONFIRM_PLIES
-    near = reachable_keys(gate_bank(n, gate_openings), discs)
-    rng = np.random.default_rng(CONFIRM_SEED)
+    near = reachable_keys(gate_bank(n, gate_openings), discs) | set(exclude)
+    rng = np.random.default_rng(CONFIRM_SEED if seed is None else seed)
     bank: list[State] = []
     seen: set[tuple[int, int, bool]] = set()
     max_tries = 100 * openings
@@ -413,7 +428,53 @@ def confirm_bank(n: int, openings: int = GATE_OPENINGS, gate_openings: int = GAT
                 bank.append(s)
                 if len(bank) == openings:
                     return bank
-    raise ValueError(f"found only {len(bank)} of {openings} second-check openings in {max_tries} tries")
+    raise ValueError(
+        f"found only {len(bank)} of {openings} {CONFIRM_PLIES}-ply openings in {max_tries} tries"
+    )
+
+
+def third_bank(n: int, openings: int = GATE_OPENINGS, gate_openings: int = GATE_OPENINGS) -> list[State]:
+    """The gate's third opening set (added Dec 12): built like the second with THIRD_SEED, and sharing
+    no position with it, even mirrored. (A 12-disc opening can't reach another 12-disc position, so
+    that's all it takes for no game to overlap.)"""
+    second = {symmetry_key(s) for s in confirm_bank(n, openings, gate_openings)}
+    return confirm_bank(n, openings, gate_openings, seed=THIRD_SEED, exclude=second)
+
+
+def testing_bank(n: int, gate_openings: int = GATE_OPENINGS) -> list[State]:
+    """The test set (added Dec 12): len(GATE_SETS) × `gate_openings` openings (600 on 8×8, so 1,200
+    games, as many as the gate's mean), built like the second set with TEST_SEED and sharing no
+    position with the second or third, even mirrored, so no game overlaps any of the gate's. Only
+    `make publish` plays it, after a version has passed: its score against the original is the number
+    on the site, from games no decision ever saw (publish.testing_match)."""
+    gate = gate_sets(n, gate_openings)
+    taken = {symmetry_key(s) for name in ("second", "third") for s in gate[name]}
+    count = len(GATE_SETS) * gate_openings
+    return confirm_bank(n, count, gate_openings, seed=TEST_SEED, exclude=taken)
+
+
+def gate_sets(n: int, openings: int = GATE_OPENINGS) -> dict[str, list[State]]:
+    """The gate's three opening sets, by name (GATE_SETS), `openings` each: 2 × `openings` games a match."""
+    return {
+        "gate": gate_bank(n, openings),
+        "second": confirm_bank(n, openings, openings),
+        "third": third_bank(n, openings, openings),
+    }
+
+
+def pooled(matches: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Several matches' results as one: the score over all their games (so the mean of the matches'
+    scores when they're the same size), with its Wilson interval."""
+    w, d, l_ = (sum(m[k] for m in matches) for k in ("wins", "draws", "losses"))
+    stats = evaluate.MatchStats(w, d, l_)
+    return {
+        "score": stats.score,
+        "games": stats.games,
+        "wins": w,
+        "draws": d,
+        "losses": l_,
+        "ci": list(stats.ci()),
+    }
 
 
 def match(p1: Any, p2: Any, openings: Sequence, rng: np.random.Generator) -> dict[str, Any]:
@@ -429,20 +490,23 @@ def match(p1: Any, p2: Any, openings: Sequence, rng: np.random.Generator) -> dic
 
 
 def gate_decision(
-    h2h: float, pos_copy: float, pos_published: float, games: int, confirm: float | None = None
+    vs_published: float, vs_original: float, pos_copy: float, pos_published: float, games: int
 ) -> dict[str, Any]:
-    """Two checks against the published version (spec §5.6). The first: the copy scores ≥ GATE_SCORE
-    head to head on the gate's bank, and against positional no more than GATE_SE SE of the
-    difference below the published version's. The second, played only if the first passes:
-    ≥ GATE_SCORE head to head again, on confirm_bank (`confirm`). It passes only if both do."""
+    """The gate (spec §5.6; this form since Dec 12). It passes if the copy's mean over the three
+    opening sets (GATE_SETS) is ≥ GATE_SCORE against the published version (`vs_published`) and against
+    the original (`vs_original`; the same match until a publish), and its score against positional on
+    the gate's set is no more than GATE_SE SE of the difference below the published version's.
+
+    Nights before Dec 12 were gated by two checks against the published version alone: ≥ GATE_SCORE on
+    the gate's set, then on the second set. Their eval.json has `first_passed` and `confirm` instead of
+    `vs_original`, and `make publish` no longer takes them."""
     se = math.sqrt((pos_copy * (1 - pos_copy) + pos_published * (1 - pos_published)) / games)
     floor = pos_published - GATE_SE * se
-    first = h2h >= GATE_SCORE and pos_copy >= floor
     return {
-        "passed": first and confirm is not None and confirm >= GATE_SCORE,
-        "first_passed": first,
-        "h2h": h2h,
-        "confirm": confirm,
+        "passed": vs_published >= GATE_SCORE and vs_original >= GATE_SCORE and pos_copy >= floor,
+        "sets": list(GATE_SETS),
+        "h2h": vs_published,
+        "vs_original": vs_original,
         "h2h_bar": GATE_SCORE,
         "positional": pos_copy,
         "positional_published": pos_published,
@@ -503,16 +567,19 @@ def evaluate_night(
     openings: int = GATE_OPENINGS,
     lievaart: bool = True,
 ) -> dict[str, Any]:
-    """The night's evals (spec §5.6). Everything is logged for all four copies; only visitor copies
-    get a gate decision, and play its second check if the first passes. Lievaart and the start games
-    against the published version are measured, never used for a decision."""
+    """The night's evals (spec §5.6). Everything is logged for all four copies: each plays the original
+    on all three of the gate's opening sets. Only visitor copies play the published version on them
+    too and get a gate decision. Lievaart and the start games against the published version are
+    measured, never used for a decision."""
     device = cfg.device
     me = NetPlayer(net.eval(), epsilon=0.0, device=device, name=info.name)
     initial_net = nets.load_net(initial_ckpt, cfg).to(device)
-    bank = gate_bank(cfg.board, openings)
+    original = NetPlayer(initial_net, device=device)
+    sets = gate_sets(cfg.board, openings)
+    bank = sets["gate"]
     positional = PositionalPlayer(cfg.board)
     out: dict[str, Any] = {"openings": len(bank)}
-    out["vs_initial"] = match(me, NetPlayer(initial_net, device=device), bank, rng)
+    out["vs_initial"] = match(me, original, bank, rng)
     out["vs_positional"] = match(me, positional, bank, rng)
     same = Path(published_ckpt).resolve() == Path(initial_ckpt).resolve()
     published_net = initial_net if same else nets.load_net(published_ckpt, cfg).to(device)
@@ -521,12 +588,6 @@ def evaluate_night(
         out["published"] = str(published_ckpt)
         out["vs_published"] = out["vs_initial"] if same else match(me, pub, bank, rng)
         out["published_vs_positional"] = match(pub, positional, bank, rng)
-        out["gate"] = gate_decision(
-            out["vs_published"]["score"],
-            out["vs_positional"]["score"],
-            out["published_vs_positional"]["score"],
-            out["vs_positional"]["games"],
-        )
     if lievaart and cfg.board == 8:
         from .lievaart import LievaartPlayer
 
@@ -536,17 +597,32 @@ def evaluate_night(
             "bank": match(me, engine_player, evaluate.load_states(cfg.openings), rng),
             "start": match(me, engine_player, [initial(cfg.board)], rng),
         }
-    # The gate's second check, only if the first passed: the same match on openings no gate game
-    # reaches. After the matches above, so they draw what they always did.
-    if info.arm == "visitor" and out["gate"]["first_passed"]:
-        bank2 = confirm_bank(cfg.board, openings, openings)
-        out["confirm"] = {"openings": len(bank2), "plies": CONFIRM_PLIES, **match(me, pub, bank2, rng)}
+    # The other two opening sets, which no game from the gate's set reaches: against the original for
+    # every copy, and against the published version for a visitor copy when that's another net. After
+    # the matches above, so they draw what they always did.
+    out["vs_initial_sets"] = {
+        name: out["vs_initial"] if name == "gate" else match(me, original, sets[name], rng)
+        for name in GATE_SETS
+    }
+    out["vs_initial_mean"] = pooled(list(out["vs_initial_sets"].values()))
+    if info.arm == "visitor":
+        if same:
+            out["vs_published_sets"], out["vs_published_mean"] = (
+                out["vs_initial_sets"],
+                out["vs_initial_mean"],
+            )
+        else:
+            out["vs_published_sets"] = {
+                name: out["vs_published"] if name == "gate" else match(me, pub, sets[name], rng)
+                for name in GATE_SETS
+            }
+            out["vs_published_mean"] = pooled(list(out["vs_published_sets"].values()))
         out["gate"] = gate_decision(
-            out["vs_published"]["score"],
+            out["vs_published_mean"]["score"],
+            out["vs_initial_mean"]["score"],
             out["vs_positional"]["score"],
             out["published_vs_positional"]["score"],
             out["vs_positional"]["games"],
-            confirm=out["confirm"]["score"],
         )
     # Every copy, visitor or control, from the standard start against what's live: its own openings,
     # which the bank's random first plies skip. Measured, never used for a decision. Played after the
@@ -716,7 +792,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--openings",
         type=int,
         default=GATE_OPENINGS,
-        help="gate bank size (400 games at 200); the second check uses as many",
+        help="openings in each of the gate's three sets (400 games a set at 200)",
     )
     parser.add_argument("--no-lievaart", action="store_true")
     parser.add_argument("--torch-threads", type=int, default=1)

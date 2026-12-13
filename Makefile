@@ -15,7 +15,7 @@ HOURS ?= 5
 NIGHT_SERVER ?= oracle
 CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match engine-match-targets engine-match-original engine-match-deeper perfect-play lievaart-check figures report demo web-figures web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish three-sets play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match engine-match-targets engine-match-original engine-match-deeper perfect-play lievaart-check figures report demo web-figures web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -130,6 +130,9 @@ morning:  ## print the latest nightly fine-tuning report (spec §5.6)
 
 publish:  ## put the newest nightly version that passed its gate on the demo as "Learning" (spec §5.6); then commit web/public and push
 	$(PY) -m othello_rl.publish
+
+three-sets:  ## every nightly copy's every night on the gate's three opening sets: tables/ft-8x8/three_sets.{txt,json} (spec §5.6)
+	@$(PY) scripts/three_sets.py
 
 play-key:  ## a play API key for a player (collector/PLAY_API.md), added to the server over ssh: make play-key NAME=boss
 	@test -n "$(NAME)" || (echo "usage: make play-key NAME=boss"; exit 1)

@@ -163,9 +163,10 @@ def last_meta(root: Path, copy: str) -> dict[str, Any] | None:
 
 def rollback_due(root: Path, copy: str) -> bool:
     """The rollback rule (spec §5.6): a visitor copy below ROLLBACK_SCORE against the published
-    version (the gate's head to head; the initial snapshot until something is published) for
-    ROLLBACK_NIGHTS complete nights running. Each night is scored against what was live that night.
-    Only nights since the last restart count, so one rollback can't trigger the next."""
+    version (the gate's head to head: its mean over the three sets since Dec 12, the gate's set alone
+    before; the initial snapshot until something is published) for ROLLBACK_NIGHTS complete nights
+    running. Each night is scored against what was live that night. Only nights since the last restart
+    count, so one rollback can't trigger the next."""
     nights = finetune.night_dirs(root / copy)
     restarts = [
         i for i, d in enumerate(nights) if json.loads((d / "meta.json").read_text()).get("restarted_from")
@@ -173,10 +174,8 @@ def rollback_due(root: Path, copy: str) -> bool:
     window = nights[restarts[-1] :] if restarts else nights
     if len(window) < finetune.ROLLBACK_NIGHTS:
         return False
-    scores = [
-        json.loads((d / "eval.json").read_text())["vs_published"]["score"]
-        for d in window[-finetune.ROLLBACK_NIGHTS :]
-    ]
+    evals = [json.loads((d / "eval.json").read_text()) for d in window[-finetune.ROLLBACK_NIGHTS :]]
+    scores = [ev.get("vs_published_mean", ev["vs_published"])["score"] for ev in evals]
     return all(s < finetune.ROLLBACK_SCORE for s in scores)
 
 
@@ -447,8 +446,10 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             f"{t['visitor_share_mean']:.2%}" if visitor else "–",
         ])  # fmt: skip
         lv = ev.get("lievaart")
+        # Against the original: the mean over the three opening sets, or the gate's set alone before Dec 12.
         eval_rows.append([
-            label, _ci(ev.get("vs_initial")), _ci(ev.get("vs_positional")), _ci(lv["bank"]) if lv else "–",
+            label, _ci(ev.get("vs_initial_mean") or ev.get("vs_initial")), _ci(ev.get("vs_positional")),
+            _ci(lv["bank"]) if lv else "–",
             f"{lv['start']['wins']}-{lv['start']['draws']}-{lv['start']['losses']}" if lv else "–",
         ])  # fmt: skip
         if sp := ev.get("start_vs_published"):
@@ -456,14 +457,18 @@ def render(root: Path, doc: dict[str, Any]) -> str:
                 [label, *(f"{sp[c]['result']} {sp[c]['score']}" for c in ("as_black", "as_white"))]
             )
         if g := ev.get("gate"):
+            if "vs_original" in g:  # the three-set gate (Dec 12 on)
+                sets = [f"{ev['vs_published_sets'][s]['score']:.3f}" for s in finetune.GATE_SETS]
+                mean, original, result = f"{g['h2h']:.3f}", f"{g['vs_original']:.3f}", ""
+            else:  # gated before Dec 12 by two checks: the gate's set, then the second
+                second = "–" if g.get("confirm") is None else f"{g['confirm']:.3f}"
+                sets, mean, original, result = [f"{g['h2h']:.3f}", second, "–"], "–", "–", " (2 checks)"
             gate_rows.append([
-                label, opponent_label(ev.get("published")), f"{g['h2h']:.3f}",
-                "–" if g.get("confirm") is None else f"{g['confirm']:.3f}",
-                f"{g['h2h_bar']}", f"{g['positional']:.3f}",
-                f"{g['positional_published']:.3f}", f"{g['positional_floor']:.3f}",
-                "PASSED" if g["passed"] else "not passed",
+                label, opponent_label(ev.get("published")), *sets, mean, original, f"{g['h2h_bar']}",
+                f"{g['positional']:.3f}", f"{g['positional_published']:.3f}", f"{g['positional_floor']:.3f}",
+                ("PASSED" if g["passed"] else "not passed") + result,
             ])  # fmt: skip
-            if g["passed"]:
+            if g["passed"] and "vs_original" in g:  # make publish takes only the three-set gate's passes
                 candidates.append(f"  {label}: {d / 'ckpt.pt'}")
         if ho := ev.get("holdout"):
             rate = (
@@ -476,6 +481,9 @@ def render(root: Path, doc: dict[str, Any]) -> str:
         copy_notes += [f"  {label}: {n}" for n in meta.get("notes", [])]
 
     games = next((ev["vs_initial"]["games"] for _, _, ev in done.values() if ev.get("vs_initial")), "?")
+    mean_games = next(
+        (ev["vs_initial_mean"]["games"] for _, _, ev in done.values() if ev.get("vs_initial_mean")), None
+    )
     lv_level = next((ev["lievaart"]["level"] for _, _, ev in done.values() if ev.get("lievaart")), 3)
     lines += table(
         "Training",
@@ -508,7 +516,13 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             "Lievaart from the start (W-D-L)",
         ],
         eval_rows,
-        f"score [95% interval], {games} games each; Lievaart 200 games, measured and never used for a decision",
+        (
+            f"score [95% interval]; vs the original over the gate's three opening sets, {mean_games:,} games,"
+            f" vs positional on the gate's set, {games} games"
+            if mean_games
+            else f"score [95% interval], {games} games each"
+        )
+        + "; Lievaart 200 games, measured and never used for a decision",
     )
     lines += table(
         "From the start against the published version (the original until a publish)",
@@ -518,13 +532,16 @@ def render(root: Path, doc: dict[str, Any]) -> str:
         " used for a decision",
     )
     lines += table(
-        "Gate: goes live if it scores at least the bar against the published version twice, and isn't clearly"
-        " worse against positional",
+        "Gate: goes live if its mean over three opening sets is at least the bar against the published version"
+        " and against the original, and it isn't clearly worse against positional",
         [
             "",
             "against",
-            "head to head",
-            "second check",
+            "gate set",
+            "second set",
+            "third set",
+            "mean",
+            "vs the original",
             "bar",
             "vs positional",
             "published's",
@@ -532,8 +549,14 @@ def render(root: Path, doc: dict[str, Any]) -> str:
             "result",
         ],
         gate_rows,
-        "second check: the same match on as many openings, 8 plies in, that no game from the gate's openings"
-        " reaches; played only if the first passes",
+        "the gate's 200 openings, then two sets of 200 that no game from them reaches (8 plies in), 400 games"
+        " each; mean over all 1,200; vs the original: its mean too"
+        + (
+            "; 2 checks: gated before Dec 12, by the gate's set then the second against the published version"
+            " alone"
+            if any(r[-1].endswith("(2 checks)") for r in gate_rows)
+            else ""
+        ),
     )
     if candidates:
         lines += ["Publish candidates (make publish puts them on the site):", *candidates, ""]

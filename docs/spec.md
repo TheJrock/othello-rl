@@ -1417,8 +1417,13 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - ε stays at `eps_end` (0.1), and lr at 3e-4. The A copy keeps pool sampling (it's env-pool), with its new nightly checkpoints joining the pool.
 - **Train on, publish on a pass.** Continue from the latest checkpoint whether or not it passed, as AlphaZero did with no gate. Promote to the site only on a pass, the way AlphaGo Zero gated the net that generated its data. A single noisy eval then can't stall training. Roll back only if the copy falls clearly behind its snapshot for several nights.
 - **The gate, for the visitor copy against the currently published version** (the initial snapshot on night 1):
-  - ≥ 0.55 head to head over 400 bank games, both colours (SE ≈ 0.025, so 2 SE);
-  - *(added Dec 5, the user's decision, before any copy had passed)* **and ≥ 0.55 again in a second check** on the same night, played only if the first passes: the same match on 200 different openings (§5.6, "Built Dec 5: the gate's second check");
+  - ~~≥ 0.55 head to head over 400 bank games, both colours (SE ≈ 0.025, so 2 SE);~~
+  - ~~*(added Dec 5, the user's decision, before any copy had passed)* **and ≥ 0.55 again in a second check** on the same night, played only if the first passes: the same match on 200 different openings (§5.6, "Built Dec 5: the gate's second check");~~
+  - ***(Changed Dec 12, the user's decision, after night 11 passed the two checks and was no stronger than the original; §5.6, "Built Dec 12: the three-set gate")*** **≥ 0.55 over three opening sets, against the published version and against the original:**
+    - **The sets:** the gate's 200 openings, and two sets of 200 that no game from them reaches (`finetune.gate_sets`).
+    - **Each match:** 400 games a set, both colours, and the score over all 1,200 games, which is the mean of the three (SE ≈ 0.014).
+    - **Two means must both reach 0.55:** against the published version, and against the original. They're the same match until something is published.
+    - **Nights gated before Dec 12 keep their two-check results,** but `make publish` no longer takes them;
   - no drop beyond noise against positional (the numbers are in the next list);
   - the two start-position games logged, but not gated on (one deterministic game per colour).
   - Also log, every night, for all four copies: the score against the initial snapshot, and the held-out visitor metrics (next list).
@@ -1437,7 +1442,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 
 **Decided Dec 1 (the user accepted these proposed defaults):**
 1. **The gate's "no drop beyond noise", in numbers.** Against positional, the copy's score over 400 bank games is at most 2 SE of the difference below the published version's, on the same openings. At ~0.9 with 400 games each, that's ≈ 0.04. *(Lievaart was in the proposal and was taken out: it's a held-out test, above.)*
-2. **The rollback rule.** If the visitor copy scores below 0.45 against ~~its initial snapshot~~ **the published version** (400 bank games) three nights running, restart it from its last published checkpoint. Keep the failed nights' checkpoints for analysis. *(Changed Dec 3, the user's decision, before anything was published: the score is the gate's head to head, against what's live that night, not the initial snapshot. Until a first publish the two are the same match. Against the initial, a copy that lost a published version's gains but still beat the original would never roll back.)* *(Added Dec 3, the user's decision: **the control rolls back with it.** If the visitor copy goes back to the original, so does the control. If it goes back to a published version, the control goes back to its own checkpoint from the same night, which `make publish` saves in `published.json` with that version. Both restart level, with a fresh Adam and an empty buffer, and differ only in visitor data from there. Without this, after a rollback the pair would differ in weights, training length, optimizer and buffer too, and visitor copy minus control would stop meaning anything.)*
+2. **The rollback rule.** If the visitor copy scores below 0.45 against ~~its initial snapshot~~ **the published version** (~~400 bank games~~ **the mean over the gate's three sets, 1,200 games**) three nights running, restart it from its last published checkpoint. *(Changed Dec 12, the user's decision: the mean, as the gate uses. A night from before keeps its gate-set score. See "Built Dec 12, later" in §5.6.)* Keep the failed nights' checkpoints for analysis. *(Changed Dec 3, the user's decision, before anything was published: the score is the gate's head to head, against what's live that night, not the initial snapshot. Until a first publish the two are the same match. Against the initial, a copy that lost a published version's gains but still beat the original would never roll back.)* *(Added Dec 3, the user's decision: **the control rolls back with it.** If the visitor copy goes back to the original, so does the control. If it goes back to a published version, the control goes back to its own checkpoint from the same night, which `make publish` saves in `published.json` with that version. Both restart level, with a fresh Adam and an empty buffer, and differ only in visitor data from there. Without this, after a rollback the pair would differ in weights, training length, optimizer and buffer too, and visitor copy minus control would stop meaning anything.)*
 3. **The held-out visitor metrics,** logged every night for all four copies:
    - each copy's TD loss on the held-out transitions, under its own target;
    - the repeat rate: in held-out games the agent lost, the share of the agent's moves the copy would still choose. Falling means it learned to avoid those lines;
@@ -1517,8 +1522,12 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - against the initial snapshot;
   - against positional;
   - for visitor copies, against the published version and the published version against positional, which feeds the gate (≥ 0.55; positional floor at 2 SE of the difference);
-  - *(added Dec 5)* for a visitor copy that passes that, **the gate's second check:** 400 more games against the published version, on `finetune.confirm_bank`. Played after Lievaart, so the matches above draw what they always did;
+  - ~~*(added Dec 5)* for a visitor copy that passes that, **the gate's second check:** 400 more games against the published version, on `finetune.confirm_bank`. Played after Lievaart, so the matches above draw what they always did;~~
   - Lievaart level 3, in E9's setting (measured only);
+  - ***(Changed Dec 12)* the gate's other two opening sets** (`confirm_bank` and `third_bank`, 400 games each), played after Lievaart so the matches above draw what they always did:
+    - every copy, controls included, plays the original on them (`vs_initial_sets`, and over all three, `vs_initial_mean`);
+    - a visitor copy also plays the published version on them when that's another net (`vs_published_sets`, `vs_published_mean`);
+    - the gate decides on the two means;
   - *(added Dec 3)* **every copy, controls included, from the standard start against the published version:** two greedy games, one per colour (measured only; see the Dec 3 entry);
   - **the held-out visitor games:** the Bellman residual (Huber TD error, the net as its own target, no D4 transform) and the repeat rate. The repeat rate only uses games against the final snapshot or a fine-tuned version, not the demo's early stages, at moves with at least two legal actions.
 - **Tests:**
@@ -1774,6 +1783,35 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Held out:** Nash's visitor copy is behind its control again (0.0077 vs 0.0059).
 - **Code:** 67560b6. All four copies exited 0.
 
+**Night 11 (Dec 11–12, 5 h on `mps`; August's second pass).** *(The user: "august passed and published again, but her score against the original is about .5, what does this tell us?")*
+- **August + visitors passed against her night 8:** 0.550 on the gate's openings, exactly the bar, then 0.557 on the second check.
+  - **Against the original she scored 0.509.**
+  - **Against positional:** 0.866, under night 8's 0.890 but above the floor (0.844).
+  - **Lievaart L3:** 0.645.
+- **`make publish` ran Dec 12 (13:42 UTC):** `published.json` names night 11, so the next gates are against it. The site serves it once the user commits and pushes `web/public`.
+- **Nash + visitors:** 0.527 against the original, not passed.
+- **Round-robin, played offline Dec 12** on three opening sets: the gate's, the second check's, and a third built the same way as the second with seed 2 (`CONFIRM_SEED = 2`). That's 400 games each, 1,200 per pair:
+
+  | | Gate | Second | Third (fresh) | Mean |
+  |---|---|---|---|---|
+  | Night 8 vs the original | 0.557 | 0.565 | 0.532 | 0.552 |
+  | Night 11 vs night 8 | 0.550 | 0.557 | 0.507 | 0.538 |
+  | **Night 11 vs the original** | 0.509 | 0.504 | 0.494 | **0.502** |
+  | August control 11 vs the original | 0.504 | 0.534 | 0.492 | 0.510 |
+  | Night 11 vs August control 11 | 0.444 | 0.440 | 0.504 | 0.463 |
+
+- **The gains don't add up.** Night 8 beats the original and night 11 beats night 8, but night 11 is level with the original: 0.502 over 1,200 games (±0.03).
+  - **What adding up would predict:** if strength were one number (Elo-like), 0.552 and 0.538 would make night 11 about 0.59 against the original. 0.502 is ~3.5 SE short.
+  - **So each pass found a version that beats the last one, not one that's stronger overall.** That's the cycling self-play is known for, and what pool sampling is meant to damp (E6's subject).
+- **Some of it is also the gate's own luck.** Night 11 is here because it did well on the gate's two opening sets. On the third, fresh set its edge over night 8 is 0.507, and night 8's over the original is 0.532. Even so, scoring 0.55+ on both checks takes a true edge of about 0.53, so the loop isn't all luck.
+- **August's control, never gated, beats night 11** (0.463 from night 11's side). The control is level with the original too (0.510).
+- **What the gate can't see:** it compares a night only with the published version, so a chain of passes can drift sideways. Night 11 is no stronger than the original, and weaker against it than night 8 (0.502 vs 0.552).
+- **Options put to the user:** (a) add a condition against the original; (b) keep night 8 live; (c) leave night 11.
+- **Decided Dec 12** *(the user: "go ahead and do a and b")*:
+  - **(a)** became the three-set gate ("Built Dec 12" below). The user asked whether the third set should join the gate, noting that night 8 would fail on it alone but not on the mean of three.
+  - **(b) Night 8 is live again.** `web/public` was restored from git (`ft-0008.onnx`, and the manifest's night 8 entry), and the night 11 export was removed. Night 8's record went back in `published.json` (its checkpoint, its control's night 8 for a rollback, and its Dec 9 entry). Night 11 was never pushed, so the site served night 8 throughout. The night 11 record is kept in the session's scratch dir only.
+- **The round-robin's third column above used a first draft of the third set:** seed 2 without excluding the second set's openings, which it shared one of. Excluding it shifts the seeded draw, so the final set (`finetune.third_bank`) differs in 91 openings. On it: night 8 vs the original 0.530, night 11 vs night 8 0.510, night 11 vs the original 0.494 (`tables/ft-8x8/three_sets.txt`).
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
@@ -1797,6 +1835,125 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **The report and `make publish`:** the gate table has a "second check" column ("–" when it isn't played). `make publish` takes a night only if both checks passed. A night from before Dec 5 has no second check, so it doesn't count. That changes nothing in practice, since none passed.
 - **Tests:** 7 new or changed (`tests/test_finetune.py`, `tests/test_publish.py`). They cover the decision, the bank's guarantees checked by brute force over exact states and the play API file, passes, the night's wiring (only after a first pass, against the live version, on the new bank), the other evals left as they were, the report cell, and `make publish`. Planted bugs, one at a time: all 9 were caught. They were a 6-ply bank, gate-reachable positions kept, mirror images within the bank, passes not followed, the decision ignoring the second check, the second check against the initial version or on the gate's own openings, `make publish` trusting a one-check pass, and the report hiding the score. (The report one first got through, because the test night never passes its first check; a test with a second-check score was added.)
 - **The site's About text** still says a version replaces Learning "if it scores at least 55% … over 400 games". That's the user's wording to update.
+
+**Built Dec 12, later: the test set, the rollback on the mean, a shorter caption, the About text** *(the user's requests)*.
+- **The test set** (`finetune.testing_bank`, seed 3):
+  - 600 openings (three times the gate's 200), 1,200 games, built like the second set;
+  - no opening shared with the second or third set, even mirrored, so no game overlaps any of the gate's;
+  - **played only by `make publish`, after a version has passed:** the published night against the original's final net, greedy, on CPU, ties broken by a generator seeded with 3 (`publish.testing_match`). No night plays it, so no decision can see it.
+  - **Its score is the site's `score_vs_original`,** and `published.json` keeps the full match under `test`.
+  - **A version published before it existed** gets its test score on the next `make publish`, once, without moving Learning.
+- **Night 8 scores 0.507 on it** (588–41–571, 95% CI 0.479–0.535), against 0.551 on the gate's three sets.
+  - **The test set isn't harder.** Every copy at nights 8 and 11, played the same way:
+
+    | Copy, night | Three sets | Test set |
+    |---|---|---|
+    | August + visitors, 8 | 0.551 | 0.507 |
+    | August + visitors, 11 | 0.502 | 0.525 |
+    | August control, 8 | 0.550 | 0.527 |
+    | August control, 11 | 0.509 | 0.519 |
+    | Nash + visitors, 8 | 0.532 | 0.529 |
+    | Nash + visitors, 11 | 0.535 | 0.524 |
+    | Nash control, 8 | 0.530 | 0.520 |
+    | Nash control, 11 | 0.510 | 0.550 |
+
+    The averages are 0.527 and 0.525.
+  - **Night 8 drops the most, and it's the one that was picked.** It scored 0.557 and 0.565 on the two sets that chose it, 0.530 on the third, which didn't, and 0.507 on the test set. That's the winner's curse plus noise: the drop is ~2 SE, and Nash's control at night 11 moved as far the other way.
+  - **Every copy sits at ~0.52–0.53 against the original on games no decision saw.** That's a small gain from the nights, the same with or without visitors' games.
+  - **For the gate:** at a true 0.525, a night's mean reaches 0.55 about 4% of the time, before the head-to-head condition. Passes will be rare and their captions modest until a copy really improves.
+- **The rollback rule uses the mean** against the published version, below 0.45 three nights running *(the user's decision: they asked for a reason not to, and there wasn't one)*.
+  - **Why:** 1,200 games instead of 400 makes it better on both sides. At a true 0.50, a false rollback goes from ~1 in 85,000 to effectively never. At a true 0.42, a real collapse is caught 95% of the time instead of 70%. (Ignoring draws.)
+  - **A night from before the mean existed** counts by its gate-set score, so the window can mix the two (`rollback_due`).
+  - **Against the published version only, not the original.** It's for a copy that has lost what's live; the gate already keeps the original in view.
+- **The caption is brief now** *(the user's request: the gate's details go in the "I'm a Nerd" section)*: "August keeps training overnight, including visitors' games. Updated Dec 9. Scores 0.51 against the Original." The score shows to two decimals. *(First drafted as "Performs with a 0.51 win rate", the user's suggested phrasing. Changed the same day, the user's decision: a draw counts as half a point, so the number is a score, not a win rate. Night 8 went 588–41–571 on the test set: score 0.507, plain win rate 0.49. The half-point rule goes in the "I'm a Nerd" section.)* Nash's caption, with nothing published, is unchanged.
+- **The About text** now says a new night's version replaces Learning "if it scores at least 55% against both the current Learning version and the Original over 1,200 games", in the user's wording, about as long as before.
+- **The facts comment** under "Learning from your games" (`web/index.html`) now has the current gate, its Dec 12 change, the test set, and the visitor-vs-control means, for the user's write-up.
+- **Checked on the real runs, on a scratch copy of the site:** `make publish` changed only August's `score_vs_original` in the manifest (0.5575 → 0.5071), kept night 8 live, and touched no model. The real `web/public` and `published.json` are unchanged. Running `make publish` is the user's step.
+- **Tests:** 6 new or changed:
+  - the test set against the gate's, by brute force;
+  - the test set against the second and third sets;
+  - no night playing it, visitor copy or control;
+  - the rollback on the mean, with old nights mixed in;
+  - `make publish` playing the new version against the original (not the version it replaces) on the test set, once;
+  - an older published version getting its score once.
+  - The web test checks that the caption shows the score.
+- **Planted bugs:** all 10 caught, one at a time.
+  - **`make publish`:** the score from the gate's mean; the test match against the live version; no update for an older version; replaying it every run.
+  - **The set:** the second set's openings; no exclusion of the third set; one gate set's size.
+  - **The rollback:** the gate set alone; no fallback for old nights.
+  - **Nights playing the test set.**
+  - Two first showed as missed, but only because the run's `-k` filter didn't match the new test's name. Re-run with the right filter, both were caught.
+- **Suite:** 486 passed, 53 web tests passed, lint and format clean.
+
+**Built Dec 12: the three-set gate** *(the user's decision, after night 11; see its entry)*.
+- **The rule:** a visitor copy goes live if its score over three opening sets is ≥ 0.55 **against the published version and against the original**, and it isn't clearly worse against positional (unchanged).
+  - **The sets** (`finetune.gate_sets`):
+    - the gate's 200 openings;
+    - the second check's 200 (`confirm_bank`, seed 1);
+    - a third 200 (`third_bank`), built the same way with seed 2 and sharing no opening, even mirrored, with the second.
+  - **No game on one set reaches another's openings.**
+  - **400 games a set, scored over all 1,200.** That's the mean of the three, SE ≈ 0.014.
+- **Why the mean of three, not each set ≥ 0.55:** each set alone is a 400-game match, as noisy as before. Requiring all three would stop real improvements, since a copy truly at 0.55 would pass only 1 time in 8. Taking the mean is one bigger match. Ignoring draws:
+
+  | True score | Old (two checks) | All three ≥ 0.55 | Mean ≥ 0.55 (now) |
+  |---|---|---|---|
+  | 0.50 | 0.05% | 0.001% | 0.03% |
+  | 0.52 | 1.3% | 0.15% | 1.9% |
+  | 0.55 | 25% | 12.5% | 50% |
+  | 0.58 | 79% | 70% | 98% |
+
+  So a lucky pass at the copies' usual ~0.52 is about as rare as before, and a version that's really better passes far more often. The median of three was also computed for the record, but it isn't used to decide: it throws away two of the three matches.
+- **Why against the original too:** night 11 beat night 8 but not the original. The gate only compared each night with the published version, so passes could drift sideways. Now every published version has beaten the original by the bar.
+- **Changing the gate after the fact** *(the user asked whether that's wrong)*:
+  - **It's an engineering rule for what goes on the site, not a hypothesis test, so fixing it once it's shown a flaw is fine.** The research comparison, visitor copy against control, doesn't depend on it: the gate trains nothing. It only picks what's published and what the next gate plays.
+  - **What would be wrong:** rewriting history or hiding the change. Past nights' `eval.json` keep their two-check results as decided. The three-set results for them are separate (below), labelled as what the new rule says. This entry records the date and the reason.
+  - **One honest caveat for the report:** the rule was changed after seeing a result it would have blocked.
+- **`eval.json`, every night:**
+  - every copy: `vs_initial_sets` and `vs_initial_mean`;
+  - a visitor copy: also `vs_published_sets` and `vs_published_mean`;
+  - the gate: `vs_original`, plus `h2h` (now the mean against the published version) and `sets`. The old `first_passed` and `confirm` are gone.
+- **Unchanged:**
+  - `vs_initial` is still the gate set's match against the original. It's played first, in the same order, so the gate set's matches and Lievaart draw what they always did.
+  - ~~The rollback rule still reads `vs_published` (the gate set alone, below 0.45 three nights running). Moving it to the mean is the user's call.~~ *(Moved to the mean later on Dec 12, the user's decision: "Built Dec 12, later".)*
+  - Positional is still on the gate set.
+- **Costs a few extra matches a night:** 2 per control, 2–4 per visitor copy. Night 11 re-evaluated this way took 25 s on CPU without Lievaart.
+- **`make publish`:**
+  - takes only nights that passed the three-set gate (`gate.vs_original` present); two-check nights don't count;
+  - its line shows both means;
+  - ~~the site caption's `score_vs_original` is now the three-set mean (the gate set alone for a night from before).~~ *(Later on Dec 12: it's from the test set.)*
+  - ~~**Night 8's live entry still says 0.5575, from the gate set.** Its three-set mean is 0.551. Re-publishing to update it is the user's call.~~ *(Later on Dec 12: `make publish` gives it its test-set score, 0.507.)*
+- **The morning report:**
+  - **The gate table** shows each set against the gate's opponent, the mean, and the mean against the original.
+  - **A night from before is marked "(2 checks)"** and is never listed as a publish candidate.
+  - **"vs the original" in the evaluation table is now the three-set mean.**
+- ~~**The site's About text** describes the old gate ("two 400-game matches"). That's the user's wording to update.~~ *(Updated later on Dec 12, at the user's request.)*
+- **History under the new rule** (`make three-sets` → `scripts/three_sets.py` → `tables/ft-8x8/three_sets.{txt,json}`):
+  - **How it was built:** every copy's every night against the original on all three sets, and each August night 9–11 against night 8. Matches a night already played were reused from `eval.json`; the rest were played Dec 12, greedy, on CPU. Re-running only adds new nights.
+  - **Checked against what was recorded:** night 11 re-evaluated through the new `evaluate_night` reproduced it exactly (0.5021 against the original, 0.5392 against night 8).
+  - **Only August's night 8 would have passed** (0.551 on both means, since the published version was the original). So the new rule agrees with every past decision except night 11's.
+  - **The near misses:** August night 10 (0.547 against night 8, 0.532 against the original) and August night 11 (0.539, 0.502). Nash's best mean was 0.540 (night 10), and he never passed under either rule.
+  - **Visitor copy against control, 11 nights at 1,200 games each against the original:**
+    - August + visitors 0.519, August control 0.519;
+    - Nash + visitors 0.520, Nash control 0.522.
+  - **No visitor effect at all, and all four copies sit at ~0.52 against the originals.**
+- **A held-out set for honest scores** ~~**(not built)**~~: a version is published because it did well on these three sets, so its scores there run a little high (the winner's curse). Night 8 is 0.557 on the gate set, 0.551 over all three, and probably a bit under that in truth. A fourth set, never used to decide, would give unbiased numbers for published versions. ~~It's cheap to add if the report needs it.~~ *(Built later on Dec 12, the user's request: the test set. Night 8 scores 0.507 on it.)*
+- **Tests:**
+  - the decision;
+  - both new sets against the gate's, by brute force over exact states;
+  - the third set against the second;
+  - the night's wiring: each set once against the live version and once against the original, and the decision on the means;
+  - with nothing published, the original played once per set;
+  - the other sets played after the gate set's matches;
+  - the report, for a three-set pass and an old two-check night;
+  - `make publish`: only three-set passes, both means shown, the caption's mean.
+- **Planted bugs:** all 10 caught, one at a time.
+  - **The decision:** ignoring the original; deciding on the gate set instead of the mean; the mean being the gate set alone.
+  - **The sets:** the third set allowed to repeat the second; the other sets played against the original instead of the live version.
+  - **The report:** its mean column showing the gate set; listing two-check passes as candidates.
+  - **`make publish`:** taking two-check nights; the caption using the gate set.
+  - **Order:** the extra sets played first.
+  - **The first ordering test missed the last one,** because random draws only matter on exact ties, which tiny test nets rarely make. It was replaced by one that checks the order of the calls. The Dec 5 second-check test had the same blind spot.
+- **Suite:** 480 passed, lint clean.
 
 **Built Dec 11: the gate table names its opponent** *(the user's request, after night 10's 0.585 looked like it might be against the original)*.
 - **An "against" column** before "head to head" in the morning report's gate table: "night 8" when the gate played a published night, "the original" before any publish. It's read from `eval.json`'s `published`, so `make morning` shows it for past nights too.

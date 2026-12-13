@@ -16,7 +16,7 @@ export interface Learning {
   night: number;
   updated: string; // the night's date, e.g. "2026-12-05"
   games: number; // all its self-play games: the original's plus the nights'
-  score_vs_original: number; // head to head against the original's final net
+  score_vs_original: number; // against the original's final net, on the test set (publish.testing_match)
   score_vs_positional: number;
 }
 

@@ -1,0 +1,69 @@
+Every night on the gate's three opening sets (spec §5.6): the gate's 200 openings (6 plies) and two
+sets of 200 that no game from them reaches (8 plies, seeds 1 and 2); 400 games a set, 1,200 in all.
+mean: the score over all 1,200 games. Nights before Dec 12 were gated by two checks against the
+published version alone; 'three-set gate' is what the gate used since then says about them.
+
+August + visitors
+  vs the original                                        vs the gate's opponent
+  night    gate   second   third    mean   median        against    gate   second   third    mean          as decided   three-set gate
+      1   0.444    0.477   0.485   0.469    0.477   the original   0.444    0.477   0.485   0.469        – (2 checks)                –
+      2   0.505    0.512   0.545   0.521    0.512   the original   0.505    0.512   0.545   0.521        – (2 checks)                –
+      3   0.532    0.519   0.519   0.523    0.519   the original   0.532    0.519   0.519   0.523        – (2 checks)                –
+      4   0.495    0.501   0.527   0.508    0.501   the original   0.495    0.501   0.527   0.508        – (2 checks)                –
+      5   0.525    0.529   0.515   0.523    0.525   the original   0.525    0.529   0.515   0.523        – (2 checks)                –
+      6   0.497    0.554   0.540   0.530    0.540   the original   0.497    0.554   0.540   0.530        – (2 checks)                –
+      7   0.501    0.527   0.541   0.523    0.527   the original   0.501    0.527   0.541   0.523        – (2 checks)                –
+      8   0.557    0.565   0.530   0.551    0.557   the original   0.557    0.565   0.530   0.551   passed (2 checks)           passed
+      9   0.502    0.535   0.547   0.528    0.535        night 8   0.521    0.490   0.464   0.492        – (2 checks)                –
+     10   0.514    0.566   0.516   0.532    0.516        night 8   0.585    0.516   0.539   0.547        – (2 checks)                –
+     11   0.509    0.504   0.494   0.502    0.504        night 8   0.550    0.557   0.510   0.539   passed (2 checks)                –
+  all 11 nights against the original: 0.519 (the mean of the nights' means)
+
+August control
+  vs the original
+  night    gate   second   third    mean   median
+      1   0.555    0.472   0.455   0.494    0.472
+      2   0.517    0.494   0.516   0.509    0.516
+      3   0.512    0.525   0.532   0.523    0.525
+      4   0.497    0.468   0.556   0.507    0.497
+      5   0.492    0.474   0.517   0.495    0.492
+      6   0.509    0.510   0.537   0.519    0.510
+      7   0.552    0.530   0.525   0.536    0.530
+      8   0.564    0.551   0.534   0.550    0.551
+      9   0.554    0.537   0.559   0.550    0.554
+     10   0.529    0.522   0.501   0.517    0.522
+     11   0.504    0.534   0.490   0.509    0.504
+  all 11 nights against the original: 0.519 (the mean of the nights' means)
+
+Nash + visitors
+  vs the original                                        vs the gate's opponent
+  night    gate   second   third    mean   median        against    gate   second   third    mean     as decided   three-set gate
+      1   0.522    0.492   0.514   0.510    0.514   the original   0.522    0.492   0.514   0.510   – (2 checks)                –
+      2   0.514    0.515   0.517   0.515    0.515   the original   0.514    0.515   0.517   0.515   – (2 checks)                –
+      3   0.534    0.501   0.499   0.511    0.501   the original   0.534    0.501   0.499   0.511   – (2 checks)                –
+      4   0.454    0.519   0.515   0.496    0.515   the original   0.454    0.519   0.515   0.496   – (2 checks)                –
+      5   0.578    0.514   0.517   0.536    0.517   the original   0.578    0.514   0.517   0.536   – (2 checks)                –
+      6   0.552    0.509   0.512   0.525    0.512   the original   0.552    0.509   0.512   0.525   – (2 checks)                –
+      7   0.532    0.496   0.496   0.508    0.496   the original   0.532    0.496   0.496   0.508   – (2 checks)                –
+      8   0.541    0.517   0.536   0.532    0.536   the original   0.541    0.517   0.536   0.532   – (2 checks)                –
+      9   0.534    0.515   0.492   0.514    0.515   the original   0.534    0.515   0.492   0.514   – (2 checks)                –
+     10   0.559    0.509   0.554   0.540    0.554   the original   0.559    0.509   0.554   0.540   – (2 checks)                –
+     11   0.527    0.525   0.552   0.535    0.527   the original   0.527    0.525   0.552   0.535   – (2 checks)                –
+  all 11 nights against the original: 0.520 (the mean of the nights' means)
+
+Nash control
+  vs the original
+  night    gate   second   third    mean   median
+      1   0.532    0.535   0.547   0.538    0.535
+      2   0.526    0.530   0.512   0.523    0.526
+      3   0.532    0.510   0.501   0.515    0.510
+      4   0.496    0.461   0.510   0.489    0.496
+      5   0.534    0.517   0.525   0.525    0.525
+      6   0.531    0.546   0.564   0.547    0.546
+      7   0.492    0.501   0.501   0.498    0.501
+      8   0.522    0.510   0.557   0.530    0.522
+      9   0.529    0.536   0.566   0.544    0.536
+     10   0.506    0.524   0.527   0.519    0.524
+     11   0.532    0.489   0.509   0.510    0.509
+  all 11 nights against the original: 0.522 (the mean of the nights' means)
+

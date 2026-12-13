@@ -60,10 +60,11 @@ def site(tmp_path):
 
 
 def _night(
-    site, number: int, *, passed: bool, against: Path, h2h: float = 0.6, confirm: float | None = None
+    site, number: int, *, passed: bool, against: Path, h2h: float = 0.6, two_checks: bool = False
 ) -> Path:
-    """A complete night of a-visitor whose gate (passed or not) was against the checkpoint `against`.
-    A night that passed has a second check (0.57 unless given); one that didn't, none unless given."""
+    """A complete night of a-visitor whose gate (passed or not) was against the checkpoint `against`:
+    the three-set gate (means 0.6 head to head unless given, 0.58 against the original), or with
+    `two_checks` the gate used before Dec 12."""
     root, _, source, _ = site
     d = root / "a-visitor" / "nights" / f"{number:04d}"
     d.mkdir(parents=True)
@@ -72,15 +73,16 @@ def _night(
     nets.save_checkpoint(d / "ckpt.pt", nets.build_net(cfg))
     shutil.copy(source / "config.yaml", d / "config.yaml")
     (d / "meta.json").write_text(json.dumps({"night": number, "ended": ENDED, "total_games": 1000 * number}))
-    if confirm is None and passed:
-        confirm = 0.57
-    gate = {
-        "passed": passed, "h2h": h2h, "confirm": confirm, "h2h_bar": 0.55, "positional": 0.9,
-        "positional_floor": 0.85,
-    }  # fmt: skip
+    gate = {"passed": passed, "h2h": h2h, "h2h_bar": 0.55, "positional": 0.9, "positional_floor": 0.85}
+    if two_checks:
+        gate.update(first_passed=passed, confirm=0.57 if passed else None)
+    else:
+        gate.update(sets=["gate", "second", "third"], vs_original=0.58)
     ev = {
+        "openings": 2,  # the gate's sets' size, so the test set has 6 openings (12 games)
         "published": str(against),
-        "vs_initial": {"score": 0.58},
+        "vs_initial": {"score": 0.59},  # the gate's set alone
+        "vs_initial_mean": {"score": 0.58},  # all three sets
         "vs_positional": {"score": 0.91},
         "gate": gate,
     }
@@ -128,7 +130,7 @@ def test_publishes_the_newest_night_that_passed_against_the_live_version(site):
         "night": 2,
         "updated": datetime.fromisoformat(ENDED).astimezone().date().isoformat(),
         "games": 40 + 2000,
-        "score_vs_original": 0.58,
+        "score_vs_original": learning["score_vs_original"],  # from the test set: see below
         "score_vs_positional": 0.91,
     }
     assert _manifest(web)["n"]["learning"] is None
@@ -140,18 +142,75 @@ def test_publishes_the_newest_night_that_passed_against_the_live_version(site):
     assert finetune.published_checkpoint(root, "a", initial) == two / "ckpt.pt"
 
 
-def test_only_a_night_that_passed_both_checks_is_published(site):
+def _same_net(player, ckpt: Path) -> bool:
+    want = nets.load_checkpoint(ckpt)["state_dict"]
+    return all(torch.equal(v, want[k]) for k, v in player.net.state_dict().items())
+
+
+def _spy_matches(monkeypatch) -> list:
+    calls = []
+    real = finetune.match
+
+    def spy(p1, p2, openings, rng):
+        calls.append((p1, p2, list(openings)))
+        return real(p1, p2, openings, rng)
+
+    monkeypatch.setattr(finetune, "match", spy)
+    return calls
+
+
+def test_the_sites_score_is_the_new_version_against_the_original_on_the_test_set(site, monkeypatch):
+    """Not the gate's means, which chose the version and so run high: one match on the test set, three
+    times the gate's openings, against the original even when it replaces a later version."""
     root, web, _, initial = site
-    _night(site, 1, passed=True, against=initial)
-    _night(site, 2, passed=True, against=initial, confirm=0.54)  # second check under the bar
-    old = _night(site, 3, passed=True, against=initial)
-    gate_file = old / "eval.json"
-    ev = json.loads(gate_file.read_text())
-    del ev["gate"]["confirm"]  # a one-check night, from before Dec 5
-    gate_file.write_text(json.dumps(ev))
+    one = _night(site, 1, passed=True, against=initial)
+    publish.run(root, web)
+    two = _night(site, 2, passed=True, against=one / "ckpt.pt")
+    calls = _spy_matches(monkeypatch)
+    publish.run(root, web)
+    [(me, opp, openings)] = calls
+    assert _same_net(me, two / "ckpt.pt") and _same_net(opp, initial)
+    assert openings == finetune.testing_bank(4, 2) and len(openings) == 6
+    test = json.loads((root / finetune.PUBLISHED_FILE).read_text())["a"]["test"]
+    assert test["games"] == 12
+    assert _manifest(web)["a"]["learning"]["score_vs_original"] == round(test["score"], export.DECIMALS)
+    assert publish.run(root, web)[-1] == "The site is unchanged."  # the same score again, unplayed
+    assert len(calls) == 1
+
+
+def test_a_version_published_before_the_test_set_gets_its_score(site, monkeypatch):
+    """Without moving the Learning version, and once."""
+    root, web, _, initial = site
+    _night(site, 2, passed=True, against=initial)
+    publish.run(root, web)
+    learning = _manifest(web)["a"]["learning"]
+    path = root / finetune.PUBLISHED_FILE
+    fresh = json.loads(path.read_text())
+    old = json.loads(json.dumps(fresh))
+    del old["a"]["test"]
+    old["a"]["entry"]["score_vs_original"] = 0.5575  # the gate's set alone, as before Dec 12
+    path.write_text(json.dumps(old))
+    manifest = json.loads((web / "public" / "data" / "manifest.json").read_text())
+    manifest["agents"][0]["learning"] = old["a"]["entry"]
+    (web / "public" / "data" / "manifest.json").write_text(json.dumps(manifest))
+
+    calls = _spy_matches(monkeypatch)
+    lines = publish.run(root, web)
+    assert _manifest(web)["a"]["learning"] == learning and len(calls) == 1
+    assert json.loads(path.read_text())["a"] == fresh["a"]
+    assert lines[-1] != "The site is unchanged."
+    assert publish.run(root, web)[-1] == "The site is unchanged." and len(calls) == 1
+
+
+def test_only_a_night_that_passed_the_three_set_gate_is_published(site):
+    root, web, _, initial = site
+    _night(site, 1, passed=True, against=initial, h2h=0.61)
+    _night(site, 2, passed=False, against=initial)
+    _night(site, 3, passed=True, against=initial, two_checks=True)  # newer, but gated before Dec 12
     lines = publish.run(root, web)
     assert _manifest(web)["a"]["learning"]["night"] == 1
-    assert any("published night 1" in line and "0.570" in line for line in lines)  # both scores shown
+    # Both means are shown: head to head and against the original.
+    assert any("published night 1" in line and "0.610" in line and "0.580" in line for line in lines)
 
 
 def test_a_night_that_passed_against_an_older_version_does_not_count(site):
