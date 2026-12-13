@@ -113,7 +113,14 @@
     "black_score": 0.4675,
     "games": 200
    },
-   "learning": null
+   "learning": {
+    "model": "models/n/ft-0012.onnx",
+    "night": 12,
+    "updated": "2026-12-13",
+    "games": 2351168,
+    "score_vs_original": 0.5167,
+    "score_vs_positional": 0.8962
+   }
   }
  ],
  "teaching_positions": []
