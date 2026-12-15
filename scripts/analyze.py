@@ -1066,6 +1066,61 @@ def fig_perfect_agreement(tables: Path, out: Path) -> None:
     )
 
 
+# F13 (added Dec 14): the two series beside the original run take categorical slots 3 and 7 (aqua,
+# violet; validated all-pairs: CVD ΔE 27.0, normal-vision ΔE 33.7). Slots 1-2 stay the samplers'.
+# Aqua is under 3:1 on white, so both carry markers and a legend, and the table has every number.
+FINETUNE_COLORS = {"visitor": "#00b894", "control": "#6a4ce2"}
+FINETUNE_LABELS = {"visitor": "nightly, with visitors' games", "control": "nightly, control"}
+
+
+def fig_lievaart_curve(tables: Path, out: Path) -> None:
+    """F13: score against Lievaart's level 3 (4 plies) at every checkpoint of the site's two runs,
+    200 games each with a Wilson 95% band, then each nightly copy's score in the same setting from
+    1M games on. The dotted lines mark an even score and where the fine-tuning starts."""
+    path = tables / "lievaart_curve.json"
+    if not path.exists():
+        raise Skip(f"no {path} yet (make lievaart-curve)")
+    data = json.loads(path.read_text())
+    agents = list(dict.fromkeys(r["agent"] for r in data["checkpoints"]))
+    with plt.rc_context(STYLE):
+        fig, axes = plt.subplots(1, len(agents), figsize=(WIDTH, 2.5), sharey=True)
+        for ax, agent in zip(np.atleast_1d(axes), agents):
+            rows = sorted(
+                (r for r in data["checkpoints"] if r["agent"] == agent), key=lambda r: r["games_trained"]
+            )
+            x = np.array([r["games_trained"] for r in rows]) / 1e6
+            y = np.array([r["bank"]["score"] for r in rows])
+            lo, hi = (np.array([r["bank"]["ci95"][i] for r in rows]) for i in (0, 1))
+            ax.fill_between(x, lo, hi, color=GRID, lw=0)
+            ax.plot(x, y, color=INK_2, label="original training, 95% band")
+            final = x[-1]
+            for arm in ("visitor", "control"):
+                ns = sorted(
+                    (r for r in data["nightly"] if r["agent"] == agent and r["arm"] == arm),
+                    key=lambda r: r["night"],
+                )
+                if not ns:
+                    continue
+                nx = np.array([final] + [r["games_trained"] / 1e6 for r in ns])
+                ny = np.array([y[-1]] + [r["bank"]["score"] for r in ns])
+                ax.plot(nx, ny, color=FINETUNE_COLORS[arm], lw=1.0, marker="o", ms=2.6, markevery=slice(1, None),
+                        label=FINETUNE_LABELS[arm])  # fmt: skip
+            ax.axhline(0.5, color=MUTED, lw=0.6, ls=":")
+            ax.axvline(final, color=MUTED, lw=0.6, ls=":")
+            ax.text(final, 0.04, " nightly fine-tuning →", color=INK_2, fontsize=6.5, va="bottom")
+            ax.set_title(agent.replace(" (", "\n(", 1), color=INK)
+            ax.set_xlabel("self-play games (millions)")
+            ax.set_ylim(0, 1)
+            ax.set_xlim(0, None)
+            ax.yaxis.set_major_locator(MultipleLocator(0.25))
+        np.atleast_1d(axes)[0].set_ylabel("score vs Lievaart level 3")
+        handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
+        fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02))
+        fig.tight_layout(rect=(0, 0.08, 1, 1))
+        _save(fig, out / "f13_lievaart_curve.pdf")
+        plt.close(fig)
+
+
 def _try(name: str, fn: Callable[..., None], *args: Any) -> None:
     try:
         fn(*args)
@@ -1117,6 +1172,7 @@ def main(argv: list[str] | None = None) -> None:
         if board == 8:
             _try("F11 value along the perfect line", fig_perfect_line, args.tables / exp, fig_dir)
             _try("F12 agreement with perfect play", fig_perfect_agreement, args.tables / exp, fig_dir)
+            _try("F13 Lievaart level 3 across training", fig_lievaart_curve, args.tables / exp, fig_dir)
 
 
 if __name__ == "__main__":

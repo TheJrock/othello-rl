@@ -1,9 +1,11 @@
-"""scripts/engine_match.py (spec §4.8, E9): the target comparison's permutation test, and games
-against the compiled original (skipped when it isn't built: `make lievaart-check`)."""
+"""scripts/engine_match.py (spec §4.8, E9): the target comparison's permutation test, games against
+the compiled original (skipped when it isn't built: `make lievaart-check`), and the level-3 curve's
+nightly join and final-checkpoint check (added Dec 14)."""
 
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -98,3 +100,56 @@ def test_one_plays_the_first_openings_with_both_colours(monkeypatch, n_openings)
     b = r["bank"]
     assert b["games"] == 2 * n_openings == b["wins"] + b["draws"] + b["losses"]
     assert set(r["start"]) == {"as_black", "as_white"} and (r["level"], r["agent"]) == (0, "greedy")
+
+
+# --- the level-3 curve (added Dec 14) ------------------------------------------------------------
+
+
+def _curve_row(agent: str, games: int, wdl: tuple[int, int, int]) -> dict:
+    return {"agent": agent, "games_trained": games, "bank": dict(zip(("wins", "draws", "losses"), wdl))}
+
+
+def test_the_final_checkpoints_must_reproduce_e9(tmp_path):
+    targets = {
+        "rows": [
+            {
+                "agent": str(run.relative_to(script.EXP)),
+                "bank": {"wins": 120 + i, "draws": 6, "losses": 74 - i},
+            }
+            for i, run in enumerate(script.AGENTS.values())
+        ]
+    }
+    (tmp_path / "engine_match_targets.json").write_text(json.dumps(targets))
+    rows = [
+        r
+        for i, agent in enumerate(script.AGENTS)
+        for r in (_curve_row(agent, 980_000, (1, 2, 197)), _curve_row(agent, 1_000_000, (120 + i, 6, 74 - i)))
+    ]
+    assert len(script.check_finals(rows, tmp_path)) == 2
+    rows[-1]["bank"]["wins"] += 1
+    rows[-1]["bank"]["losses"] -= 1
+    with pytest.raises(AssertionError, match="E9's targets row"):
+        script.check_finals(rows, tmp_path)
+
+
+def test_nightly_scores_join_the_curve_after_the_runs_games(tmp_path):
+    august_run = next(iter(script.AGENTS.values()))
+    source = str(august_run.relative_to(ROOT))
+
+    def night(copy: str, n: int, total: int, lievaart: dict | None, src: str = source) -> None:
+        d = tmp_path / copy / "nights" / f"{n:04d}"
+        d.mkdir(parents=True)
+        arm = copy.split("-")[1]
+        (tmp_path / copy / "copy.json").write_text(json.dumps({"name": copy, "arm": arm, "source": src}))
+        bank = {"score": 0.6, "games": 200, "wins": 118, "draws": 4, "losses": 78, "ci": [0.53, 0.67]}
+        ev = {"lievaart": {"level": 3, "bank": bank, **(lievaart or {})}} if lievaart is not None else {}
+        (d / "eval.json").write_text(json.dumps(ev))
+        (d / "meta.json").write_text(json.dumps({"night": n, "total_games": total}))
+
+    night("a-visitor", 1, 110_000, {})
+    night("a-visitor", 2, 220_000, None)  # no Lievaart that night
+    night("a-control", 1, 112_000, {"level": 2})  # another level
+    night("x-visitor", 1, 100_000, {}, src="runs/elsewhere/seed0")  # not a demo agent
+    rows = script.nightly_rows(tmp_path)
+    assert [(r["copy"], r["night"], r["games_trained"]) for r in rows] == [("a-visitor", 1, 1_110_000)]
+    assert rows[0]["agent"] == next(iter(script.AGENTS)) and rows[0]["bank"]["ci95"] == [0.53, 0.67]

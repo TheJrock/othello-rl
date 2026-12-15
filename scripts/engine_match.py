@@ -5,6 +5,8 @@ Dec 4, before they were run): our 8×8 finals against Lievaart's 1987 engine.
     python scripts/engine_match.py --part targets       # make engine-match-targets
     python scripts/engine_match.py --part original      # make engine-match-original
     python scripts/engine_match.py --part deeper        # make engine-match-deeper
+    python scripts/engine_match.py --part curve         # make lievaart-curve
+    python scripts/engine_match.py --part edax          # make edax-ladder (needs make edax)
 
 - main: the demo's two finals against the port (src/othello_rl/lievaart.py) at levels 1, 2 and 3
   (hewgill.com's Easy, Medium and Hard: 2, 3 and 4 plies, no endgame deepening).
@@ -19,6 +21,15 @@ Dec 4, before they were run): our 8×8 finals against Lievaart's 1987 engine.
 - deeper (the plan's "if time" row): the demo's two finals against the port at levels 4 and 5, on
   the bank's first 50 openings (100 games), to find where each starts to lose.
   → tables/e6-8x8/engine_match_deeper.{txt,json}
+- curve (added Dec 14, exploratory, fixed before running): every checkpoint of the demo's two runs
+  against level 3, the main result's games, with each game's disc margin; then the nightly copies'
+  level-3 scores (runs/ft-8x8, measured every night in the same setting), from 1M games on. The 1M
+  checkpoints are the finals, so they must reproduce the targets part's rows: checked.
+  → tables/e6-8x8/lievaart_curve.{txt,json}
+- edax (E11, fixed Dec 14 before running): the demo's two finals against Edax (src/othello_rl/edax.py,
+  built by `make edax`) at levels 1-10, the main result's games with Edax in Lievaart's place, plus
+  each game's disc margin and the two games from the standard start.
+  → tables/e6-8x8/edax_ladder.{txt,json}
 
 In main, targets and deeper, each agent and level plays the 8×8 opening bank
 (data/openings_8x8.json), each opening with each colour (evaluate.play_match), reported as a score
@@ -41,7 +52,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from othello_rl import engine, evaluate, lievaart, nets, rundir
+from othello_rl import edax, engine, evaluate, finetune, lievaart, nets, rundir
 from othello_rl.lievaart import HEWGILL_LEVELS, LievaartPlayer
 from othello_rl.players import NetPlayer, Player
 from othello_rl.selfplay import play_games
@@ -57,6 +68,9 @@ TARGETS_LEVEL = 3
 ORIGINAL_LEVELS = (1, 2, 3, 4, 5, 6)
 DEEPER_LEVELS = (4, 5)
 DEEPER_OPENINGS = 50  # the bank's first 50: 100 games
+CURVE_LEVEL = 3
+EDAX_LEVELS = tuple(range(1, 11))
+FT_ROOT = ROOT / "runs" / "ft-8x8"  # the nightly fine-tuning (spec §5.6)
 OPENINGS = ROOT / "data" / "openings_8x8.json"
 OUT = ROOT / "tables" / "e6-8x8"
 NAMES = {level: name for name, level in HEWGILL_LEVELS.items()}
@@ -273,9 +287,162 @@ def original_text(rows: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+# --- curve: every checkpoint of the demo's runs at level 3, then the nightly copies -------------
+
+
+def _match_fields(stats: evaluate.MatchStats, margins: list[int]) -> dict:
+    lo, hi = stats.ci()
+    return {
+        "games": stats.games,
+        "wins": stats.wins,
+        "draws": stats.draws,
+        "losses": stats.losses,
+        "score": stats.score,
+        "ci95": [lo, hi],
+        "margin_mean": float(np.mean(margins)),
+    }
+
+
+def checkpoint_job(job: tuple[str, str, int, str]) -> dict:
+    """One checkpoint against level CURVE_LEVEL: the main result's bank games, seeded 0, bank first."""
+    agent, run, games, ckpt = job
+    torch.set_num_threads(1)
+    t0 = time.time()
+    me = NetPlayer(nets.load_net(ckpt, rundir.load_run_config(Path(run))), epsilon=0.0)
+    stats, margins = evaluate.play_match_margins(
+        me, LievaartPlayer(CURVE_LEVEL), evaluate.load_states(OPENINGS), np.random.default_rng(0)
+    )
+    return {
+        "agent": agent,
+        "games_trained": games,
+        "level": CURVE_LEVEL,
+        "bank": _match_fields(stats, margins),
+        "seconds": round(time.time() - t0, 1),
+    }
+
+
+def nightly_rows(root: Path = FT_ROOT) -> list[dict]:
+    """Each nightly copy of the demo's agents, each night: its level-CURVE_LEVEL bank score, at the
+    source run's games plus the copy's nightly games so far."""
+    rows = []
+    runs = {str(run.resolve()): agent for agent, run in AGENTS.items()}
+    for copy in sorted(p for p in root.glob("*-*") if (p / "copy.json").exists()):
+        info = json.loads((copy / "copy.json").read_text())
+        agent = runs.get(str((ROOT / info["source"]).resolve()))
+        if agent is None:
+            continue
+        base = rundir.load_run_config(ROOT / info["source"]).games
+        for night in finetune.night_dirs(copy):
+            ev = json.loads((night / "eval.json").read_text())
+            lv = ev.get("lievaart")
+            if not lv or lv["level"] != CURVE_LEVEL:
+                continue
+            meta = json.loads((night / "meta.json").read_text())
+            b = lv["bank"]
+            rows.append(
+                {
+                    "agent": agent,
+                    "copy": info["name"],
+                    "arm": info["arm"],
+                    "night": meta["night"],
+                    "games_trained": base + meta["total_games"],
+                    "bank": {k: b[k] for k in ("games", "wins", "draws", "losses", "score")}
+                    | {"ci95": b["ci"]},
+                }
+            )
+    return rows
+
+
+def check_finals(rows: list[dict], out: Path) -> list[str]:
+    """The 1M points against the targets part's rows for the same runs: the same games, so the same
+    W-D-L. Raises if they differ."""
+    targets = json.loads((out / "engine_match_targets.json").read_text())["rows"]
+    by_run = {r["agent"]: r["bank"] for r in targets}
+    lines = []
+    for agent, run in AGENTS.items():
+        final = max((r for r in rows if r["agent"] == agent), key=lambda r: r["games_trained"])["bank"]
+        want = by_run[str(run.relative_to(EXP))]
+        got, expected = ((b["wins"], b["draws"], b["losses"]) for b in (final, want))
+        if got != expected:
+            raise AssertionError(f"{agent}: the final checkpoint went {got}, E9's targets row {expected}")
+        lines.append(f"{agent}: the 1M point reproduces E9's level-3 row ({'-'.join(map(str, got))})")
+    return lines
+
+
+def curve_text(rows: list[dict], nightly: list[dict], checks: list[str]) -> str:
+    lines = [
+        f"Level {CURVE_LEVEL} across training (added Dec 14, exploratory): every checkpoint of the demo's runs vs",
+        f"Lievaart's port at level {CURVE_LEVEL}, 200 bank games each (100 openings x both colours), greedy;",
+        "margin: the mean final disc difference, agent minus engine. Then the nightly copies' level-3 scores.",
+        "",
+    ]
+    for agent in AGENTS:
+        lines.append(agent)
+        lines.append(f"  {'games':>9} {'score':>6} {'95% CI':>14} {'W-D-L':>10} {'margin':>7}")
+        for r in sorted((r for r in rows if r["agent"] == agent), key=lambda r: r["games_trained"]):
+            b = r["bank"]
+            lo, hi = b["ci95"]
+            wdl = f"{b['wins']}-{b['draws']}-{b['losses']}"
+            lines.append(
+                f"  {r['games_trained']:>9,} {b['score']:>6.3f} {f'[{lo:.3f}, {hi:.3f}]':>14} {wdl:>10} "
+                f"{b['margin_mean']:>+7.1f}"
+            )
+        for arm in ("visitor", "control"):
+            ns = [r for r in nightly if r["agent"] == agent and r["arm"] == arm]
+            if ns:
+                scores = " ".join(f"{r['bank']['score']:.3f}" for r in sorted(ns, key=lambda r: r["night"]))
+                lines.append(f"  nightly {arm:<8} (nights 1-{max(r['night'] for r in ns)}): {scores}")
+        lines.append("")
+    return "\n".join(lines + checks) + "\n"
+
+
+# --- edax: the demo's finals against Edax's levels (E11) --------------------------------------
+
+
+def edax_job(job: tuple[str, str, int]) -> dict:
+    """One final against Edax at one level: the bank's games (seeded 0, bank first), then the two
+    games from the standard start."""
+    agent, run, level = job
+    torch.set_num_threads(1)
+    t0 = time.time()
+    me, opponent = final_player(Path(run)), edax.EdaxPlayer(level)
+    rng = np.random.default_rng(0)
+    stats, margins = evaluate.play_match_margins(me, opponent, evaluate.load_states(OPENINGS), rng)
+    return {
+        "agent": agent,
+        "level": level,
+        "bank": _match_fields(stats, margins),
+        "start": evaluate.start_games(me, opponent, 8, rng),
+        "seconds": round(time.time() - t0, 1),
+    }
+
+
+def edax_text(rows: list[dict]) -> str:
+    lines = [
+        f"E11 ladder (fixed Dec 14 before running, exploratory): the demo's finals vs Edax {edax.VERSION},",
+        "200 bank games per level (100 openings x both colours), greedy; Edax: one thread, no book, level L =",
+        "an L-ply search, exact once 2L or fewer squares are empty. margin: mean final disc difference, agent",
+        "minus Edax. Then the two games from the standard start (agent's discs first).",
+        "",
+        f"{'agent':<31} {'level':>5} {'score':>6} {'95% CI':>14} {'W-D-L':>10} {'margin':>7}   from the start",
+    ]
+    for r in rows:
+        b = r["bank"]
+        lo, hi = b["ci95"]
+        wdl = f"{b['wins']}-{b['draws']}-{b['losses']}"
+        start = ", ".join(f"{v['result']} {v['score']} {k.replace('_', ' ')}" for k, v in r["start"].items())
+        lines.append(
+            f"{r['agent']:<31} {r['level']:>5} {b['score']:>6.3f} {f'[{lo:.3f}, {hi:.3f}]':>14} {wdl:>10} "
+            f"{b['margin_mean']:>+7.1f}   {start}"
+        )
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("--part", choices=("main", "targets", "original", "deeper"), default="main")
+    p.add_argument(
+        "--part", choices=("main", "targets", "original", "deeper", "curve", "edax"), default="main"
+    )
     p.add_argument("--jobs", type=int, default=6)
     p.add_argument("--out", type=Path, default=OUT)
     args = p.parse_args(argv)
@@ -315,6 +482,32 @@ def main(argv: list[str] | None = None) -> None:
         )
         text = table(rows, title)
         (args.out / "engine_match_deeper.txt").write_text(text)
+    elif args.part == "edax":
+        if not edax.binary_path().exists():
+            raise SystemExit(f"{edax.binary_path()} isn't built: run `make edax` first")
+        jobs = [(agent, str(run), level) for agent, run in AGENTS.items() for level in EDAX_LEVELS]
+        jobs.sort(key=lambda j: -j[2])  # the slow levels first
+        with ProcessPoolExecutor(args.jobs) as ex:
+            rows = list(ex.map(edax_job, jobs))
+        rows.sort(key=lambda r: (list(AGENTS).index(r["agent"]), r["level"]))
+        data = {"edax_version": edax.VERSION, "levels": list(EDAX_LEVELS), "rows": rows}
+        (args.out / "edax_ladder.json").write_text(json.dumps(data, indent=1) + "\n")
+        text = edax_text(rows)
+        (args.out / "edax_ladder.txt").write_text(text)
+    elif args.part == "curve":
+        jobs = [
+            (agent, str(run), games, str(ckpt))
+            for agent, run in AGENTS.items()
+            for games, ckpt in rundir.list_checkpoints(run)
+        ]
+        with ProcessPoolExecutor(args.jobs) as ex:
+            rows = list(ex.map(checkpoint_job, jobs))
+        nightly = nightly_rows()
+        data = {"level": CURVE_LEVEL, "checkpoints": rows, "nightly": nightly}
+        (args.out / "lievaart_curve.json").write_text(json.dumps(data, indent=1) + "\n")
+        checks = check_finals(rows, args.out)  # after saving, so a mismatch keeps the games
+        text = curve_text(rows, nightly, checks)
+        (args.out / "lievaart_curve.txt").write_text(text)
     else:
         binary = _lievaart_c().binary_path()
         if not binary.exists():

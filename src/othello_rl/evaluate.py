@@ -131,6 +131,21 @@ def reference_players(n: int) -> dict[str, Player]:
 def play_match(p1: Player, p2: Player, openings: Sequence[State], rng: np.random.Generator) -> MatchStats:
     """Each opening twice: once with p1 as the side to move, once as the other side. All games are
     batched through selfplay.play_games."""
+    return play_match_margins(p1, p2, openings, rng)[0]
+
+
+def disc_margin(final: State, black: bool) -> int:
+    """A finished game's disc difference for the given colour: its discs minus the other side's,
+    empty squares not counted."""
+    mover, other = final.me.bit_count(), final.opp.bit_count()
+    black_discs, white_discs = (mover, other) if final.black_to_move else (other, mover)
+    return black_discs - white_discs if black else white_discs - black_discs
+
+
+def play_match_margins(
+    p1: Player, p2: Player, openings: Sequence[State], rng: np.random.Generator
+) -> tuple[MatchStats, list[int]]:
+    """play_match, the same games in the same order, plus each game's disc_margin for p1."""
     if not openings:
         raise ValueError("play_match needs at least one opening")
     black: list[Player] = []
@@ -143,8 +158,11 @@ def play_match(p1: Player, p2: Player, openings: Sequence[State], rng: np.random
             white.append(p2 if p1_black else p1)
             p1_is_black.append(p1_black)
     starts = [s for s in openings for _ in range(2)]
-    results = [t.outcome_for(b) for t, b in zip(play_games(black, white, starts, rng), p1_is_black)]
-    return MatchStats(wins=results.count(1), draws=results.count(0), losses=results.count(-1))
+    games = play_games(black, white, starts, rng)
+    results = [t.outcome_for(b) for t, b in zip(games, p1_is_black)]
+    margins = [disc_margin(t.final, b) for t, b in zip(games, p1_is_black)]
+    stats = MatchStats(wins=results.count(1), draws=results.count(0), losses=results.count(-1))
+    return stats, margins
 
 
 def start_games(p1: Player, p2: Player, n: int, rng: np.random.Generator) -> dict[str, dict[str, str]]:

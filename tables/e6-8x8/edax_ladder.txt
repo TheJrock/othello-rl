@@ -1,0 +1,26 @@
+E11 ladder (fixed Dec 14 before running, exploratory): the demo's finals vs Edax 4.7,
+200 bank games per level (100 openings x both colours), greedy; Edax: one thread, no book, level L =
+an L-ply search, exact once 2L or fewer squares are empty. margin: mean final disc difference, agent
+minus Edax. Then the two games from the standard start (agent's discs first).
+
+agent                           level  score         95% CI      W-D-L  margin   from the start
+August (A: env-pool/seed0)          1  0.412 [0.347, 0.482]   80-5-115    -6.9   win 36-28 as black, win 44-20 as white
+August (A: env-pool/seed0)          2  0.107 [0.072, 0.158]   19-5-176   -28.0   loss 15-49 as black, loss 18-46 as white
+August (A: env-pool/seed0)          3  0.037 [0.019, 0.074]    7-1-192   -35.7   loss 6-58 as black, loss 5-58 as white
+August (A: env-pool/seed0)          4  0.007 [0.002, 0.032]    1-1-198   -41.9   loss 4-59 as black, loss 8-56 as white
+August (A: env-pool/seed0)          5  0.003 [0.000, 0.023]    0-1-199   -44.3   loss 2-61 as black, loss 7-57 as white
+August (A: env-pool/seed0)          6  0.005 [0.001, 0.028]    1-0-199   -46.3   loss 19-45 as black, loss 5-59 as white
+August (A: env-pool/seed0)          7  0.000 [0.000, 0.019]    0-0-200   -48.6   loss 11-53 as black, loss 9-55 as white
+August (A: env-pool/seed0)          8  0.005 [0.001, 0.028]    1-0-199   -49.3   loss 2-60 as black, loss 2-61 as white
+August (A: env-pool/seed0)          9  0.000 [0.000, 0.019]    0-0-200   -51.1   loss 2-62 as black, loss 0-55 as white
+August (A: env-pool/seed0)         10  0.000 [0.000, 0.019]    0-0-200   -50.3   loss 5-58 as black, loss 2-62 as white
+Nash (N: negamax-naive/seed1)       1  0.585 [0.516, 0.651]   116-2-82    +3.1   loss 22-42 as black, win 44-20 as white
+Nash (N: negamax-naive/seed1)       2  0.177 [0.131, 0.236]   34-3-163   -23.0   win 34-30 as black, loss 18-46 as white
+Nash (N: negamax-naive/seed1)       3  0.058 [0.033, 0.099]   11-1-188   -32.9   loss 22-42 as black, win 36-28 as white
+Nash (N: negamax-naive/seed1)       4  0.018 [0.006, 0.047]    2-3-195   -40.1   loss 12-52 as black, loss 12-52 as white
+Nash (N: negamax-naive/seed1)       5  0.010 [0.003, 0.036]    2-0-198   -43.4   loss 21-43 as black, loss 16-48 as white
+Nash (N: negamax-naive/seed1)       6  0.000 [0.000, 0.019]    0-0-200   -44.3   loss 9-55 as black, loss 12-52 as white
+Nash (N: negamax-naive/seed1)       7  0.000 [0.000, 0.019]    0-0-200   -46.7   loss 18-46 as black, loss 7-57 as white
+Nash (N: negamax-naive/seed1)       8  0.000 [0.000, 0.019]    0-0-200   -48.1   loss 8-56 as black, loss 12-52 as white
+Nash (N: negamax-naive/seed1)       9  0.000 [0.000, 0.019]    0-0-200   -50.1   loss 3-61 as black, loss 5-59 as white
+Nash (N: negamax-naive/seed1)      10  0.003 [0.000, 0.023]    0-1-199   -49.1   loss 15-49 as black, loss 1-60 as white

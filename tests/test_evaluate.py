@@ -147,6 +147,26 @@ def test_swapping_players_mirrors_the_result(rng):
     assert (b.wins, b.draws, b.losses) == (a.losses, a.draws, a.wins)
 
 
+def test_margins_come_from_the_same_games_and_agree_with_the_results():
+    openings = opening_bank(6, plies=4, count=30, seed=0)
+    stats, margins = evaluate.play_match_margins(Lowest(), Highest(), openings, np.random.default_rng(3))
+    assert stats == play_match(Lowest(), Highest(), openings, np.random.default_rng(3))
+    assert len(margins) == stats.games and any(m < 0 for m in margins) and any(m > 0 for m in margins)
+    signs = (sum(m > 0 for m in margins), sum(m == 0 for m in margins), sum(m < 0 for m in margins))
+    assert signs == (stats.wins, stats.draws, stats.losses)
+    # Swapped, game 2k is the old game 2k + 1 from the other side, and the other way round.
+    _, swapped = evaluate.play_match_margins(Highest(), Lowest(), openings, np.random.default_rng(3))
+    assert swapped == [-margins[i ^ 1] for i in range(len(margins))]
+
+
+def test_disc_margin_is_by_colour_whoever_is_to_move():
+    black, white = 0b111, 0b1000  # 3 black discs, 1 white
+    for black_to_move in (True, False):
+        me, opp = (black, white) if black_to_move else (white, black)
+        s = E.State(me=me, opp=opp, n=4, black_to_move=black_to_move)
+        assert evaluate.disc_margin(s, black=True) == 2 and evaluate.disc_margin(s, black=False) == -2
+
+
 def test_play_match_needs_openings(rng):
     with pytest.raises(ValueError):
         play_match(Lowest(), Highest(), [], rng)

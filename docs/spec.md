@@ -534,7 +534,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
 | E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30. Main result run Dec 2; the 8-run comparison, the original program and the "if time" levels 4–5 run Dec 4. Complete.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
 | E10 | *(Dec 4, the user's request, after a classmate asked how the agents do against perfect play; exploratory)* The agents against Takizawa's weak solution of 8×8 Othello (perfect play draws). See the E10 notes below. *(Built Dec 4: `make perfect-play` → `tables/e6-8x8/perfect_play.{txt,json}`; F11 and F12 from `make figures EXPS=e6-8x8`.)* | every checkpoint of the 8 runs on the line; the site's 4 stages of August and Nash; the 8 finals in playouts | CPU only, ~90 s at 6 jobs (~30 s of it solving the line's last 18 positions) |
-| E11 | *(Planned Dec 4, the user's request; nothing built, by the user's instruction)* Matches against **Edax**, a strong open-source Othello engine: from the start and from the opening bank, over a ladder of Edax levels. Later, and separately, for personal exploration: Edax games as training data. See the E11 plan below. | the 8 finals (the site's two first) | CPU; minutes per level once built (Edax is C and fast; our nets are the bottleneck) |
+| E11 | *(Planned Dec 4, the user's request; built and run Dec 14, the user's go-ahead; exploratory)* Matches against **Edax**, a strong open-source Othello engine: from the start and from the opening bank, over a ladder of Edax levels. Later, and separately, for personal exploration: Edax games as training data. See the E11 plan and results below. *(`make edax`, then `make edax-ladder` → `tables/e6-8x8/edax_ladder.{txt,json}`.)* | the site's two finals (the Dec 4 plan said all 8; the ladder fixed Dec 14 takes the two) | CPU; ~54 min at 4 jobs while another run shared the CPU, ~2.6 h of CPU in all |
 
 *E8 plan (Nov 27; pre-registered before launch. The user confirmed the questions on Nov 28, and the test details below were fixed the same day, before launch. The user confirmed those too, the same day, before any N result had been looked at.)* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
 - **The test, for both questions.** An exact permutation test over the 70 ways to split the 8 runs 4/4.
@@ -909,7 +909,34 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **What decides them:** the tie-break draws from the job's random generator, so it depends on what that generator was used for first. Nash's level-1 game as Black ended 49-15 in the main result, which played it after the 200 bank games, and 50-14 when replayed alone.
   - **What it changes:** the disc count of a game already won. Not the result, and no move before the last few. Rerunning a script reproduces its games exactly, since each job seeds its own generator (Dec 4's rerun matched Dec 2's).
   - So the Dec 2 note above that the games are "fully deterministic" holds for the engine, and for the agents up to these ties.
+- ***Added Dec 14: level 3 across training*** *(exploratory; the user's request, fixed here before running. The user: "I think showing how the agents improve against a fixed opponent would be a good thing to have". It bends the Dec 14 report cutoff and the rehearsal days, the user's call: "I'm feeling confident about building these last minute results because I think that it will be what people want to know about".)*
+  - **Why:** the training curves' fixed opponents saturate. Positional reaches ~0.9 by 200–300k games and random by 100k, so F9 says nothing about the last 70% of training. The finals score 0.63–0.67 against Lievaart's level 3, so it has room both ways.
+  - **Agents:** every checkpoint of the site's two runs, August (env-pool/seed0) and Nash (negamax-naive/seed1): 51 each, every 20k games from the untrained net to 1M.
+  - **Games:** E9's main-result setting unchanged. Each checkpoint plays level 3 (the port, 4 plies) from the 100-opening bank with each colour, 200 games, greedy, on CPU, with a generator seeded 0 and the bank played first.
+    - **A built-in check:** the 1M checkpoints are the finals, so their points must reproduce E9's level-3 rows exactly (August 0.630, 123-6-71; Nash 0.665, 130-6-64).
+  - **Recorded:** score with a Wilson 95% interval, W-D-L, and each game's final disc difference (the agent's discs minus the engine's, empty squares not counted), as a mean.
+  - **Joined to the fine-tuning:** the nightly evaluation already plays every copy against level 3 in the same setting (§5.6). Those scores are plotted from 1M on, at 1M + the copy's nightly games, for each agent's visitor copy and control. The nightly matches share a generator with the night's other matches, so their exact ties can break differently; nothing else differs.
+  - **Outputs:** `make lievaart-curve` → `tables/e6-8x8/lievaart_curve.{txt,json}` and a figure, F13.
+  - **No changes after seeing the results:** no added checkpoints, runs, levels or openings.
   - **Earlier Lievaart numbers,** from the smoke test and night 1, were on fine-tuned copies, not these finals.
+- ***Level 3 across training: results (Dec 14)*** (`tables/e6-8x8/lievaart_curve.txt`, F13):
+  - **The check passed:** both 1M points reproduce E9's level-3 rows exactly (August 123-6-71, Nash 130-6-64).
+  - **Both start near 0:** the untrained nets score 0.010 (August) and 0.000 (Nash), losing by ~35 discs on average.
+  - **Nash gets there sooner:**
+    - Nash first reaches an even score (0.505) at 200k games and stays at or above it from then on.
+    - August first reaches it at 280k (0.530) and 300k (0.570), drops back to 0.475–0.500 for 320–380k, and stays above 0.5 from 400k.
+  - **Then both curves flatten,** at a level that differs between the agents:
+    - Nash: about 0.6–0.7 from ~240k; the 500k–1M mean is 0.660 (range 0.585–0.715, mean margin +8.1 discs).
+    - August: from ~500k; the 500k–1M mean is 0.612 (range 0.557–0.670, mean margin +5.1).
+    - The checkpoint-to-checkpoint spread after 500k (SD 0.027–0.030) is about one 200-game standard error (~0.034), so the curves are flat after 500k within what 200 games can show.
+    - The best checkpoints (August 0.670 at 960k, Nash 0.715 at 920k) are within that noise of the finals.
+  - **So level 3 saturates too, just higher than positional:** it shows the climb well (0 → 0.5 in 200–400k games), but like F9's opponents it says little about the last half of training.
+  - **The fine-tuning doesn't move it either way** (13 nights, from 1M on in F13):
+    - August: visitor copy mean 0.630, control 0.638, against the final's 0.630.
+    - Nash: visitor copy mean 0.677, control 0.687, against the final's 0.665.
+    - The visitor and control copies are within 0.01 of each other for both agents, so visitors' games make no visible difference against Lievaart.
+    - Nash's two copies sit slightly above the final, and their nightly scores drift up by ~0.003–0.005 per night. For the control that's about 2 standard errors of the slope. It was not tested in advance and both arms show it, so it isn't a visitor effect; it could be the fine-tuning's extra self-play or noise.
+  - **Times:** 6,492 s (1 h 48 min) at 6 jobs, with the Edax ladder on 4 more processes for most of it.
 
 *E10 notes (Dec 4; exploratory, nothing fixed in advance).* **Source:** Takizawa, "Othello is Solved", arXiv 2310.19387v3 (Jan 2024).
 - **The result:** 8×8 Othello is weakly solved, and perfect play from the start is a draw. *Weakly* means the value of the start position is known, along with a strategy that secures it for either side. It doesn't cover every position, or punishing an opponent's mistakes. That would be *strongly* solved, which 8×8 is not.
@@ -949,7 +976,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **Each of the agent's moves:** 84% of those with a choice keep the game's value. But one slip is enough, and 63 of the 102 losses start with the agent's first choice.
   - **The "perfect player moves first" row is the other row shifted by one empty, in all 48 cases:** from the line, the perfect player plays the line's move (it's the only drawing move at 16 of the 18 positions), which reaches the line's next position with the agent to move. So the two rows aren't independent evidence; the talk needs only the agent-to-move row.
 - **What it says for the talk:** the agents play the endgame much better than chance but not perfectly, and against a perfect opponent from 13–18 empties of a drawn position, every final loses, mostly by a few discs. N's value estimates are close to right on a perfectly played game; A's are not.
-- **Still open:** full games against Edax (E11, below; not built).
+- **Full games against Edax:** E11, below (built and run Dec 14).
 
  GPL, so not committed.
 
@@ -971,6 +998,46 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - Lievaart (E9) is a small, weak engine. E10 grades against perfect play, but only along one line and in the last 18 moves.
   - Edax plays whole games, close to perfectly, from any opening. It's the closest practical "against perfect play from the start".
   - It's also much like the boss's search script, but stronger: deep search plus an exact endgame.
+- ***Built Dec 14*** *(the user: "go ahead with the Lievaart curve and the Edax ladder"; the "to check" list above, answered)*:
+  - **Version:** Edax 4.7 (Oct 2026), the source tarball of tag v4.7, SHA-256 pinned. Its evaluation weights (`bin/data/eval.dat`) are in the tarball, so no separate download. `make edax` (`scripts/edax.py`) downloads, extracts and builds it in `data/cache/edax/` (gitignored), then runs the check below.
+  - **It builds on the Apple-silicon laptop** in ~4 s with `make build ARCH=armv8.5-a OS=osx`, plus `-include time.h` on the command line: `util.h` uses `time_t` without including `<time.h>`, which Linux supplies indirectly and macOS doesn't. No source file is changed.
+  - **The interface: its problem solver,** `edax -solve <file> -l <level> -n 1`. The wrapper (`src/othello_rl/edax.py`, `EdaxPlayer(level)`) writes a batch of positions in Edax's OBF format and reads the first move of each row's principal variation.
+    - **Deterministic:** one thread, a fixed level, and Edax clears its hash tables before every position (`obf_search` → `search_cleanup`), so a position's move doesn't depend on the rest of the batch (tested).
+    - **No opening book:** the solve mode never reads it.
+    - **Passes** are answered by the wrapper without asking Edax.
+    - **Cost:** ~0.1 s per batch to start the program and load the weights. 100 bank positions take 0.45 s at level 1 and 3.2 s at level 10.
+  - **What a level means** (`LEVEL[level][empties]` in `src/search.c`): at level L ≤ 10, an L-ply search with Edax's evaluation, and an exact search to the end once 2L or fewer squares are empty. Level 1 plays the last 2 moves perfectly, level 10 the last 20.
+  - **The check (`make edax`):** Edax's own benchmark positions (`fforum-1-19.obf`, `fforum-20-39.obf`: 39 positions with 14–24 empties, 12 with White to move) are read into our states, sent back through the wrapper at level 60, an exact search, and every move must be one of the file's best-scoring moves. All 39 are, in ~3 s. That checks the board format both ways, the side to move, the square names and the output parsing against answers the wrapper didn't produce.
+  - **Tests** (`tests/test_edax.py`, 8; 3 skip without the build): the start position as Edax writes it, White to move, round trips, output parsing (with and without the N/s column, mixed case, a missing row), passes, the benchmark positions, batch independence, whole games against random.
+- ***The ladder, fixed Dec 14 before running*** *(exploratory; the user's request, bending the Dec 14 cutoff as for the Lievaart curve, §4.8 E9)*:
+  - **Agents:** the site's two finals, August (env-pool/seed0) and Nash (negamax-naive/seed1).
+  - **Levels:** 1–10 (1–10 plies, exact from 2–20 empties).
+  - **Games:** E9's main-result setting with Edax in place of Lievaart: 200 bank games per agent and level (the 100 openings, each with each colour), greedy, CPU, generator seeded 0, then the two games from the standard start.
+  - **Recorded:** score with a Wilson 95% interval, W-D-L, and the mean final disc difference (agent minus Edax), so the ladder still says something if the agents lose nearly every game.
+  - **Outputs:** `make edax-ladder` → `tables/e6-8x8/edax_ladder.{txt,json}`.
+  - **If a checkpoint curve against Edax follows** (not yet approved), its level is fixed now: the lowest level at which both finals score below 0.5. If that's level 1, the curve's main measure is the disc margin, not the score.
+  - **No changes after seeing the results:** no added levels, agents or openings.
+- ***Ladder results (Dec 14)*** (`tables/e6-8x8/edax_ladder.txt`; scores with Wilson 95% intervals, 200 bank games each):
+
+  | Edax level | August | Nash | August's margin | Nash's margin |
+  |---|---|---|---|---|
+  | 1 | 0.412 [0.347, 0.482], 80-5-115 | 0.585 [0.516, 0.651], 116-2-82 | −6.9 | +3.1 |
+  | 2 | 0.107 [0.072, 0.158], 19-5-176 | 0.177 [0.131, 0.236], 34-3-163 | −28.0 | −23.0 |
+  | 3 | 0.037, 7-1-192 | 0.058, 11-1-188 | −35.7 | −32.9 |
+  | 4 | 0.007, 1-1-198 | 0.018, 2-3-195 | −41.9 | −40.1 |
+  | 5 | 0.003, 0-1-199 | 0.010, 2-0-198 | −44.3 | −43.4 |
+  | 6–10 | 0–1 wins per level, 0.000–0.005 | 0–1 draws per level, 0.000–0.003 | −46.3 to −51.1 | −44.3 to −50.1 |
+
+  - **The agents sit between Edax's levels 1 and 2.** Level 1 is the only level they compete with: Nash scores 0.585 and August 0.412, and the two intervals don't overlap. Level 2 wins 163 and 176 of the 200 games, and from level 3 the agents score under 0.06.
+  - **Level 1 compares the evaluations at about equal search.** Our agents look one move ahead (the greedy move by Q). Edax's level 1 does the same with its own evaluation, plus playing the last 2 moves exactly. So, roughly: Nash's learned values are about as good as Edax's evaluation for picking a move, and August's somewhat worse. One more ply of search with a strong evaluation beats both.
+  - **The evaluation matters more than the depth:** the agents score 0.63–0.665 against Lievaart's level 3, a 4-ply search with a crude evaluation (E9), but 0.04–0.06 against Edax's level 3, a 3-ply search.
+  - **The margins keep separating the levels after the scores reach 0:** the mean final disc difference falls from −6.9 (August) and +3.1 (Nash) at level 1 to about −50 at levels 9–10, out of 64 discs. The level-10 games end around 7–57.
+  - **Nash's margin is better than August's at all 10 levels,** by 0.9 to 10 discs. That fits E9 (Nash 0.665 to August's 0.630 against Lievaart's level 3) and F11 (Nash's values near the truth along the perfect line).
+  - **From the standard start** (one deterministic game per colour, anecdotes): August wins both at level 1 (36-28, 44-20); Nash splits at level 1 and wins one game at each of levels 2 and 3 (34-30, 36-28). Every other start game is lost.
+  - **The curve level, by the rule fixed above:** the lowest level at which both finals score below 0.5 is **level 2** (August 0.107, Nash 0.177). It isn't level 1, so a curve's main measure would be the score. *(A curve isn't approved; this only records the rule's answer.)*
+  - **Reproducible:** Nash at level 3, replayed, gives the same W-D-L, score, interval, mean margin and start games.
+  - **Times:** 54 min wall at 4 jobs, while the Lievaart curve ran on 6 more processes. Per-job times (43–1,660 s) mostly measure waiting for the CPU, so they aren't recorded as costs. Edax alone is fast (100 positions: 0.45 s at level 1, 3.2 s at level 10).
+  - **For the talk:** the agents beat simple engines (Lievaart, the positional player) but lose to any search with a strong evaluation. That matches the user's experience with online engines.
 - **Later, separately: Edax games as training data** *(the user, Dec 4: "that can come later though for personal exploration")*.
   - **The worry is fair.** An agent trained on Edax's games, against Edax or imitating its moves, is then tested in-distribution by Edax matches. A better score could mean it learned Edax's lines and that level's blind spots, not that it got stronger in general. It's the same reason Lievaart was kept out of the visitor gate (§5.6).
   - **Mitigations, if it's done:**
@@ -1038,6 +1105,7 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 | F10 | *(Could, E7)* 4×4 accuracy vs games (F1 layout), old vs new settings, per condition with seed bands. Does faster value propagation help every condition equally, or does it change the naive-vs-pool gap? | report (discussion or appendix) |
 | F11 | *(E10, Dec 4)* Each 8×8 final's value estimate (max Q for the side to move) at each move of Takizawa's perfect line, F1 layout (env \| negamax panels, naive vs pool, seed bands). The truth is 0, a draw, everywhere: N's finals sit near 0, A's well above. The y ticks name loss, draw and win, so the dotted line at 0 has no label. The midgame sawtooth is the side-to-move bias (E10 notes). `figures/e6-8x8/f11_perfect_line.pdf` | slides, report (user's call) |
 | F12 | *(E10, Dec 4)* Moves matching the perfect line (of 60) against training games, every checkpoint of the 8 runs, F1 layout, with the random-move baseline as the reference line. `figures/e6-8x8/f12_perfect_agreement.pdf` | slides, report (user's call) |
+| F13 | *(E9's level 3 across training, added Dec 14)* Score against Lievaart's level 3 at each of the 51 checkpoints of the site's two runs, one panel each (August \| Nash), with the Wilson 95% band; then each nightly copy's score in the same setting from 1M games on (visitor and control, categorical slots 3 and 7, markers and a legend since aqua is under 3:1 on white). Dotted lines at an even score and where the fine-tuning starts. Drawn from `tables/e6-8x8/lievaart_curve.json` by `make figures EXPS=e6-8x8`. `figures/e6-8x8/f13_lievaart_curve.pdf` | slides, report (user's call) |
 
 *Implemented Nov 24 (`scripts/analyze.py`, `make figures`; `EXPS=...` picks experiments): F1, F2 (+ `f2_scores_appendix.pdf` with random and greedy), F3, F5, T1.* *F4 implemented Nov 27* (from `make crossplay`'s files; [skip] until they exist). *F7 and F8 implemented Nov 28* (from `make regret`'s files, [skip] until they exist; the layouts were chosen by the user from proposals):
   - **F7** (`f7_regret.pdf`, one per experiment; the report's main text uses 6×6):
@@ -1830,6 +1898,52 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 - **Held out:** Nash's visitor copy is behind its control again (0.0059 vs 0.0055); repeat rate 76% vs 77%.
 - **Code:** 886d837, the three-set gate, test set and rollback on the mean, clean at the start of all four copies.
 
+**Night 13 (Dec 13–14, 22:25–03:27, 5 h on `mps`; Nash's first gate against his own published version).** *(The user: "take a look at last night's results and update the spec".)*
+- **Neither passed:**
+
+  | | Against | Gate | Second | Third | Mean | Mean vs the original |
+  |---|---|---|---|---|---|---|
+  | August + visitors | August's night 8 | 0.490 | 0.490 | 0.481 | **0.487** | 0.548 |
+  | Nash + visitors | Nash's night 12 | 0.504 | 0.529 | 0.529 | **0.520** | 0.524 |
+
+- **August beats the original (0.548) but loses to night 8 on all three sets (0.487).**
+  - On openings that didn't pick night 8 (the third set and the test set, 1,600 games), night 8 is ~0.513 against the original.
+  - If strength added up, 0.487 against night 8 would put night 13 at ~0.50 against the original, not 0.548.
+  - That's about 2 SE off: the same non-transitivity as night 11, the other way round, and weaker evidence.
+- **Nash fell back to 0.524 against the original,** from night 12's 0.554. That matches night 12's test-set 0.517: night 12's gate scores ran high.
+- **Against the original (means over 1,200 games):** August + visitors 0.548, August control 0.505, Nash + visitors 0.524, Nash control 0.544.
+  - 13-night means: August + visitors 0.524, control 0.519; Nash + visitors 0.523, control 0.526.
+  - August + visitors' last two nights are her two highest (0.554, 0.548). Her 13-night mean edges her control's by 0.005, well within noise.
+- **Positional:** 0.887–0.925. August + visitors' 0.925 is the highest of any copy so far.
+  - **Night 8's own positional score has ranged 0.875–0.904 over nights 9–13,** on the same openings: positional breaks its last ties at random. So the gate's floor moves by up to ~0.03 from night to night for that reason alone.
+- **Lievaart L3:** 0.625–0.728. (The highest so far is Nash's control's 0.743 on night 11.)
+- **From the start against the published version:** August + visitors lost both to night 8 (16-48, 29-35). Nash + visitors split with his night 12 (lost 22-42 as Black, won 46-18 as White).
+- **Visitor data:** 23 new games (323 stored). Still no play API games.
+- **Visitors are now 15–10 against August's night 8,** from 3–9 the night before. They won 12 of the 13 new finished games, and 14 of their 15 wins against night 8 are wipeouts, from lines repeated move for move:
+  - **c4 c3 c2 c5 c6 d6 e6 b4 a4** (the visitor as Black wins 13–0 in 9 moves): 8 times, from 4 sessions, first on Dec 11;
+  - **d3 c5 d6 c3 c4 e3 c6 c7 d7 d8** (the visitor as White, 14–0): 3 times;
+  - **d3 c3 c4 c5 b4 a3 c2 c1 b3 e3** (the visitor as White, 14–0): twice.
+  - **The site's agents play greedily,** so a line that wins once wins every time until the live version changes. August's stays night 8 until a night passes.
+  - **Over all visitor games, 64 of 255 finished games are wipeouts: 64 of visitors' 85 wins.** Dec 3 alone had 31, in 135 finished games.
+- **Would each net still lose visitors' winning lines move for move?** *(Scratch script, not in the repo.)* Each visitor win was replayed against every night's nets, checking the agent's greedy reply at each of its turns:
+
+  | Net | August: 19 distinct lines (29 games) | Nash: 52 distinct lines (56 games) |
+  |---|---|---|
+  | Original | 11 | 49 |
+  | Night 8, visitor copy | 5 (the lines found against it) | 1 |
+  | Night 12, visitor copy / control | 0 / 0 | 2 / 1 |
+  | Night 13, visitor copy / control | 0 / **2** | 2 / 3 |
+
+  - **One night of fine-tuning breaks almost every line, with or without visitors' games:** Nash's night-1 visitor copy and control still lose only 4 and 5 of his 56 games. Any training changes some reply along a line, so exact-line replay mostly measures drift, not learning from visitors.
+  - **August's visitor copy avoided the Dec 13 lines before it trained on them** (nights 11 and 12 had never seen them), so its night 13 shows nothing either.
+  - **August's control at night 13 falls for exactly the two lines repeated against night 8** (the 9-move line and the first 10-move one, 11 games), though it never trains on visitors' games. It has drifted back into night 8's replies on both.
+  - **The limit:** a net that answers differently can still lose. The held-out repeat rate below is the per-move version.
+  - **No visitor effect shows here either.**
+- **Held out:** TD residual: August 0.0129 vs control 0.0132; Nash 0.0086 vs 0.0080, Nash's visitor copy behind again. Repeat rate:
+  - August 75% vs 80%, of 20 positions: the first night August's held-out games include ones she lost;
+  - Nash 72% vs 75%, of 100.
+- **Code:** 9eabb04 (docs and tables since 886d837), clean at the start of all four copies. `make three-sets` now includes night 13.
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
@@ -2294,7 +2408,10 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 
 - [x] **E10** *(added Dec 4, built and run Dec 4)*: the agents against perfect play (§4.8 E10 notes). `make perfect-play` (~90 s), then `make figures EXPS=e6-8x8` for F11 and F12. Results written up in §4.8.
 - [ ] **E10 on a slide / in the report:** the user's call; the slide cutoff is Dec 12.
-- [ ] **E11 (Edax):** planned Dec 4, not built (§4.8 E11 plan). Build only when the user says so.
+- [x] **E9's level 3 across training** *(added and run Dec 14, the user's request)*: `make lievaart-curve` (~1 h 48 min at 6 jobs, sharing the CPU), then `make figures EXPS=e6-8x8` for F13. Results in §4.8 E9.
+- [ ] **The level-3 curve (F13) on a slide / in the report:** the user's call.
+- [x] **E11 (Edax):** planned Dec 4; built and the ladder run Dec 14, on the user's go-ahead (§4.8 E11). `make edax`, then `make edax-ladder`.
+- [ ] **E11 on a slide / in the report:** the user's call.
 
 **Sat Dec 5** (~3–4 h) — **M3**
 - [ ] Deploy the play view to GitHub Pages under your domain; link it from the portfolio. *(Nov 30: no longer needed for the talk. It's public, so the timing is the user's call. Pulled forward Nov 30: Pages, DNS and HTTPS were already set up, and auto-deploy is on, so the next push deploys it. The portfolio link is still to do, §5.5.)*

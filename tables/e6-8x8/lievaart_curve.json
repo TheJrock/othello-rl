@@ -1,0 +1,2779 @@
+{
+ "level": 3,
+ "checkpoints": [
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 0,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 2,
+    "draws": 0,
+    "losses": 198,
+    "score": 0.01,
+    "ci95": [
+     0.0027466006037749346,
+     0.03572248519617954
+    ],
+    "margin_mean": -34.98
+   },
+   "seconds": 75.9
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 20000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 10,
+    "draws": 2,
+    "losses": 188,
+    "score": 0.055,
+    "ci95": [
+     0.030985020801370097,
+     0.0957879244659355
+    ],
+    "margin_mean": -28.255
+   },
+   "seconds": 83.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 40000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 21,
+    "draws": 1,
+    "losses": 178,
+    "score": 0.1075,
+    "ci95": [
+     0.07173604554883198,
+     0.15805806909704995
+    ],
+    "margin_mean": -24.2
+   },
+   "seconds": 97.3
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 60000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 17,
+    "draws": 2,
+    "losses": 181,
+    "score": 0.09,
+    "ci95": [
+     0.05768697871453362,
+     0.13776674613848952
+    ],
+    "margin_mean": -23.85
+   },
+   "seconds": 92.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 80000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 14,
+    "draws": 2,
+    "losses": 184,
+    "score": 0.075,
+    "ci95": [
+     0.045974507057252416,
+     0.12004459797332034
+    ],
+    "margin_mean": -24.095
+   },
+   "seconds": 82.5
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 100000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 21,
+    "draws": 1,
+    "losses": 178,
+    "score": 0.1075,
+    "ci95": [
+     0.07173604554883198,
+     0.15805806909704995
+    ],
+    "margin_mean": -22.995
+   },
+   "seconds": 83.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 120000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 23,
+    "draws": 2,
+    "losses": 175,
+    "score": 0.12,
+    "ci95": [
+     0.08197935023887545,
+     0.17234361425904846
+    ],
+    "margin_mean": -22.35
+   },
+   "seconds": 99.8
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 140000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 32,
+    "draws": 5,
+    "losses": 163,
+    "score": 0.1725,
+    "ci95": [
+     0.12643947206116635,
+     0.23090466181533387
+    ],
+    "margin_mean": -16.79
+   },
+   "seconds": 99.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 160000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 28,
+    "draws": 6,
+    "losses": 166,
+    "score": 0.155,
+    "ci95": [
+     0.11139568514638545,
+     0.211608058937256
+    ],
+    "margin_mean": -20.21
+   },
+   "seconds": 95.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 180000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 48,
+    "draws": 3,
+    "losses": 149,
+    "score": 0.2475,
+    "ci95": [
+     0.19282297696983802,
+     0.31169425601891404
+    ],
+    "margin_mean": -14.36
+   },
+   "seconds": 85.4
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 200000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 53,
+    "draws": 4,
+    "losses": 143,
+    "score": 0.275,
+    "ci95": [
+     0.21779604313809775,
+     0.3406846595251467
+    ],
+    "margin_mean": -12.845
+   },
+   "seconds": 92.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 220000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 65,
+    "draws": 5,
+    "losses": 130,
+    "score": 0.3375,
+    "ci95": [
+     0.27557610896975177,
+     0.4055488429537027
+    ],
+    "margin_mean": -10.605
+   },
+   "seconds": 107.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 240000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 59,
+    "draws": 3,
+    "losses": 138,
+    "score": 0.3025,
+    "ci95": [
+     0.24305371285850685,
+     0.36939045947923
+    ],
+    "margin_mean": -10.155
+   },
+   "seconds": 104.3
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 260000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 88,
+    "draws": 3,
+    "losses": 109,
+    "score": 0.4475,
+    "ci95": [
+     0.38022129596921456,
+     0.5167575346522093
+    ],
+    "margin_mean": -3.38
+   },
+   "seconds": 109.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 280000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 104,
+    "draws": 4,
+    "losses": 92,
+    "score": 0.53,
+    "ci95": [
+     0.46091557335361155,
+     0.5979536662912893
+    ],
+    "margin_mean": -0.08
+   },
+   "seconds": 115.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 300000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 113,
+    "draws": 2,
+    "losses": 85,
+    "score": 0.57,
+    "ci95": [
+     0.500703604055383,
+     0.636657955116052
+    ],
+    "margin_mean": 1.86
+   },
+   "seconds": 107.3
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 320000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 97,
+    "draws": 2,
+    "losses": 101,
+    "score": 0.49,
+    "ci95": [
+     0.4215615528275274,
+     0.5588153672908391
+    ],
+    "margin_mean": -1.965
+   },
+   "seconds": 107.5
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 340000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 97,
+    "draws": 6,
+    "losses": 97,
+    "score": 0.5,
+    "ci95": [
+     0.43135962209034523,
+     0.5686403779096547
+    ],
+    "margin_mean": -1.305
+   },
+   "seconds": 106.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 360000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 94,
+    "draws": 5,
+    "losses": 101,
+    "score": 0.4825,
+    "ci95": [
+     0.4142306894994021,
+     0.5514289207077392
+    ],
+    "margin_mean": -2.665
+   },
+   "seconds": 122.7
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 380000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 92,
+    "draws": 6,
+    "losses": 102,
+    "score": 0.475,
+    "ci95": [
+     0.4069150074009861,
+     0.54402729289493
+    ],
+    "margin_mean": -1.085
+   },
+   "seconds": 128.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 400000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 102,
+    "draws": 2,
+    "losses": 96,
+    "score": 0.515,
+    "ci95": [
+     0.44610724474630287,
+     0.5833273750761476
+    ],
+    "margin_mean": 1.11
+   },
+   "seconds": 124.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 420000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 106,
+    "draws": 7,
+    "losses": 87,
+    "score": 0.5475,
+    "ci95": [
+     0.4782690149107664,
+     0.6149406145269931
+    ],
+    "margin_mean": 2.9
+   },
+   "seconds": 125.8
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 440000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 107,
+    "draws": 5,
+    "losses": 88,
+    "score": 0.5475,
+    "ci95": [
+     0.4782690149107664,
+     0.6149406145269931
+    ],
+    "margin_mean": 1.475
+   },
+   "seconds": 127.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 460000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 5,
+    "losses": 81,
+    "score": 0.5825,
+    "ci95": [
+     0.513227789906565,
+     0.6486626191169121
+    ],
+    "margin_mean": 2.865
+   },
+   "seconds": 122.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 480000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 105,
+    "draws": 4,
+    "losses": 91,
+    "score": 0.535,
+    "ci95": [
+     0.46586521028994954,
+     0.6028155692957681
+    ],
+    "margin_mean": 0.96
+   },
+   "seconds": 128.9
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 500000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 4,
+    "losses": 73,
+    "score": 0.625,
+    "ci95": [
+     0.5561417515728713,
+     0.6891467469475485
+    ],
+    "margin_mean": 4.295
+   },
+   "seconds": 125.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 520000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 121,
+    "draws": 7,
+    "losses": 72,
+    "score": 0.6225,
+    "ci95": [
+     0.5536029012939522,
+     0.6867798272560593
+    ],
+    "margin_mean": 4.48
+   },
+   "seconds": 130.8
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 540000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 116,
+    "draws": 1,
+    "losses": 83,
+    "score": 0.5825,
+    "ci95": [
+     0.513227789906565,
+     0.6486626191169121
+    ],
+    "margin_mean": 4.34
+   },
+   "seconds": 126.7
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 560000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 1,
+    "losses": 72,
+    "score": 0.6375,
+    "ci95": [
+     0.5688639230726104,
+     0.7009534252998514
+    ],
+    "margin_mean": 5.39
+   },
+   "seconds": 136.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 580000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 117,
+    "draws": 7,
+    "losses": 76,
+    "score": 0.6025,
+    "ci95": [
+     0.5333579268948009,
+     0.6677786418919435
+    ],
+    "margin_mean": 4.88
+   },
+   "seconds": 123.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 600000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 125,
+    "draws": 1,
+    "losses": 74,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ],
+    "margin_mean": 5.245
+   },
+   "seconds": 559.9
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 620000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 117,
+    "draws": 2,
+    "losses": 81,
+    "score": 0.59,
+    "ci95": [
+     0.5207633107255152,
+     0.655844408209187
+    ],
+    "margin_mean": 6.385
+   },
+   "seconds": 559.5
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 640000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 6,
+    "losses": 80,
+    "score": 0.585,
+    "ci95": [
+     0.5157378707263818,
+     0.6510583082675037
+    ],
+    "margin_mean": 3.75
+   },
+   "seconds": 551.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 660000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 3,
+    "losses": 83,
+    "score": 0.5775,
+    "ci95": [
+     0.5082128843711174,
+     0.6438659847115428
+    ],
+    "margin_mean": 2.65
+   },
+   "seconds": 558.0
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 680000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 6,
+    "losses": 70,
+    "score": 0.635,
+    "ci95": [
+     0.5663157405897017,
+     0.6985958378123518
+    ],
+    "margin_mean": 6.135
+   },
+   "seconds": 561.8
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 700000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 3,
+    "losses": 74,
+    "score": 0.6225,
+    "ci95": [
+     0.5536029012939522,
+     0.6867798272560593
+    ],
+    "margin_mean": 5.83
+   },
+   "seconds": 551.0
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 720000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 118,
+    "draws": 5,
+    "losses": 77,
+    "score": 0.6025,
+    "ci95": [
+     0.5333579268948009,
+     0.6677786418919435
+    ],
+    "margin_mean": 5.11
+   },
+   "seconds": 774.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 740000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 121,
+    "draws": 1,
+    "losses": 78,
+    "score": 0.6075,
+    "ci95": [
+     0.5384082897785054,
+     0.6725398189490557
+    ],
+    "margin_mean": 6.615
+   },
+   "seconds": 778.4
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 760000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 125,
+    "draws": 4,
+    "losses": 71,
+    "score": 0.635,
+    "ci95": [
+     0.5663157405897017,
+     0.6985958378123518
+    ],
+    "margin_mean": 7.03
+   },
+   "seconds": 777.8
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 780000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 109,
+    "draws": 5,
+    "losses": 86,
+    "score": 0.5575,
+    "ci95": [
+     0.48822276141416987,
+     0.6246099479052232
+    ],
+    "margin_mean": 2.705
+   },
+   "seconds": 777.9
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 800000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 1,
+    "losses": 71,
+    "score": 0.6425,
+    "ci95": [
+     0.5739659667096312,
+     0.7056629216036473
+    ],
+    "margin_mean": 7.695
+   },
+   "seconds": 778.7
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 820000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 115,
+    "draws": 6,
+    "losses": 79,
+    "score": 0.59,
+    "ci95": [
+     0.5207633107255152,
+     0.655844408209187
+    ],
+    "margin_mean": 3.025
+   },
+   "seconds": 777.7
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 840000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 5,
+    "losses": 69,
+    "score": 0.6425,
+    "ci95": [
+     0.5739659667096312,
+     0.7056629216036473
+    ],
+    "margin_mean": 7.205
+   },
+   "seconds": 2015.0
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 860000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 8,
+    "losses": 66,
+    "score": 0.65,
+    "ci95": [
+     0.5816333576186576,
+     0.712712840605846
+    ],
+    "margin_mean": 8.47
+   },
+   "seconds": 2011.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 880000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 4,
+    "losses": 74,
+    "score": 0.62,
+    "ci95": [
+     0.5510658951919951,
+     0.6844110633876079
+    ],
+    "margin_mean": 4.885
+   },
+   "seconds": 2006.6
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 900000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 116,
+    "draws": 5,
+    "losses": 79,
+    "score": 0.5925,
+    "ci95": [
+     0.5232786792658202,
+     0.6582348096392905
+    ],
+    "margin_mean": 4.25
+   },
+   "seconds": 2006.0
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 920000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 2,
+    "losses": 84,
+    "score": 0.575,
+    "ci95": [
+     0.5057080512046821,
+     0.6414650479075696
+    ],
+    "margin_mean": 3.46
+   },
+   "seconds": 2003.2
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 940000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 118,
+    "draws": 4,
+    "losses": 78,
+    "score": 0.6,
+    "ci95": [
+     0.5308354385001253,
+     0.6653953603162106
+    ],
+    "margin_mean": 2.545
+   },
+   "seconds": 2035.5
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 960000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 8,
+    "losses": 62,
+    "score": 0.67,
+    "ci95": [
+     0.602165564130804,
+     0.7314267938569671
+    ],
+    "margin_mean": 7.48
+   },
+   "seconds": 232.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 980000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 7,
+    "losses": 79,
+    "score": 0.5875,
+    "ci95": [
+     0.5182497094649403,
+     0.6534522394993536
+    ],
+    "margin_mean": 3.43
+   },
+   "seconds": 238.1
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 1000000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 6,
+    "losses": 71,
+    "score": 0.63,
+    "ci95": [
+     0.5612250134987606,
+     0.6938750249624759
+    ],
+    "margin_mean": 4.64
+   },
+   "seconds": 230.8
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 0,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 0,
+    "draws": 0,
+    "losses": 200,
+    "score": 0.0,
+    "ci95": [
+     0.0,
+     0.018846005918320894
+    ],
+    "margin_mean": -35.67
+   },
+   "seconds": 217.5
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 20000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 19,
+    "draws": 4,
+    "losses": 177,
+    "score": 0.105,
+    "ci95": [
+     0.0697069624619373,
+     0.15518138221353622
+    ],
+    "margin_mean": -22.725
+   },
+   "seconds": 215.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 40000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 39,
+    "draws": 2,
+    "losses": 159,
+    "score": 0.2,
+    "ci95": [
+     0.15045120743928825,
+     0.26085639611170436
+    ],
+    "margin_mean": -19.355
+   },
+   "seconds": 954.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 60000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 40,
+    "draws": 1,
+    "losses": 159,
+    "score": 0.2025,
+    "ci95": [
+     0.15265448117152264,
+     0.2635588923498784
+    ],
+    "margin_mean": -18.33
+   },
+   "seconds": 855.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 80000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 39,
+    "draws": 1,
+    "losses": 160,
+    "score": 0.1975,
+    "ci95": [
+     0.1482511706328556,
+     0.2581506629477286
+    ],
+    "margin_mean": -18.885
+   },
+   "seconds": 836.1
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 100000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 49,
+    "draws": 10,
+    "losses": 141,
+    "score": 0.27,
+    "ci95": [
+     0.2132335473104056,
+     0.3354356154120221
+    ],
+    "margin_mean": -14.405
+   },
+   "seconds": 856.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 120000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 56,
+    "draws": 3,
+    "losses": 141,
+    "score": 0.2875,
+    "ci95": [
+     0.22924303232362842,
+     0.353766520191658
+    ],
+    "margin_mean": -11.275
+   },
+   "seconds": 861.2
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 140000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 64,
+    "draws": 6,
+    "losses": 130,
+    "score": 0.335,
+    "ci95": [
+     0.2732398096874265,
+     0.4029793722656195
+    ],
+    "margin_mean": -10.355
+   },
+   "seconds": 863.3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 160000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 69,
+    "draws": 7,
+    "losses": 124,
+    "score": 0.3625,
+    "ci95": [
+     0.2990465747001486,
+     0.43113607692738964
+    ],
+    "margin_mean": -8.92
+   },
+   "seconds": 114.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 180000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 84,
+    "draws": 6,
+    "losses": 110,
+    "score": 0.435,
+    "ci95": [
+     0.368156071588974,
+     0.5042939091804078
+    ],
+    "margin_mean": -5.86
+   },
+   "seconds": 121.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 200000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 98,
+    "draws": 6,
+    "losses": 96,
+    "score": 0.505,
+    "ci95": [
+     0.4362687594824017,
+     0.5735427804584151
+    ],
+    "margin_mean": -0.89
+   },
+   "seconds": 249.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 220000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 103,
+    "draws": 8,
+    "losses": 89,
+    "score": 0.535,
+    "ci95": [
+     0.46586521028994954,
+     0.6028155692957681
+    ],
+    "margin_mean": 0.905
+   },
+   "seconds": 286.3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 240000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 118,
+    "draws": 5,
+    "losses": 77,
+    "score": 0.6025,
+    "ci95": [
+     0.5333579268948009,
+     0.6677786418919435
+    ],
+    "margin_mean": 3.98
+   },
+   "seconds": 337.3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 260000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 2,
+    "losses": 76,
+    "score": 0.615,
+    "ci95": [
+     0.5459973878179245,
+     0.6796680308208618
+    ],
+    "margin_mean": 4.66
+   },
+   "seconds": 376.8
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 280000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 3,
+    "losses": 73,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ],
+    "margin_mean": 5.495
+   },
+   "seconds": 494.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 300000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 1,
+    "losses": 76,
+    "score": 0.6175,
+    "ci95": [
+     0.5485307262951837,
+     0.682040462314011
+    ],
+    "margin_mean": 5.98
+   },
+   "seconds": 958.8
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 320000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 5,
+    "losses": 64,
+    "score": 0.6675,
+    "ci95": [
+     0.5995920931028296,
+     0.7290944949145328
+    ],
+    "margin_mean": 9.255
+   },
+   "seconds": 820.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 340000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 118,
+    "draws": 3,
+    "losses": 79,
+    "score": 0.5975,
+    "ci95": [
+     0.5283147380003899,
+     0.6630102908455378
+    ],
+    "margin_mean": 3.71
+   },
+   "seconds": 781.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 360000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 3,
+    "losses": 71,
+    "score": 0.6375,
+    "ci95": [
+     0.5688639230726104,
+     0.7009534252998514
+    ],
+    "margin_mean": 6.245
+   },
+   "seconds": 723.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 380000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 3,
+    "losses": 74,
+    "score": 0.6225,
+    "ci95": [
+     0.5536029012939522,
+     0.6867798272560593
+    ],
+    "margin_mean": 6.57
+   },
+   "seconds": 677.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 400000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 132,
+    "draws": 5,
+    "losses": 63,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ],
+    "margin_mean": 7.045
+   },
+   "seconds": 553.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 420000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 4,
+    "losses": 74,
+    "score": 0.62,
+    "ci95": [
+     0.5510658951919951,
+     0.6844110633876079
+    ],
+    "margin_mean": 6.135
+   },
+   "seconds": 96.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 440000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 7,
+    "losses": 65,
+    "score": 0.6575,
+    "ci95": [
+     0.5893181571023349,
+     0.719745351033394
+    ],
+    "margin_mean": 7.68
+   },
+   "seconds": 94.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 460000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 4,
+    "losses": 72,
+    "score": 0.63,
+    "ci95": [
+     0.5612250134987606,
+     0.6938750249624759
+    ],
+    "margin_mean": 5.76
+   },
+   "seconds": 89.5
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 480000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 5,
+    "losses": 67,
+    "score": 0.6525,
+    "ci95": [
+     0.5841930105913533,
+     0.7150589576035589
+    ],
+    "margin_mean": 7.47
+   },
+   "seconds": 92.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 500000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 132,
+    "draws": 5,
+    "losses": 63,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ],
+    "margin_mean": 7.49
+   },
+   "seconds": 94.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 520000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 134,
+    "draws": 3,
+    "losses": 63,
+    "score": 0.6775,
+    "ci95": [
+     0.6098981250272263,
+     0.7384115428717698
+    ],
+    "margin_mean": 9.61
+   },
+   "seconds": 93.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 540000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 4,
+    "losses": 65,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ],
+    "margin_mean": 7.74
+   },
+   "seconds": 89.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 560000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 133,
+    "draws": 4,
+    "losses": 63,
+    "score": 0.675,
+    "ci95": [
+     0.6073185684304498,
+     0.736085329498138
+    ],
+    "margin_mean": 10.065
+   },
+   "seconds": 86.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 580000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 140,
+    "draws": 1,
+    "losses": 59,
+    "score": 0.7025,
+    "ci95": [
+     0.6358087148654148,
+     0.7615586527376652
+    ],
+    "margin_mean": 11.115
+   },
+   "seconds": 87.8
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 600000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 129,
+    "draws": 5,
+    "losses": 66,
+    "score": 0.6575,
+    "ci95": [
+     0.5893181571023349,
+     0.719745351033394
+    ],
+    "margin_mean": 8.64
+   },
+   "seconds": 88.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 620000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 116,
+    "draws": 4,
+    "losses": 80,
+    "score": 0.59,
+    "ci95": [
+     0.5207633107255152,
+     0.655844408209187
+    ],
+    "margin_mean": 4.62
+   },
+   "seconds": 83.4
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 640000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 138,
+    "draws": 2,
+    "losses": 60,
+    "score": 0.695,
+    "ci95": [
+     0.6280132012185453,
+     0.7546368564733095
+    ],
+    "margin_mean": 8.295
+   },
+   "seconds": 86.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 660000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 129,
+    "draws": 10,
+    "losses": 61,
+    "score": 0.67,
+    "ci95": [
+     0.602165564130804,
+     0.7314267938569671
+    ],
+    "margin_mean": 10.4
+   },
+   "seconds": 96.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 680000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 8,
+    "losses": 68,
+    "score": 0.64,
+    "ci95": [
+     0.5714139956562682,
+     0.7033091226866021
+    ],
+    "margin_mean": 7.63
+   },
+   "seconds": 91.1
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 700000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 4,
+    "losses": 72,
+    "score": 0.63,
+    "ci95": [
+     0.5612250134987606,
+     0.6938750249624759
+    ],
+    "margin_mean": 5.79
+   },
+   "seconds": 86.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 720000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 4,
+    "losses": 69,
+    "score": 0.645,
+    "ci95": [
+     0.5765198448160798,
+     0.7080148134676072
+    ],
+    "margin_mean": 8.55
+   },
+   "seconds": 82.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 740000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 5,
+    "losses": 65,
+    "score": 0.6625,
+    "ci95": [
+     0.5944511570462974,
+     0.7244238910302483
+    ],
+    "margin_mean": 8.3
+   },
+   "seconds": 86.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 760000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 7,
+    "losses": 66,
+    "score": 0.6525,
+    "ci95": [
+     0.5841930105913533,
+     0.7150589576035589
+    ],
+    "margin_mean": 6.655
+   },
+   "seconds": 90.7
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 780000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 4,
+    "losses": 68,
+    "score": 0.65,
+    "ci95": [
+     0.5816333576186576,
+     0.712712840605846
+    ],
+    "margin_mean": 7.255
+   },
+   "seconds": 87.0
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 800000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 6,
+    "losses": 66,
+    "score": 0.655,
+    "ci95": [
+     0.5867546071792236,
+     0.7174031309860971
+    ],
+    "margin_mean": 6.98
+   },
+   "seconds": 87.0
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 820000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 6,
+    "losses": 68,
+    "score": 0.645,
+    "ci95": [
+     0.5765198448160798,
+     0.7080148134676072
+    ],
+    "margin_mean": 6.6
+   },
+   "seconds": 85.3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 840000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 6,
+    "losses": 64,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ],
+    "margin_mean": 9.39
+   },
+   "seconds": 80.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 860000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 6,
+    "losses": 80,
+    "score": 0.585,
+    "ci95": [
+     0.5157378707263818,
+     0.6510583082675037
+    ],
+    "margin_mean": 5.215
+   },
+   "seconds": 86.3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 880000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 134,
+    "draws": 2,
+    "losses": 64,
+    "score": 0.675,
+    "ci95": [
+     0.6073185684304498,
+     0.736085329498138
+    ],
+    "margin_mean": 6.855
+   },
+   "seconds": 86.5
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 900000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 8,
+    "losses": 61,
+    "score": 0.675,
+    "ci95": [
+     0.6073185684304498,
+     0.736085329498138
+    ],
+    "margin_mean": 10.775
+   },
+   "seconds": 83.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 920000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 142,
+    "draws": 2,
+    "losses": 56,
+    "score": 0.715,
+    "ci95": [
+     0.648845269187895,
+     0.773050948267227
+    ],
+    "margin_mean": 10.575
+   },
+   "seconds": 86.9
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 940000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 129,
+    "draws": 9,
+    "losses": 62,
+    "score": 0.6675,
+    "ci95": [
+     0.5995920931028296,
+     0.7290944949145328
+    ],
+    "margin_mean": 9.345
+   },
+   "seconds": 82.5
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 960000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 4,
+    "losses": 73,
+    "score": 0.625,
+    "ci95": [
+     0.5561417515728713,
+     0.6891467469475485
+    ],
+    "margin_mean": 5.435
+   },
+   "seconds": 83.6
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 980000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 136,
+    "draws": 8,
+    "losses": 56,
+    "score": 0.7,
+    "ci95": [
+     0.6332080400667355,
+     0.759253557565936
+    ],
+    "margin_mean": 9.825
+   },
+   "seconds": 85.8
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 1000000,
+   "level": 3,
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 6,
+    "losses": 64,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ],
+    "margin_mean": 8.55
+   },
+   "seconds": 84.6
+  }
+ ],
+ "nightly": [
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 1,
+   "games_trained": 1136960,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 2,
+    "losses": 75,
+    "score": 0.62,
+    "ci95": [
+     0.5510658951919951,
+     0.6844110633876079
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 2,
+   "games_trained": 1249088,
+   "bank": {
+    "games": 200,
+    "wins": 137,
+    "draws": 0,
+    "losses": 63,
+    "score": 0.685,
+    "ci95": [
+     0.617649158589664,
+     0.7453778192205573
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 3,
+   "games_trained": 1359168,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 5,
+    "losses": 72,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 4,
+   "games_trained": 1472576,
+   "bank": {
+    "games": 200,
+    "wins": 118,
+    "draws": 2,
+    "losses": 80,
+    "score": 0.595,
+    "ci95": [
+     0.5257958199999483,
+     0.6606234388755706
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 5,
+   "games_trained": 1585984,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 3,
+    "losses": 69,
+    "score": 0.6475,
+    "ci95": [
+     0.5790756387775244,
+     0.7103647894765708
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 6,
+   "games_trained": 1696832,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 5,
+    "losses": 71,
+    "score": 0.6325,
+    "ci95": [
+     0.5637694400490431,
+     0.6962363683826019
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 7,
+   "games_trained": 1807680,
+   "bank": {
+    "games": 200,
+    "wins": 125,
+    "draws": 6,
+    "losses": 69,
+    "score": 0.64,
+    "ci95": [
+     0.5714139956562682,
+     0.7033091226866021
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 8,
+   "games_trained": 1920320,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 7,
+    "losses": 62,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 9,
+   "games_trained": 2032704,
+   "bank": {
+    "games": 200,
+    "wins": 119,
+    "draws": 5,
+    "losses": 76,
+    "score": 0.6075,
+    "ci95": [
+     0.5384082897785054,
+     0.6725398189490557
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 10,
+   "games_trained": 2145088,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 5,
+    "losses": 67,
+    "score": 0.6525,
+    "ci95": [
+     0.5841930105913533,
+     0.7150589576035589
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 11,
+   "games_trained": 2258752,
+   "bank": {
+    "games": 200,
+    "wins": 132,
+    "draws": 5,
+    "losses": 63,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 12,
+   "games_trained": 2375744,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 3,
+    "losses": 75,
+    "score": 0.6175,
+    "ci95": [
+     0.5485307262951837,
+     0.682040462314011
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 13,
+   "games_trained": 2488128,
+   "bank": {
+    "games": 200,
+    "wins": 121,
+    "draws": 8,
+    "losses": 71,
+    "score": 0.625,
+    "ci95": [
+     0.5561417515728713,
+     0.6891467469475485
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 1,
+   "games_trained": 1136448,
+   "bank": {
+    "games": 200,
+    "wins": 115,
+    "draws": 4,
+    "losses": 81,
+    "score": 0.585,
+    "ci95": [
+     0.5157378707263818,
+     0.6510583082675037
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 2,
+   "games_trained": 1249088,
+   "bank": {
+    "games": 200,
+    "wins": 121,
+    "draws": 5,
+    "losses": 74,
+    "score": 0.6175,
+    "ci95": [
+     0.5485307262951837,
+     0.682040462314011
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 3,
+   "games_trained": 1357120,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 3,
+    "losses": 75,
+    "score": 0.6175,
+    "ci95": [
+     0.5485307262951837,
+     0.682040462314011
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 4,
+   "games_trained": 1464640,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 6,
+    "losses": 70,
+    "score": 0.635,
+    "ci95": [
+     0.5663157405897017,
+     0.6985958378123518
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 5,
+   "games_trained": 1571648,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 6,
+    "losses": 70,
+    "score": 0.635,
+    "ci95": [
+     0.5663157405897017,
+     0.6985958378123518
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 6,
+   "games_trained": 1678912,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 3,
+    "losses": 73,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 7,
+   "games_trained": 1786944,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 6,
+    "losses": 66,
+    "score": 0.655,
+    "ci95": [
+     0.5867546071792236,
+     0.7174031309860971
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 8,
+   "games_trained": 1896256,
+   "bank": {
+    "games": 200,
+    "wins": 114,
+    "draws": 5,
+    "losses": 81,
+    "score": 0.5825,
+    "ci95": [
+     0.513227789906565,
+     0.6486626191169121
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 9,
+   "games_trained": 2002240,
+   "bank": {
+    "games": 200,
+    "wins": 122,
+    "draws": 9,
+    "losses": 69,
+    "score": 0.6325,
+    "ci95": [
+     0.5637694400490431,
+     0.6962363683826019
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 10,
+   "games_trained": 2111552,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 2,
+    "losses": 74,
+    "score": 0.625,
+    "ci95": [
+     0.5561417515728713,
+     0.6891467469475485
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 11,
+   "games_trained": 2223424,
+   "bank": {
+    "games": 200,
+    "wins": 125,
+    "draws": 8,
+    "losses": 67,
+    "score": 0.645,
+    "ci95": [
+     0.5765198448160798,
+     0.7080148134676072
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 12,
+   "games_trained": 2333504,
+   "bank": {
+    "games": 200,
+    "wins": 139,
+    "draws": 2,
+    "losses": 59,
+    "score": 0.7,
+    "ci95": [
+     0.6332080400667355,
+     0.759253557565936
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 13,
+   "games_trained": 2442816,
+   "bank": {
+    "games": 200,
+    "wins": 121,
+    "draws": 9,
+    "losses": 70,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 1,
+   "games_trained": 1140032,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 4,
+    "losses": 65,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 2,
+   "games_trained": 1254720,
+   "bank": {
+    "games": 200,
+    "wins": 135,
+    "draws": 2,
+    "losses": 63,
+    "score": 0.68,
+    "ci95": [
+     0.612479733946457,
+     0.7407357039229475
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 3,
+   "games_trained": 1366848,
+   "bank": {
+    "games": 200,
+    "wins": 129,
+    "draws": 6,
+    "losses": 65,
+    "score": 0.66,
+    "ci95": [
+     0.5918836703220929,
+     0.7220856077840445
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 4,
+   "games_trained": 1478464,
+   "bank": {
+    "games": 200,
+    "wins": 124,
+    "draws": 7,
+    "losses": 69,
+    "score": 0.6375,
+    "ci95": [
+     0.5688639230726104,
+     0.7009534252998514
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 5,
+   "games_trained": 1590848,
+   "bank": {
+    "games": 200,
+    "wins": 133,
+    "draws": 3,
+    "losses": 64,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 6,
+   "games_trained": 1702464,
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 4,
+    "losses": 69,
+    "score": 0.645,
+    "ci95": [
+     0.5765198448160798,
+     0.7080148134676072
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 7,
+   "games_trained": 1814592,
+   "bank": {
+    "games": 200,
+    "wins": 136,
+    "draws": 2,
+    "losses": 62,
+    "score": 0.685,
+    "ci95": [
+     0.617649158589664,
+     0.7453778192205573
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 8,
+   "games_trained": 1926976,
+   "bank": {
+    "games": 200,
+    "wins": 145,
+    "draws": 2,
+    "losses": 53,
+    "score": 0.73,
+    "ci95": [
+     0.664564384587978,
+     0.7867664526895944
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 9,
+   "games_trained": 2042432,
+   "bank": {
+    "games": 200,
+    "wins": 142,
+    "draws": 6,
+    "losses": 52,
+    "score": 0.725,
+    "ci95": [
+     0.6593153404748534,
+     0.7822039568619022
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 10,
+   "games_trained": 2154048,
+   "bank": {
+    "games": 200,
+    "wins": 141,
+    "draws": 7,
+    "losses": 52,
+    "score": 0.7225,
+    "ci95": [
+     0.6566943491070909,
+     0.7799191782592565
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 11,
+   "games_trained": 2268224,
+   "bank": {
+    "games": 200,
+    "wins": 146,
+    "draws": 5,
+    "losses": 49,
+    "score": 0.7425,
+    "ci95": [
+     0.6777291386363091,
+     0.7981305484933054
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 12,
+   "games_trained": 2384448,
+   "bank": {
+    "games": 200,
+    "wins": 135,
+    "draws": 3,
+    "losses": 62,
+    "score": 0.6825,
+    "ci95": [
+     0.6150634075722623,
+     0.7430578002675505
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 13,
+   "games_trained": 2501952,
+   "bank": {
+    "games": 200,
+    "wins": 135,
+    "draws": 5,
+    "losses": 60,
+    "score": 0.6875,
+    "ci95": [
+     0.6202369999917954,
+     0.7476957477888344
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 1,
+   "games_trained": 1137216,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 4,
+    "losses": 65,
+    "score": 0.665,
+    "ci95": [
+     0.5970206277343806,
+     0.7267601903125736
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 2,
+   "games_trained": 1249344,
+   "bank": {
+    "games": 200,
+    "wins": 128,
+    "draws": 4,
+    "losses": 68,
+    "score": 0.65,
+    "ci95": [
+     0.5816333576186576,
+     0.712712840605846
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 3,
+   "games_trained": 1360448,
+   "bank": {
+    "games": 200,
+    "wins": 130,
+    "draws": 2,
+    "losses": 68,
+    "score": 0.655,
+    "ci95": [
+     0.5867546071792236,
+     0.7174031309860971
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 4,
+   "games_trained": 1469504,
+   "bank": {
+    "games": 200,
+    "wins": 133,
+    "draws": 2,
+    "losses": 65,
+    "score": 0.67,
+    "ci95": [
+     0.602165564130804,
+     0.7314267938569671
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 5,
+   "games_trained": 1578560,
+   "bank": {
+    "games": 200,
+    "wins": 137,
+    "draws": 4,
+    "losses": 59,
+    "score": 0.695,
+    "ci95": [
+     0.6280132012185453,
+     0.7546368564733095
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 6,
+   "games_trained": 1689920,
+   "bank": {
+    "games": 200,
+    "wins": 137,
+    "draws": 2,
+    "losses": 61,
+    "score": 0.69,
+    "ci95": [
+     0.622826945087378,
+     0.75001157266366
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 7,
+   "games_trained": 1799232,
+   "bank": {
+    "games": 200,
+    "wins": 133,
+    "draws": 3,
+    "losses": 64,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 8,
+   "games_trained": 1908032,
+   "bank": {
+    "games": 200,
+    "wins": 127,
+    "draws": 7,
+    "losses": 66,
+    "score": 0.6525,
+    "ci95": [
+     0.5841930105913533,
+     0.7150589576035589
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 9,
+   "games_trained": 2017600,
+   "bank": {
+    "games": 200,
+    "wins": 140,
+    "draws": 3,
+    "losses": 57,
+    "score": 0.7075,
+    "ci95": [
+     0.6410166521001258,
+     0.7661622554437711
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 10,
+   "games_trained": 2126400,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 8,
+    "losses": 61,
+    "score": 0.675,
+    "ci95": [
+     0.6073185684304498,
+     0.736085329498138
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 11,
+   "games_trained": 2238272,
+   "bank": {
+    "games": 200,
+    "wins": 131,
+    "draws": 8,
+    "losses": 61,
+    "score": 0.675,
+    "ci95": [
+     0.6073185684304498,
+     0.736085329498138
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 12,
+   "games_trained": 2351168,
+   "bank": {
+    "games": 200,
+    "wins": 132,
+    "draws": 5,
+    "losses": 63,
+    "score": 0.6725,
+    "ci95": [
+     0.6047410520659541,
+     0.7337570758922253
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 13,
+   "games_trained": 2464064,
+   "bank": {
+    "games": 200,
+    "wins": 144,
+    "draws": 3,
+    "losses": 53,
+    "score": 0.7275,
+    "ci95": [
+     0.6619386790870396,
+     0.7844863882201245
+    ]
+   }
+  }
+ ]
+}

@@ -479,3 +479,47 @@ def test_perfect_play_figures(tmp_path):
     )
     assert sorted(logs) == [("env", "naive"), ("env", "pool"), ("negamax", "naive"), ("negamax", "pool")]
     assert all(len(seeds) == 2 for seeds in logs.values())
+
+
+def test_lievaart_curve_figure(tmp_path):
+    """F13 (added Dec 14): skipped before `make lievaart-curve`; one panel per agent otherwise, and a
+    copy's line starts from the final checkpoint's score."""
+    tables, figs = tmp_path / "tables", tmp_path / "figs"
+    figs.mkdir()
+    with pytest.raises(analyze.Skip):
+        analyze.fig_lievaart_curve(tables, figs)
+    tables.mkdir()
+
+    def bank(score: float) -> dict:
+        return {"score": score, "ci95": [score - 0.05, score + 0.05]}
+
+    agents = ("August (A: env-pool/seed0)", "Nash (N: negamax-naive/seed1)")
+    checkpoints = [
+        {"agent": a, "games_trained": g, "bank": bank(0.1 + g / 2e6)}
+        for a in agents
+        for g in (0, 500_000, 1_000_000)
+    ]
+    nightly = [
+        {"agent": a, "arm": arm, "night": n, "games_trained": 1_000_000 + 100_000 * n, "bank": bank(0.6)}
+        for a in agents
+        for arm in ("visitor", "control")
+        for n in (2, 1)  # out of order on purpose
+    ]
+    (tables / "lievaart_curve.json").write_text(
+        json.dumps({"level": 3, "checkpoints": checkpoints, "nightly": nightly})
+    )
+    drawn = []
+    real_plot = analyze.plt.Axes.plot
+
+    def spy(ax, x, y, *args, **kwargs):
+        drawn.append((id(ax), kwargs.get("label"), list(x), list(y)))
+        return real_plot(ax, x, y, *args, **kwargs)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(analyze.plt.Axes, "plot", spy)
+        analyze.fig_lievaart_curve(tables, figs)
+    assert (figs / "f13_lievaart_curve.pdf").stat().st_size > 1000
+    assert len({panel for panel, *_ in drawn}) == 2 and len(drawn) == 6
+    for _, label, x, y in drawn:
+        if label and label.startswith("nightly"):
+            assert x == [1.0, 1.1, 1.2] and y == [0.6, 0.6, 0.6]  # from the 1M checkpoint, nights in order
