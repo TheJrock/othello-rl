@@ -2020,6 +2020,22 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - Nash 72% vs 75%, of 100.
 - **Code:** 9eabb04 (docs and tables since 886d837), clean at the start of all four copies. `make three-sets` now includes night 13.
 
+**Night 14 (Dec 14–15, 23:47–04:49, 5 h on `mps`).** *(The user: "tell me if anything from last night's training run stands out to you".)*
+- **Neither passed:** August + visitors scored 0.490 against her night 8 (0.514, 0.489, 0.466 on the three sets); Nash + visitors scored 0.503 against his night 12 (0.546, 0.465, 0.499).
+- **Against the original (means over 1,200 games):** August + visitors 0.531, August control 0.562, Nash + visitors 0.516, Nash control 0.517. August's control's 0.562 is one of its two highest, with night 8's 0.564; controls are never gated. `make three-sets` hasn't been rerun for night 14.
+- **Positional:** 0.879–0.924. **Lievaart L3:** 0.598–0.705.
+- **From the start against the published version:** Nash + visitors lost both to his night 12 (21-43, 18-46). August + visitors split with her night 8.
+- **Visitor data:** 9 new games (332 stored). Visitors are 5–2 against Nash's night 12 (3 of the 5 are wipeouts, in 15–23 moves, all different lines). Nobody played August's night 8 since night 13: still 15–10.
+- **August's visitor copy falls for the 9-move wipeout again** (c4 c3 c2 c5 c6 d6 e6 b4 a4, night 13's entry). *(Scratch script, not in the repo, as for night 13.)*
+  - **It would lose all 8 games of that line move for move:** the 6 it trains on and the 2 held out. Night 13's visitor copy lost none. The control went the other way: it fell for two lines at night 13 and none at night 14.
+  - **Every net checked is near a tie at every step of the line:** the agent's move leads by 0.000–0.022, or trails by as little, so ordinary training flips it from night to night.
+  - **The visitor data says the right thing:** b4 there is a transition with r = −1 and done. The visitor data has 8 such transitions. Each visitor transition was drawn ~18 times that night (228,118 visitor rows over 12,797 transitions), each time as 1 row of 256. The visitor copy still values b4 at +0.83 (the original: +0.87; night 8: +0.81). At ~0.2% of each batch, visitors' games don't move even a value they've shown to be a loss six times.
+  - **Neither agent sees one-move wipeouts:** after c4 c3 c2 c5 c6 d6 e6, four of White's six moves (b2, b4, f4, f6) let Black wipe White out next move. Every net puts a losing move first. August's night 8 values the six moves at +0.65 to +0.81. Nash's night 12 has b4 and f6 at +0.40, ahead of the two safe moves (b6 +0.28, d7 +0.33). One ply of search would avoid it (§5.1, lookahead).
+  - **It explains the held-out repeat rate's jump:** 8 of August's 20 held-out positions come from the line's 2 held-out games.
+  - **The deck has it as backup slide B2, next to the visitor slide** *(Dec 15, the user's request)*.
+- **Held out:** TD residual: August 0.0130 vs control 0.0131; Nash 0.0069 vs 0.0084. Repeat rate: August 90% vs 65%, of 20 (the line above); Nash 76% vs 71%, of 100.
+- **Code:** fe61cb8 (the Dec 14 Lievaart curve, Edax ladder and endgame grading), clean at the start of all four copies. The nightly uses only `evaluate.play_match` from it, which plays the same games in the same order.
+
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
 - **Checked and fine:**
@@ -2562,6 +2578,7 @@ No new experiments in report week. Extra seeds may run in the background if they
 
 **Backup slides, for questions only:**
 - **Visitor fine-tuning (§5.6, "Fine-tuning on visitor games"):** F13 and F14 with the nightly points. It's mentioned only briefly in the talk (the user, Dec 14).
+- **The visitors' 9-move wipeout of August's night 8,** right after the visitor slide *(added Dec 15, the user's request; night 14's entry in §5.6)*: the position after c4 c3 c2 c5 c6 d6 e6, with the live agents' values for White's six moves.
 - **The full Edax ladder.**
 - **F1 (4×4).**
 - **F4 and F7 (6×6):** forgetting and regret.
