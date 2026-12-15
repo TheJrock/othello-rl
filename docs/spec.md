@@ -2459,7 +2459,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [ ] ~~**Finish the deck, with a full timed rehearsal and a cut to time,** then a second rehearsal *(moved up from Dec 8–9, Nov 30)*.~~ *(Moved to Dec 11–15, Dec 1.)*
 - [ ] ~~**Decide how the demo appears:** live from the laptop (`make web-dev`), the deployed site if it's up by then, or the backup video.~~ *(Moved to Dec 15, Dec 1.)*
 - [ ] ~~**Record the 60–90 s backup video** *(moved up from Dec 5)*.~~ *(Moved to Dec 12, Dec 1.)*
-- [ ] **Confirm the Dec 16 slot and its length** *(added Dec 1)*. §8 assumes ~15 minutes.
+- [x] **Confirm the Dec 16 slot and its length** *(added Dec 1)*. §8 assumes ~15 minutes. *(Dec 14, the user: 12 minutes plus 3 for questions.)*
 - [x] **E9:** start the harness (`scripts/engine_match.py`, §4.8 E9 plan). Settle decision #2 first: whether to include the 8-run comparison at level 3. *(Harness built Dec 2 for the main result. Decision #2 settled Dec 4 by the user: include it, and the "if time" levels 4–5 as well, after the first report.)*
 - [x] `regret.py`: self-history + held-out references; true regret with π\* on 4×4. Run E5 on 4×4. *(Nov 27: the module is done and tested, and the 6×6 position set is built (§4.7). Nov 28: the E5 runner (`make regret`) is done and tested, and E5 is done on E1 and E2 (§4.8 E5 results). F7/F8 are next.)*
 - [x] Finalize the 4×4 versions of F1, F3, F7, F8, and T1. *(Nov 30: before the talk, only the ones the deck uses. The rest moves to report week. Dec 1: all of them by Sat Dec 5, ahead of the report draft.)* *(Done Dec 4.)*
@@ -2485,7 +2485,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 - [x] **E10** *(added Dec 4, built and run Dec 4)*: the agents against perfect play (§4.8 E10 notes). `make perfect-play` (~90 s), then `make figures EXPS=e6-8x8` for F11 and F12. Results written up in §4.8.
 - [ ] **E10 on a slide / in the report:** the user's call; the slide cutoff is Dec 12.
 - [x] **E10's endgame grading** *(added and run Dec 14, the user's request)*: `make endgame-grading` (needs `make edax`; ~4 min with Edax's values cached), then `make figures EXPS=e6-8x8` for F14. Results in §4.8 E10.
-- [ ] **The endgame grading (F14) on a slide / in the report:** the user's call.
+- [ ] **The endgame grading (F14) on a slide / in the report:** the user's call. *(Dec 14: on slide 10 of the deck, §8. The report is still the user's call.)*
 - [x] **E9's level 3 across training** *(added and run Dec 14, the user's request)*: `make lievaart-curve` (~1 h 48 min at 6 jobs, sharing the CPU), then `make figures EXPS=e6-8x8` for F13. Results in §4.8 E9.
 - [ ] **The level-3 curve (F13) on a slide / in the report:** the user's call.
 - [x] **E11 (Edax):** planned Dec 4; built and the ladder run Dec 14, on the user's go-ahead (§4.8 E11). `make edax`, then `make edax-ladder`.
@@ -2518,7 +2518,7 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 *Revised Dec 1. The old report-week plan (Dec 11–17) moved into week 3 above; it's in git history.*
 
 - [ ] **Mon Dec 14:** Report cutoff for results. Revise the report draft. Second timed rehearsal.
-- [ ] **Tue Dec 15:** Proofread the report; repo README. Final rehearsal. Decide how the demo appears: the live site, `make web-dev` as a fallback, or the backup video. Test the site on desktop and phone.
+- [ ] **Tue Dec 15:** Proofread the report; repo README. Final rehearsal. Decide how the demo appears: the live site, `make web-dev` as a fallback, or the backup video. Test the site on desktop and phone. *(Dec 14, the user: a recording, with the audience invited to play the site on their own. The deck has a placeholder for it, §8.)*
 - [ ] **Wed Dec 16 — Presentation.** Note the questions you get, for the report's discussion section.
 - [ ] **Thu Dec 17:** Fold in the talk's questions (a few sentences in the discussion), a last proofread, link the report from the demo's About page, and submit.
 
@@ -2543,49 +2543,30 @@ No new experiments in report week. Extra seeds may run in the background if they
 
 ---
 
-## 8. Presentation outline (~15 minutes, Wed Dec 16)
+## 8. Presentation outline (12 minutes plus 3 for questions, Wed Dec 16)
 
-*Rewritten Nov 30.* The talk moved up to Dec 3, and the instructor said what it's judged on: teaching the class about the project, the topic, and the RL concepts and foundations at its core. Results and a complete demo are a bonus. So the talk teaches first, with about two-thirds on concepts and one-third on results and the demo. The old outline led with results; it's in git history. Times assume a 15-minute slot, which is still to be confirmed.
+*Settled Dec 14 with the user, replacing the Nov 30 outline (in git history).* The judging criterion is unchanged: teach the project, the topic and the RL foundations at its core. The talk keeps a 60/40 split between teaching (slides 1–6) and results plus the demo (slides 7–12). The user may shift time toward teaching after rehearsing. The deck is built as a `.pptx` for Google Slides, in a folder outside this repository (the user's choice: it isn't for the repo's visitors, and the slides won't be kept in sync once finished). Each slide's speaker notes give its time and talking points. The main slides total 11:45.
 
-*Dec 1: the talk moved to Wed Dec 16. The outline stands: the teaching criterion is unchanged, so the split stays. Part 7 is no longer a bonus. It gets final numbers (E2 at 5 seeds, E9 if it makes the Dec 12 cutoff), and its 6×6 line is rewritten once the 5-seed analysis is in.*
+1. **Title and hook (0:45).** An agent that only plays itself wins about half its games, however good it gets. So how do you know it's improving?
+2. **Othello as an RL problem (1:00).** State, actions (with masking), the end-only reward (γ = 1), and transitions that depend on the opponent. The three boards.
+3. **Q-learning to DQN (1:30).** The TD target, ε-greedy, off-policy. The conv net; the replay buffer, target network and Double DQN; masking and the 8 symmetries.
+4. **Two ways to see the opponent (1:30).** A diagram of A vs N: which state s′ is, and the sign.
+5. **Whom to play (1:00).** Naive vs pool, the AlphaGo/AlphaZero contrast, the 2×2 design, H1–H4.
+6. **Measuring progress (1:00).** F3 (6×6), then what the project measures against instead.
+7. **The pool barely matters (0:45).** F2 (6×6); E1 and E2 numbers; the replay buffer as an implicit pool.
+8. **The target matters (1:00).** F11; N beats A from the start on 6×6 and 8×8; the positional benchmark can't see it.
+9. **How strong (1:00).** F13 and the Edax ladder (E9, E11).
+10. **Against perfect play (0:45).** F14 and E10's endgame grading.
+11. **Demo (1:00).** A pre-recorded video (a placeholder until the user records it), plus the site's URL and a QR code, so the audience can play on their own. One line says the agents keep learning from visitors' games.
+12. **Takeaways (0:30).** Future work is one line: search at play time, a margin tie-breaker, a larger 8×8 study. Then "Questions?" with the URL and QR code.
 
-1. **Hook (1 min).** Show the board, or the demo for a few seconds, and ask: an agent that only ever plays itself wins about half its games no matter what, so how do you know it's getting better? F3 comes back in part 6.
-2. **Othello as an RL problem (2 min).** The MDP:
-   - **State:** the board and whose turn it is.
-   - **Actions:** up to 64 squares, plus a pass when nothing else is legal.
-   - **Reward:** +1, 0 or −1, only at the end of the game, so credit has to travel back through the whole game.
-   - **Transitions:** the rules are deterministic, but the next state also depends on the opponent's choice. That's why self-play isn't an ordinary single-agent MDP.
-3. **Learning values (2–3 min).**
-   - Q(s, a): how good a move is.
-   - The Bellman optimality equation and the Q-learning update, with its TD target.
-   - ε-greedy exploration, and why learning is off-policy.
-   - One worked transition on the 4×4 board.
-4. **Deep Q-networks (2 min).**
-   - A conv net replaces the table: 4×4 has 7,912 positions, while 8×8 has ~10²⁸.
-   - What keeps it stable: the replay buffer, the target network, and Double DQN against overestimation.
-   - What Othello adds: masking illegal moves, and the board's 8 symmetries as free extra data.
-5. **Self-play, the core of the project (3 min).** The opponent is a copy of the learner, and it changes with every update, so the environment is non-stationary.
-   - **Two views (D1), with a diagram.**
-     - **A (opponent as environment):** the target looks through the opponent's reply, so the agent learns a best response to whatever it's playing.
-     - **N (negamax):** the game is zero-sum, so there's one value from the mover's side, with its sign flipped each ply. The agent learns the minimax value.
-     - Passes show the difference: in A they're part of the dynamics, while in N they need an explicit sign flip.
-   - **Whom to play.**
-     - **Naive:** the latest copy.
-     - **Pool:** a mix of past checkpoints, to guard against forgetting and cycling. The replay buffer is already an implicit pool.
-     - AlphaGo sampled past opponents; AlphaZero's minimax-style targets used only the latest network. That contrast is the prediction that the pool helps A more than N (H4).
-   - **The 2×2 design:** target × sampling, with everything else shared.
-6. **How do you know it's improving? (2 min).**
-   - The self-play score sits near 50% whatever happens (F3).
-   - **Fixed opponents:** random, greedy and positional.
-   - **Exact answers where possible:** 4×4 is fully solved, and 6×6 endgames are solved.
-   - **Cross-play** between checkpoints.
-   - **Position-level regret** (MADRID).
-7. **Results (2–3 min).**
-   - **Pool vs naive:** little or no difference at this scale. On 4×4 it's +0.2 points of accuracy and +1.2 ± 0.6 head to head (E3). On 6×6 at 5 seeds, it's +0.45 endgame points (p = 0.29) and +0.9 ± 0.6 head to head: the same small lean, never significant. On 4×4, the replay buffer's size matters more (~3 points of accuracy). *(6×6 updated to 5 seeds Dec 1.)*
-   - **N vs A:** N is ahead in 4×4 accuracy and 6×6 endgame accuracy (+1.4 points, p = 0.0001 at 5 seeds). From the standard start it wins clearly: 0.64 on 6×6, found on 3 seeds and confirmed on 2 fresh ones (p = 2/70). On 8×8 it does the same (E8's Q1, p = 1/70). Meanwhile the positional benchmark can't tell them apart (0.88–0.90 for all four conditions).
-   - **The self-play score** tracks how fast the agent is improving, not how good it is.
-   - **Figures:** F1, F2 or F9, F3, and E8's Q1.
-8. **Demo and wrap-up (1–2 min).** Play the N agent with the ranks on. Takeaways, and what's next: the report.
+**Backup slides, for questions only:**
+- **Visitor fine-tuning (§5.6, "Fine-tuning on visitor games"):** F13 and F14 with the nightly points. It's mentioned only briefly in the talk (the user, Dec 14).
+- **The full Edax ladder.**
+- **F1 (4×4).**
+- **F4 and F7 (6×6):** forgetting and regret.
+- **The reward:** why win/loss only, and the margin tie-breaker as future work.
+- **Hyperparameters,** from the runs' configs.
 
 ## 9. Report outline
 
@@ -2614,7 +2595,7 @@ Abstract · 1 Introduction and question · 2 Background and related work (self-p
 
 ## 11. Open items
 
-- [x] Presentation: ~15 minutes *(Nov 30: confirm this still holds for the early Dec 3 slot. Dec 1: the talk is now Dec 16; confirm the length for that slot)*. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
+- [x] Presentation: ~15 minutes *(Nov 30: confirm this still holds for the early Dec 3 slot. Dec 1: the talk is now Dec 16; confirm the length for that slot. Dec 14, the user: 12 minutes plus 3 for questions)*. Report: 4–6 pages in a single-column conference template (IEEE, NeurIPS, ICLR, or equivalent). Figures count toward the pages, references and the appendix don't; the limit is soft but no filler or oversized figures (Nov 19).
 - [x] Server specs: CPU cores, GPU? These decide whether all 12 E2 runs fit and whether 8×8 can run beside them (Nov 24). *Run on the server: `nproc`, `nvidia-smi`, and `scripts/throughput.py` for 6×6 and 8×8 (CPU with `--torch-threads 1`, plus `--device cuda` if it has a GPU), with `--json`.* *Setup (Nov 24): the server is compute-only for this project. Clone it to `/srv/othello-rl` with a read-only deploy key (step 3 of the server's own project guide). Use a Python venv and `tmux`, with no compose stack, Caddy block, or database. Bring results back with `make sync SERVER=… SERVER_DIR=/srv/othello-rl`. Other sites share the machine, so leave cores free when setting `JOBS`.* *Specs (Nov 24): 2 ARM cores (Neoverse-N1), ~11 GB RAM, no NVIDIA GPU, Ubuntu 24.04, tests pass (205 passed, 2 skipped). A 6×6 run takes 50 h there, so everything heavy goes on the laptop GPU (§4.8).* A GPU matters for 6×6 too: on CPU, gradient steps alone take ~11.6 h per 6×6 run with both sides stored, about twice the 6 h/run limit (§4.8). Without enough GPU, use the `transitions_per_grad_step: 32` fallback.
 - [x] Demo URL: `othello.johnnygoodlad.dev` (portfolio is a project site with a custom domain; §5.5).
 - [x] Opponent transitions: the instructor asked for the opponent's moves to be included in training. D2 was revised on Nov 23 to store both sides' moves in all four conditions. `pool_p_latest` stays at 0.5, and the resulting A-pool dilution (~25% past-snapshot environment) goes in the report (D2).
