@@ -7,7 +7,7 @@ import numpy as np
 import pytest
 
 from othello_rl import edax, evaluate
-from othello_rl.engine import initial, legal_mask, step
+from othello_rl.engine import initial, is_terminal, legal_mask, step
 
 built = pytest.mark.skipif(not edax.binary_path().exists(), reason="Edax isn't built (make edax)")
 
@@ -58,6 +58,75 @@ def test_moves_are_read_from_each_rows_principal_variation():
     assert edax.parse_moves(output, 3) == [edax.square_index(sq) for sq in ("f5", "e6", "d1")]
     with pytest.raises(RuntimeError, match="answered 3 of 4"):
         edax.parse_moves(output, 4)
+
+
+def test_rows_give_score_and_depth():
+    output = (
+        "  1|   20   -08        0:00.080       4228115   52851438 g8 G3 g2\n"
+        "  2| 14@73% +02        0:00.003        134736   44912000 d1 G1 b8\n"
+        "  3|    1   +10        0:00.000             5            a4\n"
+    )
+    rows = edax.parse_rows(output, 3)
+    assert [(r.score, r.depth) for r in rows] == [(-8, "20"), (2, "14@73%"), (10, "1")]
+
+
+def test_a_finished_game_gives_the_empty_squares_to_the_winner():
+    s = edax.from_obf("X" * 40 + "O" * 20 + "-" * 4 + " O;")  # White to move has lost 20-40
+    assert edax.final_score(s) == -24
+    assert edax.final_score(edax.from_obf("X" * 30 + "O" * 30 + "-" * 4 + " X;")) == 0
+
+
+def _brute_force(s) -> int:
+    """Exact score for the side to move by trying every line, in plain Python (few empties only)."""
+    moves = np.flatnonzero(legal_mask(s)[: edax.PASS])
+    if moves.size:
+        return max(-_brute_force(step(s, int(a))[0]) for a in moves)
+    passed = edax.State(me=s.opp, opp=s.me, n=8, black_to_move=not s.black_to_move)
+    if legal_mask(passed)[: edax.PASS].any():
+        return -_brute_force(passed)
+    return edax.final_score(s)
+
+
+def _late_positions(count: int, empties: range, seed: int) -> list:
+    """Positions from random games with the given numbers of empty squares, the side to move
+    sometimes without a move."""
+    rng = np.random.default_rng(seed)
+    out = []
+    while len(out) < count:
+        s = initial(8)
+        while not is_terminal(s):
+            if 64 - (s.me | s.opp).bit_count() in empties and rng.random() < 0.3:
+                out.append(s)
+                break
+            s = step(s, int(rng.choice(np.flatnonzero(legal_mask(s)))))[0]
+    return out
+
+
+@built
+def test_exact_scores_match_a_brute_force_search():
+    positions = _late_positions(120, range(1, 5), seed=2)
+    positions += [
+        p for p in _late_positions(400, range(1, 9), seed=3) if not legal_mask(p)[: edax.PASS].any()
+    ][:10]
+    assert any(not legal_mask(p)[: edax.PASS].any() for p in positions)  # forced passes are covered
+    assert edax.exact_scores(positions, jobs=2, chunk=25) == [_brute_force(p) for p in positions]
+
+
+@built
+def test_move_scores_agree_with_our_solver():
+    from othello_rl import perfect_play
+
+    positions = [p for p in _late_positions(40, range(9, 12), seed=4) if legal_mask(p)[: edax.PASS].any()]
+    for s, scores in zip(positions, edax.move_scores(positions, jobs=2)):
+        assert {a: int(np.sign(v)) for a, v in scores.items()} == perfect_play.move_values(s)
+
+
+@built
+def test_a_search_short_of_the_end_is_refused(monkeypatch):
+    s = _late_positions(1, range(18, 19), seed=5)[0]
+    monkeypatch.setattr(edax, "EXACT_LEVEL", 5)  # level 5 searches 5 plies at 18 empties
+    with pytest.raises(RuntimeError, match="wasn't exact"):
+        edax.exact_scores([s])
 
 
 def test_a_pass_is_played_without_asking_edax(monkeypatch):

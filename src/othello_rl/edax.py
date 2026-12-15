@@ -26,11 +26,13 @@ import re
 import subprocess
 import tempfile
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
-from .engine import State, legal_mask
+from .engine import State, legal_mask, step
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE = ROOT / "data" / "cache" / "edax"
@@ -38,6 +40,7 @@ VERSION = "4.7"
 BIN = CACHE / f"edax-reversi-{VERSION}" / "bin"
 EXE = "mEdax-armv8.5-a"  # scripts/edax.py builds it for Apple silicon (ARCH=armv8.5-a, OS=osx)
 TIMEOUT = 600  # seconds per batch
+EXACT_LEVEL = 60  # an exact search to the end of the game from any position
 PASS = 64  # our pass action (engine.py)
 SQUARE = re.compile(r"^[a-hA-H][1-8]$")
 ROW = re.compile(r"^\s*(\d+)\|")
@@ -74,27 +77,48 @@ def square_index(name: str) -> int:
     return "abcdefgh".index(name[0].lower()) + 8 * (int(name[1]) - 1)
 
 
-def parse_moves(output: str, count: int) -> list[int]:
-    """The first move of each row's principal variation, in problem order. A row is
-    `  n| depth score time nodes [N/s] pv...`; the move is the first square after the time."""
-    moves: dict[int, int] = {}
+@dataclass(frozen=True)
+class Answer:
+    """One row of Edax's solve output."""
+
+    move: int  # the first move of the principal variation
+    score: int  # Edax's score for the side to move, in discs (exact when the search is)
+    depth: str  # "20" for a search 20 plies deep; "14@73%" when it was selective
+
+
+def parse_rows(output: str, count: int) -> list[Answer]:
+    """Each row's answer, in problem order. A row is `  n| depth score time nodes [N/s] pv...`:
+    the score is the column before the time, the move the first square after it."""
+    answers: dict[int, Answer] = {}
     for line in output.splitlines():
         m = ROW.match(line)
         if not m:
             continue
         tokens = line[m.end() :].split()
-        after_time = next(i for i, t in enumerate(tokens) if ":" in t) + 1
-        move = next((t for t in tokens[after_time:] if SQUARE.match(t)), None)
-        if move is None:
-            raise RuntimeError(f"no move in Edax's row: {line!r}")
-        moves[int(m.group(1))] = square_index(move)
-    if sorted(moves) != list(range(1, count + 1)):
-        raise RuntimeError(f"Edax answered {len(moves)} of {count} positions:\n{output[-2000:]}")
-    return [moves[i] for i in range(1, count + 1)]
+        time_at = next(i for i, t in enumerate(tokens) if ":" in t)
+        move = next((t for t in tokens[time_at + 1 :] if SQUARE.match(t)), None)
+        if move is None or time_at < 2:
+            raise RuntimeError(f"can't read Edax's row: {line!r}")
+        answers[int(m.group(1))] = Answer(
+            move=square_index(move), score=int(tokens[time_at - 1]), depth="".join(tokens[: time_at - 1])
+        )
+    if sorted(answers) != list(range(1, count + 1)):
+        raise RuntimeError(f"Edax answered {len(answers)} of {count} positions:\n{output[-2000:]}")
+    return [answers[i] for i in range(1, count + 1)]
+
+
+def parse_moves(output: str, count: int) -> list[int]:
+    """The first move of each row's principal variation, in problem order."""
+    return [a.move for a in parse_rows(output, count)]
 
 
 def best_moves(states: Sequence[State], level: int, bin_dir: Path = BIN) -> list[int]:
     """Edax's move in each position (each must have a legal move) at `level`, one thread."""
+    return [a.move for a in analyse(states, level, bin_dir)]
+
+
+def analyse(states: Sequence[State], level: int, bin_dir: Path = BIN) -> list[Answer]:
+    """Edax's answer for each position (each must have a legal move) at `level`, one thread."""
     exe = binary_path(bin_dir)
     if not exe.exists():
         raise FileNotFoundError(f"{exe} isn't built: run `make edax` first")
@@ -112,11 +136,67 @@ def best_moves(states: Sequence[State], level: int, bin_dir: Path = BIN) -> list
         ).stdout
     finally:
         Path(problems).unlink()
-    moves = parse_moves(out, len(states))
-    for s, a in zip(states, moves):
-        if not legal_mask(s)[a]:
-            raise RuntimeError(f"Edax played an illegal move {a} in {to_obf(s)}")
-    return moves
+    answers = parse_rows(out, len(states))
+    for s, a in zip(states, answers):
+        if not legal_mask(s)[a.move]:
+            raise RuntimeError(f"Edax played an illegal move {a.move} in {to_obf(s)}")
+    return answers
+
+
+def empties(s: State) -> int:
+    return s.n * s.n - (s.me | s.opp).bit_count()
+
+
+def final_score(s: State) -> int:
+    """A finished game's score for the side to move, counted as Edax and tournaments count it: the
+    disc difference, with the empty squares going to the winner."""
+    diff = s.me.bit_count() - s.opp.bit_count()
+    return diff + empties(s) if diff > 0 else diff - empties(s) if diff < 0 else 0
+
+
+def _passed(s: State) -> State:
+    return State(me=s.opp, opp=s.me, n=s.n, black_to_move=not s.black_to_move)
+
+
+def exact_scores(states: Sequence[State], jobs: int = 1, chunk: int = 200, bin_dir: Path = BIN) -> list[int]:
+    """The exact score of each position for the side to move: the final disc difference (empty
+    squares to the winner) when both sides play perfectly. Edax searches at EXACT_LEVEL, `jobs`
+    programs at a time; a forced pass and a finished game are scored here. Raises if Edax reports a
+    search that wasn't exact (a depth short of the empties, or a selectivity mark)."""
+    out: list[int | None] = [None] * len(states)
+    asked: list[tuple[int, State, int]] = []  # (index, position Edax searches, sign for the index)
+    for i, s in enumerate(states):
+        if legal_mask(s)[:PASS].any():
+            asked.append((i, s, 1))
+        elif legal_mask(_passed(s))[:PASS].any():
+            asked.append((i, _passed(s), -1))  # the side to move passes; the other side moves
+        else:
+            out[i] = final_score(s)
+    batches = [asked[k : k + chunk] for k in range(0, len(asked), chunk)]
+    with ThreadPoolExecutor(max(1, jobs)) as ex:
+        answered = ex.map(lambda b: analyse([s for _, s, _ in b], EXACT_LEVEL, bin_dir), batches)
+        for batch, answers in zip(batches, answered):
+            for (i, s, sign), a in zip(batch, answers):
+                if a.depth != str(empties(s)):
+                    raise RuntimeError(f"Edax's search wasn't exact (depth {a.depth}) in {to_obf(s)}")
+                out[i] = sign * a.score
+    return [int(v) for v in out]  # type: ignore[arg-type]
+
+
+def move_scores(states: Sequence[State], jobs: int = 1, bin_dir: Path = BIN) -> list[dict[int, int]]:
+    """For each position, the exact score of each legal square move for the mover: minus the score
+    of the position after it. Positions without a square move get an empty dict."""
+    children: list[State] = []
+    keys: list[tuple[int, int]] = []
+    for i, s in enumerate(states):
+        for a in np.flatnonzero(legal_mask(s)[:PASS]):
+            children.append(step(s, int(a))[0])
+            keys.append((i, int(a)))
+    scores = exact_scores(children, jobs=jobs, bin_dir=bin_dir)
+    out: list[dict[int, int]] = [{} for _ in states]
+    for (i, a), v in zip(keys, scores):
+        out[i][a] = -v
+    return out
 
 
 class EdaxPlayer:

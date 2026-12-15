@@ -1,0 +1,5907 @@
+{
+ "max_empties": 20,
+ "edax_version": "4.7",
+ "positions": {
+  "count": 6924,
+  "by_empties": {
+   "1-5": 1235,
+   "6-10": 1834,
+   "11-15": 1904,
+   "16-20": 1951
+  }
+ },
+ "checks": {
+  "replays": [
+   "August (A: env-pool/seed0): the replay reproduces E9's level-3 row (123-6-71)",
+   "Nash (N: negamax-naive/seed1): the replay reproduces E9's level-3 row (130-6-64)"
+  ],
+  "solver": {
+   "positions": 3823,
+   "moves": 15919,
+   "max_empties": 12
+  },
+  "line": {
+   "August (A: env-pool/seed0)": 12,
+   "Nash (N: negamax-naive/seed1)": 10
+  }
+ },
+ "references": {
+  "random": {
+   "moves": 6924,
+   "mistakes": 1295.78,
+   "mistake_rate": 0.1871,
+   "discs_lost": 11.453,
+   "by_empties": {
+    "1-5": {
+     "moves": 1235,
+     "mistakes": 112.32,
+     "mistake_rate": 0.0909,
+     "discs_lost": 5.242
+    },
+    "6-10": {
+     "moves": 1834,
+     "mistakes": 316.74,
+     "mistake_rate": 0.1727,
+     "discs_lost": 10.243
+    },
+    "11-15": {
+     "moves": 1904,
+     "mistakes": 424.36,
+     "mistake_rate": 0.2229,
+     "discs_lost": 13.646
+    },
+    "16-20": {
+     "moves": 1951,
+     "mistakes": 442.37,
+     "mistake_rate": 0.2267,
+     "discs_lost": 14.382
+    }
+   }
+  },
+  "lievaart": {
+   "moves": 6924,
+   "mistakes": 471.0,
+   "mistake_rate": 0.068,
+   "discs_lost": 3.811,
+   "by_empties": {
+    "1-5": {
+     "moves": 1235,
+     "mistakes": 46.0,
+     "mistake_rate": 0.0372,
+     "discs_lost": 2.178
+    },
+    "6-10": {
+     "moves": 1834,
+     "mistakes": 103.0,
+     "mistake_rate": 0.0562,
+     "discs_lost": 3.23
+    },
+    "11-15": {
+     "moves": 1904,
+     "mistakes": 158.0,
+     "mistake_rate": 0.083,
+     "discs_lost": 4.334
+    },
+    "16-20": {
+     "moves": 1951,
+     "mistakes": 164.0,
+     "mistake_rate": 0.0841,
+     "discs_lost": 4.881
+    }
+   },
+   "level": 3
+  }
+ },
+ "checkpoints": [
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 0,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 1343.0,
+    "mistake_rate": 0.194,
+    "discs_lost": 11.717,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 118.0,
+      "mistake_rate": 0.0955,
+      "discs_lost": 5.469
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 321.0,
+      "mistake_rate": 0.175,
+      "discs_lost": 10.335
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 454.0,
+      "mistake_rate": 0.2384,
+      "discs_lost": 13.988
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 450.0,
+      "mistake_rate": 0.2307,
+      "discs_lost": 14.756
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 20000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 791.0,
+    "mistake_rate": 0.1142,
+    "discs_lost": 7.0,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 42.0,
+      "mistake_rate": 0.034,
+      "discs_lost": 2.351
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 161.0,
+      "mistake_rate": 0.0878,
+      "discs_lost": 5.306
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 260.0,
+      "mistake_rate": 0.1366,
+      "discs_lost": 8.264
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 328.0,
+      "mistake_rate": 0.1681,
+      "discs_lost": 10.3
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 40000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 803.0,
+    "mistake_rate": 0.116,
+    "discs_lost": 7.308,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 2.206
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 159.0,
+      "mistake_rate": 0.0867,
+      "discs_lost": 5.337
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 263.0,
+      "mistake_rate": 0.1381,
+      "discs_lost": 8.722
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 351.0,
+      "mistake_rate": 0.1799,
+      "discs_lost": 11.013
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 60000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 784.0,
+    "mistake_rate": 0.1132,
+    "discs_lost": 7.053,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 33.0,
+      "mistake_rate": 0.0267,
+      "discs_lost": 2.151
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0823,
+      "discs_lost": 5.025
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 259.0,
+      "mistake_rate": 0.136,
+      "discs_lost": 8.265
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 341.0,
+      "mistake_rate": 0.1748,
+      "discs_lost": 10.88
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 80000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 760.0,
+    "mistake_rate": 0.1098,
+    "discs_lost": 6.779,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 37.0,
+      "mistake_rate": 0.03,
+      "discs_lost": 2.089
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0829,
+      "discs_lost": 4.906
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 241.0,
+      "mistake_rate": 0.1266,
+      "discs_lost": 7.893
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 330.0,
+      "mistake_rate": 0.1691,
+      "discs_lost": 10.421
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 100000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 791.0,
+    "mistake_rate": 0.1142,
+    "discs_lost": 6.815,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 35.0,
+      "mistake_rate": 0.0283,
+      "discs_lost": 2.151
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 160.0,
+      "mistake_rate": 0.0872,
+      "discs_lost": 5.072
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 263.0,
+      "mistake_rate": 0.1381,
+      "discs_lost": 8.218
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 333.0,
+      "mistake_rate": 0.1707,
+      "discs_lost": 10.038
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 120000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 717.0,
+    "mistake_rate": 0.1036,
+    "discs_lost": 6.377,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 2.044
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0829,
+      "discs_lost": 4.723
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 227.0,
+      "mistake_rate": 0.1192,
+      "discs_lost": 7.517
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 308.0,
+      "mistake_rate": 0.1579,
+      "discs_lost": 9.563
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 140000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 664.0,
+    "mistake_rate": 0.0959,
+    "discs_lost": 5.881,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 2.06
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 130.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.231
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 223.0,
+      "mistake_rate": 0.1171,
+      "discs_lost": 6.759
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 282.0,
+      "mistake_rate": 0.1445,
+      "discs_lost": 8.993
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 160000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 658.0,
+    "mistake_rate": 0.095,
+    "discs_lost": 5.802,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 27.0,
+      "mistake_rate": 0.0219,
+      "discs_lost": 1.874
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0791,
+      "discs_lost": 4.215
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 217.0,
+      "mistake_rate": 0.114,
+      "discs_lost": 6.912
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 269.0,
+      "mistake_rate": 0.1379,
+      "discs_lost": 8.696
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 180000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 641.0,
+    "mistake_rate": 0.0926,
+    "discs_lost": 5.553,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 1.843
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 131.0,
+      "mistake_rate": 0.0714,
+      "discs_lost": 4.048
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 209.0,
+      "mistake_rate": 0.1098,
+      "discs_lost": 6.511
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 272.0,
+      "mistake_rate": 0.1394,
+      "discs_lost": 8.38
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 200000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 591.0,
+    "mistake_rate": 0.0854,
+    "discs_lost": 5.229,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 1.87
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 116.0,
+      "mistake_rate": 0.0632,
+      "discs_lost": 3.864
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 189.0,
+      "mistake_rate": 0.0993,
+      "discs_lost": 6.065
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 257.0,
+      "mistake_rate": 0.1317,
+      "discs_lost": 7.822
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 220000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 548.0,
+    "mistake_rate": 0.0791,
+    "discs_lost": 4.906,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.718
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 118.0,
+      "mistake_rate": 0.0643,
+      "discs_lost": 3.767
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 178.0,
+      "mistake_rate": 0.0935,
+      "discs_lost": 5.66
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 228.0,
+      "mistake_rate": 0.1169,
+      "discs_lost": 7.261
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 240000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 525.0,
+    "mistake_rate": 0.0758,
+    "discs_lost": 4.794,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.64
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.706
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 181.0,
+      "mistake_rate": 0.0951,
+      "discs_lost": 5.634
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 212.0,
+      "mistake_rate": 0.1087,
+      "discs_lost": 6.992
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 260000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 518.0,
+    "mistake_rate": 0.0748,
+    "discs_lost": 4.617,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.524
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.527
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 175.0,
+      "mistake_rate": 0.0919,
+      "discs_lost": 5.498
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 214.0,
+      "mistake_rate": 0.1097,
+      "discs_lost": 6.74
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 280000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 491.0,
+    "mistake_rate": 0.0709,
+    "discs_lost": 4.534,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.628
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 113.0,
+      "mistake_rate": 0.0616,
+      "discs_lost": 3.539
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 153.0,
+      "mistake_rate": 0.0804,
+      "discs_lost": 5.248
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 205.0,
+      "mistake_rate": 0.1051,
+      "discs_lost": 6.612
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 300000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 491.0,
+    "mistake_rate": 0.0709,
+    "discs_lost": 4.406,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.581
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 120.0,
+      "mistake_rate": 0.0654,
+      "discs_lost": 3.563
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0814,
+      "discs_lost": 5.101
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 198.0,
+      "mistake_rate": 0.1015,
+      "discs_lost": 6.311
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 320000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 483.0,
+    "mistake_rate": 0.0698,
+    "discs_lost": 4.38,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.485
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 118.0,
+      "mistake_rate": 0.0643,
+      "discs_lost": 3.437
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0793,
+      "discs_lost": 5.241
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 195.0,
+      "mistake_rate": 0.0999,
+      "discs_lost": 6.26
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 340000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 478.0,
+    "mistake_rate": 0.069,
+    "discs_lost": 4.3,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.5
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.308
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0814,
+      "discs_lost": 5.087
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 194.0,
+      "mistake_rate": 0.0994,
+      "discs_lost": 6.239
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 360000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 464.0,
+    "mistake_rate": 0.067,
+    "discs_lost": 4.31,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.527
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.368
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.984
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 194.0,
+      "mistake_rate": 0.0994,
+      "discs_lost": 6.299
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 380000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 474.0,
+    "mistake_rate": 0.0685,
+    "discs_lost": 4.344,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.496
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 113.0,
+      "mistake_rate": 0.0616,
+      "discs_lost": 3.468
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0825,
+      "discs_lost": 5.261
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 186.0,
+      "mistake_rate": 0.0953,
+      "discs_lost": 6.077
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 400000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 469.0,
+    "mistake_rate": 0.0677,
+    "discs_lost": 4.244,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.454
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.406
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 5.046
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 196.0,
+      "mistake_rate": 0.1005,
+      "discs_lost": 6.016
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 420000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 467.0,
+    "mistake_rate": 0.0674,
+    "discs_lost": 4.2,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.498
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 116.0,
+      "mistake_rate": 0.0632,
+      "discs_lost": 3.371
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.81
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 193.0,
+      "mistake_rate": 0.0989,
+      "discs_lost": 6.095
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 440000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 455.0,
+    "mistake_rate": 0.0657,
+    "discs_lost": 4.239,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.59
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.239
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 141.0,
+      "mistake_rate": 0.0741,
+      "discs_lost": 5.043
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 189.0,
+      "mistake_rate": 0.0969,
+      "discs_lost": 6.072
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 460000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 470.0,
+    "mistake_rate": 0.0679,
+    "discs_lost": 4.257,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.482
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 116.0,
+      "mistake_rate": 0.0632,
+      "discs_lost": 3.402
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0798,
+      "discs_lost": 5.032
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 184.0,
+      "mistake_rate": 0.0943,
+      "discs_lost": 6.063
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 480000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 444.0,
+    "mistake_rate": 0.0641,
+    "discs_lost": 4.189,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.491
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.231
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 5.018
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 175.0,
+      "mistake_rate": 0.0897,
+      "discs_lost": 5.989
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 500000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 477.0,
+    "mistake_rate": 0.0689,
+    "discs_lost": 4.261,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.666
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 107.0,
+      "mistake_rate": 0.0583,
+      "discs_lost": 3.353
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0825,
+      "discs_lost": 4.993
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 189.0,
+      "mistake_rate": 0.0969,
+      "discs_lost": 6.041
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 520000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 449.0,
+    "mistake_rate": 0.0648,
+    "discs_lost": 4.128,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.526
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.209
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0798,
+      "discs_lost": 4.881
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 169.0,
+      "mistake_rate": 0.0866,
+      "discs_lost": 5.905
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 540000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 453.0,
+    "mistake_rate": 0.0654,
+    "discs_lost": 4.159,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.574
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 3.31
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.924
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 177.0,
+      "mistake_rate": 0.0907,
+      "discs_lost": 5.845
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 560000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 432.0,
+    "mistake_rate": 0.0624,
+    "discs_lost": 4.039,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.449
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 100.0,
+      "mistake_rate": 0.0545,
+      "discs_lost": 3.232
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.683
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 169.0,
+      "mistake_rate": 0.0866,
+      "discs_lost": 5.808
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 580000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 441.0,
+    "mistake_rate": 0.0637,
+    "discs_lost": 4.018,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.402
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.289
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.714
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 173.0,
+      "mistake_rate": 0.0887,
+      "discs_lost": 5.68
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 600000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 457.0,
+    "mistake_rate": 0.066,
+    "discs_lost": 4.081,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.331
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.156
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0798,
+      "discs_lost": 4.974
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 181.0,
+      "mistake_rate": 0.0928,
+      "discs_lost": 5.821
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 620000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 454.0,
+    "mistake_rate": 0.0656,
+    "discs_lost": 4.073,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.513
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 107.0,
+      "mistake_rate": 0.0583,
+      "discs_lost": 3.317
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.691
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 179.0,
+      "mistake_rate": 0.0917,
+      "discs_lost": 5.801
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 640000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 441.0,
+    "mistake_rate": 0.0637,
+    "discs_lost": 4.07,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.542
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.216
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.836
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 170.0,
+      "mistake_rate": 0.0871,
+      "discs_lost": 5.725
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 660000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 451.0,
+    "mistake_rate": 0.0651,
+    "discs_lost": 3.999,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.53
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.27
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.717
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 179.0,
+      "mistake_rate": 0.0917,
+      "discs_lost": 5.546
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 680000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 457.0,
+    "mistake_rate": 0.066,
+    "discs_lost": 4.074,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.558
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 113.0,
+      "mistake_rate": 0.0616,
+      "discs_lost": 3.318
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.851
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 178.0,
+      "mistake_rate": 0.0912,
+      "discs_lost": 5.618
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 700000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 446.0,
+    "mistake_rate": 0.0644,
+    "discs_lost": 4.012,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.422
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.241
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.617
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 182.0,
+      "mistake_rate": 0.0933,
+      "discs_lost": 5.788
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 720000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 445.0,
+    "mistake_rate": 0.0643,
+    "discs_lost": 4.042,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.493
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.314
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.705
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 181.0,
+      "mistake_rate": 0.0928,
+      "discs_lost": 5.691
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 740000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 443.0,
+    "mistake_rate": 0.064,
+    "discs_lost": 3.967,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.443
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.279
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.507
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 172.0,
+      "mistake_rate": 0.0882,
+      "discs_lost": 5.683
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 760000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.862,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.443
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.129
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 134.0,
+      "mistake_rate": 0.0704,
+      "discs_lost": 4.467
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 164.0,
+      "mistake_rate": 0.0841,
+      "discs_lost": 5.491
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 780000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 437.0,
+    "mistake_rate": 0.0631,
+    "discs_lost": 3.988,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.475
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 104.0,
+      "mistake_rate": 0.0567,
+      "discs_lost": 3.22
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 134.0,
+      "mistake_rate": 0.0704,
+      "discs_lost": 4.606
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 177.0,
+      "mistake_rate": 0.0907,
+      "discs_lost": 5.699
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 800000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 450.0,
+    "mistake_rate": 0.065,
+    "discs_lost": 4.076,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.483
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 3.301
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0762,
+      "discs_lost": 4.818
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 178.0,
+      "mistake_rate": 0.0912,
+      "discs_lost": 5.72
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 820000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 434.0,
+    "mistake_rate": 0.0627,
+    "discs_lost": 3.963,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.404
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.277
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.716
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 165.0,
+      "mistake_rate": 0.0846,
+      "discs_lost": 5.492
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 840000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 435.0,
+    "mistake_rate": 0.0628,
+    "discs_lost": 3.986,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.422
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 100.0,
+      "mistake_rate": 0.0545,
+      "discs_lost": 3.208
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.706
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.637
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 860000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 435.0,
+    "mistake_rate": 0.0628,
+    "discs_lost": 3.938,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.582
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 90.0,
+      "mistake_rate": 0.0491,
+      "discs_lost": 3.155
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.53
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 178.0,
+      "mistake_rate": 0.0912,
+      "discs_lost": 5.589
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 880000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 436.0,
+    "mistake_rate": 0.063,
+    "discs_lost": 3.914,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.558
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 104.0,
+      "mistake_rate": 0.0567,
+      "discs_lost": 3.201
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.546
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 171.0,
+      "mistake_rate": 0.0876,
+      "discs_lost": 5.46
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 900000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 415.0,
+    "mistake_rate": 0.0599,
+    "discs_lost": 3.847,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.662
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 95.0,
+      "mistake_rate": 0.0518,
+      "discs_lost": 3.084
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.545
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 5.267
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 920000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.886,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.485
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 102.0,
+      "mistake_rate": 0.0556,
+      "discs_lost": 3.301
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.626
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 5.232
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 940000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 434.0,
+    "mistake_rate": 0.0627,
+    "discs_lost": 3.981,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.432
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 92.0,
+      "mistake_rate": 0.0502,
+      "discs_lost": 3.053
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0814,
+      "discs_lost": 4.776
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 167.0,
+      "mistake_rate": 0.0856,
+      "discs_lost": 5.69
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 960000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 438.0,
+    "mistake_rate": 0.0633,
+    "discs_lost": 3.979,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.466
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.2
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.608
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 180.0,
+      "mistake_rate": 0.0923,
+      "discs_lost": 5.687
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 980000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 431.0,
+    "mistake_rate": 0.0622,
+    "discs_lost": 3.969,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.595
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.291
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.587
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.507
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "games_trained": 1000000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 423.0,
+    "mistake_rate": 0.0611,
+    "discs_lost": 3.93,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.605
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.342
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 127.0,
+      "mistake_rate": 0.0667,
+      "discs_lost": 4.401
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.493
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 0,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 1316.0,
+    "mistake_rate": 0.1901,
+    "discs_lost": 11.567,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0883,
+      "discs_lost": 5.391
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 339.0,
+      "mistake_rate": 0.1848,
+      "discs_lost": 10.945
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 431.0,
+      "mistake_rate": 0.2264,
+      "discs_lost": 13.435
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 437.0,
+      "mistake_rate": 0.224,
+      "discs_lost": 14.237
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 20000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 692.0,
+    "mistake_rate": 0.0999,
+    "discs_lost": 6.069,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 34.0,
+      "mistake_rate": 0.0275,
+      "discs_lost": 2.214
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0812,
+      "discs_lost": 4.614
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 218.0,
+      "mistake_rate": 0.1145,
+      "discs_lost": 6.917
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 291.0,
+      "mistake_rate": 0.1492,
+      "discs_lost": 9.05
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 40000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 653.0,
+    "mistake_rate": 0.0943,
+    "discs_lost": 5.656,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 31.0,
+      "mistake_rate": 0.0251,
+      "discs_lost": 1.989
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0807,
+      "discs_lost": 4.292
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 203.0,
+      "mistake_rate": 0.1066,
+      "discs_lost": 6.532
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 271.0,
+      "mistake_rate": 0.1389,
+      "discs_lost": 8.406
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 60000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 624.0,
+    "mistake_rate": 0.0901,
+    "discs_lost": 5.441,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.882
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 136.0,
+      "mistake_rate": 0.0742,
+      "discs_lost": 4.075
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 213.0,
+      "mistake_rate": 0.1119,
+      "discs_lost": 6.371
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 245.0,
+      "mistake_rate": 0.1256,
+      "discs_lost": 8.07
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 80000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 589.0,
+    "mistake_rate": 0.0851,
+    "discs_lost": 5.156,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 1.799
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 124.0,
+      "mistake_rate": 0.0676,
+      "discs_lost": 3.907
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 195.0,
+      "mistake_rate": 0.1024,
+      "discs_lost": 6.108
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 241.0,
+      "mistake_rate": 0.1235,
+      "discs_lost": 7.525
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 100000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 604.0,
+    "mistake_rate": 0.0872,
+    "discs_lost": 5.241,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.866
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 132.0,
+      "mistake_rate": 0.072,
+      "discs_lost": 3.975
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 199.0,
+      "mistake_rate": 0.1045,
+      "discs_lost": 6.006
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 243.0,
+      "mistake_rate": 0.1246,
+      "discs_lost": 7.821
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 120000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 570.0,
+    "mistake_rate": 0.0823,
+    "discs_lost": 4.939,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 1.598
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 125.0,
+      "mistake_rate": 0.0682,
+      "discs_lost": 3.904
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 188.0,
+      "mistake_rate": 0.0987,
+      "discs_lost": 5.692
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 228.0,
+      "mistake_rate": 0.1169,
+      "discs_lost": 7.293
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 140000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 531.0,
+    "mistake_rate": 0.0767,
+    "discs_lost": 4.734,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 27.0,
+      "mistake_rate": 0.0219,
+      "discs_lost": 1.629
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 113.0,
+      "mistake_rate": 0.0616,
+      "discs_lost": 3.665
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 180.0,
+      "mistake_rate": 0.0945,
+      "discs_lost": 5.503
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 211.0,
+      "mistake_rate": 0.1081,
+      "discs_lost": 6.952
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 160000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 514.0,
+    "mistake_rate": 0.0742,
+    "discs_lost": 4.594,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.56
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 112.0,
+      "mistake_rate": 0.0611,
+      "discs_lost": 3.637
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 172.0,
+      "mistake_rate": 0.0903,
+      "discs_lost": 5.425
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 211.0,
+      "mistake_rate": 0.1081,
+      "discs_lost": 6.602
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 180000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 494.0,
+    "mistake_rate": 0.0713,
+    "discs_lost": 4.447,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.493
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 111.0,
+      "mistake_rate": 0.0605,
+      "discs_lost": 3.505
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 165.0,
+      "mistake_rate": 0.0867,
+      "discs_lost": 5.247
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 199.0,
+      "mistake_rate": 0.102,
+      "discs_lost": 6.423
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 200000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 475.0,
+    "mistake_rate": 0.0686,
+    "discs_lost": 4.249,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.548
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.213
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 163.0,
+      "mistake_rate": 0.0856,
+      "discs_lost": 5.193
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 194.0,
+      "mistake_rate": 0.0994,
+      "discs_lost": 6.01
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 220000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 471.0,
+    "mistake_rate": 0.068,
+    "discs_lost": 4.199,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.483
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.172
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 156.0,
+      "mistake_rate": 0.0819,
+      "discs_lost": 5.019
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 195.0,
+      "mistake_rate": 0.0999,
+      "discs_lost": 6.084
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 240000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 458.0,
+    "mistake_rate": 0.0661,
+    "discs_lost": 4.107,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.436
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.299
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0783,
+      "discs_lost": 4.875
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 186.0,
+      "mistake_rate": 0.0953,
+      "discs_lost": 5.806
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 260000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 451.0,
+    "mistake_rate": 0.0651,
+    "discs_lost": 4.08,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.37
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 102.0,
+      "mistake_rate": 0.0556,
+      "discs_lost": 3.3
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0783,
+      "discs_lost": 4.923
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 179.0,
+      "mistake_rate": 0.0917,
+      "discs_lost": 5.705
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 280000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 435.0,
+    "mistake_rate": 0.0628,
+    "discs_lost": 4.025,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.517
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.262
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.701
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 170.0,
+      "mistake_rate": 0.0871,
+      "discs_lost": 5.671
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 300000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 455.0,
+    "mistake_rate": 0.0657,
+    "discs_lost": 3.951,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.42
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 3.237
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0798,
+      "discs_lost": 4.541
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 179.0,
+      "mistake_rate": 0.0917,
+      "discs_lost": 5.647
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 320000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 443.0,
+    "mistake_rate": 0.064,
+    "discs_lost": 3.91,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.435
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 107.0,
+      "mistake_rate": 0.0583,
+      "discs_lost": 3.244
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.56
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 175.0,
+      "mistake_rate": 0.0897,
+      "discs_lost": 5.469
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 340000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 439.0,
+    "mistake_rate": 0.0634,
+    "discs_lost": 3.896,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.443
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.298
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0762,
+      "discs_lost": 4.628
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 163.0,
+      "mistake_rate": 0.0835,
+      "discs_lost": 5.298
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 360000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 436.0,
+    "mistake_rate": 0.063,
+    "discs_lost": 3.883,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.427
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 104.0,
+      "mistake_rate": 0.0567,
+      "discs_lost": 3.134
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0783,
+      "discs_lost": 4.654
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 5.388
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 380000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.791,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.456
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 102.0,
+      "mistake_rate": 0.0556,
+      "discs_lost": 3.157
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.477
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 159.0,
+      "mistake_rate": 0.0815,
+      "discs_lost": 5.195
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 400000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 447.0,
+    "mistake_rate": 0.0646,
+    "discs_lost": 3.8,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.419
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.296
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.248
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.344
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 420000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 433.0,
+    "mistake_rate": 0.0625,
+    "discs_lost": 3.885,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.344
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 102.0,
+      "mistake_rate": 0.0556,
+      "discs_lost": 3.136
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0762,
+      "discs_lost": 4.654
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.446
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 440000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 446.0,
+    "mistake_rate": 0.0644,
+    "discs_lost": 3.815,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.386
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.194
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.527
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.242
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 460000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 430.0,
+    "mistake_rate": 0.0621,
+    "discs_lost": 3.733,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.407
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 113.0,
+      "mistake_rate": 0.0616,
+      "discs_lost": 3.203
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.289
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 5.16
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 480000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 434.0,
+    "mistake_rate": 0.0627,
+    "discs_lost": 3.785,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.445
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 108.0,
+      "mistake_rate": 0.0589,
+      "discs_lost": 3.145
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.475
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 5.194
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 500000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 410.0,
+    "mistake_rate": 0.0592,
+    "discs_lost": 3.761,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.338
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.12
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 132.0,
+      "mistake_rate": 0.0693,
+      "discs_lost": 4.367
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.305
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 520000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 417.0,
+    "mistake_rate": 0.0602,
+    "discs_lost": 3.682,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.477
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.105
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 133.0,
+      "mistake_rate": 0.0699,
+      "discs_lost": 4.23
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.086
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 540000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 428.0,
+    "mistake_rate": 0.0618,
+    "discs_lost": 3.731,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.367
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 111.0,
+      "mistake_rate": 0.0605,
+      "discs_lost": 3.172
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 137.0,
+      "mistake_rate": 0.072,
+      "discs_lost": 4.373
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 158.0,
+      "mistake_rate": 0.081,
+      "discs_lost": 5.125
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 560000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.699,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.419
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.214
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 136.0,
+      "mistake_rate": 0.0714,
+      "discs_lost": 4.196
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 156.0,
+      "mistake_rate": 0.08,
+      "discs_lost": 5.112
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 580000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 433.0,
+    "mistake_rate": 0.0625,
+    "discs_lost": 3.715,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.344
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.075
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.497
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 5.053
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 600000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 417.0,
+    "mistake_rate": 0.0602,
+    "discs_lost": 3.698,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 17.0,
+      "mistake_rate": 0.0138,
+      "discs_lost": 1.399
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 3.04
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.361
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.123
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 620000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 431.0,
+    "mistake_rate": 0.0622,
+    "discs_lost": 3.66,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.355
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 3.061
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.398
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 4.962
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 640000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 437.0,
+    "mistake_rate": 0.0631,
+    "discs_lost": 3.773,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.49
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 108.0,
+      "mistake_rate": 0.0589,
+      "discs_lost": 3.202
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0783,
+      "discs_lost": 4.565
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 159.0,
+      "mistake_rate": 0.0815,
+      "discs_lost": 4.981
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 660000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 416.0,
+    "mistake_rate": 0.0601,
+    "discs_lost": 3.621,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.36
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 111.0,
+      "mistake_rate": 0.0605,
+      "discs_lost": 3.115
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.283
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0743,
+      "discs_lost": 4.884
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 680000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 424.0,
+    "mistake_rate": 0.0612,
+    "discs_lost": 3.684,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.381
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.17
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.313
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.011
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 700000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 408.0,
+    "mistake_rate": 0.0589,
+    "discs_lost": 3.704,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.483
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 3.039
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 134.0,
+      "mistake_rate": 0.0704,
+      "discs_lost": 4.437
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 153.0,
+      "mistake_rate": 0.0784,
+      "discs_lost": 5.019
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 720000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 440.0,
+    "mistake_rate": 0.0635,
+    "discs_lost": 3.788,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.42
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 109.0,
+      "mistake_rate": 0.0594,
+      "discs_lost": 3.106
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.619
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 169.0,
+      "mistake_rate": 0.0866,
+      "discs_lost": 5.118
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 740000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 427.0,
+    "mistake_rate": 0.0617,
+    "discs_lost": 3.657,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.381
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 3.053
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.275
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.063
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 760000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 416.0,
+    "mistake_rate": 0.0601,
+    "discs_lost": 3.638,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.427
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 107.0,
+      "mistake_rate": 0.0583,
+      "discs_lost": 3.1
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.301
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0779,
+      "discs_lost": 4.897
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 780000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 427.0,
+    "mistake_rate": 0.0617,
+    "discs_lost": 3.6,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.482
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 2.905
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.286
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 170.0,
+      "mistake_rate": 0.0871,
+      "discs_lost": 4.925
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 800000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.65,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.388
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 104.0,
+      "mistake_rate": 0.0567,
+      "discs_lost": 3.065
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 131.0,
+      "mistake_rate": 0.0688,
+      "discs_lost": 4.334
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 167.0,
+      "mistake_rate": 0.0856,
+      "discs_lost": 4.964
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 820000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 417.0,
+    "mistake_rate": 0.0602,
+    "discs_lost": 3.648,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.381
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 2.967
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 134.0,
+      "mistake_rate": 0.0704,
+      "discs_lost": 4.389
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 162.0,
+      "mistake_rate": 0.083,
+      "discs_lost": 4.998
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 840000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 418.0,
+    "mistake_rate": 0.0604,
+    "discs_lost": 3.664,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.44
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 94.0,
+      "mistake_rate": 0.0513,
+      "discs_lost": 2.921
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 136.0,
+      "mistake_rate": 0.0714,
+      "discs_lost": 4.405
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 167.0,
+      "mistake_rate": 0.0856,
+      "discs_lost": 5.047
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 860000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 426.0,
+    "mistake_rate": 0.0615,
+    "discs_lost": 3.71,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.526
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 110.0,
+      "mistake_rate": 0.06,
+      "discs_lost": 3.121
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 131.0,
+      "mistake_rate": 0.0688,
+      "discs_lost": 4.405
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 163.0,
+      "mistake_rate": 0.0835,
+      "discs_lost": 4.967
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 880000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 407.0,
+    "mistake_rate": 0.0588,
+    "discs_lost": 3.596,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.432
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 104.0,
+      "mistake_rate": 0.0567,
+      "discs_lost": 2.938
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 129.0,
+      "mistake_rate": 0.0678,
+      "discs_lost": 4.343
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 4.857
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 900000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 416.0,
+    "mistake_rate": 0.0601,
+    "discs_lost": 3.668,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.435
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 2.969
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.441
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 4.983
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 920000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 418.0,
+    "mistake_rate": 0.0604,
+    "discs_lost": 3.646,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.513
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 3.052
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.266
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 156.0,
+      "mistake_rate": 0.08,
+      "discs_lost": 4.951
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 940000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 400.0,
+    "mistake_rate": 0.0578,
+    "discs_lost": 3.616,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.428
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 2.966
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.367
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0753,
+      "discs_lost": 4.879
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 960000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 409.0,
+    "mistake_rate": 0.0591,
+    "discs_lost": 3.637,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 18.0,
+      "mistake_rate": 0.0146,
+      "discs_lost": 1.398
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 107.0,
+      "mistake_rate": 0.0583,
+      "discs_lost": 2.985
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.357
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0764,
+      "discs_lost": 4.967
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 980000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.677,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.516
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 106.0,
+      "mistake_rate": 0.0578,
+      "discs_lost": 3.032
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.381
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 4.965
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "games_trained": 1000000,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 413.0,
+    "mistake_rate": 0.0596,
+    "discs_lost": 3.61,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.47
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 2.996
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.265
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 4.903
+     }
+    }
+   }
+  }
+ ],
+ "nightly": [
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 1,
+   "games_trained": 1136960,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 427.0,
+    "mistake_rate": 0.0617,
+    "discs_lost": 3.991,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0211,
+      "discs_lost": 1.535
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 94.0,
+      "mistake_rate": 0.0513,
+      "discs_lost": 3.201
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 141.0,
+      "mistake_rate": 0.0741,
+      "discs_lost": 4.808
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.491
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 2,
+   "games_trained": 1249088,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 436.0,
+    "mistake_rate": 0.063,
+    "discs_lost": 3.968,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 27.0,
+      "mistake_rate": 0.0219,
+      "discs_lost": 1.595
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 92.0,
+      "mistake_rate": 0.0502,
+      "discs_lost": 3.063
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.728
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 171.0,
+      "mistake_rate": 0.0876,
+      "discs_lost": 5.578
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 3,
+   "games_trained": 1359168,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.914,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.501
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 97.0,
+      "mistake_rate": 0.0529,
+      "discs_lost": 3.154
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0793,
+      "discs_lost": 4.863
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 158.0,
+      "mistake_rate": 0.081,
+      "discs_lost": 5.23
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 4,
+   "games_trained": 1472576,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 451.0,
+    "mistake_rate": 0.0651,
+    "discs_lost": 3.922,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 28.0,
+      "mistake_rate": 0.0227,
+      "discs_lost": 1.53
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.153
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0798,
+      "discs_lost": 4.773
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 172.0,
+      "mistake_rate": 0.0882,
+      "discs_lost": 5.329
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 5,
+   "games_trained": 1585984,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.899,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.396
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.147
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 137.0,
+      "mistake_rate": 0.072,
+      "discs_lost": 4.63
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.478
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 6,
+   "games_trained": 1696832,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 434.0,
+    "mistake_rate": 0.0627,
+    "discs_lost": 3.948,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0211,
+      "discs_lost": 1.611
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 93.0,
+      "mistake_rate": 0.0507,
+      "discs_lost": 3.192
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.679
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.425
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 7,
+   "games_trained": 1807680,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 437.0,
+    "mistake_rate": 0.0631,
+    "discs_lost": 3.99,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.37
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.321
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.772
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.514
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 8,
+   "games_trained": 1920320,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 439.0,
+    "mistake_rate": 0.0634,
+    "discs_lost": 3.879,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.517
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 100.0,
+      "mistake_rate": 0.0545,
+      "discs_lost": 3.167
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 150.0,
+      "mistake_rate": 0.0788,
+      "discs_lost": 4.63
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 164.0,
+      "mistake_rate": 0.0841,
+      "discs_lost": 5.31
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 9,
+   "games_trained": 2032704,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 427.0,
+    "mistake_rate": 0.0617,
+    "discs_lost": 3.933,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0211,
+      "discs_lost": 1.603
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 102.0,
+      "mistake_rate": 0.0556,
+      "discs_lost": 3.282
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.618
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 5.35
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 10,
+   "games_trained": 2145088,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 426.0,
+    "mistake_rate": 0.0615,
+    "discs_lost": 3.943,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 25.0,
+      "mistake_rate": 0.0202,
+      "discs_lost": 1.501
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 95.0,
+      "mistake_rate": 0.0518,
+      "discs_lost": 3.131
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.786
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 160.0,
+      "mistake_rate": 0.082,
+      "discs_lost": 5.43
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 11,
+   "games_trained": 2258752,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 412.0,
+    "mistake_rate": 0.0595,
+    "discs_lost": 3.921,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.411
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.074
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.835
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 5.414
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 12,
+   "games_trained": 2375744,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 437.0,
+    "mistake_rate": 0.0631,
+    "discs_lost": 3.919,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.53
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.128
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.59
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 169.0,
+      "mistake_rate": 0.0866,
+      "discs_lost": 5.518
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 13,
+   "games_trained": 2488128,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 413.0,
+    "mistake_rate": 0.0596,
+    "discs_lost": 3.834,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.498
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 87.0,
+      "mistake_rate": 0.0474,
+      "discs_lost": 2.967
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.553
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 156.0,
+      "mistake_rate": 0.08,
+      "discs_lost": 5.428
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 1,
+   "games_trained": 1136448,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 418.0,
+    "mistake_rate": 0.0604,
+    "discs_lost": 3.834,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.555
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.228
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 134.0,
+      "mistake_rate": 0.0704,
+      "discs_lost": 4.501
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 158.0,
+      "mistake_rate": 0.081,
+      "discs_lost": 5.197
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 2,
+   "games_trained": 1249088,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 432.0,
+    "mistake_rate": 0.0624,
+    "discs_lost": 3.841,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.445
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 100.0,
+      "mistake_rate": 0.0545,
+      "discs_lost": 3.055
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.579
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 165.0,
+      "mistake_rate": 0.0846,
+      "discs_lost": 5.377
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 3,
+   "games_trained": 1357120,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 419.0,
+    "mistake_rate": 0.0605,
+    "discs_lost": 3.996,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.542
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.281
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 133.0,
+      "mistake_rate": 0.0699,
+      "discs_lost": 4.672
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.562
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 4,
+   "games_trained": 1464640,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 434.0,
+    "mistake_rate": 0.0627,
+    "discs_lost": 3.902,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0211,
+      "discs_lost": 1.479
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.194
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.605
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 166.0,
+      "mistake_rate": 0.0851,
+      "discs_lost": 5.416
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 5,
+   "games_trained": 1571648,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 420.0,
+    "mistake_rate": 0.0607,
+    "discs_lost": 3.923,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 29.0,
+      "mistake_rate": 0.0235,
+      "discs_lost": 1.582
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 97.0,
+      "mistake_rate": 0.0529,
+      "discs_lost": 3.174
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 137.0,
+      "mistake_rate": 0.072,
+      "discs_lost": 4.65
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.398
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 6,
+   "games_trained": 1678912,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 413.0,
+    "mistake_rate": 0.0596,
+    "discs_lost": 3.865,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.5
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.126
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.764
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 5.181
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 7,
+   "games_trained": 1786944,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.884,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.446
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 90.0,
+      "mistake_rate": 0.0491,
+      "discs_lost": 3.101
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.66
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 168.0,
+      "mistake_rate": 0.0861,
+      "discs_lost": 5.405
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 8,
+   "games_trained": 1896256,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 439.0,
+    "mistake_rate": 0.0634,
+    "discs_lost": 3.899,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.385
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 92.0,
+      "mistake_rate": 0.0502,
+      "discs_lost": 3.057
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.665
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 171.0,
+      "mistake_rate": 0.0876,
+      "discs_lost": 5.536
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 9,
+   "games_trained": 2002240,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 442.0,
+    "mistake_rate": 0.0638,
+    "discs_lost": 3.989,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 27.0,
+      "mistake_rate": 0.0219,
+      "discs_lost": 1.516
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.131
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.727
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 170.0,
+      "mistake_rate": 0.0871,
+      "discs_lost": 5.64
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 10,
+   "games_trained": 2111552,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 455.0,
+    "mistake_rate": 0.0657,
+    "discs_lost": 3.911,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 30.0,
+      "mistake_rate": 0.0243,
+      "discs_lost": 1.511
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 94.0,
+      "mistake_rate": 0.0513,
+      "discs_lost": 3.112
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.626
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 185.0,
+      "mistake_rate": 0.0948,
+      "discs_lost": 5.483
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 11,
+   "games_trained": 2223424,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.871,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.407
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 3.18
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.633
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 161.0,
+      "mistake_rate": 0.0825,
+      "discs_lost": 5.336
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 12,
+   "games_trained": 2333504,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 409.0,
+    "mistake_rate": 0.0591,
+    "discs_lost": 3.807,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.401
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 95.0,
+      "mistake_rate": 0.0518,
+      "discs_lost": 3.108
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 130.0,
+      "mistake_rate": 0.0683,
+      "discs_lost": 4.473
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 162.0,
+      "mistake_rate": 0.083,
+      "discs_lost": 5.337
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 13,
+   "games_trained": 2442816,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 425.0,
+    "mistake_rate": 0.0614,
+    "discs_lost": 3.925,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.399
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.215
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.63
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 164.0,
+      "mistake_rate": 0.0841,
+      "discs_lost": 5.503
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 1,
+   "games_trained": 1140032,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 432.0,
+    "mistake_rate": 0.0624,
+    "discs_lost": 3.615,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.432
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 105.0,
+      "mistake_rate": 0.0573,
+      "discs_lost": 2.963
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.361
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 4.882
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 2,
+   "games_trained": 1254720,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 409.0,
+    "mistake_rate": 0.0591,
+    "discs_lost": 3.617,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.438
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.071
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.276
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0764,
+      "discs_lost": 4.865
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 3,
+   "games_trained": 1366848,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 426.0,
+    "mistake_rate": 0.0615,
+    "discs_lost": 3.624,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.313
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 95.0,
+      "mistake_rate": 0.0518,
+      "discs_lost": 2.989
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.331
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 163.0,
+      "mistake_rate": 0.0835,
+      "discs_lost": 4.995
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 4,
+   "games_trained": 1478464,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 423.0,
+    "mistake_rate": 0.0611,
+    "discs_lost": 3.619,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.386
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 2.976
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 156.0,
+      "mistake_rate": 0.0819,
+      "discs_lost": 4.471
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0753,
+      "discs_lost": 4.806
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 5,
+   "games_trained": 1590848,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 398.0,
+    "mistake_rate": 0.0575,
+    "discs_lost": 3.469,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 17.0,
+      "mistake_rate": 0.0138,
+      "discs_lost": 1.289
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 2.907
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.171
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0743,
+      "discs_lost": 4.69
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 6,
+   "games_trained": 1702464,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 413.0,
+    "mistake_rate": 0.0596,
+    "discs_lost": 3.579,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.37
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 93.0,
+      "mistake_rate": 0.0507,
+      "discs_lost": 2.936
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0767,
+      "discs_lost": 4.437
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0774,
+      "discs_lost": 4.744
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 7,
+   "games_trained": 1814592,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 407.0,
+    "mistake_rate": 0.0588,
+    "discs_lost": 3.499,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.445
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 89.0,
+      "mistake_rate": 0.0485,
+      "discs_lost": 2.877
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.139
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 4.76
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 8,
+   "games_trained": 1926976,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 404.0,
+    "mistake_rate": 0.0583,
+    "discs_lost": 3.506,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.232
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 93.0,
+      "mistake_rate": 0.0507,
+      "discs_lost": 2.896
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.138
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0774,
+      "discs_lost": 4.901
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 9,
+   "games_trained": 2042432,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 420.0,
+    "mistake_rate": 0.0607,
+    "discs_lost": 3.504,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.354
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 95.0,
+      "mistake_rate": 0.0518,
+      "discs_lost": 3.017
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.147
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 4.695
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 10,
+   "games_trained": 2154048,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 398.0,
+    "mistake_rate": 0.0575,
+    "discs_lost": 3.425,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.309
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 87.0,
+      "mistake_rate": 0.0474,
+      "discs_lost": 2.834
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.084
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0774,
+      "discs_lost": 4.678
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 11,
+   "games_trained": 2268224,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 397.0,
+    "mistake_rate": 0.0573,
+    "discs_lost": 3.495,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 16.0,
+      "mistake_rate": 0.013,
+      "discs_lost": 1.338
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 94.0,
+      "mistake_rate": 0.0513,
+      "discs_lost": 2.925
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 141.0,
+      "mistake_rate": 0.0741,
+      "discs_lost": 4.243
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0748,
+      "discs_lost": 4.665
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 12,
+   "games_trained": 2384448,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 394.0,
+    "mistake_rate": 0.0569,
+    "discs_lost": 3.477,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.224
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 88.0,
+      "mistake_rate": 0.048,
+      "discs_lost": 3.029
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.108
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 150.0,
+      "mistake_rate": 0.0769,
+      "discs_lost": 4.708
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 13,
+   "games_trained": 2501952,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 408.0,
+    "mistake_rate": 0.0589,
+    "discs_lost": 3.538,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.385
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 93.0,
+      "mistake_rate": 0.0507,
+      "discs_lost": 2.925
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.35
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 153.0,
+      "mistake_rate": 0.0784,
+      "discs_lost": 4.687
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 1,
+   "games_trained": 1137216,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 406.0,
+    "mistake_rate": 0.0586,
+    "discs_lost": 3.621,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.346
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 2.93
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.292
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0774,
+      "discs_lost": 5.056
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 2,
+   "games_trained": 1249344,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 421.0,
+    "mistake_rate": 0.0608,
+    "discs_lost": 3.616,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.445
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 97.0,
+      "mistake_rate": 0.0529,
+      "discs_lost": 2.875
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0809,
+      "discs_lost": 4.443
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 149.0,
+      "mistake_rate": 0.0764,
+      "discs_lost": 4.882
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 3,
+   "games_trained": 1360448,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 429.0,
+    "mistake_rate": 0.062,
+    "discs_lost": 3.682,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.451
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.052
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.454
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 161.0,
+      "mistake_rate": 0.0825,
+      "discs_lost": 4.932
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 4,
+   "games_trained": 1469504,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 414.0,
+    "mistake_rate": 0.0598,
+    "discs_lost": 3.61,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.406
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.081
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 143.0,
+      "mistake_rate": 0.0751,
+      "discs_lost": 4.274
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 151.0,
+      "mistake_rate": 0.0774,
+      "discs_lost": 4.855
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 5,
+   "games_trained": 1578560,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 419.0,
+    "mistake_rate": 0.0605,
+    "discs_lost": 3.62,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.362
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 103.0,
+      "mistake_rate": 0.0562,
+      "discs_lost": 3.106
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.41
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 146.0,
+      "mistake_rate": 0.0748,
+      "discs_lost": 4.762
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 6,
+   "games_trained": 1689920,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 431.0,
+    "mistake_rate": 0.0622,
+    "discs_lost": 3.65,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.43
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.082
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.446
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 161.0,
+      "mistake_rate": 0.0825,
+      "discs_lost": 4.812
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 7,
+   "games_trained": 1799232,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 422.0,
+    "mistake_rate": 0.0609,
+    "discs_lost": 3.526,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.346
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 2.979
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.214
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 158.0,
+      "mistake_rate": 0.081,
+      "discs_lost": 4.747
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 8,
+   "games_trained": 1908032,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 421.0,
+    "mistake_rate": 0.0608,
+    "discs_lost": 3.599,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.336
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.056
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 150.0,
+      "mistake_rate": 0.0788,
+      "discs_lost": 4.253
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 4.905
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 9,
+   "games_trained": 2017600,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 402.0,
+    "mistake_rate": 0.0581,
+    "discs_lost": 3.488,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.42
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 89.0,
+      "mistake_rate": 0.0485,
+      "discs_lost": 2.853
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 139.0,
+      "mistake_rate": 0.073,
+      "discs_lost": 4.21
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 153.0,
+      "mistake_rate": 0.0784,
+      "discs_lost": 4.688
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 10,
+   "games_trained": 2126400,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 420.0,
+    "mistake_rate": 0.0607,
+    "discs_lost": 3.536,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 24.0,
+      "mistake_rate": 0.0194,
+      "discs_lost": 1.368
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 94.0,
+      "mistake_rate": 0.0513,
+      "discs_lost": 2.954
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 148.0,
+      "mistake_rate": 0.0777,
+      "discs_lost": 4.228
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 4.778
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 11,
+   "games_trained": 2238272,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 406.0,
+    "mistake_rate": 0.0586,
+    "discs_lost": 3.562,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.3
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 96.0,
+      "mistake_rate": 0.0523,
+      "discs_lost": 3.064
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 131.0,
+      "mistake_rate": 0.0688,
+      "discs_lost": 4.209
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 159.0,
+      "mistake_rate": 0.0815,
+      "discs_lost": 4.829
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 12,
+   "games_trained": 2351168,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 415.0,
+    "mistake_rate": 0.0599,
+    "discs_lost": 3.52,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.271
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 101.0,
+      "mistake_rate": 0.0551,
+      "discs_lost": 3.085
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.126
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 153.0,
+      "mistake_rate": 0.0784,
+      "discs_lost": 4.762
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 13,
+   "games_trained": 2464064,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 410.0,
+    "mistake_rate": 0.0592,
+    "discs_lost": 3.587,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 21.0,
+      "mistake_rate": 0.017,
+      "discs_lost": 1.438
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 90.0,
+      "mistake_rate": 0.0491,
+      "discs_lost": 2.986
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 147.0,
+      "mistake_rate": 0.0772,
+      "discs_lost": 4.322
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0779,
+      "discs_lost": 4.795
+     }
+    }
+   }
+  }
+ ],
+ "own_games": [
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "graded": {
+    "moves": 1726,
+    "mistakes": 118.0,
+    "mistake_rate": 0.0684,
+    "discs_lost": 3.89,
+    "by_empties": {
+     "1-5": {
+      "moves": 332,
+      "mistakes": 6.0,
+      "mistake_rate": 0.0181,
+      "discs_lost": 1.578
+     },
+     "6-10": {
+      "moves": 456,
+      "mistakes": 27.0,
+      "mistake_rate": 0.0592,
+      "discs_lost": 3.351
+     },
+     "11-15": {
+      "moves": 463,
+      "mistakes": 38.0,
+      "mistake_rate": 0.0821,
+      "discs_lost": 4.436
+     },
+     "16-20": {
+      "moves": 475,
+      "mistakes": 47.0,
+      "mistake_rate": 0.0989,
+      "discs_lost": 5.491
+     }
+    }
+   },
+   "at_20_to_end": {
+    "win": {
+     "win": 99,
+     "draw": 5,
+     "loss": 21
+    },
+    "draw": {
+     "win": 1,
+     "draw": 0,
+     "loss": 2
+    },
+    "loss": {
+     "win": 23,
+     "draw": 1,
+     "loss": 45
+    }
+   },
+   "ended_before_20": 3
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "graded": {
+    "moves": 1816,
+    "mistakes": 103.0,
+    "mistake_rate": 0.0567,
+    "discs_lost": 3.523,
+    "by_empties": {
+     "1-5": {
+      "moves": 342,
+      "mistakes": 8.0,
+      "mistake_rate": 0.0234,
+      "discs_lost": 1.292
+     },
+     "6-10": {
+      "moves": 483,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0538,
+      "discs_lost": 3.068
+     },
+     "11-15": {
+      "moves": 496,
+      "mistakes": 32.0,
+      "mistake_rate": 0.0645,
+      "discs_lost": 4.375
+     },
+     "16-20": {
+      "moves": 495,
+      "mistakes": 37.0,
+      "mistake_rate": 0.0747,
+      "discs_lost": 4.655
+     }
+    }
+   },
+   "at_20_to_end": {
+    "win": {
+     "win": 113,
+     "draw": 4,
+     "loss": 26
+    },
+    "draw": {
+     "win": 1,
+     "draw": 0,
+     "loss": 4
+    },
+    "loss": {
+     "win": 16,
+     "draw": 2,
+     "loss": 33
+    }
+   },
+   "ended_before_20": 1
+  }
+ ]
+}

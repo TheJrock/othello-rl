@@ -523,3 +523,45 @@ def test_lievaart_curve_figure(tmp_path):
     for _, label, x, y in drawn:
         if label and label.startswith("nightly"):
             assert x == [1.0, 1.1, 1.2] and y == [0.6, 0.6, 0.6]  # from the 1M checkpoint, nights in order
+
+
+def test_endgame_grading_figure(tmp_path):
+    """F14 (added Dec 14): skipped before `make endgame-grading`; F13's panels with the mistake rate,
+    and the two references drawn as labelled lines."""
+    tables, figs = tmp_path / "tables", tmp_path / "figs"
+    figs.mkdir()
+    with pytest.raises(analyze.Skip):
+        analyze.fig_endgame_grading(tables, figs)
+    tables.mkdir()
+    agents = ("August (A: env-pool/seed0)", "Nash (N: negamax-naive/seed1)")
+    checkpoints = [
+        {"agent": a, "games_trained": g, "graded": {"mistake_rate": 0.3 - g / 1e7}}
+        for a in agents
+        for g in (0, 500_000, 1_000_000)
+    ]
+    nightly = [
+        {"agent": a, "arm": arm, "night": 1, "games_trained": 1_100_000, "graded": {"mistake_rate": 0.18}}
+        for a in agents
+        for arm in ("visitor", "control")
+    ]
+    refs = {"random": {"mistake_rate": 0.31}, "lievaart": {"mistake_rate": 0.12, "level": 3}}
+    data = {"checkpoints": checkpoints, "nightly": nightly, "references": refs}
+    (tables / "endgame_grading.json").write_text(json.dumps(data))
+    lines, texts = [], []
+    real_axhline, real_text = analyze.plt.Axes.axhline, analyze.plt.Axes.text
+
+    def axhline(ax, y=0, *args, **kwargs):
+        lines.append(y)
+        return real_axhline(ax, y, *args, **kwargs)
+
+    def text(ax, x, y, s, *args, **kwargs):
+        texts.append(s)
+        return real_text(ax, x, y, s, *args, **kwargs)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(analyze.plt.Axes, "axhline", axhline)
+        mp.setattr(analyze.plt.Axes, "text", text)
+        analyze.fig_endgame_grading(tables, figs)
+    assert (figs / "f14_endgame_grading.pdf").stat().st_size > 1000
+    assert sorted(set(lines)) == [0.12, 0.31] and len(lines) == 4  # both references, both panels
+    assert texts.count("random legal move") == 2 and texts.count("Lievaart level 3") == 2

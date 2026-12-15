@@ -533,7 +533,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 | E8 | *(Planned Nov 27; launched Nov 28 after E6, ahead of E2+ by the user's choice)* 8×8 N pair: negamax-naive + negamax-pool (`make sweep-8x8-negamax`), on E6's code (commit 6b040df, E2+'s worktree), into `runs/e6-8x8` so the round robins and figures cover all 8 runs | 2 × 2 seeds | 1M games, P8's config, `--target negamax`. ~2 days with four sharing the GPU. **Launched Nov 28 09:37** (`caffeinate -i make sweep-8x8-negamax`): all four `meta.json` at 6b040df, clean. **Finished Nov 30** after 43 h 34 m, with 0 failed. **Smoke run passed (Nov 27):** both N arms ran 160 games on the CPU from the worktree, with a small replay buffer to spare E6's memory, both evals and checkpoints at 0/80/160, finite losses, and `meta.json` at 6b040df, clean. That covers the 8×8 negamax path, which no run had exercised. **Pre-registered (Nov 27; questions confirmed by the user and test details fixed Nov 28, before launch; the user confirmed the test details the same day, before any N result was looked at):** see the E8 plan below |
 | E7 | *(Could)* Settings comparison: rerun with the pre-Nov-24 settings (`eps_end` 0.05, `target_update_every` 1,000) on the same code, compared with E1 / P. 4×4: `make sweep-4x4-old` (all 4 conditions × 5 seeds, ~5 min per run on `mps`). 6×6: `make pilot-6x6-old` (1 seed per condition, GPU hours) | 20 (4×4) + 4 (6×6) | 4×4 any time after E1 launches; 6×6 only with spare compute, never ahead of E2 |
 | E9 | *(Planned Nov 30, the user's request; exploratory, with the analysis fixed before running)* Match against a classic search engine: Lievaart's 1987 IOCCC Othello program, the engine behind hewgill.com/othello. See the E9 plan below. *(Port and parity check done Nov 30. Main result run Dec 2; the 8-run comparison, the original program and the "if time" levels 4–5 run Dec 4. Complete.)* | the demo's two finals, plus all 8 finals at Hard | CPU only, ~1 h of play plus ~3 h to build. Later Nov 30 or after |
-| E10 | *(Dec 4, the user's request, after a classmate asked how the agents do against perfect play; exploratory)* The agents against Takizawa's weak solution of 8×8 Othello (perfect play draws). See the E10 notes below. *(Built Dec 4: `make perfect-play` → `tables/e6-8x8/perfect_play.{txt,json}`; F11 and F12 from `make figures EXPS=e6-8x8`.)* | every checkpoint of the 8 runs on the line; the site's 4 stages of August and Nash; the 8 finals in playouts | CPU only, ~90 s at 6 jobs (~30 s of it solving the line's last 18 positions) |
+| E10 | *(Dec 4, the user's request, after a classmate asked how the agents do against perfect play; exploratory)* The agents against Takizawa's weak solution of 8×8 Othello (perfect play draws). See the E10 notes below. *(Built Dec 4: `make perfect-play` → `tables/e6-8x8/perfect_play.{txt,json}`; F11 and F12 from `make figures EXPS=e6-8x8`.)* *(Added Dec 14, the user's request: the endgame of real games graded exactly with Edax. `make endgame-grading` → `tables/e6-8x8/endgame_grading.{txt,json}`; F14.)* | every checkpoint of the 8 runs on the line; the site's 4 stages of August and Nash; the 8 finals in playouts | CPU only, ~90 s at 6 jobs (~30 s of it solving the line's last 18 positions) |
 | E11 | *(Planned Dec 4, the user's request; built and run Dec 14, the user's go-ahead; exploratory)* Matches against **Edax**, a strong open-source Othello engine: from the start and from the opening bank, over a ladder of Edax levels. Later, and separately, for personal exploration: Edax games as training data. See the E11 plan and results below. *(`make edax`, then `make edax-ladder` → `tables/e6-8x8/edax_ladder.{txt,json}`.)* | the site's two finals (the Dec 4 plan said all 8; the ladder fixed Dec 14 takes the two) | CPU; ~54 min at 4 jobs while another run shared the CPU, ~2.6 h of CPU in all |
 
 *E8 plan (Nov 27; pre-registered before launch. The user confirmed the questions on Nov 28, and the test details below were fixed the same day, before launch. The user confirmed those too, the same day, before any N result had been looked at.)* E8 completes the 8×8 2×2 with two seeds per arm. Its analyses are fixed now, before any N run exists:
@@ -943,7 +943,8 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 - **How it was done:** a modified Edax evaluated ~3M positions with 50 empties, picked 2,587, and solved ~1.5 billion positions with 36 empties exactly (~1.5×10¹⁸ positions searched).
 - **Caveats the paper states:** it's a preprint; the proof relies on Edax being correct; hardware errors "cannot be entirely ruled out"; the authors call it "just above the criteria for weakly solving".
 - **The paper's optimal game (its Fig. 1):** `F5D6C3D3 C4F4F6F3 E6E7D7C5 B6D8C6C7 D2B5A5A6 A7G5E3B4 C8G6G4C2 E8D1F7E2 G3H4F1E1 F2G1B1F8 G8B3H3B2 H5B7A3A4 A1A2C1H2 H1G2B8A8 G7H8H7H6`. Our engine plays all 60 moves as legal and ends 32-32. Our coordinates are the same as the paper's.
-- **Independent check:** our exact solver (`solver.solve_wld`) finds the line's positions at 12, 14, 16 and 18 empties to be draws, and solves every move of the last 18 positions. Times on the laptop: 0.1 s at 12 empties, - **The code (Dec 4).**
+- **Independent check:** our exact solver (`solver.solve_wld`) finds the line's positions at 12, 14, 16 and 18 empties to be draws, and solves every move of the last 18 positions. Times on the laptop for one position: 0.1 s at 12 empties, 0.3 s at 14, 1.3 s at 16 and 17 s at 18 *(re-timed Dec 14: the sentence was cut off when it was written on Dec 4, and the 12-empty time matches the part that survived)*.
+- **The code (Dec 4).**
   - `src/othello_rl/perfect_play.py`: the line, exact values for every legal move (`move_values`), a perfect player, and `playout`, which plays an agent against it and grades each of the agent's moves exactly.
   - **The perfect player plays for the result, not the margin.** Among the moves that keep the best result it takes the lowest square. So a playout's disc count is one perfect game's, not the largest win a perfect opponent could force.
   - `tests/test_perfect_play.py`: 9 tests. Seven planted bugs were each caught, among them the second side's value not negated, the perfect player picking its worst move, and the line read one move off.
@@ -978,7 +979,81 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
 - **What it says for the talk:** the agents play the endgame much better than chance but not perfectly, and against a perfect opponent from 13–18 empties of a drawn position, every final loses, mostly by a few discs. N's value estimates are close to right on a perfectly played game; A's are not.
 - **Full games against Edax:** E11, below (built and run Dec 14).
 
- GPL, so not committed.
+*E10, added Dec 14: the endgame of real games, graded exactly (fixed here before building; exploratory).* The user: "yes, build the exact endgame grading". It's the user's call to bend the Dec 14 cutoff, as for the Lievaart curve and the Edax ladder. E10 graded the finals' endgame on one line (18 positions). Edax (E11) solves 20 empties in under 0.1 s, so the same exact grading can cover the agents' real games.
+- **The positions (one fixed test set for every player below):**
+  - From E9's main-result games of the two site finals against Lievaart's level 3 (the port, 4 plies): 400 games, replayed. They reproduce E9 exactly; the level-3 curve's check covers that.
+  - Every position in them with 1–20 empty squares where the side to move has at least two legal moves.
+  - Both sides' positions, the agents' and Lievaart's.
+  - Identical positions (same discs, same side to move) kept once.
+- **Exact values:**
+  - Edax 4.7 at level 60 (an exact search), one thread, gives each legal move's exact final disc difference for the mover. That's the value of the position after the move, scored as Edax and tournaments do (empty squares go to the winner).
+  - Positions where the next player must pass, or the game is over, are scored in our code.
+  - The values are cached in `data/cache/edax/` (gitignored), so re-grading doesn't re-solve.
+- **Checks, before any result is used:**
+  1. **Our own solver agrees:** for every position with 12 or fewer empties, `perfect_play.move_values` (our exact win/draw/loss code) equals the sign of Edax's value for every legal move.
+  2. **E10's line:** graded with Edax's values, the two finals keep or lose the draw at each of the line's last 18 positions exactly as E10 recorded (August 12, Nash 10).
+  3. **Every Edax row is exact:** its depth equals the position's empties with no selectivity mark. The wrapper raises otherwise.
+- **The measures, for one move in one position:**
+  - **a mistake** if it gets a worse exact result than the position's best move (a win becomes a draw or loss, or a draw becomes a loss);
+  - **discs lost:** the best move's value minus the move's value (0 for a best move).
+  - Per player: the mistake rate and the mean discs lost over the fixed positions, overall and by empties (1–5, 6–10, 11–15, 16–20).
+- **Players graded on the fixed positions:**
+  - every checkpoint of the site's two runs, 51 each, greedy;
+  - every nightly copy of both agents (visitor and control, all nights so far), as in F13;
+  - two references: a random legal move (its exact expectation, the average over the legal moves) and Lievaart's level 3 (the port without endgame deepening, as in E9).
+- **The finals in their own games** (the "real games" view), for each final's 200 games:
+  - its own moves at 20 or fewer empties with a choice: mistake rate and discs lost;
+  - each game's exact result at its first position with 20 or fewer empties (for the agent) against how the game ended, as a 3×3 table. A perfect player's result never changes, so this shows how many games the agent threw away in the endgame, and how many Lievaart did.
+- **Figure F14:**
+  - the mistake rate over training in F13's layout: August and Nash panels, the nightly copies from 1M;
+  - reference lines for a random move and Lievaart's level 3.
+- **Outputs:** `make endgame-grading` → `tables/e6-8x8/endgame_grading.{txt,json}`; F14 from `make figures EXPS=e6-8x8`.
+- **No changes after seeing the results:** no change to the 20-empty limit, the positions, the players or the measures.
+- **What it can't say:** positions with more than 20 empties aren't solved. So this measures the endgame only, not the opening or midgame against perfect play.
+
+*Results (Dec 14)* (`tables/e6-8x8/endgame_grading.txt`, F14):
+- **All three checks passed:**
+  - the replays reproduce E9 (August 123-6-71, Nash 130-6-64);
+  - our solver agrees with Edax on all 15,919 moves in the 3,823 positions with 12 or fewer empties;
+  - on E10's line, August keeps the draw on 12 and Nash on 10, at the same positions E10 recorded.
+- **The positions:** 6,924 (1–5 empties: 1,235; 6–10: 1,834; 11–15: 1,904; 16–20: 1,951).
+- **On the fixed positions:**
+
+  | Player | Mistake rate | Discs lost per move | Mistake rate at 1–5 / 6–10 / 11–15 / 16–20 empties |
+  |---|---|---|---|
+  | random legal move (expected) | 0.187 | 11.45 | 0.091 / 0.173 / 0.223 / 0.227 |
+  | Lievaart level 3 | 0.068 | 3.81 | 0.037 / 0.056 / 0.083 / 0.084 |
+  | August final | 0.061 | 3.93 | 0.024 / 0.053 / 0.067 / 0.086 |
+  | Nash final | 0.060 | 3.61 | 0.017 / 0.056 / 0.071 / 0.079 |
+
+  - **About 1 move in 16 changes the result** against perfect play in the last 20 moves, a third of random's rate. That's about the same as Lievaart's 4-ply search: slightly fewer result-changing mistakes, and about as many discs lost.
+  - **Mistakes grow with the empties,** from about 2% in the last 5 moves to about 8% at 16–20 empties (random: 9% to 23%).
+  - **Next to E10's line:** the line's endgame is unusually sharp. At 16 of its 18 positions only one move keeps the draw, and a random move loses the draw 65% of the time there, against 19% in these positions. So the line's 10–13 of 18 makes the finals' endgame look worse than it is in ordinary games.
+- **Over training (F14):**
+  - **The untrained nets play like random moves:** 0.194 and 0.190, against random's 0.187.
+  - **Most of the learning is early:**
+    - 0.114 (August) and 0.100 (Nash) after 20k games;
+    - Nash is at or below Lievaart's 0.068 by 200k games, August by 320k.
+    - That's the same pace as the level-3 curve (F13).
+  - **After that, a slow drift down,** small next to the spread between neighbouring checkpoints:
+    - August: mean 0.065 at 500–700k and 0.062 at 800k–1M (discs lost 4.08 → 3.95);
+    - Nash: 0.061 → 0.060 (3.70 → 3.65).
+  - **Nash learns the endgame faster** (0.069 at 200k against August's 0.085) and ends slightly better in discs (3.61 against 3.93).
+- **The nightly fine-tuning changes nothing:** mean mistake rates over 13 nights are 0.062 (visitor) and 0.062 (control) for August, against the final's 0.061, and 0.060 and 0.059 for Nash, against 0.060. No visitor effect.
+- **The finals in their own games** (their own moves with a choice at 20 or fewer empties): August 1,726 moves, mistake rate 0.068, 3.89 discs lost; Nash 1,816 moves, 0.057, 3.52 discs.
+- **Where E9's games against Lievaart are won** (each game's exact result at 20 empties, for the agent, against how it ended):
+
+  | | Won at 20 empties | → kept | → thrown away | Lost at 20 empties | → saved (Lievaart's mistakes) | Drawn at 20 | Over before 20 |
+  |---|---|---|---|---|---|---|---|
+  | August | 125 | 99 | 26 (21%) | 69 | 24 (35%) | 3 | 3 |
+  | Nash | 143 | 113 | 30 (21%) | 51 | 18 (35%) | 5 | 1 |
+
+  - **The agents win the game before the endgame:** at 20 empties they're already winning 125 and 143 of 200 games against Lievaart's level 3.
+  - **Both sides then err:** each final throws away a fifth of its won positions, and Lievaart a third of its own. For August that nets out about even (125 won at 20 empties, 123 wins at the end). Nash gives back more than he gets (143 → 130).
+  - The rows add up to E9's results: the games over before 20 empties were all losses.
+- **For the talk:** against perfect play in the endgame, the agents make about a third of a random player's mistakes, about as many as a 4-ply search. Most of that is learned in the first 200–300k games, and it isn't perfect: Nash threw away 30 won endgames against Lievaart.
+- **Time:** the first run took 76 s to solve every legal move of the 6,924 positions with Edax (6 jobs). With those values cached, a full run takes 222 s: 84 s replaying the games, 14 s for the checks, and 90 s choosing the moves of 102 checkpoints, 52 nightly copies and Lievaart.
+- **A slip while building, caught by the line check:** `perfect_play.line_states()` has 61 positions (the 61st is the finished game), so the first run's line slice reached past move 60 and stopped. The slice now ends at position 59. The solver check had already passed.
 
 *E11 plan (Dec 4; the user's request, after a family member asked about Edax. "Don't build anything yet, just add these to the plan.").*
 - **Edax:** Richard Delorme's open-source engine, one of the strongest Othello programs. It searches the mid-game with a strong evaluation and solves endgames exactly, and Takizawa's proof was run on a modified version of it. It's GPL-3.0, so like Lievaart's C original it's downloaded at a pinned version into `data/cache/edax/` (gitignored), checked against a SHA-256, and built locally (`scripts/edax.py`, like `scripts/lievaart_c.py`). Only our wrapper is committed.
@@ -1106,6 +1181,7 @@ Self-play, inference, and evaluation come on top. **On CPU only, gradient steps 
 | F11 | *(E10, Dec 4)* Each 8×8 final's value estimate (max Q for the side to move) at each move of Takizawa's perfect line, F1 layout (env \| negamax panels, naive vs pool, seed bands). The truth is 0, a draw, everywhere: N's finals sit near 0, A's well above. The y ticks name loss, draw and win, so the dotted line at 0 has no label. The midgame sawtooth is the side-to-move bias (E10 notes). `figures/e6-8x8/f11_perfect_line.pdf` | slides, report (user's call) |
 | F12 | *(E10, Dec 4)* Moves matching the perfect line (of 60) against training games, every checkpoint of the 8 runs, F1 layout, with the random-move baseline as the reference line. `figures/e6-8x8/f12_perfect_agreement.pdf` | slides, report (user's call) |
 | F13 | *(E9's level 3 across training, added Dec 14)* Score against Lievaart's level 3 at each of the 51 checkpoints of the site's two runs, one panel each (August \| Nash), with the Wilson 95% band; then each nightly copy's score in the same setting from 1M games on (visitor and control, categorical slots 3 and 7, markers and a legend since aqua is under 3:1 on white). Dotted lines at an even score and where the fine-tuning starts. Drawn from `tables/e6-8x8/lievaart_curve.json` by `make figures EXPS=e6-8x8`. `figures/e6-8x8/f13_lievaart_curve.pdf` | slides, report (user's call) |
+| F14 | *(E10's endgame grading, added Dec 14)* The share of moves that make a mistake (a worse exact result than the best move) on the fixed endgame positions (1–20 empties from E9's games of the site's finals), at each of the 51 checkpoints of the site's two runs, then each nightly copy from 1M games on. F13's layout and colours, drawn by the same code. No band: every player is graded on the same positions. Dashed: a random legal move's expected rate; dotted: Lievaart's level 3. Both are labelled at their right end. `figures/e6-8x8/f14_endgame_grading.pdf` | slides, report (user's call) |
 
 *Implemented Nov 24 (`scripts/analyze.py`, `make figures`; `EXPS=...` picks experiments): F1, F2 (+ `f2_scores_appendix.pdf` with random and greedy), F3, F5, T1.* *F4 implemented Nov 27* (from `make crossplay`'s files; [skip] until they exist). *F7 and F8 implemented Nov 28* (from `make regret`'s files, [skip] until they exist; the layouts were chosen by the user from proposals):
   - **F7** (`f7_regret.pdf`, one per experiment; the report's main text uses 6×6):
@@ -2408,6 +2484,8 @@ Hours are estimates: ≈ 65 h through Dec 10 and ≈ 15–20 h for Dec 11–17. 
 
 - [x] **E10** *(added Dec 4, built and run Dec 4)*: the agents against perfect play (§4.8 E10 notes). `make perfect-play` (~90 s), then `make figures EXPS=e6-8x8` for F11 and F12. Results written up in §4.8.
 - [ ] **E10 on a slide / in the report:** the user's call; the slide cutoff is Dec 12.
+- [x] **E10's endgame grading** *(added and run Dec 14, the user's request)*: `make endgame-grading` (needs `make edax`; ~4 min with Edax's values cached), then `make figures EXPS=e6-8x8` for F14. Results in §4.8 E10.
+- [ ] **The endgame grading (F14) on a slide / in the report:** the user's call.
 - [x] **E9's level 3 across training** *(added and run Dec 14, the user's request)*: `make lievaart-curve` (~1 h 48 min at 6 jobs, sharing the CPU), then `make figures EXPS=e6-8x8` for F13. Results in §4.8 E9.
 - [ ] **The level-3 curve (F13) on a slide / in the report:** the user's call.
 - [x] **E11 (Edax):** planned Dec 4; built and the ladder run Dec 14, on the user's go-ahead (§4.8 E11). `make edax`, then `make edax-ladder`.

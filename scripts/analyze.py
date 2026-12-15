@@ -1073,14 +1073,19 @@ FINETUNE_COLORS = {"visitor": "#00b894", "control": "#6a4ce2"}
 FINETUNE_LABELS = {"visitor": "nightly, with visitors' games", "control": "nightly, control"}
 
 
-def fig_lievaart_curve(tables: Path, out: Path) -> None:
-    """F13: score against Lievaart's level 3 (4 plies) at every checkpoint of the site's two runs,
-    200 games each with a Wilson 95% band, then each nightly copy's score in the same setting from
-    1M games on. The dotted lines mark an even score and where the fine-tuning starts."""
-    path = tables / "lievaart_curve.json"
-    if not path.exists():
-        raise Skip(f"no {path} yet (make lievaart-curve)")
-    data = json.loads(path.read_text())
+def _training_panels(
+    data: dict[str, Any],
+    value: Callable[[dict[str, Any]], float],
+    path: Path,
+    ylabel: str,
+    ylim: tuple[float, float],
+    tick: float,
+    band: Callable[[dict[str, Any]], tuple[float, float]] | None = None,
+    references: Sequence[tuple[float, str, str]] = (),
+) -> None:
+    """F13's layout, one panel per agent: the original run's checkpoints (with a band if given), then
+    each nightly copy from 1M on, starting from the final checkpoint. `references`: (y, label,
+    linestyle) lines, labelled at their right end; an empty label draws an unlabelled line."""
     agents = list(dict.fromkeys(r["agent"] for r in data["checkpoints"]))
     with plt.rc_context(STYLE):
         fig, axes = plt.subplots(1, len(agents), figsize=(WIDTH, 2.5), sharey=True)
@@ -1089,10 +1094,11 @@ def fig_lievaart_curve(tables: Path, out: Path) -> None:
                 (r for r in data["checkpoints"] if r["agent"] == agent), key=lambda r: r["games_trained"]
             )
             x = np.array([r["games_trained"] for r in rows]) / 1e6
-            y = np.array([r["bank"]["score"] for r in rows])
-            lo, hi = (np.array([r["bank"]["ci95"][i] for r in rows]) for i in (0, 1))
-            ax.fill_between(x, lo, hi, color=GRID, lw=0)
-            ax.plot(x, y, color=INK_2, label="original training, 95% band")
+            y = np.array([value(r) for r in rows])
+            if band is not None:
+                lo, hi = (np.array([band(r)[i] for r in rows]) for i in (0, 1))
+                ax.fill_between(x, lo, hi, color=GRID, lw=0)
+            ax.plot(x, y, color=INK_2, label="original training" + (", 95% band" if band else ""))
             final = x[-1]
             for arm in ("visitor", "control"):
                 ns = sorted(
@@ -1102,23 +1108,73 @@ def fig_lievaart_curve(tables: Path, out: Path) -> None:
                 if not ns:
                     continue
                 nx = np.array([final] + [r["games_trained"] / 1e6 for r in ns])
-                ny = np.array([y[-1]] + [r["bank"]["score"] for r in ns])
+                ny = np.array([y[-1]] + [value(r) for r in ns])
                 ax.plot(nx, ny, color=FINETUNE_COLORS[arm], lw=1.0, marker="o", ms=2.6, markevery=slice(1, None),
                         label=FINETUNE_LABELS[arm])  # fmt: skip
-            ax.axhline(0.5, color=MUTED, lw=0.6, ls=":")
+            for ref, label, ls in references:
+                ax.axhline(ref, color=MUTED, lw=0.6, ls=ls)
+                if label:
+                    ax.text(0.99, ref, label, transform=ax.get_yaxis_transform(), ha="right", va="bottom",
+                            color=INK_2, fontsize=6.5)  # fmt: skip
             ax.axvline(final, color=MUTED, lw=0.6, ls=":")
-            ax.text(final, 0.04, " nightly fine-tuning →", color=INK_2, fontsize=6.5, va="bottom")
+            ax.text(final, ylim[0] + 0.04 * (ylim[1] - ylim[0]), " nightly fine-tuning →", color=INK_2,
+                    fontsize=6.5, va="bottom")  # fmt: skip
             ax.set_title(agent.replace(" (", "\n(", 1), color=INK)
             ax.set_xlabel("self-play games (millions)")
-            ax.set_ylim(0, 1)
+            ax.set_ylim(*ylim)
             ax.set_xlim(0, None)
-            ax.yaxis.set_major_locator(MultipleLocator(0.25))
-        np.atleast_1d(axes)[0].set_ylabel("score vs Lievaart level 3")
+            ax.yaxis.set_major_locator(MultipleLocator(tick))
+        np.atleast_1d(axes)[0].set_ylabel(ylabel)
         handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
         fig.legend(handles, labels, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.02))
         fig.tight_layout(rect=(0, 0.08, 1, 1))
-        _save(fig, out / "f13_lievaart_curve.pdf")
+        _save(fig, path)
         plt.close(fig)
+
+
+def fig_lievaart_curve(tables: Path, out: Path) -> None:
+    """F13: score against Lievaart's level 3 (4 plies) at every checkpoint of the site's two runs,
+    200 games each with a Wilson 95% band, then each nightly copy's score in the same setting from
+    1M games on. The dotted lines mark an even score and where the fine-tuning starts."""
+    path = tables / "lievaart_curve.json"
+    if not path.exists():
+        raise Skip(f"no {path} yet (make lievaart-curve)")
+    _training_panels(
+        json.loads(path.read_text()),
+        lambda r: r["bank"]["score"],
+        out / "f13_lievaart_curve.pdf",
+        "score vs Lievaart level 3",
+        (0, 1),
+        0.25,
+        band=lambda r: tuple(r["bank"]["ci95"]),
+        references=[(0.5, "", ":")],
+    )
+
+
+def fig_endgame_grading(tables: Path, out: Path) -> None:
+    """F14: the share of moves that make a mistake (a worse exact result than the best move) on the
+    endgame test set (1-20 empties, E10 addition of Dec 14), at every checkpoint of the site's two
+    runs, then each nightly copy from 1M games on. The same positions for every player, so there's
+    no sampling band; a random legal move and Lievaart's level 3 are the labelled reference lines."""
+    path = tables / "endgame_grading.json"
+    if not path.exists():
+        raise Skip(f"no {path} yet (make endgame-grading)")
+    data = json.loads(path.read_text())
+    refs = data["references"]
+    random_rate = refs["random"]["mistake_rate"]
+    top = math.ceil(random_rate * 1.15 / 0.05) * 0.05
+    _training_panels(
+        data,
+        lambda r: r["graded"]["mistake_rate"],
+        out / "f14_endgame_grading.pdf",
+        "mistake rate, last 20 moves",
+        (0, top),
+        0.05 if top <= 0.3 else 0.1,
+        references=[
+            (random_rate, "random legal move", "--"),
+            (refs["lievaart"]["mistake_rate"], f"Lievaart level {refs['lievaart']['level']}", ":"),
+        ],
+    )
 
 
 def _try(name: str, fn: Callable[..., None], *args: Any) -> None:
@@ -1173,6 +1229,7 @@ def main(argv: list[str] | None = None) -> None:
             _try("F11 value along the perfect line", fig_perfect_line, args.tables / exp, fig_dir)
             _try("F12 agreement with perfect play", fig_perfect_agreement, args.tables / exp, fig_dir)
             _try("F13 Lievaart level 3 across training", fig_lievaart_curve, args.tables / exp, fig_dir)
+            _try("F14 endgame mistakes across training", fig_endgame_grading, args.tables / exp, fig_dir)
 
 
 if __name__ == "__main__":

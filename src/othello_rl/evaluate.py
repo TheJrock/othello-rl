@@ -21,7 +21,7 @@ from . import solver
 from .config import Config
 from .engine import State, from_string, initial, is_terminal, legal_mask, outcome, step, to_planes, to_string
 from .players import GreedyPlayer, NetPlayer, Player, PositionalPlayer, RandomPlayer
-from .selfplay import play_games
+from .selfplay import Trajectory, play_games
 
 # --- statistics ---------------------------------------------------------------------------------
 
@@ -142,10 +142,11 @@ def disc_margin(final: State, black: bool) -> int:
     return black_discs - white_discs if black else white_discs - black_discs
 
 
-def play_match_margins(
+def match_games(
     p1: Player, p2: Player, openings: Sequence[State], rng: np.random.Generator
-) -> tuple[MatchStats, list[int]]:
-    """play_match, the same games in the same order, plus each game's disc_margin for p1."""
+) -> tuple[list[Trajectory], list[bool]]:
+    """play_match's games, whole: each opening twice, p1 moving first and then second. Returns the
+    games and, for each, whether p1 was Black."""
     if not openings:
         raise ValueError("play_match needs at least one opening")
     black: list[Player] = []
@@ -158,7 +159,14 @@ def play_match_margins(
             white.append(p2 if p1_black else p1)
             p1_is_black.append(p1_black)
     starts = [s for s in openings for _ in range(2)]
-    games = play_games(black, white, starts, rng)
+    return play_games(black, white, starts, rng), p1_is_black
+
+
+def play_match_margins(
+    p1: Player, p2: Player, openings: Sequence[State], rng: np.random.Generator
+) -> tuple[MatchStats, list[int]]:
+    """play_match, the same games in the same order, plus each game's disc_margin for p1."""
+    games, p1_is_black = match_games(p1, p2, openings, rng)
     results = [t.outcome_for(b) for t, b in zip(games, p1_is_black)]
     margins = [disc_margin(t.final, b) for t, b in zip(games, p1_is_black)]
     stats = MatchStats(wins=results.count(1), draws=results.count(0), losses=results.count(-1))

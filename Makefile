@@ -15,7 +15,7 @@ HOURS ?= 5
 NIGHT_SERVER ?= oracle
 CAFFEINATE := $(shell command -v caffeinate >/dev/null 2>&1 && echo caffeinate -i)
 
-.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish three-sets play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match engine-match-targets engine-match-original engine-match-deeper lievaart-curve edax edax-ladder perfect-play lievaart-check figures report demo web-figures web-dev
+.PHONY: help setup test test-py test-web data ladder sweep-4x4 sweep-4x4-old replay-4x4 pilot-6x6 pilot-6x6-old sweep-6x6 sweep-6x6-extra pilot-8x8 sweep-8x8 sweep-8x8-negamax sync visitor-games nightly game-stats morning publish three-sets play-key play-keys revoke-key play-openings watch backfill crossplay regret e8-tests calibration engine-match engine-match-targets engine-match-original engine-match-deeper lievaart-curve edax edax-ladder endgame-grading perfect-play lievaart-check figures report demo web-figures web-dev
 
 help:  ## list targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -190,6 +190,9 @@ edax:  ## E11: download (pinned, SHA-256), build and check Edax 4.7 in data/cach
 
 edax-ladder:  ## E11: the demo's finals vs Edax levels 1-10, 200 bank games each (needs make edax; CPU) -> tables/e6-8x8/edax_ladder.{txt,json}
 	$(PY) scripts/engine_match.py --part edax --jobs $(JOBS)
+
+endgame-grading:  ## E10 (Dec 14): every move at <=20 empties in E9's games of the site's finals, graded exactly by Edax (needs make edax; CPU) -> tables/e6-8x8/endgame_grading.{txt,json}
+	$(PY) scripts/endgame_grading.py --jobs $(JOBS)
 
 perfect-play:  ## E10: the 8x8 agents against perfect play (Takizawa's optimal line, playouts from 12-18 empties; CPU) -> tables/e6-8x8/perfect_play.{txt,json}
 	$(PY) scripts/perfect_play.py --jobs $(JOBS)
