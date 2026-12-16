@@ -931,11 +931,11 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - The checkpoint-to-checkpoint spread after 500k (SD 0.027–0.030) is about one 200-game standard error (~0.034), so the curves are flat after 500k within what 200 games can show.
     - The best checkpoints (August 0.670 at 960k, Nash 0.715 at 920k) are within that noise of the finals.
   - **So level 3 saturates too, just higher than positional:** it shows the climb well (0 → 0.5 in 200–400k games), but like F9's opponents it says little about the last half of training.
-  - **The fine-tuning doesn't move it either way** (13 nights, from 1M on in F13):
-    - August: visitor copy mean 0.630, control 0.638, against the final's 0.630.
-    - Nash: visitor copy mean 0.677, control 0.687, against the final's 0.665.
+  - **The fine-tuning doesn't move it either way** (15 nights, from 1M on in F13; updated Dec 16 from 13 nights):
+    - August: visitor copy mean 0.633, control 0.635, against the final's 0.630.
+    - Nash: visitor copy mean 0.682, control 0.688, against the final's 0.665.
     - The visitor and control copies are within 0.01 of each other for both agents, so visitors' games make no visible difference against Lievaart.
-    - Nash's two copies sit slightly above the final, and their nightly scores drift up by ~0.003–0.005 per night. For the control that's about 2 standard errors of the slope. It was not tested in advance and both arms show it, so it isn't a visitor effect; it could be the fine-tuning's extra self-play or noise.
+    - Nash's two copies sit slightly above the final, and both drift up by ~0.004 per night, about 1.8 standard errors of the slope each (13 nights: 0.003 and 0.005). August's visitor copy drifts up as much over 15 nights; her control is flat. None of this was tested in advance, and Nash's two arms drift alike, so it isn't a visitor effect. It could be the fine-tuning's extra self-play or noise.
   - **Times:** 6,492 s (1 h 48 min) at 6 jobs, with the Edax ladder on 4 more processes for most of it.
 
 *E10 notes (Dec 4; exploratory, nothing fixed in advance).* **Source:** Takizawa, "Othello is Solved", arXiv 2310.19387v3 (Jan 2024).
@@ -1039,7 +1039,7 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
     - August: mean 0.065 at 500–700k and 0.062 at 800k–1M (discs lost 4.08 → 3.95);
     - Nash: 0.061 → 0.060 (3.70 → 3.65).
   - **Nash learns the endgame faster** (0.069 at 200k against August's 0.085) and ends slightly better in discs (3.61 against 3.93).
-- **The nightly fine-tuning changes nothing:** mean mistake rates over 13 nights are 0.062 (visitor) and 0.062 (control) for August, against the final's 0.061, and 0.060 and 0.059 for Nash, against 0.060. No visitor effect.
+- **The nightly fine-tuning changes nothing:** mean mistake rates over 15 nights are 0.062 (visitor) and 0.062 (control) for August, against the final's 0.061, and 0.060 and 0.059 for Nash, against 0.060 (the same as over 13 nights; rerun Dec 16). No visitor effect.
 - **The finals in their own games** (their own moves with a choice at 20 or fewer empties): August 1,726 moves, mistake rate 0.068, 3.89 discs lost; Nash 1,816 moves, 0.057, 3.52 discs.
 - **Where E9's games against Lievaart are won** (each game's exact result at 20 empties, for the agent, against how it ended):
 
@@ -2000,7 +2000,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **d3 c5 d6 c3 c4 e3 c6 c7 d7 d8** (the visitor as White, 14–0): 3 times;
   - **d3 c3 c4 c5 b4 a3 c2 c1 b3 e3** (the visitor as White, 14–0): twice.
   - **The site's agents play greedily,** so a line that wins once wins every time until the live version changes. August's stays night 8 until a night passes.
-  - **Over all visitor games, 64 of 255 finished games are wipeouts: 64 of visitors' 85 wins.** Dec 3 alone had 31, in 135 finished games.
+  - **Over all visitor games, 65 of 255 finished games are wipeouts: 64 of visitors' 85 wins, and one Nash win on Dec 4.** Dec 3 alone had 31, in 135 finished games. *(Corrected Dec 16: this first said 64 of 255.)*
 - **Would each net still lose visitors' winning lines move for move?** *(Scratch script, not in the repo.)* Each visitor win was replayed against every night's nets, checking the agent's greedy reply at each of its turns:
 
   | Net | August: 19 distinct lines (29 games) | Nash: 52 distinct lines (56 games) |
@@ -2022,7 +2022,7 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
 
 **Night 14 (Dec 14–15, 23:47–04:49, 5 h on `mps`).** *(The user: "tell me if anything from last night's training run stands out to you".)*
 - **Neither passed:** August + visitors scored 0.490 against her night 8 (0.514, 0.489, 0.466 on the three sets); Nash + visitors scored 0.503 against his night 12 (0.546, 0.465, 0.499).
-- **Against the original (means over 1,200 games):** August + visitors 0.531, August control 0.562, Nash + visitors 0.516, Nash control 0.517. August's control's 0.562 is one of its two highest, with night 8's 0.564; controls are never gated. `make three-sets` hasn't been rerun for night 14.
+- **Against the original (means over 1,200 games):** August + visitors 0.531, August control 0.562, Nash + visitors 0.516, Nash control 0.517. August's control's 0.562 is one of its two highest, with night 8's 0.564; controls are never gated. `make three-sets` wasn't rerun for night 14 until Dec 16, with night 15.
 - **Positional:** 0.879–0.924. **Lievaart L3:** 0.598–0.705.
 - **From the start against the published version:** Nash + visitors lost both to his night 12 (21-43, 18-46). August + visitors split with her night 8.
 - **Visitor data:** 9 new games (332 stored). Visitors are 5–2 against Nash's night 12 (3 of the 5 are wipeouts, in 15–23 moves, all different lines). Nobody played August's night 8 since night 13: still 15–10.
@@ -2035,6 +2035,34 @@ Each copy keeps a separate visitor buffer beside its own replay buffer. A batch 
   - **The deck has it as backup slide B2, next to the visitor slide** *(Dec 15, the user's request)*.
 - **Held out:** TD residual: August 0.0130 vs control 0.0131; Nash 0.0069 vs 0.0084. Repeat rate: August 90% vs 65%, of 20 (the line above); Nash 76% vs 71%, of 100.
 - **Code:** fe61cb8 (the Dec 14 Lievaart curve, Edax ladder and endgame grading), clean at the start of all four copies. The nightly uses only `evaluate.play_match` from it, which plays the same games in the same order.
+
+**Night 15 (Dec 16, 00:09–05:11, 5 h on `mps`; it started after midnight, so its report is dated Dec 16).** *(The user: "I just ran the nightly again last night, go ahead and update everything with last night's results".)*
+- **Neither passed:**
+
+  | | Against | Gate | Second | Third | Mean | Mean vs the original |
+  |---|---|---|---|---|---|---|
+  | August + visitors | August's night 8 | 0.507 | 0.506 | 0.534 | **0.516** | 0.552 |
+  | Nash + visitors | Nash's night 12 | 0.476 | 0.460 | 0.486 | **0.474** | 0.560 |
+
+- **Nash + visitors had his best night against the original (0.560) but lost to his night 12 on all three sets (0.474).**
+  - If strength added up: night 12 scores 0.517 against the original on the test set, the only openings that didn't pick him, so 0.474 against night 12 would put night 15 at ~0.49 against the original. 0.560 is ~2.8 SE above that.
+  - With night 12's 0.554 on the three sets instead (which picked him, so it runs high), the prediction is ~0.53, ~1.3 SE below.
+  - Either way it's the non-transitivity of August's nights 11 and 13 again, now in Nash. August's night 15 fits: night 8's test-set 0.507 and her 0.516 against it predict ~0.52 against the original, and she scored 0.552 (~1.2 SE).
+- **Against the original (means over 1,200 games):** August + visitors 0.552, August control 0.549, Nash + visitors 0.560, Nash control 0.512.
+  - Nash + visitors' 0.560 is the second-highest of any copy, after August's control's 0.562 on night 14.
+  - 15-night means: August + visitors 0.526, control 0.524; Nash + visitors 0.525, control 0.525. All four are at ~0.525, and there's still no visitor effect.
+- **Positional:** 0.873–0.943. Nash + visitors' 0.943 is the highest of any copy so far (night 13's 0.925 was). **Lievaart L3:** 0.640–0.718.
+- **From the start against the published version:** August + visitors lost to her night 8 as Black (30-34) and drew as White (32-32). Nash + visitors beat his night 12 as Black (37-27) and lost as White (31-33).
+- **Visitor data:** no new games (332 stored). The newest arrived Dec 15 02:46 UTC, before night 14's pull; the collector's health check is ok. Still 15–10 against August's night 8 and 5–2 against Nash's night 12. Over all visitor games, 68 of 263 finished games are wipeouts: 67 of visitors' 90 wins, and Nash's one on Dec 4.
+- **The 9-move wipeout** (night 13's and night 14's entries). *(Scratch scripts, not in the repo.)*
+  - **Night 15's copies avoid all three repeated lines against night 8.** The visitor copy changes its first reply in each, so it falls for none: 0 of 23 trained-on and 0 of 3 held-out games replay identically. Its control avoids them too.
+  - **That's drift in the opening, not learning:** in the line's position (after c4 c3 c2 c5 c6 d6 e6), every night-15 copy still puts a losing move first. The visitor copy values b4 at +0.850 (night 14: +0.835) and plays f6 (+0.857), which also lets Black wipe White out; its control plays f4. Nash's night-15 copies play f6 and f4. A visitor who reaches that position still wins.
+- **Held out (40 games):** TD residual: August 0.0131 vs control 0.0133; Nash 0.0078 vs 0.0074. Repeat rate:
+  - August 50% vs 45%, of 20: down from night 14's 90%, because the visitor copy no longer replays the line's two held-out games;
+  - Nash 70% vs 70%, of 100.
+- **`make three-sets` rerun Dec 16:** it now includes nights 14 and 15. The 52 earlier rows are unchanged.
+- **Lievaart curve and endgame grading refreshed Dec 16** with nights 14 and 15 (F13, F14; E9's and E10's entries).
+- **Code:** c3b922d (night 14's spec entry), clean at the start of all four copies.
 
 **Dec 6: no games since Dec 5** *(the user: "it says only 1 new game, but I'm pretty sure I played multiple times yesterday")*.
 - **What the data shows:** a fresh pull at 13:10 MST on Dec 6 still had 249 games, the newest received Dec 5 14:21 UTC (07:21 MST). Every stored game has site 67aa236; none has 8c1fe71, which went live at 20:23 UTC Dec 5. Before that, 15–156 games arrived a day.
@@ -2561,7 +2589,7 @@ No new experiments in report week. Extra seeds may run in the background if they
 
 ## 8. Presentation outline (12 minutes plus 3 for questions, Wed Dec 16)
 
-*Settled Dec 14 with the user, replacing the Nov 30 outline (in git history).* The judging criterion is unchanged: teach the project, the topic and the RL foundations at its core. The talk keeps a 60/40 split between teaching (slides 1–6) and results plus the demo (slides 7–12). The user may shift time toward teaching after rehearsing. The deck is built as a `.pptx` for Google Slides, in a folder outside this repository (the user's choice: it isn't for the repo's visitors, and the slides won't be kept in sync once finished). Each slide's speaker notes give its time and talking points. The main slides total 11:45.
+*Settled Dec 14 with the user, replacing the Nov 30 outline (in git history).* The judging criterion is unchanged: teach the project, the topic and the RL foundations at its core. The talk keeps a 60/40 split between teaching (slides 1–6) and results plus the demo (slides 7–12). The user may shift time toward teaching after rehearsing. The deck is built as a `.pptx` by a script, in a folder outside this repository (the user's choice: it isn't for the repo's visitors). It was meant for Google Slides; on Dec 16 the user chose to present from PowerPoint, so the script stays the way to edit it and the deck is kept up to date with the nightly results. Each slide's speaker notes give its time and talking points. The main slides total 11:45.
 
 1. **Title and hook (0:45).** An agent that only plays itself wins about half its games, however good it gets. So how do you know it's improving?
 2. **Othello as an RL problem (1:00).** State, actions (with masking), the end-only reward (γ = 1), and transitions that depend on the opponent. The three boards.

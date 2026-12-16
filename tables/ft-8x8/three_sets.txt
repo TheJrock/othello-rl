@@ -19,7 +19,9 @@ August + visitors
      11   0.509    0.504   0.494   0.502    0.504        night 8   0.550    0.557   0.510   0.539   passed (2 checks)                –
      12   0.551    0.556   0.555   0.554    0.555        night 8   0.510    0.547   0.512   0.523                   –                –
      13   0.552    0.544   0.547   0.548    0.547        night 8   0.490    0.490   0.481   0.487                   –                –
-  all 13 nights against the original: 0.524 (the mean of the nights' means)
+     14   0.539    0.526   0.529   0.531    0.529        night 8   0.514    0.489   0.466   0.490                   –                –
+     15   0.593    0.561   0.501   0.552    0.561        night 8   0.507    0.506   0.534   0.516                   –                –
+  all 15 nights against the original: 0.526 (the mean of the nights' means)
 
 August control
   vs the original
@@ -37,7 +39,9 @@ August control
      11   0.504    0.534   0.490   0.509    0.504
      12   0.557    0.504   0.549   0.537    0.549
      13   0.504    0.515   0.495   0.505    0.504
-  all 13 nights against the original: 0.519 (the mean of the nights' means)
+     14   0.584    0.555   0.547   0.562    0.555
+     15   0.580    0.519   0.549   0.549    0.549
+  all 15 nights against the original: 0.524 (the mean of the nights' means)
 
 Nash + visitors
   vs the original                                        vs the gate's opponent
@@ -55,7 +59,9 @@ Nash + visitors
      11   0.527    0.525   0.552   0.535    0.527   the original   0.527    0.525   0.552   0.535   – (2 checks)                –
      12   0.552    0.570   0.540   0.554    0.552   the original   0.552    0.570   0.540   0.554         passed           passed
      13   0.471    0.556   0.544   0.524    0.544       night 12   0.504    0.529   0.529   0.520              –                –
-  all 13 nights against the original: 0.523 (the mean of the nights' means)
+     14   0.521    0.524   0.504   0.516    0.521       night 12   0.546    0.465   0.499   0.503              –                –
+     15   0.579    0.575   0.526   0.560    0.575       night 12   0.476    0.460   0.486   0.474              –                –
+  all 15 nights against the original: 0.525 (the mean of the nights' means)
 
 Nash control
   vs the original
@@ -73,5 +79,7 @@ Nash control
      11   0.532    0.489   0.509   0.510    0.509
      12   0.570    0.551   0.554   0.558    0.554
      13   0.534    0.578   0.520   0.544    0.534
-  all 13 nights against the original: 0.526 (the mean of the nights' means)
+     14   0.522    0.516   0.511   0.517    0.516
+     15   0.506    0.524   0.506   0.512    0.506
+  all 15 nights against the original: 0.525 (the mean of the nights' means)
 

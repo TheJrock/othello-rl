@@ -689,6 +689,112 @@
   }
  },
  {
+  "copy": "a-control",
+  "night": 14,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.58375,
+     "games": 400,
+     "wins": 226,
+     "draws": 15,
+     "losses": 159,
+     "ci": [
+      0.5348693003043953,
+      0.6310373323951582
+     ]
+    },
+    "second": {
+     "score": 0.555,
+     "games": 400,
+     "wins": 217,
+     "draws": 10,
+     "losses": 173,
+     "ci": [
+      0.5060035322825036,
+      0.6029500772515317
+     ]
+    },
+    "third": {
+     "score": 0.5475,
+     "games": 400,
+     "wins": 215,
+     "draws": 8,
+     "losses": 177,
+     "ci": [
+      0.4985002204356925,
+      0.5955960787073378
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5620833333333334,
+    "games": 1200,
+    "wins": 658,
+    "draws": 33,
+    "losses": 509,
+    "ci": [
+     0.533858106737534,
+     0.5899123295059056
+    ]
+   },
+   "median": 0.555
+  }
+ },
+ {
+  "copy": "a-control",
+  "night": 15,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.58,
+     "games": 400,
+     "wins": 224,
+     "draws": 16,
+     "losses": 160,
+     "ci": [
+      0.5310948469671546,
+      0.6273831305368964
+     ]
+    },
+    "second": {
+     "score": 0.51875,
+     "games": 400,
+     "wins": 201,
+     "draws": 13,
+     "losses": 186,
+     "ci": [
+      0.4698392291090752,
+      0.5673040468684369
+     ]
+    },
+    "third": {
+     "score": 0.54875,
+     "games": 400,
+     "wins": 209,
+     "draws": 21,
+     "losses": 170,
+     "ci": [
+      0.4997500061247002,
+      0.5968225114168308
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5491666666666667,
+    "games": 1200,
+    "wins": 634,
+    "draws": 50,
+    "losses": 516,
+    "ci": [
+     0.520901232050383,
+     0.5771183080618711
+    ]
+   },
+   "median": 0.54875
+  }
+ },
+ {
   "copy": "a-visitor",
   "night": 1,
   "vs_original": {
@@ -2262,6 +2368,248 @@
   }
  },
  {
+  "copy": "a-visitor",
+  "night": 14,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.53875,
+     "games": 400,
+     "wins": 209,
+     "draws": 13,
+     "losses": 178,
+     "ci": [
+      0.4897602765673567,
+      0.587002493786168
+     ]
+    },
+    "second": {
+     "score": 0.52625,
+     "games": 400,
+     "wins": 204,
+     "draws": 13,
+     "losses": 183,
+     "ci": [
+      0.47730052214269414,
+      0.5747000642258225
+     ]
+    },
+    "third": {
+     "score": 0.52875,
+     "games": 400,
+     "wins": 201,
+     "draws": 21,
+     "losses": 178,
+     "ci": [
+      0.47979004371088685,
+      0.5771629794546316
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.53125,
+    "games": 1200,
+    "wins": 614,
+    "draws": 47,
+    "losses": 539,
+    "ci": [
+     0.5029603326596739,
+     0.5593402224964197
+    ]
+   },
+   "median": 0.52875
+  },
+  "vs_published": {
+   "sets": {
+    "gate": {
+     "score": 0.51375,
+     "games": 400,
+     "wins": 201,
+     "draws": 9,
+     "losses": 190,
+     "ci": [
+      0.4648710855908922,
+      0.5623673167926166
+     ]
+    },
+    "second": {
+     "score": 0.48875,
+     "games": 400,
+     "wins": 190,
+     "draws": 11,
+     "losses": 199,
+     "ci": [
+      0.44010286190664083,
+      0.537611172506852
+     ]
+    },
+    "third": {
+     "score": 0.46625,
+     "games": 400,
+     "wins": 179,
+     "draws": 15,
+     "losses": 206,
+     "ci": [
+      0.4179148317518611,
+      0.5152272714886172
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.4895833333333333,
+    "games": 1200,
+    "wins": 570,
+    "draws": 35,
+    "losses": 595,
+    "ci": [
+     0.46137769629171355,
+     0.5178554519895884
+    ]
+   },
+   "median": 0.48875
+  },
+  "against": "night 8",
+  "gate_as_decided": {
+   "passed": false,
+   "rule": "three sets"
+  },
+  "three_set_gate": {
+   "passed": false,
+   "sets": [
+    "gate",
+    "second",
+    "third"
+   ],
+   "h2h": 0.4895833333333333,
+   "vs_original": 0.53125,
+   "h2h_bar": 0.55,
+   "positional": 0.92375,
+   "positional_published": 0.8975,
+   "positional_floor": 0.8571974333943854
+  }
+ },
+ {
+  "copy": "a-visitor",
+  "night": 15,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.5925,
+     "games": 400,
+     "wins": 233,
+     "draws": 8,
+     "losses": 159,
+     "ci": [
+      0.5436874000695945,
+      0.6395527614194646
+     ]
+    },
+    "second": {
+     "score": 0.56125,
+     "games": 400,
+     "wins": 217,
+     "draws": 15,
+     "losses": 168,
+     "ci": [
+      0.5122647437642298,
+      0.6090699577623093
+     ]
+    },
+    "third": {
+     "score": 0.50125,
+     "games": 400,
+     "wins": 193,
+     "draws": 15,
+     "losses": 192,
+     "ci": [
+      0.4524718767447089,
+      0.5500043416537919
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5516666666666666,
+    "games": 1200,
+    "wins": 643,
+    "draws": 38,
+    "losses": 519,
+    "ci": [
+     0.5234075215242635,
+     0.579596063000478
+    ]
+   },
+   "median": 0.56125
+  },
+  "vs_published": {
+   "sets": {
+    "gate": {
+     "score": 0.5075,
+     "games": 400,
+     "wins": 194,
+     "draws": 18,
+     "losses": 188,
+     "ci": [
+      0.458667706127959,
+      0.5561896042630459
+     ]
+    },
+    "second": {
+     "score": 0.50625,
+     "games": 400,
+     "wins": 197,
+     "draws": 11,
+     "losses": 192,
+     "ci": [
+      0.4574279363739676,
+      0.5549531556185364
+     ]
+    },
+    "third": {
+     "score": 0.53375,
+     "games": 400,
+     "wins": 208,
+     "draws": 11,
+     "losses": 181,
+     "ci": [
+      0.48477272851138264,
+      0.5820851682481388
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5158333333333334,
+    "games": 1200,
+    "wins": 599,
+    "draws": 40,
+    "losses": 561,
+    "ci": [
+     0.487551938862688,
+     0.5440136757497328
+    ]
+   },
+   "median": 0.5075
+  },
+  "against": "night 8",
+  "gate_as_decided": {
+   "passed": false,
+   "rule": "three sets"
+  },
+  "three_set_gate": {
+   "passed": false,
+   "sets": [
+    "gate",
+    "second",
+    "third"
+   ],
+   "h2h": 0.5158333333333334,
+   "vs_original": 0.5516666666666666,
+   "h2h_bar": 0.55,
+   "positional": 0.905,
+   "positional_published": 0.9025,
+   "positional_floor": 0.8607904387460141
+  }
+ },
+ {
   "copy": "n-control",
   "night": 1,
   "vs_original": {
@@ -2948,6 +3296,112 @@
     ]
    },
    "median": 0.53375
+  }
+ },
+ {
+  "copy": "n-control",
+  "night": 14,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.5225,
+     "games": 400,
+     "wins": 204,
+     "draws": 10,
+     "losses": 186,
+     "ci": [
+      0.4735685130017636,
+      0.5710034181712508
+     ]
+    },
+    "second": {
+     "score": 0.51625,
+     "games": 400,
+     "wins": 198,
+     "draws": 17,
+     "losses": 185,
+     "ci": [
+      0.4673545526163811,
+      0.5648362865641293
+     ]
+    },
+    "third": {
+     "score": 0.51125,
+     "games": 400,
+     "wins": 199,
+     "draws": 11,
+     "losses": 190,
+     "ci": [
+      0.462388827493148,
+      0.5598971380933591
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5166666666666667,
+    "games": 1200,
+    "wins": 601,
+    "draws": 38,
+    "losses": 561,
+    "ci": [
+     0.488384138790118,
+     0.5448428239597987
+    ]
+   },
+   "median": 0.51625
+  }
+ },
+ {
+  "copy": "n-control",
+  "night": 15,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.50625,
+     "games": 400,
+     "wins": 197,
+     "draws": 11,
+     "losses": 192,
+     "ci": [
+      0.4574279363739676,
+      0.5549531556185364
+     ]
+    },
+    "second": {
+     "score": 0.52375,
+     "games": 400,
+     "wins": 203,
+     "draws": 13,
+     "losses": 184,
+     "ci": [
+      0.4748122131062413,
+      0.5722359364652742
+     ]
+    },
+    "third": {
+     "score": 0.50625,
+     "games": 400,
+     "wins": 195,
+     "draws": 15,
+     "losses": 190,
+     "ci": [
+      0.4574279363739676,
+      0.5549531556185364
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5120833333333333,
+    "games": 1200,
+    "wins": 595,
+    "draws": 39,
+    "losses": 566,
+    "ci": [
+     0.48380800829799,
+     0.5402815396956996
+    ]
+   },
+   "median": 0.50625
   }
  },
  {
@@ -4521,6 +4975,248 @@
    "positional": 0.91125,
    "positional_published": 0.89375,
    "positional_floor": 0.8518173903745546
+  }
+ },
+ {
+  "copy": "n-visitor",
+  "night": 14,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.52125,
+     "games": 400,
+     "wins": 203,
+     "draws": 11,
+     "losses": 186,
+     "ci": [
+      0.47232511569885194,
+      0.5697705970756617
+     ]
+    },
+    "second": {
+     "score": 0.52375,
+     "games": 400,
+     "wins": 205,
+     "draws": 9,
+     "losses": 186,
+     "ci": [
+      0.4748122131062413,
+      0.5722359364652742
+     ]
+    },
+    "third": {
+     "score": 0.50375,
+     "games": 400,
+     "wins": 194,
+     "draws": 15,
+     "losses": 191,
+     "ci": [
+      0.45494930272405704,
+      0.5524793524714455
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.51625,
+    "games": 1200,
+    "wins": 602,
+    "draws": 35,
+    "losses": 563,
+    "ci": [
+     0.48796802903495,
+     0.5444282596462185
+    ]
+   },
+   "median": 0.52125
+  },
+  "vs_published": {
+   "sets": {
+    "gate": {
+     "score": 0.54625,
+     "games": 400,
+     "wins": 212,
+     "draws": 13,
+     "losses": 175,
+     "ci": [
+      0.49725074073139836,
+      0.5943693400131311
+     ]
+    },
+    "second": {
+     "score": 0.465,
+     "games": 400,
+     "wins": 181,
+     "draws": 10,
+     "losses": 209,
+     "ci": [
+      0.4166850440507483,
+      0.5139808407912294
+     ]
+    },
+    "third": {
+     "score": 0.49875,
+     "games": 400,
+     "wins": 194,
+     "draws": 11,
+     "losses": 195,
+     "ci": [
+      0.44999565834620814,
+      0.5475281232552911
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.5033333333333333,
+    "games": 1200,
+    "wins": 587,
+    "draws": 34,
+    "losses": 579,
+    "ci": [
+     0.4750783334407663,
+     0.531567059109217
+    ]
+   },
+   "median": 0.49875
+  },
+  "against": "night 12",
+  "gate_as_decided": {
+   "passed": false,
+   "rule": "three sets"
+  },
+  "three_set_gate": {
+   "passed": false,
+   "sets": [
+    "gate",
+    "second",
+    "third"
+   ],
+   "h2h": 0.5033333333333333,
+   "vs_original": 0.51625,
+   "h2h_bar": 0.55,
+   "positional": 0.8875,
+   "positional_published": 0.90125,
+   "positional_floor": 0.8577940237136479
+  }
+ },
+ {
+  "copy": "n-visitor",
+  "night": 15,
+  "vs_original": {
+   "sets": {
+    "gate": {
+     "score": 0.57875,
+     "games": 400,
+     "wins": 224,
+     "draws": 15,
+     "losses": 161,
+     "ci": [
+      0.5298373238685686,
+      0.6261644352369816
+     ]
+    },
+    "second": {
+     "score": 0.575,
+     "games": 400,
+     "wins": 226,
+     "draws": 8,
+     "losses": 166,
+     "ci": [
+      0.5260666333045342,
+      0.6225064706055136
+     ]
+    },
+    "third": {
+     "score": 0.52625,
+     "games": 400,
+     "wins": 205,
+     "draws": 11,
+     "losses": 184,
+     "ci": [
+      0.47730052214269414,
+      0.5747000642258225
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.56,
+    "games": 1200,
+    "wins": 655,
+    "draws": 34,
+    "losses": 511,
+    "ci": [
+     0.5317669921175814,
+     0.5878500737821184
+    ]
+   },
+   "median": 0.575
+  },
+  "vs_published": {
+   "sets": {
+    "gate": {
+     "score": 0.47625,
+     "games": 400,
+     "wins": 184,
+     "draws": 13,
+     "losses": 203,
+     "ci": [
+      0.427764063534726,
+      0.5251877868937589
+     ]
+    },
+    "second": {
+     "score": 0.46,
+     "games": 400,
+     "wins": 177,
+     "draws": 14,
+     "losses": 209,
+     "ci": [
+      0.4117689359158348,
+      0.5089920753321397
+     ]
+    },
+    "third": {
+     "score": 0.48625,
+     "games": 400,
+     "wins": 190,
+     "draws": 9,
+     "losses": 201,
+     "ci": [
+      0.4376326832073834,
+      0.5351289144091079
+     ]
+    }
+   },
+   "mean": {
+    "score": 0.4741666666666667,
+    "games": 1200,
+    "wins": 551,
+    "draws": 36,
+    "losses": 613,
+    "ci": [
+     0.44604171930739805,
+     0.5024564884302312
+    ]
+   },
+   "median": 0.47625
+  },
+  "against": "night 12",
+  "gate_as_decided": {
+   "passed": false,
+   "rule": "three sets"
+  },
+  "three_set_gate": {
+   "passed": false,
+   "sets": [
+    "gate",
+    "second",
+    "third"
+   ],
+   "h2h": 0.4741666666666667,
+   "vs_original": 0.56,
+   "h2h_bar": 0.55,
+   "positional": 0.9425,
+   "positional_published": 0.885,
+   "positional_floor": 0.8455071208950272
   }
  }
 ]

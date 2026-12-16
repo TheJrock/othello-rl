@@ -4276,6 +4276,84 @@
   },
   {
    "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 14,
+   "games_trained": 2601792,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 408.0,
+    "mistake_rate": 0.0589,
+    "discs_lost": 3.843,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 20.0,
+      "mistake_rate": 0.0162,
+      "discs_lost": 1.472
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 99.0,
+      "mistake_rate": 0.054,
+      "discs_lost": 3.174
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 135.0,
+      "mistake_rate": 0.0709,
+      "discs_lost": 4.695
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 154.0,
+      "mistake_rate": 0.0789,
+      "discs_lost": 5.141
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 15,
+   "games_trained": 2716224,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 412.0,
+    "mistake_rate": 0.0595,
+    "discs_lost": 3.829,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 26.0,
+      "mistake_rate": 0.0211,
+      "discs_lost": 1.491
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 90.0,
+      "mistake_rate": 0.0491,
+      "discs_lost": 3.064
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.548
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 158.0,
+      "mistake_rate": 0.081,
+      "discs_lost": 5.325
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
    "copy": "a-visitor",
    "arm": "visitor",
    "night": 1,
@@ -4777,6 +4855,84 @@
       "mistakes": 164.0,
       "mistake_rate": 0.0841,
       "discs_lost": 5.503
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 14,
+   "games_trained": 2554688,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 436.0,
+    "mistake_rate": 0.063,
+    "discs_lost": 3.936,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 28.0,
+      "mistake_rate": 0.0227,
+      "discs_lost": 1.598
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 98.0,
+      "mistake_rate": 0.0534,
+      "discs_lost": 3.165
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 136.0,
+      "mistake_rate": 0.0714,
+      "discs_lost": 4.608
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 174.0,
+      "mistake_rate": 0.0892,
+      "discs_lost": 5.484
+     }
+    }
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 15,
+   "games_trained": 2666048,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 424.0,
+    "mistake_rate": 0.0612,
+    "discs_lost": 3.843,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 28.0,
+      "mistake_rate": 0.0227,
+      "discs_lost": 1.449
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 97.0,
+      "mistake_rate": 0.0529,
+      "discs_lost": 3.136
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.583
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 157.0,
+      "mistake_rate": 0.0805,
+      "discs_lost": 5.3
      }
     }
    }
@@ -5290,6 +5446,84 @@
   },
   {
    "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 14,
+   "games_trained": 2616640,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 396.0,
+    "mistake_rate": 0.0572,
+    "discs_lost": 3.478,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 19.0,
+      "mistake_rate": 0.0154,
+      "discs_lost": 1.328
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 92.0,
+      "mistake_rate": 0.0502,
+      "discs_lost": 2.949
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 140.0,
+      "mistake_rate": 0.0735,
+      "discs_lost": 4.175
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 145.0,
+      "mistake_rate": 0.0743,
+      "discs_lost": 4.657
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 15,
+   "games_trained": 2731072,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 405.0,
+    "mistake_rate": 0.0585,
+    "discs_lost": 3.506,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.378
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 85.0,
+      "mistake_rate": 0.0463,
+      "discs_lost": 2.876
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 138.0,
+      "mistake_rate": 0.0725,
+      "discs_lost": 4.185
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 159.0,
+      "mistake_rate": 0.0815,
+      "discs_lost": 4.782
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
    "copy": "n-visitor",
    "arm": "visitor",
    "night": 1,
@@ -5791,6 +6025,84 @@
       "mistakes": 152.0,
       "mistake_rate": 0.0779,
       "discs_lost": 4.795
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 14,
+   "games_trained": 2576192,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 413.0,
+    "mistake_rate": 0.0596,
+    "discs_lost": 3.581,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 22.0,
+      "mistake_rate": 0.0178,
+      "discs_lost": 1.318
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 92.0,
+      "mistake_rate": 0.0502,
+      "discs_lost": 3.009
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 144.0,
+      "mistake_rate": 0.0756,
+      "discs_lost": 4.284
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 155.0,
+      "mistake_rate": 0.0794,
+      "discs_lost": 4.865
+     }
+    }
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 15,
+   "games_trained": 2687040,
+   "graded": {
+    "moves": 6924,
+    "mistakes": 403.0,
+    "mistake_rate": 0.0582,
+    "discs_lost": 3.479,
+    "by_empties": {
+     "1-5": {
+      "moves": 1235,
+      "mistakes": 23.0,
+      "mistake_rate": 0.0186,
+      "discs_lost": 1.377
+     },
+     "6-10": {
+      "moves": 1834,
+      "mistakes": 86.0,
+      "mistake_rate": 0.0469,
+      "discs_lost": 2.871
+     },
+     "11-15": {
+      "moves": 1904,
+      "mistakes": 142.0,
+      "mistake_rate": 0.0746,
+      "discs_lost": 4.165
+     },
+     "16-20": {
+      "moves": 1951,
+      "mistakes": 152.0,
+      "mistake_rate": 0.0779,
+      "discs_lost": 4.71
      }
     }
    }

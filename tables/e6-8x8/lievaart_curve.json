@@ -2075,6 +2075,42 @@
   },
   {
    "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 14,
+   "games_trained": 2601792,
+   "bank": {
+    "games": 200,
+    "wins": 115,
+    "draws": 9,
+    "losses": 76,
+    "score": 0.5975,
+    "ci95": [
+     0.5283147380003899,
+     0.6630102908455378
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-control",
+   "arm": "control",
+   "night": 15,
+   "games_trained": 2716224,
+   "bank": {
+    "games": 200,
+    "wins": 126,
+    "draws": 4,
+    "losses": 70,
+    "score": 0.64,
+    "ci95": [
+     0.5714139956562682,
+     0.7033091226866021
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
    "copy": "a-visitor",
    "arm": "visitor",
    "night": 1,
@@ -2304,6 +2340,42 @@
     "ci95": [
      0.5586824531899043,
      0.6915118153009238
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 14,
+   "games_trained": 2554688,
+   "bank": {
+    "games": 200,
+    "wins": 123,
+    "draws": 5,
+    "losses": 72,
+    "score": 0.6275,
+    "ci95": [
+     0.5586824531899043,
+     0.6915118153009238
+    ]
+   }
+  },
+  {
+   "agent": "August (A: env-pool/seed0)",
+   "copy": "a-visitor",
+   "arm": "visitor",
+   "night": 15,
+   "games_trained": 2666048,
+   "bank": {
+    "games": 200,
+    "wins": 133,
+    "draws": 6,
+    "losses": 61,
+    "score": 0.68,
+    "ci95": [
+     0.612479733946457,
+     0.7407357039229475
     ]
    }
   },
@@ -2543,6 +2615,42 @@
   },
   {
    "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 14,
+   "games_trained": 2616640,
+   "bank": {
+    "games": 200,
+    "wins": 136,
+    "draws": 4,
+    "losses": 60,
+    "score": 0.69,
+    "ci95": [
+     0.622826945087378,
+     0.75001157266366
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-control",
+   "arm": "control",
+   "night": 15,
+   "games_trained": 2731072,
+   "bank": {
+    "games": 200,
+    "wins": 137,
+    "draws": 5,
+    "losses": 58,
+    "score": 0.6975,
+    "ci95": [
+     0.63060954052077,
+     0.7569462871414933
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
    "copy": "n-visitor",
    "arm": "visitor",
    "night": 1,
@@ -2772,6 +2880,42 @@
     "ci95": [
      0.6619386790870396,
      0.7844863882201245
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 14,
+   "games_trained": 2576192,
+   "bank": {
+    "games": 200,
+    "wins": 139,
+    "draws": 4,
+    "losses": 57,
+    "score": 0.705,
+    "ci95": [
+     0.6384115802925058,
+     0.7638615572809827
+    ]
+   }
+  },
+  {
+   "agent": "Nash (N: negamax-naive/seed1)",
+   "copy": "n-visitor",
+   "arm": "visitor",
+   "night": 15,
+   "games_trained": 2687040,
+   "bank": {
+    "games": 200,
+    "wins": 141,
+    "draws": 5,
+    "losses": 54,
+    "score": 0.7175,
+    "ci95": [
+     0.651459331928071,
+     0.7753426554974594
     ]
    }
   }
