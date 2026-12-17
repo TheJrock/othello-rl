@@ -302,6 +302,11 @@ Replay tuple: `(planes_s, a, r, planes_s', legal_mask_s', done)`. At sample time
   - The standard start is itself symmetric under only 4 of the 8: the identity, the 180° rotation and the two diagonal mirrors. A 90° rotation or an edge mirror turns it into the start with the colours swapped, the position you'd get if White moved first.
   - So half the augmented positions may lie off the set real games reach. That data is still exact, since the rules are the same; the cost is some of the net's capacity. In exchange, the net learns to treat the board symmetrically.
   - *Not done:* averaging the net's Q over the 8 transforms at play time (test-time augmentation). It would make the agents exactly symmetric, at 8× the inference cost.
+  - *Measured Dec 16 (scratch script, not in the repo; the user asked why the four first moves aren't rated equally):* the site's agents are only roughly symmetric.
+    - **Black's four first moves** (d3, c4, f5, e6; the four symmetries that fix the start map them onto each other): August's final rates them within 0.010 and her live night 8 within 0.003; Nash's final within 0.034 and his live night 12 within 0.029. Greedy play always picks the same one: f5, except August's night 8 (d3).
+    - **On 400 positions from each net's own play (ε = 0.2):** turning the board changes a legal move's Q by an SD of 0.04–0.05 on average (the chosen move's: 0.02–0.04, median), about the size of the median gap between the best and second-best move (0.02–0.04). So the greedy choice changes with the board's orientation in 51–71% of positions under the four symmetries that fix the start, and 63–81% under all eight.
+    - **Why:** convolutions share weights across positions (translation), not across rotations or mirrors, and the final linear layer has its own weights for every square. Symmetry comes only from the augmentation, which pushes toward it without enforcing it. The first moves' spread is within that error, so it's noise, not a preference.
+    - Test-time averaging would remove it. Whether it would make the agents stronger is untested.
 
 **Target unit tests.**
 - N: (1) a terminal winning move gives y = +1 for the mover; (2) across a forced-pass state, the sign flips twice correctly; (3) no NaNs when `s'` is terminal.
@@ -970,6 +975,18 @@ MADRID uses 48 checkpoints saved during TiZero's training, plus 3 heuristic bots
   - **This is the targets' difference in one picture:** N's target is the minimax value, and perfect play makes that a draw. A's target is a best response to the opponents it trained against, and those opponents make mistakes, so A expects to win from either side.
   - It fits the round robins and the calibration results; a candidate for the talk and the report.
   - **A side-to-move bias (F11's sawtooth):** in moves 21–45, every one of the 8 finals rates White's positions above Black's, by 0.19–0.23 for A and 0.28–0.43 for N. All of them are draws, so it's a bias, not information. One guess is parity (White moves last when nobody passes); that's untested.
+  - **The swings grow toward the end** *(measured Dec 16, scratch scripts not in the repo; the user asked why Nash can't tell it's a draw even at the last move)*. Both site finals rate the last move (h6, 1 empty, ending 32–32) at +0.88. Nash's last four values swing −0.33, +0.78, −0.28, +0.88: mostly "White wins", the same bias.
+    - **The nets don't count; they estimate, and a draw sits on a knife edge.** On the last move of 3,000 of each net's own self-play games (ε = 0.1), a win or loss by 3+ discs gets Q ≈ ±0.95–1.00 on average. A margin of 1–2 averages about ±0.5–0.6. An exact draw averages +0.09 (Nash) and +0.13 (August), but the middle 80% of those estimates spans −0.67 to +0.77 (Nash) and −0.45 to +0.59 (August). Draws are about 3% of these games, so a target of exactly 0 is rare in training.
+    - **Confidence grows toward the end, and a drawn position gets it too.** On E10's endgame positions (every legal move graded by Edax), from 16–20 empties down to 2–5:
+
+      | | 16–20 | 11–15 | 6–10 | 2–5 |
+      |---|---|---|---|---|
+      | Decided moves: mean \|Q\| (August / Nash) | 0.52 / 0.60 | 0.63 / 0.70 | 0.76 / 0.79 | 0.88 / 0.88 |
+      | Decided moves: right sign | 79% / 89% | 85% / 89% | 90% / 92% | 95% / 95% |
+      | Drawing moves: mean \|Q\| (the error; the truth is 0) | 0.41 / 0.29 | 0.39 / 0.38 | 0.45 / 0.46 | 0.47 / 0.51 |
+
+    - **So a value near 0 earlier isn't the net recognising a draw:** it's partly hedging, since at 16–20 empties it pulls even decided positions to about ±0.5–0.6. F11's averages (Nash +0.02) hold, but late in the line they average large swings of both signs.
+    - A search over the last few moves would get these exactly. That's the same future-work line as §5.1's lookahead.
 - **Playouts against perfect play (the 8 finals).** From the line's positions at 12–18 empties, each a draw, the final plays one side and the perfect player the other, both ways round: 112 games.
   - **The finals lose almost all of them:** 102 lost, 10 held the draw, none won.
   - **Every hold starts at 12 empties with the final to move:** 5 of the 8 finals hold there. From 13 or more empties to move, every final loses. August (env-pool/seed0) and Nash (negamax-naive/seed1) lose every playout, as does negamax-naive/seed0.
@@ -2589,19 +2606,25 @@ No new experiments in report week. Extra seeds may run in the background if they
 
 ## 8. Presentation outline (12 minutes plus 3 for questions, Wed Dec 16)
 
-*Settled Dec 14 with the user, replacing the Nov 30 outline (in git history).* The judging criterion is unchanged: teach the project, the topic and the RL foundations at its core. The talk keeps a 60/40 split between teaching (slides 1–6) and results plus the demo (slides 7–12). The user may shift time toward teaching after rehearsing. The deck is built as a `.pptx` by a script, in a folder outside this repository (the user's choice: it isn't for the repo's visitors). It was meant for Google Slides; on Dec 16 the user chose to present from PowerPoint, so the script stays the way to edit it and the deck is kept up to date with the nightly results. Each slide's speaker notes give its time and talking points. The main slides total 11:45.
+*Settled Dec 14 with the user, replacing the Nov 30 outline (in git history).* The judging criterion is unchanged: teach the project, the topic and the RL foundations at its core. The talk keeps a 60/40 split between teaching (slides 1–6) and results plus the demo (slides 7–12). The user may shift time toward teaching after rehearsing. The deck is built as a `.pptx` by a script, in a folder outside this repository (the user's choice: it isn't for the repo's visitors). It was meant for Google Slides; on Dec 16 the user chose to present from PowerPoint, so the script stays the way to edit it and the deck is kept up to date with the nightly results. Each slide's speaker notes give its time and talking points. The main slides total 11:50 (11:45 before the Dec 16 reorder below).
 
 1. **Title and hook (0:45).** An agent that only plays itself wins about half its games, however good it gets. So how do you know it's improving?
 2. **Othello as an RL problem (1:00).** State, actions (with masking), the end-only reward (γ = 1), and transitions that depend on the opponent. The three boards.
 3. **Q-learning to DQN (1:30).** The TD target, ε-greedy, off-policy. The conv net; the replay buffer, target network and Double DQN; masking and the 8 symmetries.
 4. **Two ways to see the opponent (1:30).** A diagram of A vs N: which state s′ is, and the sign.
 5. **Whom to play (1:00).** Naive vs pool, the AlphaGo/AlphaZero contrast, the 2×2 design, H1–H4.
-6. **Measuring progress (1:00).** F3 (6×6), then what the project measures against instead.
+6. **Measuring progress (1:10).** F3 (6×6), then what the project measures against instead. That includes 8×8 being weakly solved (Takizawa, 2023: perfect play draws), which gives a perfectly played game to test on, and Edax solving any endgame with ≤ 20 empties. Slides 8 and 9 build on it.
 7. **The pool barely matters (0:45).** F2 (6×6); E1 and E2 numbers; the replay buffer as an implicit pool.
 8. **The target matters (1:00).** F11; N beats A from the start on 6×6 and 8×8; the positional benchmark can't see it.
-9. **How strong (1:00).** F13 and the Edax ladder (E9, E11).
-10. **Against perfect play (0:45).** F14 and E10's endgame grading.
-11. **Demo (1:00).** A pre-recorded video (a placeholder until the user records it), plus the site's URL and a QR code, so the audience can play on their own. One line says the agents keep learning from visitors' games.
+9. **Against perfect play (0:40).** F14 and E10's endgame grading.
+10. **How strong (1:00).** F13 and the Edax ladder (E9, E11). The results end on "one more move of lookahead beats them", which leads into the demo and the takeaways' search at play time.
+
+*Reordered Dec 16 (the user's request):* slide 8's F11 uses the perfect line, but the weak solution was only introduced on the perfect-play slide, then slide 10. It moved to slide 6, and the perfect-play and engine slides swapped, so the two solved-game slides sit together. The perfect-play slide glosses Lievaart as a "4-move search", since the engines now come after it.
+11. **Demo (1:00).** A pre-recorded video, plus the site's URL and a QR code, so the audience can play on their own. One line says the agents keep learning from visitors' games.
+    - *Video (Dec 16):* the user recorded three games against the original, final Nash on the site, playing Black. `presentation/make_demo_video.py` (outside the repo, with the deck) cuts two of them into `demos/demo.mp4`, 44.7 s. A corner label in each part says whether hints are on and the speed. The third recording (a heavy loss) isn't used.
+      1. *Hints on* (1× for the opening, then 6×): the user played a move Nash ranked 1 on all 30 turns. 23 were his exact top move; 7 tied within the site's 0.02. So it's nearly Nash against himself. It was 29–29 with six moves left, and Nash (White) won 40–24. Nash rated the user's side +0.81 at move 49 and −0.56 at move 51.
+      2. *No hints* (2×, then 1× for the last moves): the user won 23–0 in 19 moves, f5 d6 c7 f4 e3 f3 f2 e6 e7 d7 c3 f6 d8 c6 g7 c4 c5 g6 h6. Every one of Nash's moves was his top choice. His values climbed from −0.06 to +0.93, and his last move, g6 (+0.93), let Black take every disc with h6. 4 of his 7 legal moves there allowed a wipeout at once (g6, g4, b6, e2); e8, b3 and c8 didn't, so one move of lookahead would have avoided it. This isn't B2's line, which is against August and opens c4.
+    - *How the moves were read:* from the videos, by matching each stable board to the engine's legal moves. All 19 and 60 moves replay to the final counts on screen. One previewed and cancelled move (g4, at 53 s in the hints game) was caught and dropped. Scratch scripts, not in the repo.
 12. **Takeaways (0:30).** Future work is one line: search at play time, a margin tie-breaker, a larger 8×8 study. Then "Questions?" with the URL and QR code.
 
 **Backup slides, for questions only:**
